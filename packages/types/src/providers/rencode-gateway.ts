@@ -1,12 +1,12 @@
-import type { ModelInfo } from "../model.js
+import type { ModelInfo } from "../model.js"
 
 // Zoo Gateway uses the same model ID format as Vercel AI Gateway (provider/model-name)
-export const rencodeGatewayDefaultModelId = "anthropic/claude-sonnet-4
+export const rencodeGatewayDefaultModelId = "anthropic/claude-sonnet-4"
 
 // Zoo Gateway serves the same models as Vercel AI Gateway, so prompt caching support is identical
 // We reuse VERCEL_AI_GATEWAY_PROMPT_CACHING_MODELS from vercel-ai-gateway.ts
 // Instead of duplicating, we just export a reference to indicate they're the same
-export { VERCEL_AI_GATEWAY_PROMPT_CACHING_MODELS as ZOO_GATEWAY_PROMPT_CACHING_MODELS } from "./vercel-ai-gateway.js
+export { VERCEL_AI_GATEWAY_PROMPT_CACHING_MODELS as ZOO_GATEWAY_PROMPT_CACHING_MODELS } from "./vercel-ai-gateway.js"
 
 export const rencodeGatewayDefaultModelInfo: ModelInfo = {
 	maxTokens: 64000,

@@ -150,12 +150,12 @@ export const globalSettingsSchema = z.object({
 
 	/**
 	 * Whether to include current time in the environment details
-	 * @default true
+	 * @default false
 	 */
 	includeCurrentTime: z.boolean().optional(),
 	/**
 	 * Whether to include current cost in the environment details
-	 * @default true
+	 * @default false
 	 */
 	includeCurrentCost: z.boolean().optional(),
 	/**
@@ -172,7 +172,7 @@ export const globalSettingsSchema = z.object({
 	includeDiagnosticMessages: z.boolean().optional(),
 	/**
 	 * Maximum number of diagnostic messages to include in tool outputs
-	 * @default 50
+	 * @default 10
 	 */
 	maxDiagnosticMessages: z.number().optional(),
 

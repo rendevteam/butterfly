@@ -996,7 +996,8 @@ export class ClineProvider
 			}
 
 			if (allUpToDate) {
-				const { postZooGatewayCredentialsReady } = await import("../../services/rencode-gateway-credentials-sync")
+				const { postZooGatewayCredentialsReady } =
+					await import("../../services/rencode-gateway-credentials-sync")
 				postZooGatewayCredentialsReady((message) => this.postMessageToWebview(message))
 				return
 			}
@@ -2505,10 +2506,10 @@ export class ClineProvider
 			alwaysAllowFollowupQuestions: alwaysAllowFollowupQuestions ?? false,
 			followupAutoApproveTimeoutMs: followupAutoApproveTimeoutMs ?? 60000,
 			includeDiagnosticMessages: includeDiagnosticMessages ?? true,
-			maxDiagnosticMessages: maxDiagnosticMessages ?? 50,
+			maxDiagnosticMessages: maxDiagnosticMessages ?? 10,
 			includeTaskHistoryInEnhance: includeTaskHistoryInEnhance ?? true,
-			includeCurrentTime: includeCurrentTime ?? true,
-			includeCurrentCost: includeCurrentCost ?? true,
+			includeCurrentTime: includeCurrentTime ?? false,
+			includeCurrentCost: includeCurrentCost ?? false,
 			maxGitStatusFiles: maxGitStatusFiles ?? 0,
 			taskSyncEnabled,
 			imageGenerationProvider,
@@ -2617,8 +2618,9 @@ export class ClineProvider
 			lastShownAnnouncementId: stateValues.lastShownAnnouncementId,
 			customInstructions: stateValues.customInstructions,
 			apiModelId: stateValues.apiModelId,
-			alwaysAllowReadOnly: stateValues.alwaysAllowReadOnly ?? false,
-			alwaysAllowReadOnlyOutsideWorkspace: stateValues.alwaysAllowReadOnlyOutsideWorkspace ?? false,
+			// Iteration 4 (2026-07-09): Enable read-only auto-approval by default for smoother UX
+			alwaysAllowReadOnly: stateValues.alwaysAllowReadOnly ?? true,
+			alwaysAllowReadOnlyOutsideWorkspace: stateValues.alwaysAllowReadOnlyOutsideWorkspace ?? true,
 			alwaysAllowWrite: stateValues.alwaysAllowWrite ?? false,
 			alwaysAllowWriteOutsideWorkspace: stateValues.alwaysAllowWriteOutsideWorkspace ?? false,
 			alwaysAllowWriteProtected: stateValues.alwaysAllowWriteProtected ?? false,
@@ -2631,15 +2633,18 @@ export class ClineProvider
 			diagnosticsEnabled: stateValues.diagnosticsEnabled ?? true,
 			allowedMaxRequests: stateValues.allowedMaxRequests,
 			allowedMaxCost: stateValues.allowedMaxCost,
-			autoCondenseContext: stateValues.autoCondenseContext ?? true,
-			autoCondenseContextPercent: stateValues.autoCondenseContextPercent ?? 100,
+			// Iteration 4 (2026-07-09): Disable auto-condense by default; set threshold to 95%
+			autoCondenseContext: stateValues.autoCondenseContext ?? false,
+			autoCondenseContextPercent: stateValues.autoCondenseContextPercent ?? 95,
 			taskHistory: this.taskHistoryStore.getAll(),
 			allowedCommands: stateValues.allowedCommands,
 			deniedCommands: stateValues.deniedCommands,
-			soundEnabled: stateValues.soundEnabled ?? false,
+			// Iteration 4 (2026-07-09): Enable sounds by default for task feedback
+			soundEnabled: stateValues.soundEnabled ?? true,
 			ttsEnabled: stateValues.ttsEnabled ?? false,
 			ttsSpeed: stateValues.ttsSpeed ?? 1.0,
-			enableCheckpoints: stateValues.enableCheckpoints ?? true,
+			// Iteration 4 (2026-07-09): Disable checkpoints by default to reduce overhead
+			enableCheckpoints: stateValues.enableCheckpoints ?? false,
 			checkpointTimeout: stateValues.checkpointTimeout ?? DEFAULT_CHECKPOINT_TIMEOUT_SECONDS,
 			soundVolume: stateValues.soundVolume,
 			writeDelayMs: stateValues.writeDelayMs ?? DEFAULT_WRITE_DELAY_MS,
@@ -2656,9 +2661,11 @@ export class ClineProvider
 			terminalProfile: stateValues.terminalProfile,
 			mode: stateValues.mode ?? defaultModeSlug,
 			language: stateValues.language ?? formatLanguage(vscode.env.language),
-			mcpEnabled: stateValues.mcpEnabled ?? true,
+			// Iteration 4 (2026-07-09): Disable MCP by default
+			mcpEnabled: stateValues.mcpEnabled ?? false,
 			mcpServers: this.mcpHub?.getAllServers() ?? [],
-			currentApiConfigName: stateValues.currentApiConfigName ?? "default",
+			// Iteration 4 (2026-07-09): Capitalize default profile name for display consistency
+			currentApiConfigName: stateValues.currentApiConfigName ?? "Default",
 			listApiConfigMeta: stateValues.listApiConfigMeta ?? [],
 			pinnedApiConfigs: stateValues.pinnedApiConfigs ?? {},
 			modeApiConfigs: stateValues.modeApiConfigs ?? ({} as Record<Mode, string>),
@@ -2666,18 +2673,22 @@ export class ClineProvider
 			customSupportPrompts: stateValues.customSupportPrompts ?? {},
 			enhancementApiConfigId: stateValues.enhancementApiConfigId,
 			experiments: stateValues.experiments ?? experimentDefault,
-			autoApprovalEnabled: stateValues.autoApprovalEnabled ?? false,
+			// Iteration 4 (2026-07-09): Enable auto-approval by default for streamlined workflow
+			autoApprovalEnabled: stateValues.autoApprovalEnabled ?? true,
 			customModes,
-			maxOpenTabsContext: stateValues.maxOpenTabsContext ?? 20,
-			maxWorkspaceFiles: stateValues.maxWorkspaceFiles ?? 200,
+			// Iteration 4 (2026-07-09): Disable open tabs and workspace files context by default to save tokens
+			maxOpenTabsContext: stateValues.maxOpenTabsContext ?? 0,
+			maxWorkspaceFiles: stateValues.maxWorkspaceFiles ?? 0,
 			disabledTools: stateValues.disabledTools,
 			telemetrySetting: stateValues.telemetrySetting || "unset",
 			showRooIgnoredFiles: stateValues.showRooIgnoredFiles ?? false,
 			enableSubfolderRules: stateValues.enableSubfolderRules ?? false,
-			maxImageFileSize: stateValues.maxImageFileSize ?? 5,
+			// Iteration 4 (2026-07-09): Increase max image file size from 5MB to 10MB
+			maxImageFileSize: stateValues.maxImageFileSize ?? 10,
 			maxTotalImageSize: stateValues.maxTotalImageSize ?? 20,
 			historyPreviewCollapsed: stateValues.historyPreviewCollapsed ?? false,
-			reasoningBlockCollapsed: stateValues.reasoningBlockCollapsed ?? true,
+			// Iteration 4 (2026-07-09): Show reasoning blocks expanded by default
+			reasoningBlockCollapsed: stateValues.reasoningBlockCollapsed ?? false,
 			chatFontSize: stateValues.chatFontSize,
 			enterBehavior: stateValues.enterBehavior ?? "send",
 			cloudUserInfo,
@@ -2710,10 +2721,12 @@ export class ClineProvider
 			profileThresholds: stateValues.profileThresholds ?? {},
 			lockApiConfigAcrossModes: this.context.workspaceState.get("lockApiConfigAcrossModes", false),
 			includeDiagnosticMessages: stateValues.includeDiagnosticMessages ?? true,
-			maxDiagnosticMessages: stateValues.maxDiagnosticMessages ?? 50,
+			// Iteration 4 (2026-07-09): Reduce max diagnostic messages from 50 to 10 to save context
+			maxDiagnosticMessages: stateValues.maxDiagnosticMessages ?? 10,
 			includeTaskHistoryInEnhance: stateValues.includeTaskHistoryInEnhance ?? true,
-			includeCurrentTime: stateValues.includeCurrentTime ?? true,
-			includeCurrentCost: stateValues.includeCurrentCost ?? true,
+			// Iteration 4 (2026-07-09): Disable time and cost in environment details by default
+			includeCurrentTime: stateValues.includeCurrentTime ?? false,
+			includeCurrentCost: stateValues.includeCurrentCost ?? false,
 			maxGitStatusFiles: stateValues.maxGitStatusFiles ?? 0,
 			taskSyncEnabled,
 			imageGenerationProvider: stateValues.imageGenerationProvider,

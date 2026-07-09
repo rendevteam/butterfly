@@ -60,9 +60,10 @@ export class ProviderSettingsManager {
 		modes.map((mode) => [mode.slug, this.defaultConfigId]),
 	)
 
+	// Iteration 4 (2026-07-09): Capitalize default profile name for display consistency
 	private readonly defaultProviderProfiles: ProviderProfiles = {
-		currentApiConfigName: "default",
-		apiConfigs: { default: { id: this.defaultConfigId } },
+		currentApiConfigName: "Default",
+		apiConfigs: { Default: { id: this.defaultConfigId } },
 		modeApiConfigs: this.defaultModeApiConfigs,
 		migrations: {
 			rateLimitSecondsMigrated: true, // Mark as migrated on fresh installs
@@ -882,12 +883,13 @@ export class ProviderSettingsManager {
 
 				// Step 5: Handle case where all profiles might be deleted
 				if (Object.keys(providerProfiles.apiConfigs).length === 0 && changedProfiles.length > 0) {
+					// Iteration 4 (2026-07-09): Capitalize default profile name
 					// Create a default profile only if we have changed profiles
 					const defaultProfile = { id: this.generateId() }
-					providerProfiles.apiConfigs["default"] = defaultProfile
+					providerProfiles.apiConfigs["Default"] = defaultProfile
 					activeProfileChanged = true
 					activeProfileId = defaultProfile.id || ""
-					changedProfiles.push("default")
+					changedProfiles.push("Default")
 				}
 
 				// Step 6: If active profile was deleted, find a replacement
