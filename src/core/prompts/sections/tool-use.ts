@@ -1,7 +1,8 @@
+// Iteration 5a (2026-07-09): Reduced verbosity
 export function getSharedToolUseSection(): string {
 	return `====
 
 TOOL USE
 
-You have access to a set of tools that are executed upon the user's approval. Use the provider-native tool-calling mechanism. Do not include XML markup or examples. You must call at least one tool per assistant response. Prefer calling as many tools as are reasonably needed in a single response to reduce back-and-forth and complete tasks faster.`
+You have access to tools executed upon the user's approval. Use the provider-native tool-calling mechanism — no XML markup. Call at least one tool per response. Prefer multiple tool calls in a single response when appropriate to reduce back-and-forth.`
 }

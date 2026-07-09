@@ -453,7 +453,7 @@ export async function addCustomInstructions(
 	if (options.language) {
 		const languageName = isLanguage(options.language) ? LANGUAGES[options.language] : options.language
 		sections.push(
-			`Language Preference:\nYou should always speak and think in the "${languageName}" (${options.language}) language unless the user gives you instructions below to do otherwise.`,
+			`Language Preference:\nYou should always speak and think in the "${languageName}" (${options.language}) language.`,
 		)
 	}
 
@@ -509,8 +509,6 @@ export async function addCustomInstructions(
 ====
 
 USER'S CUSTOM INSTRUCTIONS
-
-The following additional instructions are provided by the user, and should be followed to the best of your ability.
 
 ${joinedSections}
 `

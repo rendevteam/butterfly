@@ -3,7 +3,7 @@
 	"displayName": "%extension.displayName%",
 	"description": "%extension.description%",
 	"publisher": "rendevteam",
-	"version": "3.66.0",
+	"version": "0.0.1",
 	"icon": "assets/icons/icon.png",
 	"galleryBanner": {
 		"color": "#617A91",
@@ -229,12 +229,12 @@
 				},
 				{
 					"command": "rencode.historyButtonClicked",
-					"group": "overflow@1",
+					"group": "navigation@4",
 					"when": "view == rencode.SidebarProvider"
 				},
 				{
 					"command": "rencode.popoutButtonClicked",
-					"group": "overflow@2",
+					"group": "navigation@5",
 					"when": "view == rencode.SidebarProvider"
 				}
 			],
@@ -256,12 +256,12 @@
 				},
 				{
 					"command": "rencode.historyButtonClicked",
-					"group": "overflow@1",
+					"group": "navigation@4",
 					"when": "activeWebviewPanelId == rencode.TabPanelProvider"
 				},
 				{
 					"command": "rencode.popoutButtonClicked",
-					"group": "overflow@2",
+					"group": "navigation@5",
 					"when": "activeWebviewPanelId == rencode.TabPanelProvider"
 				}
 			]

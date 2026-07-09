@@ -6,7 +6,7 @@
 		"collapse": "Contraer tarea",
 		"seeMore": "Ver más",
 		"seeLess": "Ver menos",
-		"tokens": "Tokens",
+		"tokens": "Inferencia [I/O]",
 		"cache": "Caché",
 		"apiCost": "Costo de API",
 		"size": "Tamaño",
@@ -22,7 +22,7 @@
 	"unpin": "Desfijar",
 	"pin": "Fijar",
 	"fileChangesInConversation": {
-		"header": "{{count}} archivo(s) modificado(s) en esta conversación"
+		"header": "Se han modificado {{count}} archivos en esta conversación"
 	},
 	"retry": {
 		"title": "Reintentar",
@@ -158,6 +158,7 @@
 			"403": "No autorizado. Tu clave API es válida, pero el proveedor se negó a completar esta solicitud.",
 			"429": "Demasiadas solicitudes. Te estás viendo limitado por el proveedor. Por favor espera un poco antes de tu próxima llamada API.",
 			"500": "Error del servidor del proveedor. Algo está mal en el lado del proveedor, no hay nada mal con tu solicitud.",
+			"502": "El servicio se encuentra pausado por el administrador o proveedor.",
 			"503": "El servicio ha sido reiniciado. El tiempo de espera es de ~5 minutos.",
 			"docs": "Documentación",
 			"goToSettings": "Configuración",
@@ -192,7 +193,7 @@
 		"wantsToRead": "Ren quiere leer este archivo",
 		"wantsToReadOutsideWorkspace": "Ren quiere leer este archivo fuera del espacio de trabajo",
 		"didRead": "Ren leyó este archivo",
-		"wantsToEdit": "Ren está editando un archivo...",
+		"wantsToEdit": "Ren está editando un archivo. En proceso...",
 		"wantsToEditOutsideWorkspace": "Ren quiere editar este archivo fuera del espacio de trabajo",
 		"wantsToEditProtected": "Ren quiere editar un archivo de configuración protegido",
 		"wantsToCreate": "Ren quiere crear un nuevo archivo",
@@ -212,7 +213,7 @@
 	"directoryOperations": {
 		"wantsToViewTopLevel": "Ren quiere ver los archivos de nivel superior en este directorio",
 		"didViewTopLevel": "Ren vio los archivos de nivel superior en este directorio",
-		"wantsToViewRecursive": "Ren quiere ver recursivamente todos los archivos en este directorio",
+		"wantsToViewRecursive": "Ren está listando los archivos de un directorio",
 		"didViewRecursive": "Ren vio recursivamente todos los archivos en este directorio",
 		"wantsToSearch": "Ren está buscando los términos <code>{{regex}}...</code>",
 		"didSearch": "Ren buscó en este directorio <code>{{regex}}</code>",
@@ -220,14 +221,14 @@
 		"didSearchOutsideWorkspace": "Ren buscó en este directorio (fuera del espacio de trabajo) <code>{{regex}}</code>",
 		"wantsToViewTopLevelOutsideWorkspace": "Ren quiere ver los archivos de nivel superior en este directorio (fuera del espacio de trabajo)",
 		"didViewTopLevelOutsideWorkspace": "Ren vio los archivos de nivel superior en este directorio (fuera del espacio de trabajo)",
-		"wantsToViewRecursiveOutsideWorkspace": "Ren quiere ver recursivamente todos los archivos en este directorio (fuera del espacio de trabajo)",
+		"wantsToViewRecursiveOutsideWorkspace": "Ren está listando los archivos de un directorio (fuera del espacio de trabajo)",
 		"didViewRecursiveOutsideWorkspace": "Ren vio recursivamente todos los archivos en este directorio (fuera del espacio de trabajo)",
 		"wantsToViewMultipleDirectories": "Ren quiere ver varios directorios"
 	},
 	"commandOutput": "Salida del comando",
 	"commandExecution": {
 		"abort": "Abortar",
-		"running": "Ejecutando",
+		"running": "Comando ejecutado",
 		"pid": "PID: {{pid}}",
 		"exitStatus": "Salió con el estado {{exitCode}}",
 		"malformedCommand": "Comando mal formado: error de sintaxis del shell",
@@ -308,10 +309,10 @@
 		"triggerLabel_zero": "0 aprobaciones automáticas",
 		"triggerLabel_one": "1 aprobación automática",
 		"triggerLabel_other": "{{count}} aprobaciones automáticas",
-		"triggerLabelAll": "BRRR"
+		"triggerLabelAll": "Ren actuará de forma autónoma. Podría haber resultados inesperados."
 	},
 	"reasoning": {
-		"thinking": "Pensando",
+		"thinking": "Pensando...",
 		"seconds": "{{count}}s"
 	},
 	"contextManagement": {
@@ -451,7 +452,7 @@
 		"newWorkspaceCommandPlaceholder": "Nuevo comando del espacio de trabajo...",
 		"deleteDialog": {
 			"title": "Eliminar Comando",
-			"description": "¿Estás seguro de que quieres eliminar el comando \"{{name}}\"? Esta acción no se puede deshacer.",
+			"description": "¿Desea eliminar el comando \"{{name}}\"? Esta acción no se puede deshacer.",
 			"cancel": "Cancelar",
 			"confirm": "Eliminar"
 		}

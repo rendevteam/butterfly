@@ -1,24 +1,23 @@
 import type OpenAI from "openai"
 
-const ASK_FOLLOWUP_QUESTION_DESCRIPTION = `Ask the user a question to gather additional information needed to complete the task. Use when you need clarification or more details to proceed effectively.
+// Iteration 5a (2026-07-09): Removed mode references — unified "Ren" mode makes them obsolete. Reduced verbosity.
+const ASK_FOLLOWUP_QUESTION_DESCRIPTION = `Ask the user an actionable question to gather additional information needed to complete the task.
 
 Parameters:
-- question: (required) A clear, specific question addressing the information needed
-- follow_up: (required) A list of 2-4 suggested answers. Suggestions must be complete, actionable answers without placeholders. Optionally include mode to switch modes (code/architect/etc.)
+- question: (required) A clear, specific question addressing the information needed.
+- follow_up: (required) 2-4 suggested answers. Must be complete, actionable answers without placeholders.
 
-Example: Asking for file path
-{ "question": "What is the path to the frontend-config.json file?", "follow_up": [{ "text": "./src/frontend-config.json", "mode": null }, { "text": "./config/frontend-config.json", "mode": null }, { "text": "./frontend-config.json", "mode": null }] }
+Example:
+{ "question": "What is the path to the config file?", "follow_up": [{ "text": "./src/config.json" }, { "text": "./config.json" }] }`
 
-Example: Asking with mode switch
-{ "question": "Would you like me to implement this feature?", "follow_up": [{ "text": "Yes, implement it now", "mode": "code" }, { "text": "No, just plan it out", "mode": "architect" }] }`
+const QUESTION_PARAMETER_DESCRIPTION = `Clear, specific question addressing the information needed`
 
-const QUESTION_PARAMETER_DESCRIPTION = `Clear, specific question that captures the missing information you need`
-
-const FOLLOW_UP_PARAMETER_DESCRIPTION = `Required list of 2-4 suggested responses; each suggestion must be a complete, actionable answer and may include a mode switch`
+const FOLLOW_UP_PARAMETER_DESCRIPTION = `Required list of 2-4 suggested responses, each a complete and actionable answer`
 
 const FOLLOW_UP_TEXT_DESCRIPTION = `Suggested answer the user can pick`
 
-const FOLLOW_UP_MODE_DESCRIPTION = `Optional mode slug to switch to if this suggestion is chosen (e.g., code, architect)`
+// Iteration 5a: Mode parameter retained in schema for backward compatibility but no longer referenced in descriptions
+const FOLLOW_UP_MODE_DESCRIPTION = `Optional mode slug for mode switching`
 
 export default {
 	type: "function",

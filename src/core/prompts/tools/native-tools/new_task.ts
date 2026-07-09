@@ -1,10 +1,11 @@
 import type OpenAI from "openai"
 
+// Iteration 5a (2026-07-09): Removed obsolete mode references (code/debug/architect) — unified "Ren" mode. Reduced verbosity.
 const NEW_TASK_DESCRIPTION = `Create a new task instance in the chosen mode using your provided message and initial todo list (if required).
 
-CRITICAL: This tool MUST be called alone. Do NOT call this tool alongside other tools in the same message turn. If you need to gather information before delegating, use other tools in a separate turn first, then call new_task by itself in the next turn.`
+CRITICAL: This tool MUST be called alone. Do NOT call alongside other tools in the same turn. If you need information before delegating, use other tools first, then call new_task by itself.`
 
-const MODE_PARAMETER_DESCRIPTION = `Slug of the mode to begin the new task in (e.g., code, debug, architect)`
+const MODE_PARAMETER_DESCRIPTION = `Slug of the mode to begin the new task in`
 
 const MESSAGE_PARAMETER_DESCRIPTION = `Initial user instructions or context for the new task`
 
