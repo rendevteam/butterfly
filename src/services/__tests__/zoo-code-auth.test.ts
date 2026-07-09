@@ -9,7 +9,7 @@ import {
 	getCachedZooCodeUserInfo,
 	getZooCodeBaseUrl,
 	handleAuthCallback,
-	initZooCodeAuth,
+	initRencodeAuth,
 	resolveZooGatewaySessionToken,
 	setZooCodeToken,
 	setZooCodeUserInfo,
@@ -80,14 +80,14 @@ describe("zoo-code-auth", () => {
 				json: async () => ({ valid: true }),
 			})
 
-			await initZooCodeAuth(mockContext)
+			await initRencodeAuth(mockContext)
 			await Promise.resolve()
 
 			expect(getCachedZooCodeToken()).toBe("zoo_ext_cached_token")
 		})
 	})
 
-	describe("initZooCodeAuth", () => {
+	describe("initRencodeAuth", () => {
 		it("clears stored user info and token when the cached token is invalid", async () => {
 			await mockSecrets.store("zoo-code-session-token", "zoo_ext_stale_token")
 			await mockSecrets.store("zoo-code-user-name", "Jane Doe")
@@ -98,7 +98,7 @@ describe("zoo-code-auth", () => {
 				json: async () => ({ valid: false }),
 			})
 
-			await initZooCodeAuth(mockContext)
+			await initRencodeAuth(mockContext)
 
 			// Both token and user info should be cleared on a definitive invalid response
 			expect(getCachedZooCodeToken()).toBe("")
@@ -119,7 +119,7 @@ describe("zoo-code-auth", () => {
 				statusText: "Unauthorized",
 			})
 
-			await initZooCodeAuth(mockContext)
+			await initRencodeAuth(mockContext)
 
 			expect(getCachedZooCodeToken()).toBe("")
 			expect(getCachedZooCodeUserInfo()).toEqual({
@@ -136,7 +136,7 @@ describe("zoo-code-auth", () => {
 			// Simulate a network error during verification
 			mockFetch.mockRejectedValueOnce(new Error("Network error"))
 
-			await initZooCodeAuth(mockContext)
+			await initRencodeAuth(mockContext)
 
 			expect(getCachedZooCodeToken()).toBe("zoo_ext_valid_token")
 			expect(getCachedZooCodeUserInfo().name).toBe("Jane Doe")
@@ -152,7 +152,7 @@ describe("zoo-code-auth", () => {
 				statusText: "Service Unavailable",
 			})
 
-			await initZooCodeAuth(mockContext)
+			await initRencodeAuth(mockContext)
 
 			expect(getCachedZooCodeToken()).toBe("zoo_ext_valid_token")
 			expect(getCachedZooCodeUserInfo().name).toBe("Jane Doe")
@@ -161,7 +161,7 @@ describe("zoo-code-auth", () => {
 
 	describe("clearZooCodeToken", () => {
 		it("clears the cached token", async () => {
-			await initZooCodeAuth(mockContext)
+			await initRencodeAuth(mockContext)
 			await setZooCodeToken("zoo_ext_test_token")
 
 			await clearZooCodeToken()
@@ -198,7 +198,7 @@ describe("zoo-code-auth", () => {
 
 	describe("handleAuthCallback", () => {
 		it("does not persist a token when backend verification fails", async () => {
-			await initZooCodeAuth(mockContext)
+			await initRencodeAuth(mockContext)
 			mockFetch.mockResolvedValueOnce({
 				ok: true,
 				json: async () => ({ valid: false }),
@@ -212,7 +212,7 @@ describe("zoo-code-auth", () => {
 		})
 
 		it("persists a token only after backend verification succeeds", async () => {
-			await initZooCodeAuth(mockContext)
+			await initRencodeAuth(mockContext)
 			mockFetch.mockResolvedValueOnce({
 				ok: true,
 				json: async () => ({ valid: true }),
@@ -228,7 +228,7 @@ describe("zoo-code-auth", () => {
 
 	describe("verifyZooCodeToken", () => {
 		it("returns 'valid' when the backend confirms the token", async () => {
-			await initZooCodeAuth(mockContext)
+			await initRencodeAuth(mockContext)
 			await setZooCodeToken("zoo_ext_valid_token")
 			mockFetch.mockResolvedValueOnce({
 				ok: true,
@@ -241,7 +241,7 @@ describe("zoo-code-auth", () => {
 		})
 
 		it("returns 'invalid' when the backend reports valid: false", async () => {
-			await initZooCodeAuth(mockContext)
+			await initRencodeAuth(mockContext)
 			await setZooCodeToken("zoo_ext_invalid_token")
 			mockFetch.mockResolvedValueOnce({
 				ok: true,
@@ -254,7 +254,7 @@ describe("zoo-code-auth", () => {
 		})
 
 		it("returns 'invalid' when the backend returns 4xx", async () => {
-			await initZooCodeAuth(mockContext)
+			await initRencodeAuth(mockContext)
 			await setZooCodeToken("zoo_ext_invalid_token")
 			mockFetch.mockResolvedValueOnce({
 				ok: false,
@@ -266,7 +266,7 @@ describe("zoo-code-auth", () => {
 		})
 
 		it("returns 'unreachable' when the backend returns 5xx (transient)", async () => {
-			await initZooCodeAuth(mockContext)
+			await initRencodeAuth(mockContext)
 			await setZooCodeToken("zoo_ext_token")
 			mockFetch.mockResolvedValueOnce({
 				ok: false,
@@ -279,7 +279,7 @@ describe("zoo-code-auth", () => {
 		})
 
 		it("returns 'unreachable' when a network error occurs", async () => {
-			await initZooCodeAuth(mockContext)
+			await initRencodeAuth(mockContext)
 			await setZooCodeToken("zoo_ext_token")
 			mockFetch.mockRejectedValueOnce(new Error("Network error"))
 
@@ -289,7 +289,7 @@ describe("zoo-code-auth", () => {
 		})
 
 		it("returns 'invalid' when no token is stored", async () => {
-			await initZooCodeAuth(mockContext)
+			await initRencodeAuth(mockContext)
 
 			expect(await verifyZooCodeToken()).toBe("invalid")
 		})
@@ -297,7 +297,7 @@ describe("zoo-code-auth", () => {
 
 	describe("setZooCodeUserInfo", () => {
 		it("clears email when passed null", async () => {
-			await initZooCodeAuth(mockContext)
+			await initRencodeAuth(mockContext)
 			await setZooCodeUserInfo({
 				name: "Jane Doe",
 				email: "jane@example.com",
@@ -318,7 +318,7 @@ describe("zoo-code-auth", () => {
 		})
 
 		it("does not clear email when passed undefined", async () => {
-			await initZooCodeAuth(mockContext)
+			await initRencodeAuth(mockContext)
 			await setZooCodeUserInfo({
 				name: "Jane Doe",
 				email: "jane@example.com",
@@ -336,14 +336,14 @@ describe("zoo-code-auth", () => {
 
 	describe("resolveZooGatewaySessionToken", () => {
 		it("prefers the cached token over a profile token", async () => {
-			await initZooCodeAuth(mockContext)
+			await initRencodeAuth(mockContext)
 			await setZooCodeToken("zoo_ext_cached")
 
 			expect(resolveZooGatewaySessionToken("zoo_ext_profile")).toBe("zoo_ext_cached")
 		})
 
 		it("ignores profile tokens after an explicit sign-out clear", async () => {
-			await initZooCodeAuth(mockContext)
+			await initRencodeAuth(mockContext)
 			await setZooCodeToken("zoo_ext_cached")
 			await clearZooCodeToken()
 
@@ -351,7 +351,7 @@ describe("zoo-code-auth", () => {
 		})
 
 		it("falls back to the profile token when the cache is empty and not cleared", async () => {
-			await initZooCodeAuth(mockContext)
+			await initRencodeAuth(mockContext)
 
 			expect(resolveZooGatewaySessionToken("zoo_ext_profile")).toBe("zoo_ext_profile")
 		})
@@ -359,7 +359,7 @@ describe("zoo-code-auth", () => {
 
 	describe("disconnectZooCode", () => {
 		it("revokes the current token and clears cached auth state", async () => {
-			await initZooCodeAuth(mockContext)
+			await initRencodeAuth(mockContext)
 			await setZooCodeToken("zoo_ext_real_token")
 			await setZooCodeUserInfo({
 				name: "Jane Doe",

@@ -11,11 +11,11 @@ describe("DEFAULT_HEADERS", () => {
 	})
 
 	it("should have correct HTTP-Referer value", () => {
-		expect(DEFAULT_HEADERS["HTTP-Referer"]).toBe("https://github.com/Zoo-Code-Org/Zoo-Code")
+		expect(DEFAULT_HEADERS["HTTP-Referer"]).toBe("https://github.com/rendevteam/rencode")
 	})
 
 	it("should have correct X-Title value", () => {
-		expect(DEFAULT_HEADERS["X-Title"]).toBe("Zoo Code")
+		expect(DEFAULT_HEADERS["X-Title"]).toBe("RENCODE")
 	})
 
 	it("should have correct User-Agent format", () => {

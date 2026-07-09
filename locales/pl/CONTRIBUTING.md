@@ -11,9 +11,9 @@
 </sub>
 </div>
 
-# Wkład w Zoo Code
+# Wkład w RENCODE
 
-Zoo Code to projekt społecznościowy i głęboko cenimy każdy wkład. Aby usprawnić współpracę, działamy w oparciu o [podejście „najpierw zgłoszenie”](#podejście-najpierw-zgłoszenie), co oznacza, że wszystkie [żądania ściągnięcia (PR)](#przesyłanie-żądania-ściągnięcia) muszą być najpierw połączone ze zgłoszeniem na GitHubie. Prosimy o uważne zapoznanie się z tym przewodnikiem.
+RENCODE to projekt społecznościowy i głęboko cenimy każdy wkład. Aby usprawnić współpracę, działamy w oparciu o [podejście „najpierw zgłoszenie”](#podejście-najpierw-zgłoszenie), co oznacza, że wszystkie [żądania ściągnięcia (PR)](#przesyłanie-żądania-ściągnięcia) muszą być najpierw połączone ze zgłoszeniem na GitHubie. Prosimy o uważne zapoznanie się z tym przewodnikiem.
 
 ## Spis treści
 
@@ -54,10 +54,10 @@ Nasza mapa drogowa wyznacza kierunek projektu. Dostosuj swój wkład do tych klu
 
 Wspomnij o dostosowaniu do tych obszarów w swoich PR-ach.
 
-### 3. Dołącz do społeczności Zoo Code
+### 3. Dołącz do społeczności RENCODE
 
 - **Discord:** Dołącz do naszego [Discorda](https://discord.gg/VxfP4Vx3gX).
-- **Reddit:** Dołącz do naszego [Reddita](https://www.reddit.com/r/ZooCode/).
+- **Reddit:** Dołącz do naszego [Reddita](https://www.reddit.com/r/RENCODE/).
 
 ## Znajdowanie i planowanie swojego wkładu
 
@@ -71,7 +71,7 @@ Wspomnij o dostosowaniu do tych obszarów w swoich PR-ach.
 
 Wszystkie wkłady zaczynają się od zgłoszenia na GitHubie przy użyciu naszych uproszczonych szablonów.
 
-- **Sprawdź istniejące zgłoszenia**: Przeszukaj [zgłoszenia na GitHubie](https://github.com/Zoo-Code-Org/Zoo-Code/issues).
+- **Sprawdź istniejące zgłoszenia**: Przeszukaj [zgłoszenia na GitHubie](https://github.com/rendevteam/rencode/issues).
 - **Utwórz zgłoszenie**, używając:
     - **Ulepszenia:** szablon „Prośba o ulepszenie” (prosty język skoncentrowany na korzyściach dla użytkownika).
     - **Błędy:** szablon „Zgłoszenie błędu” (minimalna reprodukcja + oczekiwane a rzeczywiste + wersja).
@@ -80,17 +80,17 @@ Wszystkie wkłady zaczynają się od zgłoszenia na GitHubie przy użyciu naszyc
 
 ### Decydowanie, nad czym pracować
 
-- Sprawdź [stronę GitHub Issues](https://github.com/Zoo-Code-Org/Zoo-Code/issues), aby znaleźć issues.
-- Aby uzyskać dokumentację, odwiedź [dokumentację Zoo Code](https://github.com/Zoo-Code-Org/Zoo-Code-Docs).
+- Sprawdź [stronę GitHub Issues](https://github.com/rendevteam/rencode/issues), aby znaleźć issues.
+- Aby uzyskać dokumentację, odwiedź [dokumentację RENCODE](https://github.com/rendevteam/rencode-Docs).
 
 ### Zgłaszanie błędów
 
 - Najpierw sprawdź istniejące raporty.
-- Utwórz nowy błąd, używając szablonu [„Zgłoszenie błędu”](https://github.com/Zoo-Code-Org/Zoo-Code/issues/new/choose) z:
+- Utwórz nowy błąd, używając szablonu [„Zgłoszenie błędu”](https://github.com/rendevteam/rencode/issues/new/choose) z:
     - Jasnymi, ponumerowanymi krokami reprodukcji
     - Oczekiwanym a rzeczywistym wynikiem
-    - Wersją Zoo Code (wymagane); dostawcą/modelem sztucznej inteligencji, jeśli ma to zastosowanie
-- **Problemy z bezpieczeństwem**: Zgłoś je prywatnie za pośrednictwem [zaleceń dotyczących bezpieczeństwa](https://github.com/Zoo-Code-Org/Zoo-Code/security/advisories/new).
+    - Wersją RENCODE (wymagane); dostawcą/modelem sztucznej inteligencji, jeśli ma to zastosowanie
+- **Problemy z bezpieczeństwem**: Zgłoś je prywatnie za pośrednictwem [zaleceń dotyczących bezpieczeństwa](https://github.com/rendevteam/rencode/security/advisories/new).
 
 ## Proces rozwoju i przesyłania
 
@@ -166,4 +166,4 @@ Prosimy o nieprzesyłanie zmian wygenerowanych przez AI, których nie rozumiesz 
 
 ## Kwestie prawne
 
-Przesyłając wkład, zgadzasz się, że Twoje wkłady będą licencjonowane na podstawie licencji Apache 2.0, zgodnie z licencją Zoo Code.
+Przesyłając wkład, zgadzasz się, że Twoje wkłady będą licencjonowane na podstawie licencji Apache 2.0, zgodnie z licencją RENCODE.

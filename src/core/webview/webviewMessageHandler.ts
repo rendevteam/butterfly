@@ -2639,7 +2639,7 @@ export const webviewMessageHandler = async (
 		}
 		case "zooCodeSignOut": {
 			try {
-				const { disconnectZooCode } = await import("../../services/zoo-code-auth")
+				const { disconnectZooCode } = await import("../../services/rencode-auth")
 				await disconnectZooCode()
 
 				// Clear zooSessionToken from ALL provider profiles with apiProvider === "zoo-gateway".

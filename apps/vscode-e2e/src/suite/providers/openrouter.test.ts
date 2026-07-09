@@ -156,10 +156,10 @@ suite("OpenRouter provider", function () {
 		// actual task request.
 		assert.ok(requests.length > 0, "OpenRouter provider should issue at least one outbound request")
 		for (const captured of requests) {
-			assert.strictEqual(captured.xTitle, "Zoo Code", "X-Title header should identify the extension as Zoo Code")
+			assert.strictEqual(captured.xTitle, "RENCODE", "X-Title header should identify the extension as Zoo Code")
 			assert.strictEqual(
 				captured.httpReferer,
-				"https://github.com/Zoo-Code-Org/Zoo-Code",
+				"https://github.com/rendevteam/rencode",
 				"HTTP-Referer header should point to the Zoo Code repository",
 			)
 			assert.ok(

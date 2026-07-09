@@ -33,7 +33,7 @@ import { zooGatewayDefaultModelId, ZOO_GATEWAY_DEFAULT_TEMPERATURE } from "@roo-
 import { ZooGatewayHandler, classifyGatewayApiError, toGatewayStreamError } from "../zoo-gateway"
 import { ApiHandlerOptions } from "../../../shared/api"
 import { Package } from "../../../shared/package"
-import { clearZooCodeToken } from "../../../services/zoo-code-auth"
+import { clearZooCodeToken } from "../../../services/rencode-auth"
 
 vitest.mock("openai")
 vitest.mock("delay", () => ({
@@ -74,7 +74,7 @@ vitest.mock("../fetchers/modelCache", () => ({
 const mockGetCachedZooCodeToken = vitest.hoisted(() => vitest.fn<() => string | undefined>(() => undefined))
 const mockSessionCleared = vitest.hoisted(() => ({ value: false }))
 
-vitest.mock("../../../services/zoo-code-auth", () => ({
+vitest.mock("../../../services/rencode-auth", () => ({
 	getZooCodeBaseUrl: vitest.fn(function () {
 		return "https://www.zoocode.dev"
 	}),
@@ -184,8 +184,8 @@ describe("ZooGatewayHandler", () => {
 				baseURL: "https://staging.zoocode.dev/api/gateway/v1",
 				apiKey: mockOptions.zooSessionToken,
 				defaultHeaders: expect.objectContaining({
-					"HTTP-Referer": "https://github.com/Zoo-Code-Org/Zoo-Code",
-					"X-Title": "Zoo Code",
+					"HTTP-Referer": "https://github.com/rendevteam/rencode",
+					"X-Title": "RENCODE",
 					"X-Zoo-Editor": "vscode",
 					"X-Zoo-Extension-Version": Package.version,
 				}),

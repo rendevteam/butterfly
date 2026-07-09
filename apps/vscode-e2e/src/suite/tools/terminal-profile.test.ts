@@ -169,7 +169,7 @@ suite("Terminal Profile", function () {
 			const profileTerminal = vscode.window.terminals.find((terminal) => {
 				const options = terminal.creationOptions as vscode.TerminalOptions
 				return (
-					options.name === "Zoo Code" &&
+					options.name === "RENCODE" &&
 					options.shellPath === "/bin/bash" &&
 					Array.isArray(options.shellArgs) &&
 					options.shellArgs.includes("--noprofile") &&

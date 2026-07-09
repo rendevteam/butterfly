@@ -16,7 +16,7 @@
 	"bugs": {
 		"url": "https://github.com/Zoo-Code-Org/Zoo-Code/issues"
 	},
-	"homepage": "https://zoocode.dev",
+	"homepage": "https://rencode.dev",
 	"keywords": ["zoo", "zoo-code", "ai"],
 	"files": ["dist"]
 }

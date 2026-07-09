@@ -16,7 +16,7 @@ let _cachedUserName: string | undefined = undefined
 let _cachedUserEmail: string | undefined = undefined
 let _cachedUserImage: string | undefined = undefined
 
-export async function initZooCodeAuth(context: vscode.ExtensionContext): Promise<void> {
+export async function initRencodeAuth(context: vscode.ExtensionContext): Promise<void> {
 	if (!context.secrets) {
 		// Secret storage unavailable (e.g. test environment without secrets mock).
 		// Treat as unauthenticated startup — all cached values remain undefined.

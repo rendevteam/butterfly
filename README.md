@@ -1,20 +1,20 @@
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=ZooCodeOrganization.zoo-code"><img src="https://img.shields.io/badge/VS_Code_Marketplace-007ACC?style=flat&logo=visualstudiocode&logoColor=white" alt="VS Code Marketplace"></a>
-  <a href="https://x.com/ZooCodeDev"><img src="https://img.shields.io/badge/ZooCode-000000?style=flat&logo=x&logoColor=white" alt="X"></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=RENCODEOrganization.zoo-code"><img src="https://img.shields.io/badge/VS_Code_Marketplace-007ACC?style=flat&logo=visualstudiocode&logoColor=white" alt="VS Code Marketplace"></a>
+  <a href="https://x.com/RENCODEDev"><img src="https://img.shields.io/badge/RENCODE-000000?style=flat&logo=x&logoColor=white" alt="X"></a>
   <a href="https://youtube.com/@roocodeyt?feature=shared"><img src="https://img.shields.io/badge/YouTube-FF0000?style=flat&logo=youtube&logoColor=white" alt="YouTube"></a>
   <a href="https://discord.gg/VxfP4Vx3gX"><img src="https://img.shields.io/badge/Join%20Discord-5865F2?style=flat&logo=discord&logoColor=white" alt="Join Discord"></a>
-  <a href="https://www.reddit.com/r/ZooCode/"><img src="https://img.shields.io/badge/Join%20r%2FZooCode-FF4500?style=flat&logo=reddit&logoColor=white" alt="Join r/ZooCode"></a>
-  <a href="https://github.com/Zoo-Code-Org/Zoo-Code/issues"><img src="https://img.shields.io/badge/GitHub-Issues-181717?style=flat&logo=github&logoColor=white" alt="GitHub Issues"></a>
+  <a href="https://www.reddit.com/r/RENCODE/"><img src="https://img.shields.io/badge/Join%20r%2FRENCODE-FF4500?style=flat&logo=reddit&logoColor=white" alt="Join r/RENCODE"></a>
+  <a href="https://github.com/rendevteam/rencode/issues"><img src="https://img.shields.io/badge/GitHub-Issues-181717?style=flat&logo=github&logoColor=white" alt="GitHub Issues"></a>
 </p>
 <p align="center">
-  <em>Get help fast → <a href="https://discord.gg/VxfP4Vx3gX">Join Discord</a> • Prefer async? → <a href="https://www.reddit.com/r/ZooCode/">Join r/ZooCode</a></em>
+  <em>Get help fast → <a href="https://discord.gg/VxfP4Vx3gX">Join Discord</a> • Prefer async? → <a href="https://www.reddit.com/r/RENCODE/">Join r/RENCODE</a></em>
 </p>
 
-# Zoo Code
+# RENCODE
 
 > Your AI-Powered Dev Team, Right in Your Editor
 
-## We are Zoo Code
+## We are RENCODE
 
 > You may have seen the
 > [recent announcement](https://x.com/mattrubens/status/2046636598859559114)
@@ -36,21 +36,21 @@
 > we felt a "Zoo" 🐘🦡🦒🦓🦛🦧🦭🦦 of different species better reflected this
 > diversity of the plugin's users.
 >
-> So we would like to announce that **Zoo Code** will continue development on
+> So we would like to announce that **RENCODE** will continue development on
 > this important project. The core team is a group of developers who contributed
 > to Roo previously and care deeply about this plugin. We will continue to make
 > model updates, fix bugs, and release features. But more than anything, we plan
 > to listen to the community that made this plugin so special. Feel free to join
 > us on [Discord](https://discord.gg/VxfP4Vx3gX),
-> [Reddit](https://www.reddit.com/r/ZooCode), or
-> [open a PR or issue](https://github.com/Zoo-Code-Org/Zoo-Code), and above all,
+> [Reddit](https://www.reddit.com/r/RENCODE), or
+> [open a PR or issue](https://github.com/rendevteam/rencode), and above all,
 > please stay involved, connected, and active as a community.
 >
-> _-Zoo Code Team_
+> _-RENCODE Team_
 
-## Roo Code to Zoo Code migration
+## Roo Code to RENCODE migration
 
-You can find a quick guide for migrating from Roo Code to Zoo Code in the [Roo→Zoo migration guide](https://docs.zoocode.dev/roo-to-zoo-migration). We plan to try and help users as they transition over, we have our [Reddit](https://www.reddit.com/r/ZooCode) and [Discord](https://discord.gg/VxfP4Vx3gX)
+You can find a quick guide for migrating from Roo Code to RENCODE in the [Roo→Zoo migration guide](https://docs.rencode.dev/roo-to-zoo-migration). We plan to try and help users as they transition over, we have our [Reddit](https://www.reddit.com/r/RENCODE) and [Discord](https://discord.gg/VxfP4Vx3gX)
 for this exact support, so if you are having problems or if you have question, jump on and ask.
 
 ## What's New in v3.66.0
@@ -96,7 +96,7 @@ for this exact support, so if you are having problems or if you have question, j
 
 ---
 
-## What Can Zoo Code Do For YOU?
+## What Can RENCODE Do For YOU?
 
 - Generate Code from natural language descriptions and specs
 - Adapt with Modes: Code, Architect, Ask, Debug, and Custom Modes
@@ -108,7 +108,7 @@ for this exact support, so if you are having problems or if you have question, j
 
 ## Modes
 
-Zoo Code adapts to how you work:
+RENCODE adapts to how you work:
 
 - Code Mode: everyday coding, edits, and file ops
 - Architect Mode: plan systems, specs, and migrations
@@ -116,8 +116,8 @@ Zoo Code adapts to how you work:
 - Debug Mode: trace issues, add logs, isolate root causes
 - Custom Modes: build specialized modes for your team or workflow
 
-Learn more: [Using Modes](https://docs.zoocode.dev/basic-usage/using-modes) •
-[Custom Modes](https://docs.zoocode.dev/advanced-usage/custom-modes)
+Learn more: [Using Modes](https://docs.rencode.dev/basic-usage/using-modes) •
+[Custom Modes](https://docs.rencode.dev/advanced-usage/custom-modes)
 
 ## Tutorial & Feature Videos
 
@@ -130,22 +130,22 @@ Learn more: [Using Modes](https://docs.zoocode.dev/basic-usage/using-modes) •
 
 </div>
 <p align="center">
-<a href="https://docs.zoocode.dev/tutorial-videos">More quick tutorial and feature videos...</a>
+<a href="https://docs.rencode.dev/tutorial-videos">More quick tutorial and feature videos...</a>
 </p>
 
 ## Resources
 
-- **[Documentation](https://docs.zoocode.dev):** The official guide to
-  installing, configuring, and mastering Zoo Code.
+- **[Documentation](https://docs.rencode.dev):** The official guide to
+  installing, configuring, and mastering RENCODE.
 - **[YouTube Channel](https://youtube.com/@roocodeyt?feature=shared):** Watch
   tutorials and see features in action.
 - **[Discord Server](https://discord.gg/VxfP4Vx3gX):** Join the community for
   real-time help and discussion.
-- **[Reddit Community](https://www.reddit.com/r/ZooCode/):** Share your
+- **[Reddit Community](https://www.reddit.com/r/RENCODE/):** Share your
   experiences and see what others are building.
-- **[GitHub Issues](https://github.com/Zoo-Code-Org/Zoo-Code/issues):** Report
+- **[GitHub Issues](https://github.com/rendevteam/rencode/issues):** Report
   bugs and track development.
-- **[Feature Requests](https://github.com/Zoo-Code-Org/Zoo-Code/discussions/categories/feature-requests?discussions_q=is%3Aopen+category%3A%22Feature+Requests%22+sort%3Atop):**
+- **[Feature Requests](https://github.com/rendevteam/rencode/discussions/categories/feature-requests?discussions_q=is%3Aopen+category%3A%22Feature+Requests%22+sort%3Atop):**
   Have an idea? Share it with the developers.
 
 ---
@@ -155,7 +155,7 @@ Learn more: [Using Modes](https://docs.zoocode.dev/basic-usage/using-modes) •
 1. **Clone** the repo:
 
 ```sh
-git clone https://github.com/Zoo-Code-Org/Zoo-Code.git
+git clone https://github.com/rendevteam/rencode.git
 ```
 
 2. **Install dependencies**:
@@ -166,14 +166,14 @@ pnpm install
 
 3. **Run the extension**:
 
-There are several ways to run the Zoo Code extension:
+There are several ways to run the RENCODE extension:
 
 ### Development Mode (F5)
 
 For active development, use VSCode's built-in debugging:
 
 Press `F5` (or go to **Run** → **Start Debugging**) in VSCode. This will open a
-new VSCode window with the Zoo Code extension running.
+new VSCode window with the RENCODE extension running.
 
 - Changes to the webview will appear immediately.
 - Changes to the core extension will also hot reload automatically.
@@ -225,9 +225,9 @@ publishing. Check our `CHANGELOG.md` for release notes.
 
 ## Disclaimer
 
-**Please note** that Zoo Code does **not** make any representations or
+**Please note** that RENCODE does **not** make any representations or
 warranties regarding any code, models, or other tools provided or made available
-in connection with Zoo Code, any associated third-party tools, or any resulting
+in connection with RENCODE, any associated third-party tools, or any resulting
 outputs. You assume **all risks** associated with the use of any such tools or
 outputs; such tools are provided on an **"AS IS"** and **"AS AVAILABLE"** basis.
 Such risks may include, without limitation, intellectual property infringement,
@@ -247,12 +247,12 @@ We love community contributions! Get started by reading our
 
 ## License
 
-[Apache 2.0 © 2026 Zoo Code Org](./LICENSE)
+[Apache 2.0 © 2026 RENCODE Org](./LICENSE)
 
 ---
 
-**Enjoy Zoo Code!** Whether you keep it on a short leash or let it roam
+**Enjoy RENCODE!** Whether you keep it on a short leash or let it roam
 autonomously, we can’t wait to see what you build. If you have questions or
-feature ideas, drop by our [Reddit community](https://www.reddit.com/r/ZooCode/)
+feature ideas, drop by our [Reddit community](https://www.reddit.com/r/RENCODE/)
 or [Discord](https://discord.gg/VxfP4Vx3gX), or open an
-[issue](https://github.com/Zoo-Code-Org/Zoo-Code/issues). Happy coding!
+[issue](https://github.com/rendevteam/rencode/issues). Happy coding!

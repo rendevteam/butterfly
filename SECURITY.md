@@ -6,7 +6,7 @@ We actively patch only the most recent minor release of Zoo Code. Older version
 
 ## Reporting a Vulnerability
 
-Email support@zoocode.dev with:
+Email support@rencode.dev with:
 
 - A short summary of the issue
 - Steps to reproduce or a proof of concept
