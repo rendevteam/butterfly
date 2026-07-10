@@ -1,7 +1,7 @@
 {
-	"greeting": "¡Bienvenido a RENCODE!",
+	"greeting": "¡Te damos la bienvenida!",
 	"task": {
-		"title": "Tarea",
+		"title": "Mensaje Inicial",
 		"expand": "Expandir tarea",
 		"collapse": "Contraer tarea",
 		"seeMore": "Ver más",
@@ -187,10 +187,10 @@
 		"current": "Actual"
 	},
 	"instructions": {
-		"wantsToFetch": "Roo quiere obtener instrucciones detalladas para ayudar con la tarea actual"
+		"wantsToFetch": "Ren quiere obtener instrucciones detalladas para ayudar con la tarea actual"
 	},
 	"fileOperations": {
-		"wantsToRead": "Ren quiere leer este archivo",
+		"wantsToRead": "Ren está leyendo un archivo",
 		"wantsToReadOutsideWorkspace": "Ren quiere leer este archivo fuera del espacio de trabajo",
 		"didRead": "Ren leyó este archivo",
 		"wantsToEdit": "Ren está editando un archivo. En proceso...",
@@ -203,7 +203,7 @@
 		"wantsToInsertWithLineNumber": "Ren quiere insertar contenido en este archivo en la línea {{lineNumber}}",
 		"wantsToInsertAtEnd": "Ren quiere añadir contenido al final de este archivo",
 		"wantsToReadAndXMore": "Ren quiere leer este archivo y {{count}} más",
-		"wantsToReadMultiple": "Ren está leyendo archivos en paralelo...",
+		"wantsToReadMultiple": "Ren está leyendo archivos en paralelo. En proceso...",
 		"wantsToApplyBatchChanges": "Ren quiere aplicar cambios a múltiples archivos",
 		"wantsToGenerateImage": "Ren quiere generar una imagen",
 		"wantsToGenerateImageOutsideWorkspace": "Ren quiere generar una imagen fuera del espacio de trabajo",
@@ -309,7 +309,7 @@
 		"triggerLabel_zero": "0 aprobaciones automáticas",
 		"triggerLabel_one": "1 aprobación automática",
 		"triggerLabel_other": "{{count}} aprobaciones automáticas",
-		"triggerLabelAll": "Ren actuará de forma autónoma. Podría haber resultados inesperados."
+		"triggerLabelAll": "¡AUTOREN! Precausión, podría haber resultados inesperados."
 	},
 	"reasoning": {
 		"thinking": "Pensando...",
@@ -432,7 +432,7 @@
 		"joinWaitlist": "Regístrate para recibir las últimas actualizaciones."
 	},
 	"editMessage": {
-		"placeholder": "Edita tu mensaje..."
+		"placeholder": "Editar mensaje..."
 	},
 	"command": {
 		"triggerDescription": "Activar el comando {{name}}"
@@ -472,9 +472,9 @@
 		"didRun": "Ren ejecutó un comando slash"
 	},
 	"todo": {
-		"partial": "{{completed}} de {{total}} tareas pendientes realizadas",
-		"complete": "{{total}} tareas pendientes realizadas",
-		"updated": "Se actualizó la lista de tareas pendientes",
+		"partial": "{{completed}} de {{total}} tareas realizadas",
+		"complete": "{{total}} tareas realizadas",
+		"updated": "Se actualizó la lista de tareas",
 		"completed": "Completado",
 		"started": "Iniciado"
 	},
@@ -488,7 +488,7 @@
 		"openMcpSettings": "Abrir configuración de MCP"
 	},
 	"readCommandOutput": {
-		"title": "Ren read command output"
+		"title": "Ren está leyendo la salida de un comando"
 	},
 	"retiredProvider": {
 		"title": "Proveedor ya no compatible",
