@@ -1,14 +1,12 @@
 import { formatLargeNumber, formatDate, formatTimeAgo } from "../format"
 
+// Iteration 7 (2026-07-09): Updated mock — formatLargeNumber now uses toLocaleString instead of suffix-based formatting
 // Mock i18next
 vi.mock("i18next", () => ({
 	default: {
 		t: vi.fn((key: string, options?: any) => {
-			// Mock translations for testing
+			// Mock translations for testing (number_format suffixes no longer used by formatLargeNumber)
 			const translations: Record<string, string> = {
-				"common:number_format.billion_suffix": "b",
-				"common:number_format.million_suffix": "m",
-				"common:number_format.thousand_suffix": "k",
 				"common:time_ago.just_now": "just now",
 				"common:time_ago.seconds_ago": "{{count}} seconds ago",
 				"common:time_ago.minute_ago": "a minute ago",
@@ -35,20 +33,21 @@ vi.mock("i18next", () => ({
 	},
 }))
 
+// Iteration 7 (2026-07-09): formatLargeNumber now uses toLocaleString with thousands separator
 describe("formatLargeNumber", () => {
-	it("should format billions", () => {
-		expect(formatLargeNumber(1500000000)).toBe("1.5b")
-		expect(formatLargeNumber(2000000000)).toBe("2.0b")
+	it("should format billions with thousands separator", () => {
+		expect(formatLargeNumber(1500000000)).toBe("1,500,000,000")
+		expect(formatLargeNumber(2000000000)).toBe("2,000,000,000")
 	})
 
-	it("should format millions", () => {
-		expect(formatLargeNumber(1500000)).toBe("1.5m")
-		expect(formatLargeNumber(2000000)).toBe("2.0m")
+	it("should format millions with thousands separator", () => {
+		expect(formatLargeNumber(1500000)).toBe("1,500,000")
+		expect(formatLargeNumber(2000000)).toBe("2,000,000")
 	})
 
-	it("should format thousands", () => {
-		expect(formatLargeNumber(1500)).toBe("1.5k")
-		expect(formatLargeNumber(2000)).toBe("2.0k")
+	it("should format thousands with thousands separator", () => {
+		expect(formatLargeNumber(1500)).toBe("1,500")
+		expect(formatLargeNumber(2000)).toBe("2,000")
 	})
 
 	it("should return string for small numbers", () => {

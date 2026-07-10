@@ -406,7 +406,9 @@ const TaskHeader = ({
 										</tr>
 									)}
 
-									{/* Size display */}
+									{/* Iteration 7 (2026-07-09): Size display hidden — simplifies the UI by removing task size information */}
+									{/* Size display commented out below */}
+									{/*
 									{!!currentTaskItem?.size && currentTaskItem.size > 0 && (
 										<tr>
 											<th className="font-medium text-left align-top w-1 whitespace-nowrap pr-2 h-[20px]">
@@ -417,6 +419,7 @@ const TaskHeader = ({
 											</td>
 										</tr>
 									)}
+									*/}
 								</tbody>
 							</table>
 						</div>
