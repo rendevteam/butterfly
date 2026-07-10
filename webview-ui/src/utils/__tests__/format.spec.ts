@@ -34,20 +34,22 @@ vi.mock("i18next", () => ({
 }))
 
 // Iteration 7 (2026-07-09): formatLargeNumber now uses toLocaleString with thousands separator
+// Iteration 8 (2026-07-09): Updated to expect "es" locale format (dot separator)
 describe("formatLargeNumber", () => {
 	it("should format billions with thousands separator", () => {
-		expect(formatLargeNumber(1500000000)).toBe("1,500,000,000")
-		expect(formatLargeNumber(2000000000)).toBe("2,000,000,000")
+		expect(formatLargeNumber(1500000000)).toBe("1.500.000.000")
+		expect(formatLargeNumber(2000000000)).toBe("2.000.000.000")
 	})
 
 	it("should format millions with thousands separator", () => {
-		expect(formatLargeNumber(1500000)).toBe("1,500,000")
-		expect(formatLargeNumber(2000000)).toBe("2,000,000")
+		expect(formatLargeNumber(1500000)).toBe("1.500.000")
+		expect(formatLargeNumber(2000000)).toBe("2.000.000")
 	})
 
 	it("should format thousands with thousands separator", () => {
-		expect(formatLargeNumber(1500)).toBe("1,500")
-		expect(formatLargeNumber(2000)).toBe("2,000")
+		expect(formatLargeNumber(1500)).toBe("1.500")
+		expect(formatLargeNumber(2000)).toBe("2.000")
+		expect(formatLargeNumber(5032)).toBe("5.032")
 	})
 
 	it("should return string for small numbers", () => {

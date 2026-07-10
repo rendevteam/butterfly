@@ -1,9 +1,9 @@
 import i18next from "i18next"
 
 // Iteration 7 (2026-07-09): Replaced suffix-based formatting (45.6k) with thousands-separator formatting
+// Iteration 8 (2026-07-09): Fixed — use "es" locale to ensure dot separator for ALL numbers (including < 10,000)
 export function formatLargeNumber(num: number): string {
-	const locale = i18next.language || "en"
-	return num.toLocaleString(locale, { maximumFractionDigits: 0 })
+	return num.toLocaleString("es", { maximumFractionDigits: 0 })
 }
 
 export const formatDate = (timestamp: number) => {

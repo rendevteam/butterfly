@@ -597,3 +597,15 @@ input[cmdk-input]:focus {
 	padding: 8px;
 	margin: -8px;
 }
+
+/* Iteration 8 (2026-07-09): Subtle pulsing animation for "..." ellipsis patterns */
+/* Only applied during streaming (message.partial = true) to indicate in-progress actions */
+@keyframes ren-ellipsis-pulse {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.3; }
+}
+
+.ren-ellipsis-animated {
+	animation: ren-ellipsis-pulse 1.4s ease-in-out infinite;
+	display: inline-block;
+}

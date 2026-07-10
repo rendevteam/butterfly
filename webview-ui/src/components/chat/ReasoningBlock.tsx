@@ -5,6 +5,8 @@ import { useExtensionState } from "@src/context/ExtensionStateContext"
 import MarkdownBlock from "../common/MarkdownBlock"
 import { Lightbulb, ChevronUp } from "lucide-react"
 import { cn } from "@/lib/utils"
+// Iteration 8 (2026-07-09): Animated ellipsis for "..." patterns
+import { AnimatedEllipsis } from "./AnimatedEllipsis"
 
 interface ReasoningBlockProps {
 	content: string
@@ -51,7 +53,7 @@ export const ReasoningBlock = ({ content, isStreaming, isLast }: ReasoningBlockP
 				onClick={handleToggle}>
 				<div className="flex items-center gap-2">
 					<Lightbulb className="w-4" />
-					<span className="font-bold text-vscode-foreground">{t("chat:reasoning.thinking")}</span>
+					<AnimatedEllipsis text={t("chat:reasoning.thinking")} animate={isStreaming && isLast} className="font-bold text-vscode-foreground" />
 					{elapsed > 0 && (
 						<span className="text-sm text-vscode-descriptionForeground mt-0.5">{secondsLabel}</span>
 					)}

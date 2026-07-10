@@ -45,6 +45,8 @@ import { BatchDiffApproval } from "./BatchDiffApproval"
 import { ProgressIndicator } from "./ProgressIndicator"
 import { Markdown } from "./Markdown"
 import { CommandExecution } from "./CommandExecution"
+// Iteration 8 (2026-07-09): Animated ellipsis for "..." patterns during streaming
+import { AnimatedEllipsis } from "./AnimatedEllipsis"
 import { CommandExecutionError } from "./CommandExecutionError"
 import { AutoApprovedRequestLimitWarning } from "./AutoApprovedRequestLimitWarning"
 import { InProgressRow, CondensationResultRow, CondensationErrorRow, TruncationResultRow } from "./context-management"
@@ -377,7 +379,7 @@ export const ChatRowContent = ({
 					) : apiRequestFailedMessage ? (
 						<span style={{ color: errorColor }}>{t("chat:apiRequest.failed")}</span>
 					) : (
-						<span style={{ color: normalColor }}>{t("chat:apiRequest.streaming")}</span>
+						<AnimatedEllipsis text={t("chat:apiRequest.streaming")} animate={isLast} style={{ color: normalColor }} />
 					),
 				]
 			case "followup":
@@ -480,13 +482,11 @@ export const ChatRowContent = ({
 							) : (
 								toolIcon("diff")
 							)}
-							<span style={{ fontWeight: "bold" }}>
-								{tool.isProtected
-									? t("chat:fileOperations.wantsToEditProtected")
-									: tool.isOutsideWorkspace
-										? t("chat:fileOperations.wantsToEditOutsideWorkspace")
-										: t("chat:fileOperations.wantsToEdit")}
-							</span>
+							<AnimatedEllipsis text={tool.isProtected
+								? t("chat:fileOperations.wantsToEditProtected")
+								: tool.isOutsideWorkspace
+									? t("chat:fileOperations.wantsToEditOutsideWorkspace")
+									: t("chat:fileOperations.wantsToEdit")} animate={isLast} style={{ fontWeight: "bold" }} />
 						</div>
 						<div className="pl-6">
 							<CodeAccordion
@@ -579,9 +579,8 @@ export const ChatRowContent = ({
 						<>
 							<div style={headerStyle}>
 								<Eye className="w-4 shrink-0" aria-label="View files icon" />
-								<span style={{ fontWeight: "bold" }}>
-									{t("chat:fileOperations.wantsToReadMultiple")}
-								</span>
+								// Iteration 8: Animated ellipsis for "..." patterns during streaming
+								<AnimatedEllipsis text={t("chat:fileOperations.wantsToReadMultiple")} animate={isLast} style={{ fontWeight: "bold" }} />
 							</div>
 							<BatchFilePermission
 								files={tool.batchFiles || []}
