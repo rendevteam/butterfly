@@ -1,258 +1,139 @@
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=RENCODEOrganization.zoo-code"><img src="https://img.shields.io/badge/VS_Code_Marketplace-007ACC?style=flat&logo=visualstudiocode&logoColor=white" alt="VS Code Marketplace"></a>
-  <a href="https://x.com/RENCODEDev"><img src="https://img.shields.io/badge/RENCODE-000000?style=flat&logo=x&logoColor=white" alt="X"></a>
-  <a href="https://youtube.com/@roocodeyt?feature=shared"><img src="https://img.shields.io/badge/YouTube-FF0000?style=flat&logo=youtube&logoColor=white" alt="YouTube"></a>
-  <a href="https://discord.gg/VxfP4Vx3gX"><img src="https://img.shields.io/badge/Join%20Discord-5865F2?style=flat&logo=discord&logoColor=white" alt="Join Discord"></a>
-  <a href="https://www.reddit.com/r/RENCODE/"><img src="https://img.shields.io/badge/Join%20r%2FRENCODE-FF4500?style=flat&logo=reddit&logoColor=white" alt="Join r/RENCODE"></a>
-  <a href="https://github.com/rendevteam/rencode/issues"><img src="https://img.shields.io/badge/GitHub-Issues-181717?style=flat&logo=github&logoColor=white" alt="GitHub Issues"></a>
-</p>
-<p align="center">
-  <em>Get help fast → <a href="https://discord.gg/VxfP4Vx3gX">Join Discord</a> • Prefer async? → <a href="https://www.reddit.com/r/RENCODE/">Join r/RENCODE</a></em>
+  <img src="https://img.shields.io/badge/VS_Code_Marketplace-007ACC?style=flat&logo=visualstudiocode&logoColor=white" alt="VS Code Marketplace">
+  <img src="https://img.shields.io/badge/Discord-5865F2?style=flat&logo=discord&logoColor=white" alt="Discord">
+  <img src="https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white" alt="GitHub">
 </p>
 
-# RENCODE
+# RENCODE — Tu Asistente de IA Personalizable
 
-> Your AI-Powered Dev Team, Right in Your Editor
+**Un equipo de desarrollo completo en una sola extensión.**
 
-## We are RENCODE
-
-> You may have seen the
-> [recent announcement](https://x.com/mattrubens/status/2046636598859559114)
-> from the Roo team 🦘🦘🦘. The TLDR is the team is winding down active Roo
-> Code development as they focus on [Roomote](https://roomote.dev/). That news
-> was difficult for many Roo users, this plugin means a lot to this community.
->
-> We want to thank the entire Roo team for the work they put into this plugin.
-> We won't call out each person by name here, but we can all agree they are
-> exceptional developers and, just as importantly, incredible people. Thank you
-> to the Roo team.
->
-> As Roo coders, we come in all kinds of shapes and sizes. Some of us are using
-> it professionally in our day-to-day work, some are using it to tinker and
-> scheme unimaginably complicated workflows. Some are using it to improve Roo
-> itself while others are using it to improve the very models that Roo is using
-> (super meta). The point we are making is that the community is
-> diverse, and although a kangaroo 🦘🦘🦘 is a distinguished and noble animal,
-> we felt a "Zoo" 🐘🦡🦒🦓🦛🦧🦭🦦 of different species better reflected this
-> diversity of the plugin's users.
->
-> So we would like to announce that **RENCODE** will continue development on
-> this important project. The core team is a group of developers who contributed
-> to Roo previously and care deeply about this plugin. We will continue to make
-> model updates, fix bugs, and release features. But more than anything, we plan
-> to listen to the community that made this plugin so special. Feel free to join
-> us on [Discord](https://discord.gg/VxfP4Vx3gX),
-> [Reddit](https://www.reddit.com/r/RENCODE), or
-> [open a PR or issue](https://github.com/rendevteam/rencode), and above all,
-> please stay involved, connected, and active as a community.
->
-> _-RENCODE Team_
-
-## Roo Code to RENCODE migration
-
-You can find a quick guide for migrating from Roo Code to RENCODE in the [Roo→Zoo migration guide](https://docs.rencode.dev/roo-to-zoo-migration). We plan to try and help users as they transition over, we have our [Reddit](https://www.reddit.com/r/RENCODE) and [Discord](https://discord.gg/VxfP4Vx3gX)
-for this exact support, so if you are having problems or if you have question, jump on and ask.
-
-## What's New in v3.66.0
-
-- **Claude Sonnet 5 support** — the latest Claude model is now available across Anthropic, Bedrock, and Vertex providers
-- **Semble v0.4.1 upgrade** — flattened result parsing and localized status messages
-- **Task-lifecycle status transition guard** — a new status transition guard and startup delegation reconciliation prevent invalid task state transitions
-- Fix: LiteLLM cache key collision and silent fallback to a non-existent default model
-- Fix: reliable auto context condensing for the VS Code Language Model API
-- Fix: ThinkingBudget now supports `xhigh` and all extended reasoning effort values
-- Fix: round-trip DeepSeek `reasoning_content` in thinking mode to prevent 400 errors
-- Fix: base64-encode Gemini `thoughtSignature` bypass token to fix the Vertex AI empty-response loop
-- Fix: provider cache reset after settings import
-- Fix: atomically serialize `reopenParentFromDelegation`
-- Fix: shell default profile name type guard
-- Security: dependency-review, invisible-char detection, and least-privilege workflow permissions
-- Upgrade `@anthropic-ai/sdk` to 0.104.1 and `@anthropic-ai/vertex-sdk` to 0.17.1
-- Dependency and tooling updates
-
-<details>
-  <summary>🌐 Available languages</summary>
-
-- [English](README.md)
-- [Català](locales/ca/README.md)
-- [Deutsch](locales/de/README.md)
-- [Español](locales/es/README.md)
-- [Français](locales/fr/README.md)
-- [हिंदी](locales/hi/README.md)
-- [Bahasa Indonesia](locales/id/README.md)
-- [Italiano](locales/it/README.md)
-- [日本語](locales/ja/README.md)
-- [한국어](locales/ko/README.md)
-- [Nederlands](locales/nl/README.md)
-- [Polski](locales/pl/README.md)
-- [Português (BR)](locales/pt-BR/README.md)
-- [Русский](locales/ru/README.md)
-- [Türkçe](locales/tr/README.md)
-- [Tiếng Việt](locales/vi/README.md)
-- [简体中文](locales/zh-CN/README.md)
-- [繁體中文](locales/zh-TW/README.md)
-- ...
-    </details>
+RENCODE es una extensión de VS Code impulsada por IA que te permite **generar código, refactorizar, depurar, documentar y automatizar** tareas de desarrollo de forma autónoma o interactiva. Todo desde tu editor.
 
 ---
 
-## What Can RENCODE Do For YOU?
+## 🔥 ¿Por Qué RENCODE?
 
-- Generate Code from natural language descriptions and specs
-- Adapt with Modes: Code, Architect, Ask, Debug, and Custom Modes
-- Refactor & Debug existing code
-- Write & Update documentation
-- Answer Questions about your codebase
-- Automate repetitive tasks
-- Utilize MCP Servers
+RENCODE no es solo otro wrapper de IA. Es una extensión construida con **optimización extrema, experiencia de usuario pulida y personalización profunda**:
 
-## Modes
-
-RENCODE adapts to how you work:
-
-- Code Mode: everyday coding, edits, and file ops
-- Architect Mode: plan systems, specs, and migrations
-- Ask Mode: fast answers, explanations, and docs
-- Debug Mode: trace issues, add logs, isolate root causes
-- Custom Modes: build specialized modes for your team or workflow
-
-Learn more: [Using Modes](https://docs.rencode.dev/basic-usage/using-modes) •
-[Custom Modes](https://docs.rencode.dev/advanced-usage/custom-modes)
-
-## Tutorial & Feature Videos
-
-<div align="center">
-
-|                                                                                                                                                                                                               |                                                                                                                                                                                                       |                                                                                                                                                                                                   |
-| :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| <a href="https://www.youtube.com/watch?v=Mcq3r1EPZ-4"><img src="https://img.youtube.com/vi/Mcq3r1EPZ-4/maxresdefault.jpg" width="100%" alt="Installing the Extension"></a><br><b>Installing the Extension</b> | <a href="https://www.youtube.com/watch?v=ZBML8h5cCgo"><img src="https://img.youtube.com/vi/ZBML8h5cCgo/maxresdefault.jpg" width="100%" alt="Configuring Profiles"></a><br><b>Configuring Profiles</b> |  <a href="https://www.youtube.com/watch?v=r1bpod1VWhg"><img src="https://img.youtube.com/vi/r1bpod1VWhg/maxresdefault.jpg" width="100%" alt="Codebase Indexing"></a><br><b>Codebase Indexing</b>  |
-|             <a href="https://www.youtube.com/watch?v=iiAv1eKOaxk"><img src="https://img.youtube.com/vi/iiAv1eKOaxk/maxresdefault.jpg" width="100%" alt="Custom Modes"></a><br><b>Custom Modes</b>             |          <a href="https://www.youtube.com/watch?v=Ho30nyY332E"><img src="https://img.youtube.com/vi/Ho30nyY332E/maxresdefault.jpg" width="100%" alt="Checkpoints"></a><br><b>Checkpoints</b>          | <a href="https://www.youtube.com/watch?v=HmnNSasv7T8"><img src="https://img.youtube.com/vi/HmnNSasv7T8/maxresdefault.jpg" width="100%" alt="Context Management"></a><br><b>Context Management</b> |
-
-</div>
-<p align="center">
-<a href="https://docs.rencode.dev/tutorial-videos">More quick tutorial and feature videos...</a>
-</p>
-
-## Resources
-
-- **[Documentation](https://docs.rencode.dev):** The official guide to
-  installing, configuring, and mastering RENCODE.
-- **[YouTube Channel](https://youtube.com/@roocodeyt?feature=shared):** Watch
-  tutorials and see features in action.
-- **[Discord Server](https://discord.gg/VxfP4Vx3gX):** Join the community for
-  real-time help and discussion.
-- **[Reddit Community](https://www.reddit.com/r/RENCODE/):** Share your
-  experiences and see what others are building.
-- **[GitHub Issues](https://github.com/rendevteam/rencode/issues):** Report
-  bugs and track development.
-- **[Feature Requests](https://github.com/rendevteam/rencode/discussions/categories/feature-requests?discussions_q=is%3Aopen+category%3A%22Feature+Requests%22+sort%3Atop):**
-  Have an idea? Share it with the developers.
+| Diferenciador | Detalle |
+|---------------|---------|
+| **~760 tokens ahorrados por tarea** | System prompt optimizado: menos verbosidad, misma calidad. Más contexto útil, menos gasto. |
+| **Modo Ren Unificado** | Un solo modo que combina codificación, arquitectura, depuración y orquestación. Sin cambiar de contexto. |
+| **UI refinada** | Iconografía Lucide, paleta de colores semántica, animaciones sutiles, inputs con bordes coherentes. |
+| **Barra de herramientas completa** | 5 iconos siempre visibles. Sin menús ocultos ni overflow. |
+| **Reglas de comportamiento estrictas** | El agente responde de forma accionable y directa. Sin conversación innecesaria. |
+| **Indexado vectorial del codebase** | Búsqueda semántica con Tree-sitter en **28 lenguajes**. |
+| **Marketplace de Skills** | Extiende las capacidades del agente con skills y servidores MCP de la comunidad. |
 
 ---
 
-## Local Setup & Development
+## ✨ Características
 
-1. **Clone** the repo:
+### 🧠 IA de Clase Mundial
 
-```sh
+- **+35 Providers de IA** — Anthropic, OpenAI, Gemini, Ollama, LM Studio, Bedrock, Vertex, OpenRouter, LiteLLM y más.
+- **Router multi-provider** — Failover automático entre providers.
+- **Modelos locales** — Ejecuta IA en tu máquina con Ollama o LM Studio.
+- **Caché de prompts** — Reduce costos reutilizando caché de contexto.
+
+### 🛠️ Herramientas del Agente
+
+| Categoría | Herramientas |
+|-----------|-------------|
+| **Archivos** | Leer, escribir, editar (search/replace), aplicar diffs y patches |
+| **Búsqueda** | Regex en archivos, indexado vectorial semántico con Tree-sitter |
+| **Terminal** | Ejecutar comandos shell con detección automática del entorno |
+| **Extensión** | MCP Servers, Skills del marketplace, generación de imágenes |
+| **Flujo** | Subtareas, todo lists, preguntas al usuario, attempt completion |
+
+### 🎨 Experiencia de Usuario
+
+- **Paleta de colores semántica** — Cian para acciones de Ren, ámbar para el usuario, púrpura para razonamiento, esmeralda para éxito, violeta para stop/rechazo.
+- **Iconografía Lucide** — Interfaz moderna y consistente con iconos de la librería Lucide React.
+- **Animaciones sutiles** — Fade-in, hover scale, pulso CSS en estados de carga. Sin excesos.
+- **Inputs y selects coherentes** — Bordes redondeados uniformes con variables CSS centralizadas.
+- **Logo RENCODE (gecko)** — Identidad visual propia, sin animaciones agresivas.
+- **18 idiomas** — Español, inglés, francés, alemán, japonés, coreano, chino, ruso, portugués, italiano, polaco, holandés, turco, vietnamita, hindi, indonesio, catalán y checo.
+
+### ⚡ Eficiencia y Optimización
+
+- **System prompt optimizado** — Reducción de ~760 tokens por generación de prompt. En 100 tareas/día son ~76.000 tokens ahorrados por usuario.
+- **Secciones temáticas organizadas** — Navigation, Command Execution, Code Quality, Communication, Environment.
+- **Sin referencias obsoletas** — Limpieza completa de modos eliminados y nombres antiguos.
+- **Comportamiento directo** — El agente evita conversación casual y responde con herramientas accionables.
+
+### 🔒 Control y Seguridad
+
+- **Auto-aprobación personalizable** — Elige qué herramientas se ejecutan sin confirmación.
+- **Checkpoints por tarea** — Git shadow repo por tarea para revertir cambios con un clic.
+- **Archivos protegidos** — Control de qué archivos el agente puede modificar.
+- **.rooignore** — Ignora archivos y carpetas del alcance del agente.
+
+---
+
+## 🚀 Instalación
+
+1. Abre VS Code
+2. Instala la extensión desde el [Marketplace](https://marketplace.visualstudio.com/items?itemName=rendevteam.rencode)
+3. Configura tu provider de IA preferido en **Settings → API Configuration**
+4. Empieza a usar RENCODE desde la barra lateral
+
+## 🛠️ Uso Rápido
+
+| Acción | Cómo |
+|--------|------|
+| **Nueva tarea** | Haz clic en el botón `+` en la barra lateral |
+| **Describir lo que necesitas** | Escribe en lenguaje natural: *"Refactoriza esta función para usar async/await"* |
+| **Mencionar contexto** | Usa `@` para mencionar archivos, carpetas o problemas |
+| **Historial** | Revisa tareas anteriores en la vista de historial |
+| **Marketplace** | Explora skills y servidores MCP disponibles |
+| **Settings** | Configura providers, auto-aprobación y modos personalizados |
+
+## 🔌 Providers Soportados
+
+| Categoría | Providers |
+|-----------|-----------|
+| **Cloud Comerciales** | Anthropic, OpenAI, Gemini, Bedrock, Vertex, Mistral, XAI (Grok), SambaNova, Baseten, Friendli |
+| **Gateways / Agregadores** | OpenRouter, Requesty, Poe, Unbound, Vercel AI Gateway, LiteLLM |
+| **Locales** | Ollama, LM Studio, VS Code LM API |
+| **Especializados** | DeepSeek, Moonshot, Qwen, MiniMax, ZAI, Fireworks |
+| **Propietarios** | RENCODE Gateway |
+
+## 🎨 Personalización
+
+### Modos Personalizados
+
+Crea modos especializados usando archivos `.roomodes` en tu proyecto:
+
+```yaml
+# .roomodes
+- name: "Frontend React"
+  description: "Modo especializado en React + TypeScript"
+  instructions: |
+    Enfocate en componentes React, hooks, TypeScript y buenas prácticas de frontend.
+```
+
+### Auto-Aprobación
+
+Controla qué herramientas se ejecutan automáticamente:
+
+- **Leer archivos** — Aprobar automáticamente
+- **Editar archivos** — Aprobar automáticamente
+- **Ejecutar comandos** — Pedir confirmación
+- **Usar MCP** — Pedir confirmación
+
+## 💻 Desarrollo Local
+
+```bash
+# Clonar el repositorio
 git clone https://github.com/rendevteam/rencode.git
-```
+cd renconde
 
-2. **Install dependencies**:
-
-```sh
+# Instalar dependencias
 pnpm install
+
+# Ejecutar en modo desarrollo (F5)
+# O construir e instalar el VSIX
+pnpm install:vsix
 ```
-
-3. **Run the extension**:
-
-There are several ways to run the RENCODE extension:
-
-### Development Mode (F5)
-
-For active development, use VSCode's built-in debugging:
-
-Press `F5` (or go to **Run** → **Start Debugging**) in VSCode. This will open a
-new VSCode window with the RENCODE extension running.
-
-- Changes to the webview will appear immediately.
-- Changes to the core extension will also hot reload automatically.
-
-### Automated VSIX Installation
-
-To build and install the extension as a VSIX package directly into VSCode:
-
-```sh
-pnpm install:vsix [-y] [--editor=<command>]
-```
-
-This command will:
-
-- Ask which editor command to use (code/cursor/code-insiders) - defaults to
-  'code'
-- Uninstall any existing version of the extension.
-- Build the latest VSIX package.
-- Install the newly built VSIX.
-- Prompt you to restart VS Code for changes to take effect.
-
-Options:
-
-- `-y`: Skip all confirmation prompts and use defaults
-- `--editor=<command>`: Specify the editor command (e.g., `--editor=cursor` or
-  `--editor=code-insiders`)
-
-### Manual VSIX Installation
-
-If you prefer to install the VSIX package manually:
-
-1. First, build the VSIX package:
-    ```sh
-    pnpm vsix
-    ```
-2. A `.vsix` file will be generated in the `bin/` directory (e.g.,
-   `bin/zoo-code-<version>.vsix`).
-3. Install it manually using the VSCode CLI:
-    ```sh
-    code --install-extension bin/zoo-code-<version>.vsix
-    ```
-
----
-
-We use [changesets](https://github.com/changesets/changesets) for versioning and
-publishing. Check our `CHANGELOG.md` for release notes.
-
----
-
-## Disclaimer
-
-**Please note** that RENCODE does **not** make any representations or
-warranties regarding any code, models, or other tools provided or made available
-in connection with RENCODE, any associated third-party tools, or any resulting
-outputs. You assume **all risks** associated with the use of any such tools or
-outputs; such tools are provided on an **"AS IS"** and **"AS AVAILABLE"** basis.
-Such risks may include, without limitation, intellectual property infringement,
-cyber vulnerabilities or attacks, bias, inaccuracies, errors, defects, viruses,
-downtime, property loss or damage, and/or personal injury. You are solely
-responsible for your use of any such tools or outputs (including, without
-limitation, the legality, appropriateness, and results thereof).
-
----
-
-## Contributing
-
-We love community contributions! Get started by reading our
-[CONTRIBUTING.md](CONTRIBUTING.md).
-
----
-
-## License
-
-[Apache 2.0 © 2026 RENCODE Org](./LICENSE)
-
----
-
-**Enjoy RENCODE!** Whether you keep it on a short leash or let it roam
-autonomously, we can’t wait to see what you build. If you have questions or
-feature ideas, drop by our [Reddit community](https://www.reddit.com/r/RENCODE/)
-or [Discord](https://discord.gg/VxfP4Vx3gX), or open an
-[issue](https://github.com/rendevteam/rencode/issues). Happy coding!
