@@ -28,6 +28,8 @@
 :root {
 	--rencode-color-ren: var(--vscode-textLink-foreground);
 	--rencode-color-ren-reasoning: #50d9be;
+	/* Iteration 18 (2026-07-10): "Ren ha dicho" — color for Ren's talk headers */
+	--rencode-color-ren-talk: var(--vscode-textLink-foreground);
 	--rencode-color-human: #e15deb;
 	--rencode-color-approve: #0a4c3f;
 	--rencode-color-dismiss: var(--vscode-editor-background);

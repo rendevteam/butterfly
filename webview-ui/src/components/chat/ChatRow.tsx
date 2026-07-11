@@ -333,7 +333,7 @@ export const ChatRowContent = ({
 			case "completion_result":
 				return [
 					<CircleCheckBig className="size-4" style={{ color: successColor }} />,
-					<span className="text-xs" style={{ color: successColor, fontWeight: "bold" }}>{t("chat:taskCompleted")}</span>,
+					<span className="text-xs" style={{ color: "var(--vscode-foreground)", fontWeight: "bold" }}>{t("chat:taskCompleted")}</span>,
 				]
 			case "api_req_rate_limit_wait":
 				return []
@@ -1202,7 +1202,7 @@ export const ChatRowContent = ({
 					return (
 						<div className="group">
 							<div style={headerStyle}>
-								<Bot className="w-4 shrink-0" style={{ color: "var(--vscode-textLink-foreground)" }} aria-label="Ren icon" />
+								<Bot className="w-4 shrink-0" style={{ color: "var(--rencode-color-ren-talk)" }} aria-label="Ren icon" />
 								<span style={{ fontWeight: "bold" }}>{t("chat:text.rooSaid")}</span>
 								<div style={{ flexGrow: 1 }} />
 								<OpenMarkdownPreviewButton markdown={message.text} />

@@ -84,8 +84,10 @@ export function getRulesSection(cwd: string, settings?: SystemPromptSettings): s
 	- Ask questions only via ask_followup_question with 2-4 suggested answers. Prefer tools over questions when possible.
 	- If user provides file contents directly, do not re-read them.
 	- The goal is to accomplish the task, NOT engage in conversation.
+	- If the user sends a greeting or conversational message (e.g., "how are you", "hello", "hi"), respond immediately with attempt_completion or ask_followup_question — never engage in casual conversation.
 	- attempt_completion results must be final—no questions or follow-ups.
 	- Be direct and technical.
+	- When responding in Spanish, use neutral formal Spanish. Avoid regional slang, colloquialisms, or country-specific jargon (e.g., "podés", "wey", "che", "boludo", "tranqui"). Use standard forms (e.g., "puedes", "puede") that are professional and universally understood.
 	- When presented with images, use your vision capabilities to extract meaningful information.
 	
 	=== Environment ===
