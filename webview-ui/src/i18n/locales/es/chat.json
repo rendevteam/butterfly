@@ -6,15 +6,15 @@
 		"collapse": "Contraer tarea",
 		"seeMore": "Ver más",
 		"seeLess": "Ver menos",
-		"tokens": "Inferencia [I/O]",
+		"tokens": "Tokens leídos y escritos",
 		"cache": "Caché",
 		"apiCost": "Costo de API",
 		"size": "Tamaño",
-		"contextWindow": "Longitud del contexto",
+		"contextWindow": "Ventana de Contexto",
 		"closeAndStart": "Cerrar tarea e iniciar una nueva",
 		"export": "Exportar historial de tareas",
 		"delete": "Eliminar tarea (Shift + Clic para omitir confirmación)",
-		"condenseContext": "Condensar contexto de forma inteligente",
+		"condenseContext": "Condensar contexto",
 		"openApiHistory": "Abrir historial de API",
 		"openUiHistory": "Abrir historial de UI",
 		"backToParentTask": "Tarea principal"
@@ -101,12 +101,12 @@
 	"onboarding": "Tu lista de tareas en este espacio de trabajo está vacía.",
 	"rooTips": {
 		"customizableModes": {
-			"title": "Modos personalizables",
-			"description": "Personajes especializados que se mantienen en la tarea y cumplen."
+			"title": "Todo en uno",
+			"description": "Olvídate de configurar múltiples modos para trabajar de manera eficiente y resolutiva. Ren es capaz de llevar a cabo todo tipo de tareas."
 		},
 		"modelAgnostic": {
-			"title": "Trae tu propio modelo",
-			"description": "Usa tu propia clave de proveedor o incluso ejecuta inferencia local — sin sobrecostes, sin ataduras, sin restricciones"
+			"title": "Utiliza el proveedor que desees",
+			"description": "Tanto si eres entusiasta de los modelos OpenSource, como si tienes un proveedor favorito, Ren es la herramienta indicada."
 		}
 	},
 	"selectMode": "Seleccionar modo de interacción",
@@ -211,7 +211,7 @@
 		"didGenerateImage": "Ren generó una imagen"
 	},
 	"directoryOperations": {
-		"wantsToViewTopLevel": "Ren quiere ver los archivos de nivel superior en este directorio",
+		"wantsToViewTopLevel": "Ren quiere ver archivos de nivel superior",
 		"didViewTopLevel": "Ren vio los archivos de nivel superior en este directorio",
 		"wantsToViewRecursive": "Ren está listando los archivos de un directorio",
 		"didViewRecursive": "Ren vio recursivamente todos los archivos en este directorio",
@@ -219,7 +219,7 @@
 		"didSearch": "Ren buscó en este directorio <code>{{regex}}</code>",
 		"wantsToSearchOutsideWorkspace": "Ren quiere buscar en este directorio (fuera del espacio de trabajo) <code>{{regex}}</code>",
 		"didSearchOutsideWorkspace": "Ren buscó en este directorio (fuera del espacio de trabajo) <code>{{regex}}</code>",
-		"wantsToViewTopLevelOutsideWorkspace": "Ren quiere ver los archivos de nivel superior en este directorio (fuera del espacio de trabajo)",
+		"wantsToViewTopLevelOutsideWorkspace": "Ren quiere ver archivos de nivel superior (fuera del espacio de trabajo)",
 		"didViewTopLevelOutsideWorkspace": "Ren vio los archivos de nivel superior en este directorio (fuera del espacio de trabajo)",
 		"wantsToViewRecursiveOutsideWorkspace": "Ren está listando los archivos de un directorio (fuera del espacio de trabajo)",
 		"didViewRecursiveOutsideWorkspace": "Ren vio recursivamente todos los archivos en este directorio (fuera del espacio de trabajo)",

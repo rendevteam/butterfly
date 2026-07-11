@@ -1,7 +1,8 @@
 import React, { forwardRef, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { useEvent } from "react-use"
 import DynamicTextArea from "react-textarea-autosize"
-import { VolumeX, Image, WandSparkles, SendHorizontal, X, ListEnd, Square } from "lucide-react"
+// Iteration 10 (2026-07-10): Replaced Square with CirclePause for stop button
+import { VolumeX, Image, WandSparkles, SendHorizontal, X, ListEnd, CirclePause } from "lucide-react"
 
 import type { ExtensionMessage } from "@roo-code/types"
 
@@ -1034,9 +1035,9 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 									"text-vscode-editor-font-size",
 									"leading-vscode-editor-line-height",
 									isFocused
-										? "border border-vscode-focusBorder outline outline-vscode-focusBorder"
+										? "border border-[var(--rencode-color-human)] outline outline-[var(--rencode-color-human)]"
 										: isDraggingOver
-											? "border-2 border-dashed border-vscode-focusBorder"
+											? "border-2 border-dashed border-[var(--rencode-color-human)]"
 											: "border border-transparent",
 									"pl-2",
 									"py-2",
@@ -1098,12 +1099,12 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 									"cursor-text",
 									"py-2 pl-2",
 									isFocused
-										? "border border-vscode-focusBorder outline outline-vscode-focusBorder"
+										? "border border-[var(--rencode-color-human)] outline outline-[var(--rencode-color-human)]"
 										: isDraggingOver
-											? "border-2 border-dashed border-vscode-focusBorder"
+											? "border-2 border-dashed border-[var(--rencode-color-human)]"
 											: "border border-transparent",
 									isDraggingOver
-										? "bg-[color-mix(in_srgb,var(--vscode-input-background)_95%,var(--vscode-focusBorder))]"
+										? "bg-[color-mix(in_srgb,var(--vscode-input-background)_95%,var(--rencode-color-human))]"
 										: "bg-vscode-input-background",
 									"transition-background-color duration-150 ease-in-out",
 									"will-change-background-color",
@@ -1123,6 +1124,8 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 							/>
 
 							<div className="absolute bottom-2 right-1 z-30 flex flex-col items-center gap-0">
+								{/* Iteration 10 appendix (2026-07-10): Hidden "Add Images" button — not very useful */}
+								{/*
 								<StandardTooltip content={t("chat:addImages")}>
 									<button
 										aria-label={t("chat:addImages")}
@@ -1148,6 +1151,9 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 										<Image className="w-4 h-4" />
 									</button>
 								</StandardTooltip>
+								*/}
+								{/* Iteration 10 appendix (2026-07-10): Hidden "Enhance prompt" & edit-mode cancel buttons — not very useful */}
+								{/*
 								{isEditMode ? (
 									<StandardTooltip content={t("chat:cancel.title")}>
 										<button
@@ -1195,6 +1201,7 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 										</button>
 									</StandardTooltip>
 								)}
+								*/}
 								{/* Queue button - shown when streaming and user has typed content */}
 								{!isEditMode && isStreaming && hasInputContent && onEnqueueMessage && (
 									<StandardTooltip content={t("chat:enqueueMessage")}>
@@ -1237,11 +1244,11 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 										}
 										disabled={false}
 										onClick={isStreaming ? onStop : onSend}
+										// Iteration 10 (2026-07-10): Stop button matches other textarea icons (transparent bg, rounded-md, stroke-based)
 										className={cn(
 											"relative inline-flex items-center justify-center",
 											"bg-transparent border-none p-1.5",
-											"rounded-full min-w-[28px] min-h-[28px]",
-											"text-vscode-descriptionForeground hover:text-vscode-foreground",
+											"rounded-md min-w-[28px] min-h-[28px]",
 											"transition-all duration-200",
 											isEditMode || isStreaming || hasInputContent
 												? "opacity-100 hover:opacity-100 pointer-events-auto"
@@ -1252,11 +1259,15 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 											(isEditMode || isStreaming || hasInputContent) &&
 												"active:bg-[rgba(255,255,255,0.1)]",
 											(isEditMode || isStreaming || hasInputContent) && "cursor-pointer",
-											isStreaming &&
-												"bg-vscode-button-background hover:bg-vscode-button-background",
+											// Iteration 12 (2026-07-10): Use --rencode-color-stop variable for stop icon color
+											isStreaming
+												? "text-[var(--rencode-color-stop)] hover:text-vscode-foreground"
+												: "text-vscode-descriptionForeground hover:text-vscode-foreground",
 										)}>
 										{isStreaming ? (
-											<Square className="size-4 stroke-none fill-vscode-button-foreground" />
+											// Iteration 10: CirclePause (Lucide) replaces filled Square — stroke-based, matching other icons
+											// Iteration 12: Doubled icon size from size-4 to size-8 for better visibility
+											<CirclePause className="size-8" />
 										) : (
 											<SendHorizontal className="size-4" />
 										)}
@@ -1343,7 +1354,8 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 							</StandardTooltip>
 						)}
 						{!isEditMode ? <IndexingStatusBadge /> : null}
-						{!isEditMode ? <ZooCodeAuthBadge /> : null}
+						{/* Iteration 14 appendix (2026-07-10): Hidden ZooCode auth badge — not necessary */}
+						{/* {!isEditMode ? <ZooCodeAuthBadge /> : null} */}
 					</div>
 				</div>
 			</div>

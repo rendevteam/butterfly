@@ -53,8 +53,9 @@ export function SettingsSearchInput({
 				onBlur={handleBlur}
 				onKeyDown={onKeyDown}
 				placeholder={isWide ? t("settings:search.placeholder") : ""}
+				// Iteration 12 (2026-07-10): Changed rounded-full → rounded-[var(--rencode-radius-input)] for centralized border radius
 				className={cn(
-					"pl-8 h-7 text-sm rounded-full border border-vscode-input-border bg-vscode-input-background focus:border-vscode-focusBorder transition-all duration-200 ease-in-out",
+					"pl-8 h-7 text-sm rounded-[var(--rencode-radius-input)] border border-vscode-input-border bg-vscode-input-background focus:border-vscode-focusBorder transition-all duration-200 ease-in-out",
 					isWide ? "w-40 pr-2.5" : "w-8 pr-0 cursor-pointer",
 					value && "pr-7",
 				)}

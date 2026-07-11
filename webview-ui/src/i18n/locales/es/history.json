@@ -1,10 +1,10 @@
 {
 	"recentTasks": "Tareas",
 	"viewAll": "Ver todas",
-	"tokens": "Tokens: ↑{{in}} ↓{{out}}",
+	"tokens": "Tokens: ⬆{{in}} ⬇{{out}}",
 	"cache": "Caché: +{{writes}} → {{reads}}",
 	"apiCost": "Costo de API: ${{cost}}",
-	"history": "Historial",
+	"history": "Historial de Tareas",
 	"exitSelectionMode": "Salir del modo selección",
 	"enterSelectionMode": "Entrar en modo selección",
 	"done": "Listo",
@@ -52,7 +52,7 @@
 	"subtasks_one": "{{count}} subtarea",
 	"subtasks_other": "{{count}} subtareas",
 	"subtaskTag": "Subtarea",
-	"deleteWithSubtasks": "Esto también eliminará {{count}} subtarea(s). ¿Estás seguro?",
+	"deleteWithSubtasks": "Esto también eliminará {{count}} subtareas.",
 	"expandSubtasks": "Expandir subtareas",
 	"collapseSubtasks": "Contraer subtareas"
 }

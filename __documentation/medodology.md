@@ -139,6 +139,38 @@ Time:     X.XXXs
 
 ## Reglas de Implementación
 
+### Apéndices vs. Nuevas Iteraciones
+
+Cuando una iteración completada requiere mejoras adicionales **dentro del mismo ámbito**, se evita crear una nueva iteración numérica y se usa un **apéndice** dentro del archivo original.
+
+**Criterio:**
+- **Mismo ámbito** (apéndice): Cambios en los mismos archivos, misma funcionalidad, mismo objetivo visual/técnico.
+- **Nuevo ámbito** (nueva iteración): Archivos distintos, funcionalidad nueva, objetivo diferente.
+
+**Ejemplo:**
+- Iteración 10: Variables CSS para botones, bordes redondeados, botón stop → **Mismo ámbito**
+- Apéndice Iteración 10: Ocultar botones del textarea → **Apéndice** (mismo componente, mismo ámbito visual)
+- Iteración 11: Variables CSS en SettingsView → **Nuevo ámbito** (otro componente, otra vista)
+
+**Formato del apéndice:**
+```markdown
+---
+
+## Apéndice: [Título breve del cambio]
+
+### Fecha
+YYYY-MM-DD
+
+### Resumen
+Descripción breve.
+
+### Cambios Realizados
+...
+
+### Validación
+- ✅ ...
+```
+
 ### Directiva de Comentarios en Código
 Todo cambio realizado en el código fuente debe incluir un comentario explicativo que indique:
 - **Qué** se modificó o eliminó
@@ -158,7 +190,7 @@ Esto facilita la comprensión futura de los cambios y permite rastrear la evoluc
 |----------------|-------------|-------|
 | Modificaciones precisas en JSON | `apply_diff` | Evita corrupción de sintaxis |
 | Creación de archivos nuevos | `write_to_file` | Control total del contenido |
-| Reemplazos masivos en texto | `sed`, `find`, `xargs` | Eficiencia en volumen |
+| Reemplazos quirúrgicos en TSX/TS | `apply_diff` | Precisión sin corrupción |
 | Renombrado de archivos | `mv` | Simple y directo |
 | Restauración de archivos | `git checkout` | Recuperación segura |
 
@@ -166,13 +198,42 @@ Esto facilita la comprensión futura de los cambios y permite rastrear la evoluc
 
 1. **Nunca uses sed agresivo en archivos JSON**: Los patrones genéricos pueden corromper la sintaxis. Usa `apply_diff` o Python para JSON.
 
-2. **Verifica después de cada sed masivo**: Ejecuta `pnpm vsix` para detectar errores temprano.
+2. **Nunca uses sed**: Históricamente ha causado corrupción. Usa `apply_diff` para cualquier reemplazo en código fuente, incluso cuando son múltiples cambios.
 
-3. **Restaura antes de reintentar**: Si un cambio corrompe archivos, usa `git checkout` para restaurar y vuelve a intentar con un enfoque más preciso.
+3. **Verifica después de cada cambio masivo**: Ejecuta `pnpm vsix` para detectar errores temprano. # Esto lo realizará el usuario. Agente quedará en espera de resultado. Usuario informará si hay errores, y si la iteración fue aplicada correctamente.
 
-4. **No renombres archivos .tsx/.ts sin verificar imports**: Un rename de archivo requiere actualizar todos los imports que lo referencian.
+4. **Restaura antes de reintentar**: Si un cambio corrompe archivos, usa `git checkout` para restaurar y vuelve a intentar con un enfoque más preciso.
 
-5. **Mantén los cambios atómicos**: Cada iteración debe poder compilarse independientemente.
+5. **No renombres archivos .tsx/.ts sin verificar imports**: Un rename de archivo requiere actualizar todos los imports que lo referencian.
+
+6. **Mantén los cambios atómicos**: Cada iteración debe poder compilarse independientemente.
+
+7. **Verifica existencia de íconos antes de importarlos**: No todos los íconos de Lucide están disponibles en todas las versiones. Verificar versión instalada (`grep '"lucide-react"' webview-ui/package.json`) antes de asumir disponibilidad.
+
+8. **Usa variables CSS para colores centralizados**: Nunca hardcodear colores en componentes. Definir en `index.css` bajo `:root` con prefijo `--rencode-color-` para mantener consistencia y facilitar cambios futuros.
+
+### Formato de Nombres de Archivos de Iteración
+
+Cada archivo de iteración sigue este formato:
+
+```
+iteration{#}-{descripcion-breve-de-lo-realizado}.md
+```
+
+**Reglas:**
+- **Número de iteración** al inicio (`iteration1`, `iteration2`, etc.)
+- **Guion** separando número de descripción
+- **Descripción breve** en minúsculas, separada por guiones, en español
+- **Sin subiteraciones en el nombre** (las subiteraciones se documentan dentro del archivo principal)
+
+**Ejemplos:**
+```
+iteration1-rebranding-rencode.md
+iteration3-modo-unificado-ren.md
+iteration9-iconografia-lucide.md
+```
+
+Esto facilita la búsqueda futura cuando tengamos muchas iteraciones.
 
 ### Formato del Commit Message
 
@@ -205,7 +266,7 @@ git add <archivos> && git commit --no-verify -m "objetivo principal de la iterac
 | Rol | Responsabilidad |
 |-----|-----------------|
 | **Desarrollador (Usuario)** | Define el alcance de cada iteración, compila, valida en VS Code, da feedback |
-| **Asistente (Zoo)** | Implementa los cambios, documenta, resuelve errores de build |
+| **Asistente (Ren)** | Implementa los cambios, documenta, resuelve errores de build |
 
 ---
 
@@ -221,18 +282,30 @@ git add <archivos> && git commit --no-verify -m "objetivo principal de la iterac
 
 ## Historial de Iteraciones
 
-| # | Título | Estado | Fecha |
-|---|--------|--------|-------|
-| 1 | Rebranding ZooCode → RENCODE | ✅ Completada | 2026-07-09 |
+| # | Archivo | Estado | Fecha |
+|---|---------|--------|-------|
+| 1 | `iteration1-rebranding-rencode.md` | ✅ Completada | 2026-07-09 |
+| 2 | `iteration2-badges-modo-followup.md` | ✅ Completada | 2026-07-09 |
+| 3 | `iteration3-modo-unificado-ren.md` | ✅ Completada | 2026-07-09 |
+| 4 | `iteration4-parametros-instalacion.md` | ✅ Completada | 2026-07-09 |
+| 5 | `iteration5-auditoria-system-prompt.md` | ✅ Completada | 2026-07-09 |
+| 6 | `iteration6-barra-herramientas.md` | ✅ Completada | 2026-07-09 |
+| 7 | `iteration7-mejoras-visuales.md` | 🔄 En progreso | 2026-07-09 |
+| 8 | `iteration8-animacion-ellipsis.md` | ✅ Completada | 2026-07-09 |
+| 9 | `iteration9-iconografia-lucide.md` | ✅ Completada | 2026-07-09 |
 
 ---
 
-## Próximos Pasos
+## Aprendizajes de Esta Sesión
 
-La Iteración 2 será definida por el desarrollador según las prioridades del proyecto. Algunas áreas potenciales:
+### Iteración 9 — Lecciones Aprendidas
 
-- Nueva identidad visual (logo, colores, tema)
-- Refactorización de arquitectura
-- Nuevas features
-- Mejoras de performance
-- Actualización de paquetes `@roo-code/*` → `@rencode/*`
+1. **Migración quirúrgica funciona mejor**: Ícono por ícono, validando type check entre cada cambio, es más seguro que migraciones masivas.
+
+2. **Paleta de colores con semántica**: Asignar colores por rol (Ren = cian, Humano = ámbar, Razonamiento = púrpura) crea una identidad visual coherente.
+
+3. **Variables CSS desde el inicio**: Definir colores como variables en `index.css` desde el primer cambio evita tener que buscar/reemplazar hardcoded values después.
+
+4. **Verificar disponibilidad de dependencias**: No asumir que un ícono existe en la versión instalada de una librería. Siempre verificar versión antes de importar.
+
+5. **Documentación precisa**: Documentar con variables CSS reales (`var(--rencode-color-ren)`) en lugar de valores hex (`#19aae6`) en tablas de mapeo, para reflejar el código actual.

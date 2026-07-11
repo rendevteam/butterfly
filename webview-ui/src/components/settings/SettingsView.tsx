@@ -9,27 +9,27 @@ import React, {
 	useRef,
 	useState,
 } from "react"
+// Iteration 11 (2026-07-10): Modernized Lucide icons for settings sidebar
 import {
 	CheckCheck,
 	GitBranch,
 	Bell,
-	Database,
-	SquareTerminal,
-	FlaskConical,
+	Brain,
+	TestTube,
 	AlertTriangle,
-	Globe,
+	Languages,
 	Info,
 	MessageSquare,
 	LucideIcon,
-	SquareSlash,
-	Glasses,
-	Plug,
-	Server,
-	Users2,
+	Terminal as TerminalIcon,
+	Paintbrush,
+	Cpu,
+	Network,
+	Palette,
 	ArrowLeft,
 	GitCommitVertical,
-	GraduationCap,
-	ScrollText,
+	Award,
+	ListChecks,
 } from "lucide-react"
 
 import {
@@ -94,7 +94,8 @@ export const settingsTabList =
 	"w-48 data-[compact=true]:w-12 flex-shrink-0 flex flex-col overflow-y-auto overflow-x-hidden border-r border-vscode-sideBar-background"
 export const settingsTabTrigger =
 	"whitespace-nowrap overflow-hidden min-w-0 h-12 px-4 py-3 box-border flex items-center border-l-2 border-transparent text-vscode-foreground opacity-70 hover:bg-vscode-list-hoverBackground data-[compact=true]:w-12 data-[compact=true]:p-4"
-export const settingsTabTriggerActive = "opacity-100 border-vscode-focusBorder bg-vscode-list-activeSelectionBackground"
+// Iteration 11 (2026-07-10): Active tab border color is applied via inline style in JSX
+export const settingsTabTriggerActive = "opacity-100 bg-vscode-list-activeSelectionBackground"
 
 export interface SettingsViewRef {
 	checkUnsaveChanges: (then: () => void) => void
@@ -529,24 +530,25 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		}
 	}, [])
 
+	// Iteration 11 (2026-07-10): Modernized Lucide icons for settings sidebar
 	const sections: { id: SectionName; icon: LucideIcon }[] = useMemo(
 		() => [
-			{ id: "providers", icon: Plug },
-			{ id: "modes", icon: Users2 },
-			{ id: "skills", icon: GraduationCap },
-			{ id: "slashCommands", icon: SquareSlash },
-			{ id: "rules", icon: ScrollText },
+			{ id: "providers", icon: Cpu },
+			{ id: "modes", icon: Palette },
+			{ id: "skills", icon: Award },
+			{ id: "slashCommands", icon: TerminalIcon },
+			{ id: "rules", icon: ListChecks },
 			{ id: "autoApprove", icon: CheckCheck },
-			{ id: "mcp", icon: Server },
+			{ id: "mcp", icon: Network },
 			{ id: "checkpoints", icon: GitCommitVertical },
 			{ id: "notifications", icon: Bell },
-			{ id: "contextManagement", icon: Database },
-			{ id: "terminal", icon: SquareTerminal },
+			{ id: "contextManagement", icon: Brain },
+			{ id: "terminal", icon: TerminalIcon },
 			{ id: "prompts", icon: MessageSquare },
 			{ id: "worktrees", icon: GitBranch },
-			{ id: "ui", icon: Glasses },
-			{ id: "experimental", icon: FlaskConical },
-			{ id: "language", icon: Globe },
+			{ id: "ui", icon: Paintbrush },
+			{ id: "experimental", icon: TestTube },
+			{ id: "language", icon: Languages },
 			{ id: "about", icon: Info },
 		],
 		[], // No dependencies needed now
@@ -719,10 +721,13 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 										: settingsTabTrigger,
 									"cursor-pointer focus:ring-0", // Remove the focus ring styling
 								)}
+								// Iteration 11 (2026-07-10): Apply RENCODE tab-active border color via inline style
+								style={isSelected ? { borderLeftColor: "var(--rencode-color-settings-tab-active)" } : undefined}
 								data-testid={`tab-${id}`}
 								data-compact={isCompactMode}>
 								<div className={cn("flex items-center gap-2", isCompactMode && "justify-center")}>
-									<Icon className="w-4 h-4" />
+									{/* Iteration 11 (2026-07-10): Settings icons use RENCODE settings-icon color variable */}
+									<Icon className="w-4 h-4" style={{ color: "var(--rencode-color-settings-icon)" }} />
 									<span className="tab-label">{t(`settings:sections.${id}`)}</span>
 								</div>
 							</TabTrigger>

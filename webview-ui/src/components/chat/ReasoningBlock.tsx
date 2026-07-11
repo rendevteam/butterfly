@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next"
 import { useExtensionState } from "@src/context/ExtensionStateContext"
 
 import MarkdownBlock from "../common/MarkdownBlock"
-import { Lightbulb, ChevronUp } from "lucide-react"
+import { Sparkles, ChevronUp } from "lucide-react"
 import { cn } from "@/lib/utils"
 // Iteration 8 (2026-07-09): Animated ellipsis for "..." patterns
 import { AnimatedEllipsis } from "./AnimatedEllipsis"
@@ -52,7 +52,7 @@ export const ReasoningBlock = ({ content, isStreaming, isLast }: ReasoningBlockP
 				className="flex items-center justify-between mb-2.5 pr-2 cursor-pointer select-none"
 				onClick={handleToggle}>
 				<div className="flex items-center gap-2">
-					<Lightbulb className="w-4" />
+					<Sparkles className="w-4" style={{ color: "var(--rencode-color-ren-reasoning)" }} />
 					<AnimatedEllipsis text={t("chat:reasoning.thinking")} animate={isStreaming && isLast} className="font-bold text-vscode-foreground" />
 					{elapsed > 0 && (
 						<span className="text-sm text-vscode-descriptionForeground mt-0.5">{secondsLabel}</span>
@@ -70,7 +70,7 @@ export const ReasoningBlock = ({ content, isStreaming, isLast }: ReasoningBlockP
 			{(content?.trim()?.length ?? 0) > 0 && !isCollapsed && (
 				<div
 					ref={contentRef}
-					className="border-l border-vscode-descriptionForeground/20 ml-2 pl-4 pb-1 text-vscode-descriptionForeground break-words">
+					className="border-l border-vscode-descriptionForeground/20 ml-2 pl-4 pb-1 text-xs text-vscode-descriptionForeground break-words">
 					<MarkdownBlock markdown={content} />
 				</div>
 			)}

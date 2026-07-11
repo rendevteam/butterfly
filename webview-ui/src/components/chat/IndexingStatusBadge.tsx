@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react"
-import { Database } from "lucide-react"
+// Iteration 14 (2026-07-10): Replaced Database with HardDrive for cleaner iconography
+import { HardDrive } from "lucide-react"
 
 import type { IndexingStatus, IndexingStatusUpdateMessage } from "@roo-code/types"
 
@@ -100,7 +101,7 @@ export const IndexingStatusBadge: React.FC<IndexingStatusBadgeProps> = ({ classN
 							"focus:outline-none focus-visible:ring-1 focus-visible:ring-vscode-focusBorder",
 							className,
 						)}>
-						<Database className="w-4 h-4" />
+						<HardDrive className="w-4 h-4" />
 						<span
 							className={cn(
 								"absolute top-0 right-0 w-1.5 h-1.5 rounded-full transition-colors duration-200",

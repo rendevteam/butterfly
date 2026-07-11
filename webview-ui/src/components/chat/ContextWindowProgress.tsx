@@ -27,6 +27,11 @@ export const ContextWindowProgress = ({ contextWindow, contextTokens, maxTokens 
 	const safeContextWindow = Math.max(0, contextWindow)
 	const safeContextTokens = Math.max(0, contextTokens)
 
+	// Iteration 15 (2026-07-10): Dynamic color based on 70% threshold
+	const progressColor = currentPercent >= 70
+		? "var(--rencode-color-context-warning)"
+		: "var(--rencode-color-context-safe)"
+
 	// Combine all tooltip content into a single tooltip
 	const tooltipContent = (
 		<div className="space-y-1">
@@ -60,14 +65,14 @@ export const ContextWindowProgress = ({ contextWindow, contextTokens, maxTokens 
 				<StandardTooltip content={tooltipContent} side="top" sideOffset={8}>
 					<div className="flex-1 relative">
 						{/* Main progress bar container */}
-						<div className="flex items-center h-1 rounded-[2px] overflow-hidden w-full bg-[color-mix(in_srgb,var(--vscode-foreground)_20%,transparent)]">
+						<div className="flex items-center h-1 rounded-[2px] overflow-hidden w-full" style={{ background: "var(--rencode-color-context-bg)" }}>
 							{/* Current tokens container */}
 							<div
 								className="relative h-full"
 								style={{ width: `${currentPercent}%` }}
 								data-testid="context-tokens-used">
-								{/* Current tokens used - darkest */}
-								<div className="h-full w-full bg-[var(--vscode-foreground)] transition-width duration-300 ease-out" />
+								{/* Iteration 15 (2026-07-10): Dynamic color based on context threshold */}
+								<div className="h-full w-full transition-width duration-300 ease-out" style={{ backgroundColor: progressColor }} />
 							</div>
 
 							{/* Container for reserved tokens */}

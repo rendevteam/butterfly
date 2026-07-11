@@ -8,6 +8,8 @@ interface CircularProgressProps {
 	size?: number
 	/** Stroke width in pixels (default: 2) */
 	strokeWidth?: number
+	/** Iteration 15 (2026-07-10): Custom stroke color for dynamic context-aware coloring */
+	strokeColor?: string
 	/** Additional CSS classes */
 	className?: string
 }
@@ -26,6 +28,7 @@ export const CircularProgress = memo(function CircularProgress({
 	percentage,
 	size = 16,
 	strokeWidth = 2,
+	strokeColor,
 	className,
 }: CircularProgressProps) {
 	// Clamp percentage between 0 and 100
@@ -49,7 +52,8 @@ export const CircularProgress = memo(function CircularProgress({
 			role="progressbar"
 			aria-valuenow={clampedPercentage}
 			aria-valuemin={0}
-			aria-valuemax={100}>
+			aria-valuemax={100}
+			style={strokeColor ? { color: strokeColor } : undefined}>
 			{/* Background circle */}
 			<circle
 				cx={center}

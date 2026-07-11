@@ -22,6 +22,52 @@
 
 @plugin "tailwindcss-animate";
 
+/* Iteration 9 (2026-07-09): RENCODE design tokens for icon colors */
+/* Iteration 10 (2026-07-10): Extended palette with approve/dismiss + button variables */
+/* Iteration 11 (2026-07-10): Settings tab active color variable */
+:root {
+	--rencode-color-ren: var(--vscode-textLink-foreground);
+	--rencode-color-ren-reasoning: #50d9be;
+	--rencode-color-human: #e15deb;
+	--rencode-color-approve: #0a4c3f;
+	--rencode-color-dismiss: var(--vscode-editor-background);
+
+	/* Iteration 10: Button color variables mapped to RENCODE palette */
+	--rencode-btn-primary-bg: var(--rencode-color-ren);
+	--rencode-btn-primary-fg: #ffffff;
+	--rencode-btn-secondary-bg: var(--rencode-color-dismiss);
+	--rencode-btn-secondary-fg: #ffffff;
+
+	/* Iteration 11: Settings sidebar tab active indicator */
+	--rencode-color-settings-tab-active: #00ffcc;
+
+	/* Iteration 11: Settings sidebar Lucide icon color */
+	--rencode-color-settings-icon: #50fdda;
+
+	/* Iteration 12 (2026-07-10): Centralized border radius for UI components (inputs, selects, textareas) */
+	--rencode-radius-input: 2px;
+
+	/* Iteration 12: Stop button icon color in ChatTextArea */
+	--rencode-color-stop: #c43c3c;
+
+	/* Iteration 15 (2026-07-10): Context window progress colors — dynamic threshold at 70% */
+	--rencode-color-context-safe: #1fa58a;
+	--rencode-color-context-warning: #7c0f6e;
+	--rencode-color-context-bg: color-mix(in srgb, var(--vscode-foreground) 20%, transparent);
+}
+
+/* Iteration 13 (2026-07-10): Subtle fade-in for RENCODE logo on welcome screen */
+@keyframes roo-hero-fade {
+	from {
+		opacity: 0;
+		transform: scale(0.95);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
 @theme {
 	--font-display: var(--vscode-font-family);
 
@@ -158,10 +204,11 @@
 		--card-foreground: var(--vscode-editor-foreground);
 		--popover: var(--vscode-menu-background, var(--vscode-editor-background));
 		--popover-foreground: var(--vscode-menu-foreground, var(--vscode-editor-foreground));
-		--primary: var(--vscode-button-background);
-		--primary-foreground: var(--vscode-button-foreground);
-		--secondary: var(--vscode-button-secondaryBackground);
-		--secondary-foreground: var(--vscode-button-secondaryForeground);
+		/* Iteration 10 (2026-07-10): Map primary/secondary to RENCODE button variables */
+		--primary: var(--rencode-btn-primary-bg);
+		--primary-foreground: var(--rencode-btn-primary-fg);
+		--secondary: var(--rencode-btn-secondary-bg);
+		--secondary-foreground: var(--rencode-btn-secondary-fg);
 		--muted: var(--vscode-disabledForeground);
 		--muted-foreground: var(--vscode-descriptionForeground);
 		--accent: var(--vscode-list-hoverBackground);

@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react"
+// Iteration 14 (2026-07-10): Replaced inline SVG person icon with Lucide User for consistency
+import { User } from "lucide-react"
 import { useExtensionState } from "@src/context/ExtensionStateContext"
 import { getZooCodeAuthUrl } from "@src/oauth/urls"
 import { vscode } from "@src/utils/vscode"
@@ -105,19 +107,7 @@ export const ZooCodeAuthBadge: React.FC<ZooCodeAuthBadgeProps> = ({ className })
 						<span>{getInitials(zooCodeUserName, zooCodeUserEmail)}</span>
 					)
 				) : (
-					// Person icon SVG
-					<svg
-						width="10"
-						height="10"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						strokeWidth="2.5"
-						strokeLinecap="round"
-						strokeLinejoin="round">
-						<circle cx="12" cy="8" r="4" />
-						<path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
-					</svg>
+					<User className="w-[10px] h-[10px]" />
 				)}
 			</button>
 

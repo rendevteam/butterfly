@@ -123,8 +123,8 @@
 	},
 	"scrollToBottom": "Scroll to bottom of chat",
 	"scrollToLatestCheckpoint": "Scroll to previous checkpoint",
-	"about": "Zoo is a whole AI dev team in your editor",
-	"docs": "Check our <DocsLink>docs</DocsLink> to get started",
+		"about": "¡Es un agrado verte por aquí!",
+	"docs": "Visita nuestra <DocsLink>documentación</DocsLink> si quieres aprender más ✨",
 	"onboarding": "What would you like to do?",
 	"rooTips": {
 		"customizableModes": {
