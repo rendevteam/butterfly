@@ -1073,6 +1073,10 @@
 			"label": "Chiudi automaticamente i nuovi file creati",
 			"description": "Quando abilitata, le schede dei file che Zoo ha creato (invece di modificare) vengono chiuse automaticamente dopo l'accettazione della modifica."
 		}
+		,"autoOpenFiles": {
+			"label": "Auto-open files in tabs",
+			"description": "When enabled, files that the agent reads or modifies will be automatically opened as tabs in the editor, allowing you to monitor the agent's work in real time."
+		}
 	},
 	"skills": {
 		"description": "Gestisci le skills che forniscono istruzioni contestuali all'agente. Le skills vengono applicate automaticamente quando rilevanti per le tue attività. <DocsLink>Scopri di più</DocsLink>",

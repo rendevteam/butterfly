@@ -319,7 +319,7 @@
 		"tokens": "tokens",
 		"condensation": {
 			"title": "Contexto condensado",
-			"inProgress": "Condensando contexto...",
+			"inProgress": "Condensando contexto. Esto podría tomar una cantidad de tiempo considerable; dependiendo de la longitud de la sesión y de su proveedor. En proceso...",
 			"errorHeader": "Error al condensar el contexto"
 		},
 		"truncation": {

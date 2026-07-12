@@ -13,7 +13,15 @@ const activeLineDecorationType = vscode.window.createTextEditorDecorationType({
 	border: "1px solid rgba(255, 255, 0, 0.5)",
 })
 
-type DecorationType = "fadedOverlay" | "activeLine"
+// Iteration 16 (2026-07-10): Flash decoration for file reads — highlights lines read by the agent
+const readFlashDecorationType = vscode.window.createTextEditorDecorationType({
+	backgroundColor: "rgba(25, 170, 230, 0.08)",
+	opacity: "1",
+	isWholeLine: true,
+	border: "1px solid rgba(25, 170, 230, 0.15)",
+})
+
+type DecorationType = "fadedOverlay" | "activeLine" | "readFlash"
 
 export class DecorationController {
 	private decorationType: DecorationType
@@ -25,12 +33,15 @@ export class DecorationController {
 		this.editor = editor
 	}
 
-	getDecoration() {
+	getDecoration(): vscode.TextEditorDecorationType {
 		switch (this.decorationType) {
 			case "fadedOverlay":
 				return fadedOverlayDecorationType
 			case "activeLine":
 				return activeLineDecorationType
+			// Iteration 16 (2026-07-10): Flash decoration for file reads
+			case "readFlash":
+				return readFlashDecorationType
 		}
 	}
 

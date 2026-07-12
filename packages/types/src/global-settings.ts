@@ -235,6 +235,12 @@ export const globalSettingsSchema = z.object({
 	historyPreviewCollapsed: z.boolean().optional(),
 	reasoningBlockCollapsed: z.boolean().optional(),
 	/**
+	 * When enabled, files read or manipulated by the agent are automatically
+	 * opened as tabs in the VS Code editor for visibility.
+	 * @default false
+	 */
+	autoOpenFiles: z.boolean().optional(),
+	/**
 	 * Font size (in pixels) for the Zoo Code chat/webview UI.
 	 * When unset (or `null`), the webview inherits VS Code's `--vscode-font-size`.
 	 */

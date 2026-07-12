@@ -1073,6 +1073,10 @@
 			"label": "새로 만든 파일 자동 닫기",
 			"description": "활성화 시, Zoo가 수정한 것이 아니라 새로 만든 파일의 탭도 변경 사항을 승인한 후 자동으로 닫힙니다."
 		}
+		,"autoOpenFiles": {
+			"label": "Auto-open files in tabs",
+			"description": "When enabled, files that the agent reads or modifies will be automatically opened as tabs in the editor, allowing you to monitor the agent's work in real time."
+		}
 	},
 	"skills": {
 		"description": "에이전트에 컨텍스트 지침을 제공하는 스킬을 관리합니다. 스킬은 작업과 관련이 있을 때 자동으로 적용됩니다. <DocsLink>자세히 알아보기</DocsLink>",

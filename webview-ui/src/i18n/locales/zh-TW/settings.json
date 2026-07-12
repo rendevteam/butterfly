@@ -190,6 +190,10 @@
 			"label": "自動關閉新建立的檔案",
 			"description": "啟用後，Zoo 新建（而非修改）的檔案分頁在接受變更後也會自動關閉。"
 		}
+		,"autoOpenFiles": {
+			"label": "Auto-open files in tabs",
+			"description": "When enabled, files that the agent reads or modifies will be automatically opened as tabs in the editor, allowing you to monitor the agent's work in real time."
+		}
 	},
 	"prompts": {
 		"description": "設定用於快速操作的支援提示詞，如增強提示詞、解釋程式碼和修復問題。這些提示詞幫助 Zoo 為常見開發工作提供更好的支援。"

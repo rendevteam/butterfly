@@ -1073,6 +1073,10 @@
 			"label": "Автоматически закрывать новые созданные файлы",
 			"description": "Если включено, вкладки файлов, которые Zoo создал (а не изменил), также автоматически закрываются после принятия изменения."
 		}
+		,"autoOpenFiles": {
+			"label": "Auto-open files in tabs",
+			"description": "When enabled, files that the agent reads or modifies will be automatically opened as tabs in the editor, allowing you to monitor the agent's work in real time."
+		}
 	},
 	"skills": {
 		"description": "Управляйте навыками, которые предоставляют контекстные инструкции агенту. Навыки автоматически применяются, когда они релевантны вашим задачам. <DocsLink>Узнать больше</DocsLink>",

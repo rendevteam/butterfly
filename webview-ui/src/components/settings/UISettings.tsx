@@ -26,6 +26,8 @@ interface UISettingsProps extends HTMLAttributes<HTMLDivElement> {
 	autoCloseZooOpenedFiles?: boolean
 	autoCloseZooOpenedFilesAfterUserEdited?: boolean
 	autoCloseZooOpenedNewFiles?: boolean
+	// Iteration 17 (2026-07-10): Auto-open files in editor tabs
+	autoOpenFiles?: boolean
 	setCachedStateField: SetCachedStateField<keyof ExtensionStateContextType>
 }
 
@@ -36,6 +38,7 @@ export const UISettings = ({
 	autoCloseZooOpenedFiles,
 	autoCloseZooOpenedFilesAfterUserEdited,
 	autoCloseZooOpenedNewFiles,
+	autoOpenFiles,
 	setCachedStateField,
 	...props
 }: UISettingsProps) => {
@@ -217,6 +220,24 @@ export const UISettings = ({
 							</VSCodeCheckbox>
 							<div className="text-vscode-descriptionForeground text-sm ml-5 mt-1">
 								{t("settings:ui.autoCloseZooOpenedNewFiles.description")}
+							</div>
+						</div>
+					</SearchableSetting>
+
+					{/* Iteration 17 (2026-07-10): Auto-open files in editor tabs */}
+					<SearchableSetting
+						settingId="ui-auto-open-files"
+						section="ui"
+						label={t("settings:ui.autoOpenFiles.label")}>
+						<div className="flex flex-col gap-1">
+							<VSCodeCheckbox
+								checked={autoOpenFiles ?? false}
+								onChange={(e: any) => setCachedStateField("autoOpenFiles", e.target.checked)}
+								data-testid="auto-open-files-checkbox">
+								<span className="font-medium">{t("settings:ui.autoOpenFiles.label")}</span>
+							</VSCodeCheckbox>
+							<div className="text-vscode-descriptionForeground text-sm ml-5 mt-1">
+								{t("settings:ui.autoOpenFiles.description")}
 							</div>
 						</div>
 					</SearchableSetting>

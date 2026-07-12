@@ -54,7 +54,7 @@
 
 	/* Iteration 15 (2026-07-10): Context window progress colors — dynamic threshold at 70% */
 	--rencode-color-context-safe: #1fa58a;
-	--rencode-color-context-warning: #7c0f6e;
+	--rencode-color-context-warning: #e833d0;
 	--rencode-color-context-bg: color-mix(in srgb, var(--vscode-foreground) 20%, transparent);
 }
 

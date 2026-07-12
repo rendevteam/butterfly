@@ -103,7 +103,7 @@ export interface ExtensionMessage {
 		| "rules"
 		| "fileContent"
 		| "rooHistoryImportProgress"
-	text?: string
+		text?: string
 	/** For fileContent: { path, content, error? } */
 	fileContent?: { path: string; content: string | null; error?: string }
 	payload?: any // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -314,6 +314,8 @@ export type ExtensionState = Pick<
 	| "includeTaskHistoryInEnhance"
 	| "reasoningBlockCollapsed"
 	| "chatFontSize"
+	// Iteration 17 (2026-07-10): Auto-open files in editor tabs
+	| "autoOpenFiles"
 	| "enterBehavior"
 	| "includeCurrentTime"
 	| "includeCurrentCost"

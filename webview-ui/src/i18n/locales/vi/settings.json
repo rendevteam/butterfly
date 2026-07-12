@@ -1073,6 +1073,10 @@
 			"label": "Tự động đóng các tệp mới tạo",
 			"description": "Khi bật, các tab của các tệp mà Zoo đã tạo (thay vì chỉnh sửa) cũng sẽ tự động đóng sau khi chấp nhận thay đổi."
 		}
+		,"autoOpenFiles": {
+			"label": "Auto-open files in tabs",
+			"description": "When enabled, files that the agent reads or modifies will be automatically opened as tabs in the editor, allowing you to monitor the agent's work in real time."
+		}
 	},
 	"skills": {
 		"description": "Quản lý các skill cung cấp hướng dẫn theo ngữ cảnh cho agent. Các skill được áp dụng tự động khi chúng liên quan đến nhiệm vụ của bạn. <DocsLink>Tìm hiểu thêm</DocsLink>",

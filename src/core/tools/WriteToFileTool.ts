@@ -174,11 +174,23 @@ export class WriteToFileTool extends BaseTool<"write_to_file"> {
 			}
 
 			task.didEditFile = true
-
+	
 			const message = await task.diffViewProvider.pushToolWriteResult(task, task.cwd, !fileExists)
-
+	
 			pushToolResult(message)
-
+	
+			// Iteration 17 (2026-07-10): Auto-open file in editor tab if setting is enabled
+			const providerRef = task.providerRef.deref()
+			const providerState = await providerRef?.getState()
+			if (providerState?.autoOpenFiles && relPath) {
+				try {
+					const { openFile } = await import("../../integrations/misc/open-file")
+					await openFile(relPath)
+				} catch {
+					// Silently ignore — file may not exist or be outside workspace
+				}
+			}
+	
 			await task.diffViewProvider.reset()
 			this.resetPartialState()
 

@@ -2336,6 +2336,8 @@ export class ClineProvider
 			autoCloseZooOpenedFiles,
 			autoCloseZooOpenedFilesAfterUserEdited,
 			autoCloseZooOpenedNewFiles,
+			// Iteration 17 (2026-07-10): Auto-open files in editor tabs
+			autoOpenFiles,
 		} = await this.getState()
 
 		let cloudOrganizations: CloudOrganizationMembership[] = []
@@ -2519,6 +2521,8 @@ export class ClineProvider
 			autoCloseZooOpenedFilesAfterUserEdited:
 				autoCloseZooOpenedFilesAfterUserEdited ?? DEFAULT_AUTO_CLOSE_ZOO_OPENED_FILES_AFTER_USER_EDITED,
 			autoCloseZooOpenedNewFiles: autoCloseZooOpenedNewFiles ?? DEFAULT_AUTO_CLOSE_ZOO_OPENED_NEW_FILES,
+			// Iteration 17 (2026-07-10): Auto-open files in editor tabs
+			autoOpenFiles: autoOpenFiles ?? false,
 			openAiCodexIsAuthenticated: await (async () => {
 				try {
 					const { openAiCodexOAuthManager } = await import("../../integrations/openai-codex/oauth")
@@ -2689,6 +2693,8 @@ export class ClineProvider
 			historyPreviewCollapsed: stateValues.historyPreviewCollapsed ?? false,
 			// Iteration 4 (2026-07-09): Show reasoning blocks expanded by default
 			reasoningBlockCollapsed: stateValues.reasoningBlockCollapsed ?? false,
+			// Iteration 17 (2026-07-10): Auto-open files in editor tabs — disabled by default
+			autoOpenFiles: stateValues.autoOpenFiles ?? false,
 			chatFontSize: stateValues.chatFontSize,
 			enterBehavior: stateValues.enterBehavior ?? "send",
 			cloudUserInfo,

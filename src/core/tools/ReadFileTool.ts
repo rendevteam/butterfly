@@ -34,6 +34,9 @@ import {
 	ImageMemoryTracker,
 } from "./helpers/imageHelpers"
 import { BaseTool, ToolCallbacks } from "./BaseTool"
+// Iteration 16 (2026-07-10): Flash highlight for file reads
+import * as vscode from "vscode"
+import { DecorationController } from "../../integrations/editor/DecorationController"
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -219,6 +222,37 @@ export class ReadFileTool extends BaseTool<"read_file"> {
 					const result = this.processTextFile(fileContent, entry)
 
 					await task.fileContextTracker.trackFileContext(relPath, "read_tool" as RecordSource)
+
+					// Iteration 17 (2026-07-10): Auto-open file in editor tab if setting is enabled
+					// Must run BEFORE Iteration 16 flash, so the file is open when flash is applied
+					const state = await task.providerRef.deref()?.getState()
+					if (state?.autoOpenFiles) {
+						try {
+							const { openFile } = await import("../../integrations/misc/open-file")
+							await openFile(relPath)
+						} catch {
+							// Silently ignore — file may not exist or be outside workspace
+						}
+					}
+
+					// Iteration 16 (2026-07-10): Flash highlight for file reads
+					// Apply visual flash to the lines read if the file is open in the active editor
+					// Note: Runs AFTER auto-open (Iteration 17) so the file tab is available
+					const editor = vscode.window.activeTextEditor
+					if (editor && editor.document.fileName === fullPath) {
+						const lineCount = editor.document.lineCount
+						const startLine = entry.offset ?? 1
+						const limit = entry.limit ?? DEFAULT_LINE_LIMIT
+						const endLine = Math.min(startLine + limit - 1, lineCount)
+						const clampedStart = Math.max(0, Math.min(startLine - 1, lineCount - 1))
+						const clampedEnd = Math.max(clampedStart, Math.min(endLine - 1, lineCount - 1))
+						const numLines = clampedEnd - clampedStart + 1
+						if (numLines > 0) {
+							const controller = new DecorationController("readFlash", editor)
+							controller.addLines(clampedStart, numLines)
+							setTimeout(() => controller.clear(), 5000)
+						}
+					}
 
 					updateFileResult(relPath, {
 						nativeContent: `File: ${relPath}\n${result}`,

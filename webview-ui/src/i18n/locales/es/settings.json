@@ -1072,6 +1072,10 @@
 		"autoCloseZooOpenedNewFiles": {
 			"label": "Cerrar automaticamente los archivos nuevos creados",
 			"description": "Cuando esta opcion esta activada, las pestanas de archivos que Ren ha creado (en lugar de modificar) tambien se cierran automaticamente despues de aceptar la modificacion."
+		},
+		"autoOpenFiles": {
+			"label": "Abrir archivos automaticamente en pestanas",
+			"description": "Cuando esta opcion esta activada, los archivos que el agente lee o modifica se abriran automaticamente como pestanas en el editor, permitiendote monitorear el trabajo del agente en tiempo real."
 		}
 	},
 	"skills": {
