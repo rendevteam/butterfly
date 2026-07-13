@@ -228,7 +228,7 @@
 	"commandOutput": "Salida del comando",
 	"commandExecution": {
 		"abort": "Abortar",
-		"running": "Comando ejecutado",
+		"running": "Ren está usando la consola",
 		"pid": "PID: {{pid}}",
 		"exitStatus": "Salió con el estado {{exitCode}}",
 		"malformedCommand": "Comando mal formado: error de sintaxis del shell",
