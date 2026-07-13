@@ -27,12 +27,12 @@
 /* Iteration 11 (2026-07-10): Settings tab active color variable */
 :root {
 	--rencode-color-ren: var(--vscode-textLink-foreground);
-	--rencode-color-ren-reasoning: #3bffd8;
+	--rencode-color-ren-reasoning: #3ab88a;
 	/* Iteration 18 (2026-07-10): "Ren ha dicho" — color for Ren's talk headers */
 	--rencode-color-ren-talk: var(--vscode-textLink-foreground);
 	--rencode-color-human: #f9abff;
-	--rencode-color-approve: #0a4c3f;
-	--rencode-color-dismiss: var(--vscode-charts-red 45%, transparent);
+	--rencode-color-approve: #0b3d33;
+	--rencode-color-dismiss: #380631;
 
 	/* Iteration 10: Button color variables mapped to RENCODE palette */
 	--rencode-btn-primary-bg: var(--rencode-color-ren);
@@ -54,7 +54,7 @@
 
 	/* Iteration 15 (2026-07-10): Context window progress colors — dynamic threshold at 70% */
 	--rencode-color-context-safe: #00deb1;
-	--rencode-color-context-warning: #e833d0;
+	--rencode-color-context-warning: #ff7aed;
 	--rencode-color-context-bg: color-mix(in srgb, var(--vscode-foreground) 20%, transparent);
 }
 
@@ -73,7 +73,7 @@
 @theme {
 	--font-display: var(--vscode-font-family);
 
-	--text-xs: calc(var(--vscode-font-size) * 0.85);
+	--text-xs: calc(var(--vscode-font-size) * 0.65);
 	--text-sm: calc(var(--vscode-font-size) * 0.9);
 	--text-base: var(--vscode-font-size);
 	--text-lg: calc(var(--vscode-font-size) * 1.1);
