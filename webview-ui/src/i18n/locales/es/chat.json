@@ -145,10 +145,10 @@
 	"troubleMessage": "Ren está teniendo problemas...",
 	"apiRequest": {
 		"title": "Solicitud API procesada exitosamente.",
-		"failed": "La solicitud de API ha fallado.",
+		"failed": "La solicitud de API ha fallado",
 		"streaming": "Procesando solicitud API...",
 		"cancelled": "Solicitud API cancelada.",
-		"streamingFailed": "Transmisión API falló",
+		"streamingFailed": "La respuesta de API ha fallado",
 		"rateLimitWait": "Limitación de tasa",
 		"errorTitle": "Error {{code}}",
 		"errorMessage": {
@@ -306,10 +306,10 @@
 		"disabledAriaLabel": "Aprobación automática deshabilitada: selecciona primero las opciones",
 		"triggerLabelOff": "Aprobación automática desactivada",
 		"triggerLabelOffShort": "Desactivado",
-		"triggerLabel_zero": "0 aprobaciones automáticas",
-		"triggerLabel_one": "1 aprobación automática",
-		"triggerLabel_other": "{{count}} aprobaciones automáticas",
-		"triggerLabelAll": "¡AUTOREN! Precausión, podría haber resultados inesperados."
+		"triggerLabel_zero": "Aprobaciones automáticas desactivadas",
+		"triggerLabel_one": "Se ha activado una aprobación automática",
+		"triggerLabel_other": "Se han activado {{count}} aprobaciones automáticas",
+		"triggerLabelAll": "❗Todas las aprobaciones automáticas se encuentran activas."
 	},
 	"reasoning": {
 		"thinking": "Pensando...",
