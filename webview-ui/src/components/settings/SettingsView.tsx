@@ -18,17 +18,18 @@ import {
 	TestTube,
 	AlertTriangle,
 	Languages,
-	Info,
+	FileDown,
 	MessageSquare,
 	LucideIcon,
 	Terminal as TerminalIcon,
+	SquareSlash,
 	Paintbrush,
-	Cpu,
+	Server,
 	Network,
-	Palette,
+	UserCog,
 	ArrowLeft,
 	GitCommitVertical,
-	Award,
+	DraftingCompass,
 	ListChecks,
 } from "lucide-react"
 
@@ -537,10 +538,14 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 	// Iteration 11 (2026-07-10): Modernized Lucide icons for settings sidebar
 	const sections: { id: SectionName; icon: LucideIcon }[] = useMemo(
 		() => [
-			{ id: "providers", icon: Cpu },
-			{ id: "modes", icon: Palette },
-			{ id: "skills", icon: Award },
-			{ id: "slashCommands", icon: TerminalIcon },
+			// Iteración 09 apéndice (2026-07-11): Server para Providers
+			{ id: "providers", icon: Server },
+			// Iteración 09 apéndice (2026-07-11): UserCog para Modos
+			{ id: "modes", icon: UserCog },
+			// Iteración 09 apéndice (2026-07-11): DraftingCompass para Skills
+			{ id: "skills", icon: DraftingCompass },
+			// Iteración 09 apéndice (2026-07-11): SquareSlash para Comandos de Barra
+			{ id: "slashCommands", icon: SquareSlash },
 			{ id: "rules", icon: ListChecks },
 			{ id: "autoApprove", icon: CheckCheck },
 			{ id: "mcp", icon: Network },
@@ -554,7 +559,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 			{ id: "ui", icon: Paintbrush },
 			{ id: "experimental", icon: TestTube },
 			{ id: "language", icon: Languages },
-			{ id: "about", icon: Info },
+			// Iteración 09 apéndice (2026-07-11): FileDown para Exportar Configuración
+			{ id: "about", icon: FileDown },
 		],
 		[], // No dependencies needed now
 	)

@@ -60,6 +60,7 @@ import {
 	Bot,
 	BookOpen,
 	CheckCheck,
+	CircleCheck,
 	CircleCheckBig,
 	Eye,
 	FileCode2,
@@ -69,6 +70,7 @@ import {
 	ListTree,
 	MessageCircle,
 	MessageCircleQuestionMark,
+	MessageSquareDot,
 	PocketKnife,
 	Play,
 	Plus,
@@ -78,6 +80,7 @@ import {
 	TerminalSquare,
 	Trash2,
 	User,
+	// Iteración 09 apéndice (2026-07-11): MessageSquareDot para bloque "Has dicho"
 	Edit,
 	Repeat2,
 	ArrowRight,
@@ -363,7 +366,8 @@ export const ChatRowContent = ({
 							getIconSpan("error", errorColor)
 						)
 					) : cost !== null && cost !== undefined ? (
-						getIconSpan("arrow-swap", normalColor)
+						// Iteración 09 apéndice (2026-07-11): CircleCheck para API exitosa
+						<CircleCheck className="size-4" style={{ color: normalColor }} />
 					) : apiRequestFailedMessage ? (
 						getIconSpan("error", errorColor)
 					) : isLast ? (
@@ -1223,7 +1227,8 @@ export const ChatRowContent = ({
 					return (
 						<div className="group">
 							<div style={headerStyle}>
-								<User className="w-4 shrink-0" style={{ color: "var(--rencode-color-human)" }} aria-label="User icon" />
+								{/* Iteración 09 apéndice (2026-07-11): MessageSquareDot para "Has dicho" */}
+								<MessageSquareDot className="w-4 shrink-0" style={{ color: "var(--rencode-color-human)" }} aria-label="User icon" />
 								{/* Iteration 16 (2026-07-10): Text uses --vscode-foreground to reduce oversaturation; icon retains semantic color */}
 								<span style={{ color: "var(--vscode-foreground)", fontWeight: "bold" }}>{t("chat:feedback.youSaid")}</span>
 							</div>

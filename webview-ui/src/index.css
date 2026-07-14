@@ -647,14 +647,34 @@ input[cmdk-input]:focus {
 	margin: -8px;
 }
 
-/* Iteration 8 (2026-07-09): Subtle pulsing animation for "..." ellipsis patterns */
-/* Only applied during streaming (message.partial = true) to indicate in-progress actions */
-@keyframes ren-ellipsis-pulse {
-	0%, 100% { opacity: 1; }
-	50% { opacity: 0.3; }
+/* Iteración 09 apéndice (2026-07-11): Ola escalonada para elipsis "..." */
+/* Cada punto se ilumina en secuencia con delay escalonado */
+@keyframes ren-ellipsis-dot {
+	0%, 80%, 100% { opacity: 0.2; }
+	40% { opacity: 1; }
 }
 
 .ren-ellipsis-animated {
-	animation: ren-ellipsis-pulse 1.4s ease-in-out infinite;
+	display: inline-flex;
+	align-items: center;
+	gap: 1px;
+}
+
+.ren-ellipsis-dot {
 	display: inline-block;
+	width: 1ch;
+	text-align: center;
+	animation: ren-ellipsis-dot 1.2s ease-in-out infinite;
+}
+
+.ren-ellipsis-dot:nth-child(1) {
+	animation-delay: 0s;
+}
+
+.ren-ellipsis-dot:nth-child(2) {
+	animation-delay: 0.15s;
+}
+
+.ren-ellipsis-dot:nth-child(3) {
+	animation-delay: 0.3s;
 }

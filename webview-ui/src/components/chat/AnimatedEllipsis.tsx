@@ -34,7 +34,7 @@ export const AnimatedEllipsis = ({ text, animate = true, className, style }: Ani
 		)
 	}
 
-	// Split text by ellipsis to wrap "..." in animated spans
+	// Split text by ellipsis to wrap each dot in animated spans
 	const parts = text.split(ELLIPSIS_REGEX)
 
 	return (
@@ -43,7 +43,11 @@ export const AnimatedEllipsis = ({ text, animate = true, className, style }: Ani
 				<React.Fragment key={index}>
 					{part}
 					{index < parts.length - 1 && (
-						<span className="ren-ellipsis-animated">...</span>
+						<span className="ren-ellipsis-animated">
+							<span className="ren-ellipsis-dot">.</span>
+							<span className="ren-ellipsis-dot">.</span>
+							<span className="ren-ellipsis-dot">.</span>
+						</span>
 					)}
 				</React.Fragment>
 			))}

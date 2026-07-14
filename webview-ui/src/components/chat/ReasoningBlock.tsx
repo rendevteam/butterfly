@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next"
 import { useExtensionState } from "@src/context/ExtensionStateContext"
 
 import MarkdownBlock from "../common/MarkdownBlock"
-import { Sparkles, ChevronUp } from "lucide-react"
+import { Astroid, ChevronUp } from "lucide-react"
 import { cn } from "@/lib/utils"
 // Iteration 8 (2026-07-09): Animated ellipsis for "..." patterns
 import { AnimatedEllipsis } from "./AnimatedEllipsis"
@@ -52,7 +52,11 @@ export const ReasoningBlock = ({ content, isStreaming, isLast }: ReasoningBlockP
 				className="flex items-center justify-between mb-2.5 pr-2 cursor-pointer select-none"
 				onClick={handleToggle}>
 				<div className="flex items-center gap-2">
-					<Sparkles className="w-4" style={{ color: "var(--rencode-color-ren-reasoning)" }} />
+					{/* Iteración 09 apéndice (2026-07-11): Astroid para bloque de reasoning/thinking con animación sutil */}
+						<Astroid
+							className={cn("w-4", isStreaming && isLast && "animate-spin")}
+							style={{ color: "var(--rencode-color-ren-reasoning)", animationDuration: "3s" }}
+						/>
 					<AnimatedEllipsis text={t("chat:reasoning.thinking")} animate={isStreaming && isLast} className="font-bold text-vscode-foreground" />
 					{elapsed > 0 && (
 						<span className="text-sm text-vscode-descriptionForeground mt-0.5">{secondsLabel}</span>
