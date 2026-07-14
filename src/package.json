@@ -223,18 +223,13 @@
 					"when": "view == rencode.SidebarProvider"
 				},
 				{
-					"command": "rencode.marketplaceButtonClicked",
+					"command": "rencode.historyButtonClicked",
 					"group": "navigation@3",
 					"when": "view == rencode.SidebarProvider"
 				},
 				{
-					"command": "rencode.historyButtonClicked",
+					"command": "rencode.marketplaceButtonClicked",
 					"group": "navigation@4",
-					"when": "view == rencode.SidebarProvider"
-				},
-				{
-					"command": "rencode.popoutButtonClicked",
-					"group": "navigation@5",
 					"when": "view == rencode.SidebarProvider"
 				}
 			],
@@ -250,18 +245,13 @@
 					"when": "activeWebviewPanelId == rencode.TabPanelProvider"
 				},
 				{
-					"command": "rencode.marketplaceButtonClicked",
+					"command": "rencode.historyButtonClicked",
 					"group": "navigation@3",
 					"when": "activeWebviewPanelId == rencode.TabPanelProvider"
 				},
 				{
-					"command": "rencode.historyButtonClicked",
+					"command": "rencode.marketplaceButtonClicked",
 					"group": "navigation@4",
-					"when": "activeWebviewPanelId == rencode.TabPanelProvider"
-				},
-				{
-					"command": "rencode.popoutButtonClicked",
-					"group": "navigation@5",
 					"when": "activeWebviewPanelId == rencode.TabPanelProvider"
 				}
 			]
