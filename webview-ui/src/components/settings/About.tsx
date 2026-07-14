@@ -97,6 +97,8 @@ export const About = ({ telemetrySetting, setTelemetrySetting, debug, setDebug, 
 		<div className={cn("flex flex-col gap-2", className)} {...props}>
 			<SectionHeader>{t("settings:sections.about")}</SectionHeader>
 
+			{/* Iteration 18 (2026-07-10): Ocultamiento de elementos UI - Bloque Telemetría */}
+			{/*
 			<Section>
 				<p>
 					{Package.sha
@@ -125,7 +127,10 @@ export const About = ({ telemetrySetting, setTelemetrySetting, debug, setDebug, 
 					</p>
 				</SearchableSetting>
 			</Section>
+			*/}
 
+			{/* Iteration 18 (2026-07-10): Ocultamiento de elementos UI - Bloque Contacto y Comunidad */}
+			{/*
 			<Section className="space-y-0">
 				<h3>{t("settings:about.contactAndCommunity")}</h3>
 				<div className="flex flex-col gap-3">
@@ -189,13 +194,15 @@ export const About = ({ telemetrySetting, setTelemetrySetting, debug, setDebug, 
 					)}
 				</div>
 			</Section>
+			*/}
 
 			<Section className="space-y-0">
 				<SearchableSetting
 					settingId="about-manage-settings"
 					section="about"
 					label={t("settings:about.manageSettings")}>
-					<h3>{t("settings:about.manageSettings")}</h3>
+					{/* Iteration 18 (2026-07-10): Ocultamiento de elementos UI - Título "Gestionar Configuración" */}
+					{/* <h3>{t("settings:about.manageSettings")}</h3> */}
 					<div className="flex flex-wrap items-center gap-2">
 						<Button onClick={() => vscode.postMessage({ type: "exportSettings" })} className="w-28">
 							<Upload className="p-0.5" />
@@ -216,6 +223,8 @@ export const About = ({ telemetrySetting, setTelemetrySetting, debug, setDebug, 
 				</SearchableSetting>
 			</Section>
 
+			{/* Iteration 18 (2026-07-10): Ocultamiento de elementos UI - Bloque Historial de Roo Code */}
+			{/*
 			<Section className="space-y-0">
 				<SearchableSetting
 					settingId="about-import-roo-history"
@@ -295,6 +304,7 @@ export const About = ({ telemetrySetting, setTelemetrySetting, debug, setDebug, 
 					</div>
 				</SearchableSetting>
 			</Section>
+			*/}
 		</div>
 	)
 }

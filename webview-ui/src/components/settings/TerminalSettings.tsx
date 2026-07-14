@@ -151,7 +151,8 @@ export const TerminalSettings = ({
 					</div>
 				</div>
 
-				{/* Advanced Settings */}
+				{/* Iteration 18 (2026-07-10): Ocultamiento de elementos UI - Bloque Terminal Avanzada */}
+				{/*
 				<div className="flex flex-col gap-3">
 					<div className="flex flex-col gap-1">
 						<div className="flex items-center gap-2 font-bold">
@@ -163,7 +164,6 @@ export const TerminalSettings = ({
 						</div>
 					</div>
 					<div className="flex flex-col gap-3 pl-3 border-l-2 border-vscode-button-background">
-						{/* "Use Inline Terminal" checkbox — ALWAYS at the top */}
 						<SearchableSetting
 							settingId="terminal-shell-integration-disabled"
 							section="terminal"
@@ -192,8 +192,7 @@ export const TerminalSettings = ({
 						</SearchableSetting>
 
 						{isVSCodeTerminalEnabled && (
-							<>
-								{/* Profile override — unified dropdown, now below checkbox */}
+							<></>
 								<SearchableSetting
 									settingId="terminal-profile"
 									section="terminal"
@@ -495,10 +494,9 @@ export const TerminalSettings = ({
 										</Trans>
 									</div>
 								</SearchableSetting>
-							</>
-						)}
 					</div>
 				</div>
+			*/}
 			</Section>
 		</div>
 	)

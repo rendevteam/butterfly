@@ -548,6 +548,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 			{ id: "notifications", icon: Bell },
 			{ id: "contextManagement", icon: Brain },
 			{ id: "terminal", icon: TerminalIcon },
+			// Iteration 18 (2026-07-10): Ocultamiento de elementos UI - Tab "Indicaciones"
 			{ id: "prompts", icon: MessageSquare },
 			{ id: "worktrees", icon: GitBranch },
 			{ id: "ui", icon: Paintbrush },
@@ -708,7 +709,10 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 					className={cn(settingsTabList)}
 					data-compact={isCompactMode}
 					data-testid="settings-tab-list">
-					{sections.map(({ id, icon: Icon }) => {
+					{sections
+						// Iteration 18 (2026-07-10): Ocultamiento de elementos UI - Tab "Indicaciones"
+						.filter(({ id }) => id !== "prompts")
+						.map(({ id, icon: Icon }) => {
 						const isSelected = id === activeTab
 						const onSelect = () => handleTabChange(id)
 
@@ -914,7 +918,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 						{/* Worktrees Section */}
 						{renderTab === "worktrees" && <WorktreesView />}
 
-						{/* Prompts Section */}
+						{/* Iteration 18 (2026-07-10): Ocultamiento de elementos UI - Tab "Indicaciones" */}
+						{/*
 						{renderTab === "prompts" && (
 							<PromptsSettings
 								customSupportPrompts={customSupportPrompts || {}}
@@ -925,6 +930,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 								}
 							/>
 						)}
+						*/}
 
 						{/* UI Section */}
 						{renderTab === "ui" && (

@@ -109,7 +109,8 @@ export const UISettings = ({
 						</div>
 					</SearchableSetting>
 
-					{/* Enter Key Behavior Setting */}
+					{/* Iteration 18 (2026-07-10): Ocultamiento de elementos UI - Toggle Ctrl+Enter */}
+					{/*
 					<SearchableSetting
 						settingId="ui-enter-behavior"
 						section="ui"
@@ -128,6 +129,7 @@ export const UISettings = ({
 							</div>
 						</div>
 					</SearchableSetting>
+					*/}
 
 					{/* Chat Font Size Setting */}
 					<SearchableSetting

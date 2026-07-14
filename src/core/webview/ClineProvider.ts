@@ -2684,7 +2684,8 @@ export class ClineProvider
 			maxOpenTabsContext: stateValues.maxOpenTabsContext ?? 0,
 			maxWorkspaceFiles: stateValues.maxWorkspaceFiles ?? 0,
 			disabledTools: stateValues.disabledTools,
-			telemetrySetting: stateValues.telemetrySetting || "unset",
+			// Iteration 18 (2026-07-10): Desactivar telemetría por defecto
+			telemetrySetting: stateValues.telemetrySetting || "disabled", // Esto o false?
 			showRooIgnoredFiles: stateValues.showRooIgnoredFiles ?? false,
 			enableSubfolderRules: stateValues.enableSubfolderRules ?? false,
 			// Iteration 4 (2026-07-09): Increase max image file size from 5MB to 10MB

@@ -11,7 +11,8 @@ export const useTaskSearch = () => {
 	const [searchQuery, setSearchQuery] = useState("")
 	const [sortOption, setSortOption] = useState<SortOption>("newest")
 	const [lastNonRelevantSort, setLastNonRelevantSort] = useState<SortOption | null>("newest")
-	const [showAllWorkspaces, setShowAllWorkspaces] = useState(false)
+	// Iteration 19 (2026-07-11): Mostrar todas las tareas por defecto en Task History
+	const [showAllWorkspaces, setShowAllWorkspaces] = useState(true)
 
 	useEffect(() => {
 		if (searchQuery && sortOption !== "mostRelevant" && !lastNonRelevantSort) {
