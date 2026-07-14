@@ -60,7 +60,8 @@ export const ContextWindowProgress = ({ contextWindow, contextTokens, maxTokens 
 
 	return (
 		<>
-			<div className="flex items-center gap-2 flex-1 whitespace-nowrap">
+			{/* Iteración 21 (2026-07-14): Animación de entrada sutil para la barra de contexto */}
+			<div className="flex items-center gap-2 flex-1 whitespace-nowrap ren-animate-fade-in">
 				<div data-testid="context-tokens-count">{formatLargeNumber(safeContextTokens)}</div>
 				<StandardTooltip content={tooltipContent} side="top" sideOffset={8}>
 					<div className="flex-1 relative">
@@ -72,7 +73,8 @@ export const ContextWindowProgress = ({ contextWindow, contextTokens, maxTokens 
 								style={{ width: `${currentPercent}%` }}
 								data-testid="context-tokens-used">
 								{/* Iteration 15 (2026-07-10): Dynamic color based on context threshold */}
-								<div className="h-full w-full transition-width duration-300 ease-out" style={{ backgroundColor: progressColor }} />
+								{/* Iteración 21: Transition usando variable CSS centralizada */}
+								<div className="h-full w-full ren-transition-slow" style={{ backgroundColor: progressColor }} />
 							</div>
 
 							{/* Container for reserved tokens */}
@@ -81,7 +83,8 @@ export const ContextWindowProgress = ({ contextWindow, contextTokens, maxTokens 
 								style={{ width: `${reservedPercent}%` }}
 								data-testid="context-reserved-tokens">
 								{/* Reserved for output section - medium gray */}
-								<div className="h-full w-full bg-[color-mix(in_srgb,var(--vscode-foreground)_30%,transparent)] transition-width duration-300 ease-out" />
+								{/* Iteración 21: Transition usando variable CSS centralizada */}
+								<div className="h-full w-full bg-[color-mix(in_srgb,var(--vscode-foreground)_30%,transparent)] ren-transition-slow" />
 							</div>
 
 							{/* Empty section (if any) */}

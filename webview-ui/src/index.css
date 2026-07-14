@@ -678,3 +678,168 @@ input[cmdk-input]:focus {
 .ren-ellipsis-dot:nth-child(3) {
 	animation-delay: 0.3s;
 }
+
+/* Iteración 21 (2026-07-14): Variables CSS centralizadas para animaciones sutiles del chat */
+/* Duraciones configurables para mantener consistencia y evitar hardcodeo */
+:root {
+	/* Duraciones base */
+	--rencode-anim-duration-fast: 150ms;
+	--rencode-anim-duration-normal: 250ms;
+	--rencode-anim-duration-slow: 400ms;
+
+	/* Easing functions centralizados */
+	--rencode-anim-easing-default: cubic-bezier(0.4, 0, 0.2, 1);
+	--rencode-anim-easing-enter: cubic-bezier(0.22, 0.61, 0.36, 1);
+	--rencode-anim-easing-exit: cubic-bezier(0.55, 0.06, 0.68, 0.19);
+	--rencode-anim-easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+	/* Opacity para estados */
+	--rencode-anim-opacity-enter: 0;
+	--rencode-anim-opacity-visible: 1;
+	--rencode-anim-opacity-subtle: 0.7;
+}
+
+/* Iteración 21: Keyframes para animaciones sutiles del chat */
+
+/* Entrada suave de filas de chat (fade + slide) */
+@keyframes ren-chat-row-enter {
+	from {
+		opacity: var(--rencode-anim-opacity-enter);
+		transform: translateY(8px);
+	}
+	to {
+		opacity: var(--rencode-anim-opacity-visible);
+		transform: translateY(0);
+	}
+}
+
+/* Fade in simple para elementos que aparecen dinámicamente */
+@keyframes ren-fade-in {
+	from {
+		opacity: var(--rencode-anim-opacity-enter);
+	}
+	to {
+		opacity: var(--rencode-anim-opacity-visible);
+	}
+}
+
+/* Pulse sutil para badges e indicadores de estado */
+@keyframes ren-badge-pulse {
+	0%, 100% {
+		opacity: var(--rencode-anim-opacity-visible);
+		transform: scale(1);
+	}
+	50% {
+		opacity: var(--rencode-anim-opacity-subtle);
+		transform: scale(0.97);
+	}
+}
+
+/* Press effect para botones interactivos */
+@keyframes ren-button-press {
+	0% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(0.96);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+/* Slide in desde la derecha para elementos laterales */
+@keyframes ren-slide-in-right {
+	from {
+		opacity: var(--rencode-anim-opacity-enter);
+		transform: translateX(12px);
+	}
+	to {
+		opacity: var(--rencode-anim-opacity-visible);
+		transform: translateX(0);
+	}
+}
+
+/* Slide in desde arriba para elementos superiores */
+@keyframes ren-slide-in-down {
+	from {
+		opacity: var(--rencode-anim-opacity-enter);
+		transform: translateY(-8px);
+	}
+	to {
+		opacity: var(--rencode-anim-opacity-visible);
+		transform: translateY(0);
+	}
+}
+
+/* Progress bar fill animation */
+@keyframes ren-progress-fill {
+	from {
+		width: 0%;
+	}
+}
+
+/* Scale in para elementos que aparecen con zoom */
+@keyframes ren-scale-in {
+	from {
+		opacity: var(--rencode-anim-opacity-enter);
+		transform: scale(0.95);
+	}
+	to {
+		opacity: var(--rencode-anim-opacity-visible);
+		transform: scale(1);
+	}
+}
+
+/* Iteración 21: Clases utilitarias para animaciones */
+
+/* Chat row enter animation */
+.ren-animate-chat-row-enter {
+	animation: ren-chat-row-enter var(--rencode-anim-duration-slow) var(--rencode-anim-easing-enter) forwards;
+}
+
+/* Fade in animation */
+.ren-animate-fade-in {
+	animation: ren-fade-in var(--rencode-anim-duration-normal) var(--rencode-anim-easing-default) forwards;
+}
+
+/* Badge pulse animation */
+.ren-animate-badge-pulse {
+	animation: ren-badge-pulse 2s var(--rencode-anim-easing-default) infinite;
+}
+
+/* Button press animation (triggered on active) */
+.ren-animate-button-press:active {
+	animation: ren-button-press 150ms var(--rencode-anim-easing-default);
+}
+
+/* Slide in right animation */
+.ren-animate-slide-in-right {
+	animation: ren-slide-in-right var(--rencode-anim-duration-normal) var(--rencode-anim-easing-enter) forwards;
+}
+
+/* Slide in down animation */
+.ren-animate-slide-in-down {
+	animation: ren-slide-in-down var(--rencode-anim-duration-normal) var(--rencode-anim-easing-enter) forwards;
+}
+
+/* Scale in animation */
+.ren-animate-scale-in {
+	animation: ren-scale-in var(--rencode-anim-duration-normal) var(--rencode-anim-easing-enter) forwards;
+}
+
+/* Transition utilities using centralized variables */
+.ren-transition-fast {
+	transition-duration: var(--rencode-anim-duration-fast);
+	transition-timing-function: var(--rencode-anim-easing-default);
+}
+
+.ren-transition-normal {
+	transition-duration: var(--rencode-anim-duration-normal);
+	transition-timing-function: var(--rencode-anim-easing-default);
+}
+
+.ren-transition-slow {
+	transition-duration: var(--rencode-anim-duration-slow);
+	transition-timing-function: var(--rencode-anim-easing-default);
+}

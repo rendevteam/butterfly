@@ -107,8 +107,10 @@ export const FollowUpSuggest = ({
 		return null
 	}
 
+	// Iteración 21 (2026-07-14): Animaciones sutiles para sugerencias del chat
 	return (
-		<div className="flex mb-2 flex-col h-full gap-2">
+		// ren-animate-chat-row-enter: misma animación que los mensajes tradicionales (fade + slide up)
+		<div className="flex mb-2 flex-col h-full gap-2 ren-animate-chat-row-enter">
 			{suggestions.map((suggestion, index) => {
 				const isFirstSuggestion = index === 0
 
@@ -116,8 +118,9 @@ export const FollowUpSuggest = ({
 					<div key={`${suggestion.answer}-${ts}`} className="w-full relative group">
 						<Button
 							variant="outline"
+							// ren-animate-button-press: efecto de presión al hacer clic
 							className={cn(
-								"text-left whitespace-normal break-words w-full h-auto px-3 py-2 justify-start pr-8 rounded-xl",
+								"text-left whitespace-normal break-words w-full h-auto px-3 py-2 justify-start pr-8 rounded-xl ren-animate-button-press",
 								isFirstSuggestion &&
 									countdown !== null &&
 									!suggestionSelected &&
@@ -129,7 +132,8 @@ export const FollowUpSuggest = ({
 							{suggestion.answer}
 						</Button>
 						{isFirstSuggestion && countdown !== null && !suggestionSelected && !isAnswered && (
-							<p className="rounded-b-xl border-1 border-t-0 border-vscode-foreground/60 text-vscode-descriptionForeground text-xs m-0 mt-1 px-3 pt-2 pb-2">
+							// ren-animate-badge-pulse: badge pulse sutil para el temporizador
+							<p className="rounded-b-xl border-1 border-t-0 border-vscode-foreground/60 text-vscode-descriptionForeground text-xs m-0 mt-1 px-3 pt-2 pb-2 ren-animate-badge-pulse">
 								<Timer className="size-3 inline-block -mt-0.5 mr-1 animate-pulse" />
 								{t("chat:followUpSuggest.timerPrefix", { seconds: countdown })}
 							</p>
@@ -137,13 +141,12 @@ export const FollowUpSuggest = ({
 						{/* Mode badges (→ code, → architect, etc.) removed in Iteration 4 — single "Ren" mode makes them obsolete */}
 						<StandardTooltip content={t("chat:followUpSuggest.copyToInput")}>
 							<div
-								className="absolute cursor-pointer top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity bg-vscode-input-background px-0.5 rounded"
+								// ren-transition-normal: transición suave usando variable CSS centralizada
+								className="absolute cursor-pointer top-1.5 right-1.5 opacity-0 group-hover:opacity-100 ren-transition-normal bg-vscode-input-background px-0.5 rounded"
 								onClick={(e) => {
 									e.stopPropagation()
-									// Cancel the auto-approve timer when edit button is clicked
 									setSuggestionSelected(true)
 									onCancelAutoApproval?.()
-									// Simulate shift-click by directly calling the handler with shiftKey=true.
 									onSuggestionClick?.(suggestion, { ...e, shiftKey: true })
 								}}>
 								<ClipboardCopy className="w-4" />

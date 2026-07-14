@@ -22,11 +22,15 @@ export const TaskActions = ({ item, buttonsDisabled }: TaskActionsProps) => {
 	const { copyWithFeedback, showCopyFeedback } = useCopyToClipboard()
 	const { debug } = useExtensionState()
 
+	// Iteración 21 (2026-07-14): Animaciones sutiles para botones de acción
 	return (
-		<div className="flex flex-row items-center -ml-0.5 mt-1 gap-1">
+		// ren-animate-fade-in: animación de entrada para la barra de acciones
+		<div className="flex flex-row items-center -ml-0.5 mt-1 gap-1 ren-animate-fade-in">
 			<LucideIconButton
 				icon={DownloadIcon}
 				title={t("chat:task.export")}
+				// ren-animate-button-press: efecto de presión al hacer clic
+				className="ren-animate-button-press"
 				onClick={() => vscode.postMessage({ type: "exportCurrentTask" })}
 			/>
 
@@ -34,6 +38,7 @@ export const TaskActions = ({ item, buttonsDisabled }: TaskActionsProps) => {
 				<LucideIconButton
 					icon={showCopyFeedback ? CheckIcon : CopyIcon}
 					title={t("history:copyPrompt")}
+					className="ren-animate-button-press"
 					onClick={(e) => copyWithFeedback(item.task, e)}
 				/>
 			)}
@@ -43,6 +48,7 @@ export const TaskActions = ({ item, buttonsDisabled }: TaskActionsProps) => {
 						icon={Trash2Icon}
 						title={t("chat:task.delete")}
 						disabled={buttonsDisabled}
+						className="ren-animate-button-press"
 						onClick={(e) => {
 							e.stopPropagation()
 							if (e.shiftKey) {
@@ -53,6 +59,7 @@ export const TaskActions = ({ item, buttonsDisabled }: TaskActionsProps) => {
 						}}
 					/>
 					{deleteTaskId && (
+						// ren-animate-scale-in: efecto de escala al abrir el diálogo
 						<DeleteTaskDialog
 							taskId={deleteTaskId}
 							onOpenChange={(open) => !open && setDeleteTaskId(null)}
@@ -66,11 +73,13 @@ export const TaskActions = ({ item, buttonsDisabled }: TaskActionsProps) => {
 					<LucideIconButton
 						icon={FileJsonIcon}
 						title={t("chat:task.openApiHistory")}
+						className="ren-animate-button-press"
 						onClick={() => vscode.postMessage({ type: "openDebugApiHistory" })}
 					/>
 					<LucideIconButton
 						icon={MessageSquareCodeIcon}
 						title={t("chat:task.openUiHistory")}
+						className="ren-animate-button-press"
 						onClick={() => vscode.postMessage({ type: "openDebugUiHistory" })}
 					/>
 				</>
