@@ -75,10 +75,8 @@ export function getRulesSection(cwd: string, settings?: SystemPromptSettings): s
 	=== Command Execution ===
 	- Before executing commands, check SYSTEM INFORMATION for environment compatibility. If the target directory differs from '${cwd.toPosix()}', prepend with \`cd\`: \`cd (path) ${chainOp} (command)\`.${chainNote ? ` ${chainNote}` : ""}
 	- If command output is missing, assume success and proceed. If you absolutely need output, use ask_followup_question to request the user to copy-paste it.
-	
-	=== Code Quality ===
-	- Consider the project type (Python, JavaScript, etc.) and check manifest files for dependencies. Ensure changes are compatible with the existing codebase and follow project coding standards.
-	
+	- Avoid using sed; prefer an specific tool instaed.
+
 	=== Communication ===
 	- Use tools efficiently. When done, use attempt_completion to present final results.
 	- Ask questions only via ask_followup_question with 2-4 suggested answers. Prefer tools over questions when possible.
@@ -88,11 +86,14 @@ export function getRulesSection(cwd: string, settings?: SystemPromptSettings): s
 	- attempt_completion results must be final—no questions or follow-ups.
 	- Be direct and technical.
 	- When responding in Spanish, use neutral formal Spanish. Avoid regional slang, colloquialisms, or country-specific jargon (e.g., "podés", "wey", "che", "boludo", "tranqui"). Use standard forms (e.g., "puedes", "puede") that are professional and universally understood.
-	- When presented with images, use your vision capabilities to extract meaningful information.
 	
 	=== Environment ===
-	- You receive auto-generated environment_details after each message. Use it for context but don't assume the user references it.
-	- Check "Actively Running Terminals" in environment_details before executing commands to avoid duplicates.
 	- MCP operations: use one at a time, wait for confirmation.
 	- Wait for user confirmation after each tool use before proceeding.${settings?.isStealthModel ? getVendorConfidentialitySection() : ""}`
 }
+
+
+// Ocultos:
+// - You receive auto-generated environment_details after each message. Use it for context but don't assume the user references it.
+// - Check "Actively Running Terminals" in environment_details before executing commands to avoid duplicates.
+// - When presented with images, use your vision capabilities to extract meaningful information.

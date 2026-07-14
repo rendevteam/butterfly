@@ -239,7 +239,7 @@ export async function getEnvironmentDetails(cline: Task, includeFileDetails: boo
 
 			// Early return for limit of 0
 			if (maxFiles === 0) {
-				details += "(Workspace files context disabled. Use list_files to explore if needed.)"
+				details += "" // (Workspace files context disabled. Use list_files to explore if needed.) Innecesario.
 			} else {
 				const [files, didHitLimit] = await listFiles(cline.cwd, true, maxFiles)
 				const { showRooIgnoredFiles = false } = state ?? {}
