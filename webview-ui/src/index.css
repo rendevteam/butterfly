@@ -713,16 +713,6 @@ input[cmdk-input]:focus {
 	}
 }
 
-/* Fade in simple para elementos que aparecen dinámicamente */
-@keyframes ren-fade-in {
-	from {
-		opacity: var(--rencode-anim-opacity-enter);
-	}
-	to {
-		opacity: var(--rencode-anim-opacity-visible);
-	}
-}
-
 /* Pulse sutil para badges e indicadores de estado */
 @keyframes ren-badge-pulse {
 	0%, 100% {
@@ -745,30 +735,6 @@ input[cmdk-input]:focus {
 	}
 	100% {
 		transform: scale(1);
-	}
-}
-
-/* Slide in desde la derecha para elementos laterales */
-@keyframes ren-slide-in-right {
-	from {
-		opacity: var(--rencode-anim-opacity-enter);
-		transform: translateX(12px);
-	}
-	to {
-		opacity: var(--rencode-anim-opacity-visible);
-		transform: translateX(0);
-	}
-}
-
-/* Slide in desde arriba para elementos superiores */
-@keyframes ren-slide-in-down {
-	from {
-		opacity: var(--rencode-anim-opacity-enter);
-		transform: translateY(-8px);
-	}
-	to {
-		opacity: var(--rencode-anim-opacity-visible);
-		transform: translateY(0);
 	}
 }
 
@@ -798,11 +764,6 @@ input[cmdk-input]:focus {
 	animation: ren-chat-row-enter var(--rencode-anim-duration-slow) var(--rencode-anim-easing-enter) forwards;
 }
 
-/* Fade in animation */
-.ren-animate-fade-in {
-	animation: ren-fade-in var(--rencode-anim-duration-normal) var(--rencode-anim-easing-default) forwards;
-}
-
 /* Badge pulse animation */
 .ren-animate-badge-pulse {
 	animation: ren-badge-pulse 2s var(--rencode-anim-easing-default) infinite;
@@ -811,16 +772,6 @@ input[cmdk-input]:focus {
 /* Button press animation (triggered on active) */
 .ren-animate-button-press:active {
 	animation: ren-button-press 150ms var(--rencode-anim-easing-default);
-}
-
-/* Slide in right animation */
-.ren-animate-slide-in-right {
-	animation: ren-slide-in-right var(--rencode-anim-duration-normal) var(--rencode-anim-easing-enter) forwards;
-}
-
-/* Slide in down animation */
-.ren-animate-slide-in-down {
-	animation: ren-slide-in-down var(--rencode-anim-duration-normal) var(--rencode-anim-easing-enter) forwards;
 }
 
 /* Scale in animation */

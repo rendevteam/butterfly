@@ -24,8 +24,7 @@ export const TaskActions = ({ item, buttonsDisabled }: TaskActionsProps) => {
 
 	// Iteración 21 (2026-07-14): Animaciones sutiles para botones de acción
 	return (
-		// ren-animate-fade-in: animación de entrada para la barra de acciones
-		<div className="flex flex-row items-center -ml-0.5 mt-1 gap-1 ren-animate-fade-in">
+		<div className="flex flex-row items-center -ml-0.5 mt-1 gap-1">
 			<LucideIconButton
 				icon={DownloadIcon}
 				title={t("chat:task.export")}

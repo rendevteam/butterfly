@@ -1,5 +1,36 @@
 # CHANGELOG
 
+## [0.0.5] — 2026-07-14
+
+### Interfaz
+
+- **Rollback parcial de animaciones**: Eliminadas animaciones problemáticas `ren-fade-in`, `ren-slide-in-right` y `ren-slide-in-down` del chat, barra de progreso y acciones de tarea. Mantendidas animaciones funcionales (entrada filas de chat, botones, badges, diálogos). Variables CSS conservadas para futuras iteraciones.
+
+---
+
+## [0.0.4] — 2026-07-14
+
+### Interfaz
+
+- **Animaciones sutiles en chat**: Variables CSS centralizadas, keyframes y clases utilitarias para transiciones fluidas en filas de chat, sugerencias Follow-Up, botones de acción y barra de progreso.
+- **Toolbar reordenada**: Nuevo orden New Task → Settings → Task History → Marketplace.
+- **Open in Editor oculto**: Eliminado ícono de popout de la toolbar del webview.
+
+### Limpieza
+
+- **Elementos UI ocultos**: Telemetría, Contacto y Comunidad, Historial Roo Code, Toggle Ctrl+Enter y Terminal Avanzada. (Funciones óptimas activadas por defecto)
+- **Telemetría desactivada**: Valor predeterminado cambiado a `"disabled"`.
+
+### Historial
+
+- **Filtro "Todos" predeterminado**: Task History muestra todas las tareas por defecto en lugar de solo las del workspace actual.
+
+### Dependencias
+
+- **Lucide React 1.24.0**: Actualizado de 0.518.0 a 1.24.0.
+
+---
+
 ## [0.0.3] — 2026-07-12
 
 ### Nuevo

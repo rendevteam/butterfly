@@ -1,9 +1,3 @@
-<p align="center">
-  <img src="https://img.shields.io/badge/VS_Code_Marketplace-007ACC?style=flat&logo=visualstudiocode&logoColor=white" alt="VS Code Marketplace">
-  <img src="https://img.shields.io/badge/Discord-5865F2?style=flat&logo=discord&logoColor=white" alt="Discord">
-  <img src="https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white" alt="GitHub">
-</p>
-
 # RENCODE — Tu Asistente de IA Personalizable
 
 **Un equipo de desarrollo completo en una sola extensión.**
@@ -21,7 +15,7 @@ RENCODE no es solo otro wrapper de IA. Es una extensión construida con **optimi
 | **~760 tokens ahorrados por tarea** | System prompt optimizado: menos verbosidad, misma calidad. Más contexto útil, menos gasto. |
 | **Modo Ren Unificado** | Un solo modo que combina codificación, arquitectura, depuración y orquestación. Sin cambiar de contexto. |
 | **UI refinada** | Iconografía Lucide, paleta de colores semántica, animaciones sutiles, inputs con bordes coherentes. |
-| **Barra de herramientas completa** | 5 iconos siempre visibles. Sin menús ocultos ni overflow. |
+| **Barra de herramientas completa** | 4 iconos siempre visibles. Sin menús ocultos ni overflow. |
 | **Reglas de comportamiento estrictas** | El agente responde de forma accionable y directa. Sin conversación innecesaria. |
 | **Indexado vectorial del codebase** | Búsqueda semántica con Tree-sitter en **28 lenguajes**. |
 | **Marketplace de Skills** | Extiende las capacidades del agente con skills y servidores MCP de la comunidad. |
@@ -51,7 +45,9 @@ RENCODE no es solo otro wrapper de IA. Es una extensión construida con **optimi
 
 - **Paleta de colores semántica** — Cian para acciones de Ren, ámbar para el usuario, púrpura para razonamiento, esmeralda para éxito, violeta para stop/rechazo.
 - **Iconografía Lucide** — Interfaz moderna y consistente con iconos de la librería Lucide React.
-- **Animaciones sutiles** — Fade-in, hover scale, pulso CSS en estados de carga. Sin excesos.
+- **Animaciones sutiles** — Transiciones fluidas en el chat y acciones. Keyframes centralizados, sin excesos.
+- **Barra de contexto inteligente** — Color dinámico que refleja el uso de la ventana de contexto en tiempo real.
+- **Flash de líneas leídas** — Resaltado temporal cuando el agente lee un archivo abierto en el editor.
 - **Inputs y selects coherentes** — Bordes redondeados uniformes con variables CSS centralizadas.
 - **Logo RENCODE (gecko)** — Identidad visual propia, sin animaciones agresivas.
 - **18 idiomas** — Español, inglés, francés, alemán, japonés, coreano, chino, ruso, portugués, italiano, polaco, holandés, turco, vietnamita, hindi, indonesio, catalán y checo.
@@ -128,7 +124,7 @@ Controla qué herramientas se ejecutan automáticamente:
 ```bash
 # Clonar el repositorio
 git clone https://github.com/rendevteam/rencode.git
-cd renconde
+cd rencode
 
 # Instalar dependencias
 pnpm install
