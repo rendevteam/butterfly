@@ -107,10 +107,10 @@ export const FollowUpSuggest = ({
 		return null
 	}
 
-	// Iteración 21 (2026-07-14): Animaciones sutiles para sugerencias del chat
+	// Iteración 25 (2026-07-15): Rollback completo — eliminado ren-animate-chat-row-enter
+	// que causaba scroll excesivo al aplicar transform: translateY(8px).
 	return (
-		// ren-animate-chat-row-enter: misma animación que los mensajes tradicionales (fade + slide up)
-		<div className="flex mb-2 flex-col h-full gap-2 ren-animate-chat-row-enter">
+		<div className="flex mb-2 flex-col h-full gap-2">
 			{suggestions.map((suggestion, index) => {
 				const isFirstSuggestion = index === 0
 

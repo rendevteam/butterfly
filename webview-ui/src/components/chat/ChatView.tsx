@@ -1467,42 +1467,43 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 			const hasCheckpoint = modifiedMessages.some((message) => message.say === "checkpoint_saved")
 
 			// regular message
-			// Iteración 21 (2026-07-14): Animación de entrada sutil para cada fila de chat
+			// Iteración 25 (2026-07-15): Rollback completo de animación ren-animate-chat-row-enter
+			// El wrapper <div> con transform: translateY interfería con los cálculos
+			// de altura de Virtuoso, causando scroll excesivo al ejecutar comandos.
 			return (
-				<div key={messageOrGroup.ts} className="ren-animate-chat-row-enter">
-					<ChatRow
-						message={messageOrGroup}
-						isExpanded={expandedRows[messageOrGroup.ts] || false}
-						onToggleExpand={toggleRowExpansion} // This was already stabilized
-						lastModifiedMessage={modifiedMessages.at(-1)} // Original direct access
-						isLast={index === groupedMessages.length - 1} // Original direct access
-						onHeightChange={handleRowHeightChange}
-						isStreaming={isStreaming}
-						onSuggestionClick={handleSuggestionClickInRow} // This was already stabilized
-						onBatchFileResponse={handleBatchFileResponse}
-						onFollowUpUnmount={handleFollowUpUnmount}
-						isFollowUpAnswered={messageOrGroup.isAnswered === true || messageOrGroup.ts === currentFollowUpTs}
-						isFollowUpAutoApprovalPaused={isFollowUpAutoApprovalPaused}
-						editable={
-							messageOrGroup.type === "ask" &&
-							messageOrGroup.ask === "tool" &&
-							(() => {
-								let tool: any = {}
-								try {
-									tool = JSON.parse(messageOrGroup.text || "{}")
-								} catch (_) {
-									if (messageOrGroup.text?.includes("updateTodoList")) {
-										tool = { tool: "updateTodoList" }
-									}
+				<ChatRow
+					key={messageOrGroup.ts}
+					message={messageOrGroup}
+					isExpanded={expandedRows[messageOrGroup.ts] || false}
+					onToggleExpand={toggleRowExpansion} // This was already stabilized
+					lastModifiedMessage={modifiedMessages.at(-1)} // Original direct access
+					isLast={index === groupedMessages.length - 1} // Original direct access
+					onHeightChange={handleRowHeightChange}
+					isStreaming={isStreaming}
+					onSuggestionClick={handleSuggestionClickInRow} // This was already stabilized
+					onBatchFileResponse={handleBatchFileResponse}
+					onFollowUpUnmount={handleFollowUpUnmount}
+					isFollowUpAnswered={messageOrGroup.isAnswered === true || messageOrGroup.ts === currentFollowUpTs}
+					isFollowUpAutoApprovalPaused={isFollowUpAutoApprovalPaused}
+					editable={
+						messageOrGroup.type === "ask" &&
+						messageOrGroup.ask === "tool" &&
+						(() => {
+							let tool: any = {}
+							try {
+								tool = JSON.parse(messageOrGroup.text || "{}")
+							} catch (_) {
+								if (messageOrGroup.text?.includes("updateTodoList")) {
+									tool = { tool: "updateTodoList" }
 								}
-								return tool.tool === "updateTodoList" && enableButtons && !!primaryButtonText
-							})()
-						}
-						hasCheckpoint={hasCheckpoint}
-						completionCheckpoint={messageOrGroup.ts === completionResultTs ? completionCheckpoint : undefined}
-						onJumpToPreviousCheckpoint={handleScrollToLatestCheckpoint}
-					/>
-				</div>
+							}
+							return tool.tool === "updateTodoList" && enableButtons && !!primaryButtonText
+						})()
+					}
+					hasCheckpoint={hasCheckpoint}
+					completionCheckpoint={messageOrGroup.ts === completionResultTs ? completionCheckpoint : undefined}
+					onJumpToPreviousCheckpoint={handleScrollToLatestCheckpoint}
+				/>
 			)
 		},
 		[

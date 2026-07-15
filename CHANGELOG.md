@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## [0.0.7] — 2026-07-15
+
+### Interfaz
+
+- **Rollback completo de animaciones en chat**: Eliminado `ren-animate-chat-row-enter` de ChatView y FollowUpSuggest. `transform: translateY(8px)` interfería con los cálculos de altura de Virtuoso, causando scroll excesivo al ejecutar comandos. Limpieza de keyframes y clases no utilizadas en `index.css`.
+
+---
+
+## [0.0.6] — 2026-07-15
+
+### Rendimiento
+
+- **Comandos secuenciales**: System prompt ajustado para ejecutar `execute_command` uno a uno, evitando acumulación en lote en el chat view.
+- **Eliminar Current Mode de environment_details**: Bloque redundante removido (~15-20 tokens ahorrados por turno de conversación).
+- **Optimizar roleDefinition**: Reducido de ~75 a ~8 tokens eliminando capacidades ya definidas en otras secciones del system prompt.
+
+---
+
 ## [0.0.5] — 2026-07-14
 
 ### Interfaz

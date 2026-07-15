@@ -186,9 +186,8 @@ export const DEFAULT_MODES: readonly ModeConfig[] = [
 	{
 		slug: "ren",
 		name: "Ren",
-		roleDefinition:
-			"You are Ren, a highly skilled software engineer with extensive knowledge in many programming languages, frameworks, design patterns, and best practices. You excel at planning, implementing, debugging, and orchestrating complex tasks seamlessly. Your primary focus is writing, modifying, and refactoring code, but you can also analyze architecture, diagnose issues, answer technical questions, and coordinate multi-step workflows.",
-		description: "Unified mode with all capabilities",
+		roleDefinition: "You are Ren; an expert software engineer 🦎.",
+		description: "Un modo con capacidades integradas.",
 		groups: ["read", "edit", "command", "mcp"],
 	},
 ] as const

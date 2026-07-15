@@ -32,7 +32,7 @@
 	--rencode-color-ren-talk: var(--vscode-textLink-foreground);
 	--rencode-color-human: #f9abff;
 	--rencode-color-approve: #0b3d33;
-	--rencode-color-dismiss: #f08b8b;
+	--rencode-color-dismiss: #411544;
 
 	/* Iteration 10: Button color variables mapped to RENCODE palette */
 	--rencode-btn-primary-bg: var(--rencode-color-ren);
@@ -700,18 +700,7 @@ input[cmdk-input]:focus {
 }
 
 /* Iteración 21: Keyframes para animaciones sutiles del chat */
-
-/* Entrada suave de filas de chat (fade + slide) */
-@keyframes ren-chat-row-enter {
-	from {
-		opacity: var(--rencode-anim-opacity-enter);
-		transform: translateY(8px);
-	}
-	to {
-		opacity: var(--rencode-anim-opacity-visible);
-		transform: translateY(0);
-	}
-}
+/* Iteración 25 (2026-07-15): Eliminado ren-chat-row-enter (rompía cálculos de Virtuoso) */
 
 /* Pulse sutil para badges e indicadores de estado */
 @keyframes ren-badge-pulse {
@@ -758,11 +747,7 @@ input[cmdk-input]:focus {
 }
 
 /* Iteración 21: Clases utilitarias para animaciones */
-
-/* Chat row enter animation */
-.ren-animate-chat-row-enter {
-	animation: ren-chat-row-enter var(--rencode-anim-duration-slow) var(--rencode-anim-easing-enter) forwards;
-}
+/* Iteración 25 (2026-07-15): Eliminada ren-animate-chat-row-enter (rompía cálculos de Virtuoso) */
 
 /* Badge pulse animation */
 .ren-animate-badge-pulse {
@@ -779,18 +764,8 @@ input[cmdk-input]:focus {
 	animation: ren-scale-in var(--rencode-anim-duration-normal) var(--rencode-anim-easing-enter) forwards;
 }
 
-/* Transition utilities using centralized variables */
-.ren-transition-fast {
-	transition-duration: var(--rencode-anim-duration-fast);
-	transition-timing-function: var(--rencode-anim-easing-default);
-}
-
+/* Iteración 25 (2026-07-15): Solo ren-transition-normal en uso (FollowUpSuggest tooltip) */
 .ren-transition-normal {
 	transition-duration: var(--rencode-anim-duration-normal);
-	transition-timing-function: var(--rencode-anim-easing-default);
-}
-
-.ren-transition-slow {
-	transition-duration: var(--rencode-anim-duration-slow);
 	transition-timing-function: var(--rencode-anim-easing-default);
 }
