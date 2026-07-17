@@ -41,10 +41,10 @@
 	--rencode-btn-secondary-fg: #f1efeb;
 
 	/* Iteration 11: Settings sidebar tab active indicator */
-	--rencode-color-settings-tab-active: #07473a;
+	--rencode-color-settings-tab-active: #0dcaa4;
 
 	/* Iteration 11: Settings sidebar Lucide icon color */
-	--rencode-color-settings-icon: #07473a;
+	--rencode-color-settings-icon: #148d75;
 
 	/* Iteration 12 (2026-07-10): Centralized border radius for UI components (inputs, selects, textareas) */
 	--rencode-radius-input: 1px;
