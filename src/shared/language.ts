@@ -33,6 +33,8 @@ export const LANGUAGES: Record<Language, string> = {
  * @returns The formatted locale string with uppercase region code
  */
 
+	// Iteration 26 (2025-08-10): Spanish as default language
+// Iteration 27 (2025-08-10): formatLanguage fallback to "en" (default for new installs handled by ClineProvider)
 export function formatLanguage(vscodeLocale: string): Language {
 	if (!vscodeLocale) {
 		return "en"

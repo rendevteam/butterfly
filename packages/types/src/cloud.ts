@@ -199,11 +199,11 @@ export const ORGANIZATION_ALLOW_ALL: OrganizationAllowList = {
 export const ORGANIZATION_DEFAULT: OrganizationSettings = {
 	version: 0,
 	cloudSettings: {
-		recordTaskMessages: true,
-		enableTaskSharing: true,
-		allowPublicTaskSharing: true,
+		recordTaskMessages: false,
+		enableTaskSharing: false,
+		allowPublicTaskSharing: false,
 		taskShareExpirationDays: 30,
-		allowMembersViewAllTasks: true,
+		allowMembersViewAllTasks: false,
 		llmEnhancedFeaturesEnabled: false,
 	},
 	defaultSettings: {},

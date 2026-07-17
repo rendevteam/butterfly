@@ -50,7 +50,7 @@ RENCODE no es solo otro wrapper de IA. Es una extensión construida con **optimi
 - **Flash de líneas leídas** — Resaltado temporal cuando el agente lee un archivo abierto en el editor.
 - **Inputs y selects coherentes** — Bordes redondeados uniformes con variables CSS centralizadas.
 - **Logo RENCODE (gecko)** — Identidad visual propia, sin animaciones agresivas.
-- **18 idiomas** — Español, inglés, francés, alemán, japonés, coreano, chino, ruso, portugués, italiano, polaco, holandés, turco, vietnamita, hindi, indonesio, catalán y checo.
+- **18 idiomas** — Español (predeterminado), inglés, francés, alemán, japonés, coreano, chino, ruso, portugués, italiano, polaco, holandés, turco, vietnamita, hindi, indonesio, catalán y checo.
 
 ### ⚡ Eficiencia y Optimización
 

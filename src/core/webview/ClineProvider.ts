@@ -2466,7 +2466,8 @@ export class ClineProvider
 			machineId,
 			showRooIgnoredFiles: showRooIgnoredFiles ?? false,
 			enableSubfolderRules: enableSubfolderRules ?? false,
-			language: language ?? formatLanguage(vscode.env.language),
+			// Iteration 27 (2025-08-10): Spanish default for new installs, fallback to VSCode locale
+			language: language ?? "es",
 			renderContext: this.renderContext,
 			maxImageFileSize: maxImageFileSize ?? 5,
 			maxTotalImageSize: maxTotalImageSize ?? 20,
@@ -2664,7 +2665,8 @@ export class ClineProvider
 			terminalZdotdir: stateValues.terminalZdotdir ?? false,
 			terminalProfile: stateValues.terminalProfile,
 			mode: stateValues.mode ?? defaultModeSlug,
-			language: stateValues.language ?? formatLanguage(vscode.env.language),
+			// Iteration 27 (2025-08-10): Spanish default for new installs, fallback to VSCode locale
+			language: stateValues.language ?? "es",
 			// Iteration 4 (2026-07-09): Disable MCP by default
 			mcpEnabled: stateValues.mcpEnabled ?? false,
 			mcpServers: this.mcpHub?.getAllServers() ?? [],
@@ -2683,7 +2685,8 @@ export class ClineProvider
 			// Iteration 4 (2026-07-09): Disable open tabs and workspace files context by default to save tokens
 			maxOpenTabsContext: stateValues.maxOpenTabsContext ?? 0,
 			maxWorkspaceFiles: stateValues.maxWorkspaceFiles ?? 0,
-			disabledTools: stateValues.disabledTools,
+			// Iteration 27 (2025-08-10): Disable switch_mode and new_task by default (single mode, no subtasks)
+			disabledTools: stateValues.disabledTools ?? ["switch_mode", "new_task"],
 			// Iteration 18 (2026-07-10): Desactivar telemetría por defecto
 			telemetrySetting: stateValues.telemetrySetting || "disabled", // Esto o false?
 			showRooIgnoredFiles: stateValues.showRooIgnoredFiles ?? false,
@@ -3431,7 +3434,8 @@ export class ClineProvider
 	}
 
 	private async getTaskProperties(): Promise<DynamicAppProperties & TaskProperties> {
-		const { language = "en", mode, apiConfiguration } = await this.getState()
+		// Iteration 26 (2025-08-10): Spanish as default language
+		const { language = "es", mode, apiConfiguration } = await this.getState()
 
 		const task = this.getCurrentTask()
 		const todoList = task?.todoList

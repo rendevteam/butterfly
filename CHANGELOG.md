@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## [0.0.8] — 2026-08-10
+
+### Rendimiento
+
+- **environment_details optimizado**: Secciones "Open Tabs" y "Workspace Files" condicionadas para no aparecer cuando `maxOpenTabsContext` y `maxWorkspaceFiles` están en 0, eliminando encabezados vacíos redundantes en cada turno.
+
+### Idioma
+
+- **Español como idioma predeterminado**: Instalaciones nuevas inician en español por defecto, alineado con la filosofía "Español Primero" de RENCODE. Fallback a inglés para locales no reconocidos.
+
+### Herramientas
+
+- **disabledTools por defecto**: `switch_mode` y `new_task` deshabilitados por defecto. `switch_mode` es redundante con modo único "Ren"; `new_task` elimina subtareas innecesarias.
+
+---
+
 ## [0.0.7] — 2026-07-15
 
 ### Interfaz

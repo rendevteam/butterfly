@@ -69,9 +69,10 @@ if (!isTestEnv) {
 }
 
 // Initialize i18next with configuration
+// Iteration 26 (2025-08-10): Spanish as default language
 i18next.init({
-	lng: "en",
-	fallbackLng: "en",
+	lng: "es",
+	fallbackLng: "es",
 	debug: false,
 	resources: translations,
 	interpolation: {

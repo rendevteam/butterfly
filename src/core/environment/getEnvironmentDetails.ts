@@ -40,7 +40,9 @@ export async function getEnvironmentDetails(cline: Task, includeFileDetails: boo
 		? cline.rooIgnoreController.filterPaths(visibleFilePaths)
 		: visibleFilePaths.map((p) => p.toPosix()).join("\n")
 
-	if (allowedVisibleFiles) {
+	// Iteration 26 (2026-07-15): Only show Visible Files section when maxWorkspaceFiles > 0.
+	// When maxWorkspaceFiles is 0, skip entirely to save tokens.
+	if (maxWorkspaceFiles > 0 && allowedVisibleFiles) {
 		details += "\n\n# VSCode Visible Files"
 		details += `\n${allowedVisibleFiles}`
 	}
@@ -60,7 +62,9 @@ export async function getEnvironmentDetails(cline: Task, includeFileDetails: boo
 		? cline.rooIgnoreController.filterPaths(openTabPaths)
 		: openTabPaths.map((p) => p.toPosix()).join("\n")
 
-	if (allowedOpenTabs) {
+	// Iteration 26 (2026-07-15): Only show Open Tabs section when maxTabs > 0.
+	// When maxOpenTabsContext is 0, skip entirely to save tokens.
+	if (maxTabs > 0 && allowedOpenTabs) {
 		details += "\n\n# VSCode Open Tabs"
 		details += `\n${allowedOpenTabs}`
 	}
@@ -221,20 +225,19 @@ export async function getEnvironmentDetails(cline: Task, includeFileDetails: boo
 		language: language ?? formatLanguage(vscode.env.language),
 	})
 
+	// Iteration 26 (2026-07-15): Only include workspace files section when maxFiles > 0.
+	// When maxWorkspaceFiles is 0, skip entirely (no header, no content) to save tokens.
 	if (includeFileDetails) {
-		details += `\n\n# Current Workspace Directory (${cline.cwd.toPosix()}) Files\n`
-		const isDesktop = arePathsEqual(cline.cwd, path.join(os.homedir(), "Desktop"))
+		const maxFiles = maxWorkspaceFiles ?? 200
 
-		if (isDesktop) {
-			// Don't want to immediately access desktop since it would show
-			// permission popup.
-			details += "(Desktop files not shown automatically. Use list_files to explore if needed.)"
-		} else {
-			const maxFiles = maxWorkspaceFiles ?? 200
+		if (maxFiles > 0) {
+			details += `\n\n# Current Workspace Directory (${cline.cwd.toPosix()}) Files\n`
+			const isDesktop = arePathsEqual(cline.cwd, path.join(os.homedir(), "Desktop"))
 
-			// Early return for limit of 0
-			if (maxFiles === 0) {
-				details += "" // (Workspace files context disabled. Use list_files to explore if needed.) Innecesario.
+			if (isDesktop) {
+				// Don't want to immediately access desktop since it would show
+				// permission popup.
+				details += "(Desktop files not shown automatically. Use list_files to explore if needed.)"
 			} else {
 				const [files, didHitLimit] = await listFiles(cline.cwd, true, maxFiles)
 				const { showRooIgnoredFiles = false } = state ?? {}

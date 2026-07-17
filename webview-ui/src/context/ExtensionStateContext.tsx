@@ -210,7 +210,7 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 		ttsSpeed: 1.0,
 		enableCheckpoints: true,
 		checkpointTimeout: DEFAULT_CHECKPOINT_TIMEOUT_SECONDS, // Default to 15 seconds
-		language: "en", // Default language code
+		language: "es", // Iteration 26 (2025-08-10): Spanish as default language
 		writeDelayMs: 1000,
 		diffFuzzyThreshold: DEFAULT_DIFF_FUZZY_THRESHOLD,
 		terminalShellIntegrationTimeout: 4000,

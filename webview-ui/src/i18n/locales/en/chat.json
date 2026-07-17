@@ -1,20 +1,20 @@
 {
-	"greeting": "Welcome to Zoo Code!",
+	"greeting": "Welcome!",
 	"task": {
-		"title": "Task",
+		"title": "Initial Message",
 		"expand": "Expand task",
 		"collapse": "Collapse task",
 		"seeMore": "See more",
 		"seeLess": "See less",
-		"tokens": "Tokens",
+		"tokens": "Tokens read and written",
 		"cache": "Cache",
 		"apiCost": "API Cost",
 		"size": "Size",
-		"condenseContext": "Intelligently condense context",
-		"contextWindow": "Context Length",
+		"contextWindow": "Context Window",
 		"closeAndStart": "Close task and start a new one",
 		"export": "Export task history",
 		"delete": "Delete Task (Shift + Click to skip confirmation)",
+		"condenseContext": "Condense context",
 		"openApiHistory": "Open API History",
 		"openUiHistory": "Open UI History",
 		"backToParentTask": "Parent task"
@@ -60,10 +60,336 @@
 		"title": "Deny",
 		"tooltip": "Prevent this action from occurring"
 	},
-	"completeSubtaskAndReturn": "Complete subtask and keep going",
+	"completeSubtaskAndReturn": "Complete subtask and return",
 	"approve": {
 		"title": "Approve",
 		"tooltip": "Allow this action to happen"
+	},
+	"runCommand": {
+		"title": "Approve",
+		"tooltip": "Execute this command"
+	},
+	"proceedWhileRunning": {
+		"title": "Continue While Running",
+		"tooltip": "Keep going despite warnings"
+	},
+	"killCommand": {
+		"title": "Kill Command",
+		"tooltip": "Kill the current command"
+	},
+	"resumeTask": {
+		"title": "Continue Task",
+		"tooltip": "Resume the current task"
+	},
+	"terminate": {
+		"title": "Terminate",
+		"tooltip": "Terminate the current task"
+	},
+	"stop": {
+		"title": "Stop",
+		"tooltip": "Stop the current task"
+	},
+	"cancel": {
+		"title": "Cancel",
+		"tooltip": "Cancel the current operation"
+	},
+	"enqueueMessage": "Add message to queue (will be sent after current task completes)",
+	"scrollToBottom": "Scroll to bottom of chat",
+	"scrollToLatestCheckpoint": "Scroll to previous checkpoint",
+	"about": "RENCODE is an entire AI development team in your editor.",
+	"docs": "Check out our <DocsLink>documentation</DocsLink> to learn more.",
+	"onboarding": "Your task list in this workspace is empty.",
+	"rooTips": {
+		"customizableModes": {
+			"title": "All in one",
+			"description": "No need to configure multiple modes to work efficiently and effectively. Ren is capable of carrying out all kinds of tasks."
+		},
+		"modelAgnostic": {
+			"title": "Use whichever provider you like",
+			"description": "Whether you're enthusiastic about OpenSource models or have a favorite provider, Ren is the right tool."
+		}
+	},
+	"selectMode": "Select interaction mode",
+	"selectApiConfig": "Select API configuration",
+	"lockApiConfigAcrossModes": "Lock API configuration across all modes in this workspace",
+	"unlockApiConfigAcrossModes": "API configuration is locked across all modes in this workspace (click to unlock)",
+	"enhancePrompt": "Enhance prompt with additional context",
+	"addImages": "Add images to message",
+	"sendMessage": "Send message",
+	"pressToSend": "Press {{keyCombination}} to send",
+	"stopTts": "Stop text-to-speech",
+	"typeMessage": "Type a message...",
+	"typeTask": "Type your task here...",
+	"addContext": "@ to add context, / for commands",
+	"dragFiles": "hold shift to drag in files",
+	"dragFilesImages": "hold shift to drag in files/images",
+	"enhancePromptDescription": "The 'Enhance Prompt' button helps improve your prompt by providing additional context, clarification, or rephrasing. Try typing a prompt in here and clicking the button again to see how it works.",
+	"modeSelector": {
+		"title": "Modes",
+		"marketplace": "Mode Marketplace",
+		"settings": "Mode Settings",
+		"description": "Specialized personas that tailor Ren's behavior.",
+		"searchPlaceholder": "Search modes...",
+		"noResults": "No results found"
+	},
+	"errorReadingFile": "Error reading file",
+	"noValidImages": "No valid images were processed",
+	"separator": "Separator",
+	"edit": "Edit...",
+	"forNextMode": "for next mode",
+	"forPreviousMode": "for previous mode",
+	"error": "Error",
+	"diffError": {
+		"title": "Edit Unsuccessful"
+	},
+	"troubleMessage": "Ren is having trouble...",
+	"apiRequest": {
+		"title": "API Request Processed Successfully.",
+		"failed": "API Request Failed",
+		"streaming": "Processing API request...",
+		"cancelled": "API Request Cancelled.",
+		"streamingFailed": "API Streaming Failed",
+		"rateLimitWait": "Rate limiting",
+		"errorTitle": "Error {{code}}",
+		"errorMessage": {
+			"400": "The provider couldn't process the request as made. Stop the task and try a different approach.",
+			"401": "Couldn't authenticate with provider. Please check your API key configuration.",
+			"402": "You seem to have run out of funds/credits in your account. Go to your provider and add more to continue.",
+			"403": "Unauthorized. Your API key is valid, but the provider refused to complete this request.",
+			"429": "Too many requests. You're being rate-limited by the provider. Please wait a bit before your next API call.",
+			"500": "Provider server error. Something is wrong on the provider side, there's nothing wrong with your request.",
+			"502": "The service is paused by the administrator or provider.",
+			"503": "The service has been restarted. Wait time is ~5 minutes.",
+			"docs": "Docs",
+			"goToSettings": "Settings",
+			"unknown": "Unknown API error. Please contact RENCODE support.",
+			"connection": "Connection error. Make sure you have a working internet connection.",
+			"claudeCodeNotAuthenticated": "You need to sign in to use Claude Code. Go to Settings and click \"Sign in to Claude Code\" to authenticate."
+		}
+	},
+	"checkpoint": {
+		"regular": "Checkpoint",
+		"initializingWarning": "Still initializing checkpoint... If this takes too long, you can disable checkpoints in <settingsLink>settings</settingsLink> and restart your task.",
+		"menu": {
+			"viewDiff": "View Diff",
+			"more": "More options",
+			"viewDiffFromInit": "View All Changes",
+			"viewDiffWithCurrent": "View Changes Since This Checkpoint",
+			"restore": "Restore Checkpoint",
+			"restoreFiles": "Restore Files",
+			"restoreFilesDescription": "Restores your project's files back to a snapshot taken at this point.",
+			"restoreFilesAndTask": "Restore Files & Task",
+			"confirm": "Confirm",
+			"cancel": "Cancel",
+			"cannotUndo": "This action cannot be undone.",
+			"restoreFilesAndTaskDescription": "Restores your project's files back to a snapshot taken at this point and deletes all messages after this point."
+		},
+		"current": "Current"
+	},
+	"instructions": {
+		"wantsToFetch": "Ren wants to fetch detailed instructions to help with the current task"
+	},
+	"fileOperations": {
+		"wantsToRead": "Ren is reading a file",
+		"wantsToReadOutsideWorkspace": "Ren wants to read this file outside of the workspace",
+		"didRead": "Ren read this file",
+		"wantsToEdit": "Ren is editing a file. In progress...",
+		"wantsToEditOutsideWorkspace": "Ren wants to edit this file outside of the workspace",
+		"wantsToEditProtected": "Ren wants to edit a protected configuration file",
+		"wantsToCreate": "Ren wants to create a new file",
+		"wantsToSearchReplace": "Roo wants to perform search and replace in this file",
+		"didSearchReplace": "Roo performed search and replace in this file",
+		"wantsToInsert": "Ren wants to insert content into this file",
+		"wantsToInsertWithLineNumber": "Ren wants to insert content into this file at line {{lineNumber}}",
+		"wantsToInsertAtEnd": "Ren wants to append content to the end of this file",
+		"wantsToReadAndXMore": "Ren wants to read this file and {{count}} more",
+		"wantsToReadMultiple": "Ren is reading files in parallel. In progress...",
+		"wantsToApplyBatchChanges": "Ren wants to apply changes to multiple files",
+		"wantsToGenerateImage": "Ren wants to generate an image",
+		"wantsToGenerateImageOutsideWorkspace": "Ren wants to generate an image outside of the workspace",
+		"wantsToGenerateImageProtected": "Ren wants to generate an image in a protected location",
+		"didGenerateImage": "Ren generated an image"
+	},
+	"directoryOperations": {
+		"wantsToViewTopLevel": "Ren wants to view top level files",
+		"didViewTopLevel": "Ren viewed the top level files in this directory",
+		"wantsToViewRecursive": "Ren is listing the files of a directory",
+		"didViewRecursive": "Ren recursively viewed all files in this directory",
+		"wantsToSearch": "Ren is searching for <code>{{regex}}...</code>",
+		"didSearch": "Ren searched this directory for <code>{{regex}}</code>",
+		"wantsToSearchOutsideWorkspace": "Ren wants to search this directory (outside workspace) for <code>{{regex}}</code>",
+		"didSearchOutsideWorkspace": "Ren searched this directory (outside workspace) for <code>{{regex}}</code>",
+		"wantsToViewTopLevelOutsideWorkspace": "Ren wants to view top level files (outside workspace)",
+		"didViewTopLevelOutsideWorkspace": "Ren viewed the top level files in this directory (outside workspace)",
+		"wantsToViewRecursiveOutsideWorkspace": "Ren is listing the files of a directory (outside workspace)",
+		"didViewRecursiveOutsideWorkspace": "Ren recursively viewed all files in this directory (outside workspace)",
+		"wantsToViewMultipleDirectories": "Ren wants to view multiple directories"
+	},
+	"commandOutput": "Command Output",
+	"commandExecution": {
+		"abort": "Abort",
+		"running": "Ren is using the console",
+		"pid": "PID: {{pid}}",
+		"exitStatus": "Exited with status {{exitCode}}",
+		"malformedCommand": "Malformed command: shell syntax error",
+		"manageCommands": "Auto-approved commands",
+		"addToAllowed": "Add to allowed list",
+		"removeFromAllowed": "Remove from allowed list",
+		"addToDenied": "Add to denied list",
+		"removeFromDenied": "Remove from denied list",
+		"abortCommand": "Abort command execution",
+		"expandOutput": "Expand output",
+		"collapseOutput": "Collapse output",
+		"expandManagement": "Expand command management section",
+		"collapseManagement": "Collapse command management section"
+	},
+	"response": "Response",
+	"arguments": "Arguments",
+	"text": {
+		"rooSaid": "Ren said"
+	},
+	"feedback": {
+		"youSaid": "You said"
+	},
+	"mcp": {
+		"wantsToUseTool": "Ren wants to use a tool on the {{serverName}} MCP server",
+		"wantsToAccessResource": "Ren wants to access a resource on the {{serverName}} MCP server"
+	},
+	"modes": {
+		"wantsToSwitch": "Ren wants to switch to <code>{{mode}}</code> mode",
+		"wantsToSwitchWithReason": "Ren wants to switch to <code>{{mode}}</code> mode because: {{reason}}",
+		"didSwitch": "Ren switched to <code>{{mode}}</code> mode",
+		"didSwitchWithReason": "Ren switched to <code>{{mode}}</code> mode because: {{reason}}"
+	},
+	"subtasks": {
+		"wantsToCreate": "Ren wants to create a new subtask in <code>{{mode}}</code> mode",
+		"wantsToFinish": "Ren wants to finish this subtask",
+		"newTaskContent": "Subtask Instructions",
+		"completionContent": "Subtask completed",
+		"resultContent": "Subtask results",
+		"defaultResult": "Please continue to the next task.",
+		"completionInstructions": "Subtask completed! You can review the results and suggest corrections or next steps. If everything looks good, confirm to return the result to the parent task.",
+		"goToSubtask": "View task"
+	},
+	"questions": {
+		"hasQuestion": "Ren has a question"
+	},
+	"taskCompleted": "Task Completed",
+	"modelResponseIncomplete": "Model Response Incomplete",
+	"modelResponseErrors": {
+		"noToolsUsed": "The model failed to use any tools in its response. This typically happens when the model provides only text/reasoning without calling the required tools to complete the task.",
+		"noToolsUsedDetails": "The model provided text/reasoning but did not call any of the required tools. This usually indicates the model misunderstood the task or is having difficulty determining which tool to use. The model has been automatically prompted to retry with proper tool usage.",
+		"noAssistantMessages": "The model did not provide any response content. This may indicate an issue with the API or the model's output.",
+		"noAssistantMessagesDetails": "The language model returned an empty response without any text or tool calls. This can happen due to API issues, rate limiting, or model-specific problems. The model has been automatically prompted to retry."
+	},
+	"errorDetails": {
+		"link": "Details",
+		"title": "Error Details",
+		"copyToClipboard": "Copy to clipboard",
+		"copied": "Copied!",
+		"diagnostics": "Get detailed error info",
+		"proxyProvider": "You seem to be using a proxy-based provider. Make sure to check its logs and to ensure it's not rewriting Ren's requests."
+	},
+	"powershell": {
+		"issues": "It seems like you're having Windows PowerShell issues, please see this"
+	},
+	"autoApprove": {
+		"tooltipManage": "Manage auto-approval settings",
+		"tooltipStatus": "Auto-approval enabled for: {{toggles}}",
+		"title": "Auto-approve",
+		"toggle": "Toggle auto-approval",
+		"all": "All",
+		"none": "None",
+		"description": "Run these actions without asking for permission. Only enable for actions you fully trust.",
+		"selectOptionsFirst": "Select at least one option below to enable auto-approval",
+		"toggleAriaLabel": "Toggle auto-approval",
+		"disabledAriaLabel": "Auto-approval disabled - select options first",
+		"triggerLabelOff": "Auto-approve off",
+		"triggerLabelOffShort": "Off",
+		"triggerLabel_zero": "Auto-approvals off",
+		"triggerLabel_one": "One auto-approval enabled",
+		"triggerLabel_other": "{{count}} auto-approvals enabled",
+		"triggerLabelAll": "❗All auto-approvals are enabled."
+	},
+	"reasoning": {
+		"thinking": "Thinking...",
+		"seconds": "{{count}}s"
+	},
+	"contextManagement": {
+		"tokens": "tokens",
+		"condensation": {
+			"title": "Context Condensed",
+			"inProgress": "Condensing context. This could take a considerable amount of time; depending on session length and your provider. In progress...",
+			"errorHeader": "Failed to condense context"
+		},
+		"truncation": {
+			"title": "Context Truncated",
+			"inProgress": "Truncating context...",
+			"messagesRemoved": "{{count}} message removed",
+			"messagesRemoved_other": "{{count}} messages removed",
+			"description": "Older messages were removed from the conversation to stay within the context window limit. This is a fast but less context-preserving approach compared to condensation."
+		}
+	},
+	"skill": {
+		"wantsToLoad": "Ren wants to load a skill",
+		"didLoad": "Ren loaded a skill"
+	},
+	"followUpSuggest": {
+		"copyToInput": "Copy to input (or Shift + click)",
+		"timerPrefix": "Auto-approve enabled. Selecting in {{seconds}}s…"
+	},
+	"announcement": {
+		"title": "RENCODE {{version}} released",
+		"support": "Support RENCODE by starring us on <githubLink>GitHub</githubLink>.",
+		"release": {
+			"heading": "What's New:",
+			"highlight1": "Claude Sonnet 5 support — the latest Claude model is now available across Anthropic, Bedrock, and Vertex providers.",
+			"highlight2": "Semble v0.4.1 upgrade — flattened result parsing and localized status messages.",
+			"highlight3": "Task-lifecycle status transition guard — a new status transition guard and startup delegation reconciliation prevent invalid task state transitions."
+		},
+		"cloudAgents": {
+			"heading": "New in the Cloud:",
+			"specialized": "Introducing <bold>Explainer</bold>, <bold>Planner</bold>, and <bold>Coder</bold> - three specialized cloud agents to enhance your workflows.",
+			"description": "The agents work together in the cloud and can be triggered from the web or through Slack.",
+			"tryButton": "Try Cloud Agents"
+		}
+	},
+	"costs": {
+		"totalWithSubtasks": "Total Cost (including subtasks): ${{cost}}",
+		"total": "Total Cost: ${{cost}}",
+		"includesSubtasks": "Includes subtask costs"
+	},
+	"codeblock": {
+		"tooltips": {
+			"expand": "Expand code block",
+			"collapse": "Collapse code block",
+			"copy_code": "Copy code"
+		}
+	},
+	"profileViolationWarning": "The current profile isn't compatible with your organization's settings",
+	"shellIntegration": {
+		"title": "Command Execution Warning",
+		"description": "Your command is being executed without VSCode terminal shell integration. To suppress this warning you can disable shell integration in the <strong>Terminal</strong> section of the <settingsLink>RENCODE settings</settingsLink> or troubleshoot VSCode terminal integration using the link below.",
+		"troubleshooting": "Click here for shell integration documentation."
+	},
+	"ask": {
+		"autoApprovedRequestLimitReached": {
+			"title": "Auto-Approved Request Limit Reached",
+			"description": "Ren has reached the auto-approved limit of {{count}} API request(s). Would you like to reset the count and proceed with the task?",
+			"button": "Reset and Continue"
+		},
+		"autoApprovedCostLimitReached": {
+			"title": "Auto-Approved Cost Limit Reached",
+			"description": "Ren has reached the auto-approved cost limit of ${{count}}. Would you like to reset the cost and proceed with the task?",
+			"button": "Reset and Continue"
+		}
+	},
+	"codebaseSearch": {
+		"wantsToSearch": "Ren wants to search the codebase for <code>{{query}}</code>",
+		"wantsToSearchWithPath": "Ren wants to search the codebase for <code>{{query}}</code> in <code>{{path}}</code>",
+		"didSearch_one": "Found 1 result",
+		"didSearch_other": "Found {{count}} results",
+		"resultTooltip": "Similarity score: {{score}} (click to open file)"
 	},
 	"read-batch": {
 		"approve": {
@@ -89,326 +415,6 @@
 			"title": "Deny All"
 		}
 	},
-	"runCommand": {
-		"title": "Run",
-		"tooltip": "Execute this command"
-	},
-	"proceedWhileRunning": {
-		"title": "Continue While Running",
-		"tooltip": "Keep going despite warnings"
-	},
-	"killCommand": {
-		"title": "Kill Command",
-		"tooltip": "Kill the current command"
-	},
-	"resumeTask": {
-		"title": "Continue",
-		"tooltip": "Resume the current task"
-	},
-	"terminate": {
-		"title": "New task",
-		"tooltip": "Start a new task"
-	},
-	"cancel": {
-		"title": "Cancel",
-		"tooltip": "Cancel the current operation"
-	},
-	"stop": {
-		"title": "Stop",
-		"tooltip": "Stop the current task"
-	},
-	"enqueueMessage": "Add message to queue (will be sent after current task completes)",
-	"editMessage": {
-		"placeholder": "Edit your message..."
-	},
-	"scrollToBottom": "Scroll to bottom of chat",
-	"scrollToLatestCheckpoint": "Scroll to previous checkpoint",
-		"about": "¡Es un agrado verte por aquí!",
-	"docs": "Visita nuestra <DocsLink>documentación</DocsLink> si quieres aprender más ✨",
-	"onboarding": "What would you like to do?",
-	"rooTips": {
-		"customizableModes": {
-			"title": "Customizable modes that don't swerve",
-			"description": "Specialized personas that stay on-task and deliver."
-		},
-		"modelAgnostic": {
-			"title": "Bring your own model, no markup or lock-in",
-			"description": "Use your own provider key or even run local inference — Zoo doesn't charge for it"
-		}
-	},
-	"selectMode": "Select mode for interaction",
-	"selectApiConfig": "Select API configuration",
-	"lockApiConfigAcrossModes": "Lock API configuration across all modes in this workspace",
-	"unlockApiConfigAcrossModes": "API configuration is locked across all modes in this workspace (click to unlock)",
-	"enhancePrompt": "Enhance prompt with additional context",
-	"modeSelector": {
-		"title": "Modes",
-		"marketplace": "Mode Marketplace",
-		"settings": "Mode Settings",
-		"description": "Specialized personas that tailor Zoo's behavior.",
-		"searchPlaceholder": "Search modes...",
-		"noResults": "No results found"
-	},
-	"enhancePromptDescription": "The 'Enhance Prompt' button helps improve your prompt by providing additional context, clarification, or rephrasing. Try typing a prompt in here and clicking the button again to see how it works.",
-	"addImages": "Add images to message",
-	"sendMessage": "Send message",
-	"pressToSend": "Press {{keyCombination}} to send",
-	"stopTts": "Stop text-to-speech",
-	"typeMessage": "Type a message...",
-	"typeTask": "Type your task here...",
-	"addContext": "@ to add context, / for commands",
-	"dragFiles": "hold shift to drag in files",
-	"dragFilesImages": "hold shift to drag in files/images",
-	"errorReadingFile": "Error reading file",
-	"noValidImages": "No valid images were processed",
-	"separator": "Separator",
-	"edit": "Edit...",
-	"forNextMode": "for next mode",
-	"forPreviousMode": "for previous mode",
-	"apiRequest": {
-		"title": "API Request",
-		"failed": "API Request Failed",
-		"streaming": "API Request...",
-		"cancelled": "API Request Cancelled",
-		"streamingFailed": "API Streaming Failed",
-		"rateLimitWait": "Rate limiting",
-		"errorTitle": "Provider Error {{code}}",
-		"errorMessage": {
-			"400": "The provider couldn't process the request as made. Stop the task and try a different approach.",
-			"401": "Couldn't authenticate with provider. Please check your API key configuration.",
-			"402": "You seem to have run out of funds/credits in your account. Go to your provider and add more to continue.",
-			"403": "Unauthorized. Your API key is valid, but the provider refused to complete this request.",
-			"429": "Too many requests. You're being rate-limited by the provider. Please wait a bit before your next API call.",
-			"500": "Provider server error. Something is wrong on the provider side, there's nothing wrong with your request.",
-			"docs": "Docs",
-			"goToSettings": "Settings",
-			"connection": "Connection error. Make sure you have a working internet connection.",
-			"unknown": "Unknown API error. Please contact Zoo Code support.",
-			"claudeCodeNotAuthenticated": "You need to sign in to use Claude Code. Go to Settings and click \"Sign in to Claude Code\" to authenticate."
-		}
-	},
-	"checkpoint": {
-		"regular": "Checkpoint",
-		"initializingWarning": "Still initializing checkpoint... If this takes too long, you can disable checkpoints in <settingsLink>settings</settingsLink> and restart your task.",
-		"menu": {
-			"viewDiff": "View Diff",
-			"viewDiffFromInit": "View All Changes",
-			"viewDiffWithCurrent": "View Changes Since This Checkpoint",
-			"restore": "Restore Checkpoint",
-			"restoreFiles": "Restore Files",
-			"restoreFilesDescription": "Restores your project's files back to a snapshot taken at this point.",
-			"restoreFilesAndTask": "Restore Files & Task",
-			"confirm": "Confirm",
-			"cancel": "Cancel",
-			"cannotUndo": "This action cannot be undone.",
-			"restoreFilesAndTaskDescription": "Restores your project's files back to a snapshot taken at this point and deletes all messages after this point.",
-			"more": "More options"
-		},
-		"current": "Current"
-	},
-	"contextManagement": {
-		"tokens": "tokens",
-		"condensation": {
-			"title": "Context Condensed",
-			"inProgress": "Condensing context...",
-			"errorHeader": "Failed to condense context"
-		},
-		"truncation": {
-			"title": "Context Truncated",
-			"inProgress": "Truncating context...",
-			"messagesRemoved": "{{count}} message removed",
-			"messagesRemoved_other": "{{count}} messages removed",
-			"description": "Older messages were removed from the conversation to stay within the context window limit. This is a fast but less context-preserving approach compared to condensation."
-		}
-	},
-	"skill": {
-		"wantsToLoad": "Zoo wants to load a skill",
-		"didLoad": "Zoo loaded a skill"
-	},
-	"fileOperations": {
-		"wantsToRead": "Zoo wants to read this file",
-		"wantsToReadMultiple": "Zoo wants to read multiple files",
-		"wantsToReadAndXMore": "Zoo wants to read this file and {{count}} more",
-		"wantsToReadOutsideWorkspace": "Zoo wants to read this file outside of the workspace",
-		"didRead": "Zoo read this file",
-		"wantsToEdit": "Zoo wants to edit this file",
-		"wantsToEditOutsideWorkspace": "Zoo wants to edit this file outside of the workspace",
-		"wantsToEditProtected": "Zoo wants to edit a protected configuration file",
-		"wantsToApplyBatchChanges": "Zoo wants to apply changes to multiple files",
-		"wantsToGenerateImage": "Zoo wants to generate an image",
-		"wantsToGenerateImageOutsideWorkspace": "Zoo wants to generate an image outside of the workspace",
-		"wantsToGenerateImageProtected": "Zoo wants to generate an image in a protected location",
-		"didGenerateImage": "Zoo generated an image",
-		"wantsToCreate": "Zoo wants to create a new file",
-		"wantsToInsert": "Zoo wants to insert content into this file",
-		"wantsToInsertWithLineNumber": "Zoo wants to insert content into this file at line {{lineNumber}}",
-		"wantsToInsertAtEnd": "Zoo wants to append content to the end of this file"
-	},
-	"directoryOperations": {
-		"wantsToViewTopLevel": "Zoo wants to view the top level files in this directory",
-		"didViewTopLevel": "Zoo viewed the top level files in this directory",
-		"wantsToViewTopLevelOutsideWorkspace": "Zoo wants to view the top level files in this directory (outside workspace)",
-		"didViewTopLevelOutsideWorkspace": "Zoo viewed the top level files in this directory (outside workspace)",
-		"wantsToViewRecursive": "Zoo wants to recursively view all files in this directory",
-		"didViewRecursive": "Zoo recursively viewed all files in this directory",
-		"wantsToViewRecursiveOutsideWorkspace": "Zoo wants to recursively view all files in this directory (outside workspace)",
-		"didViewRecursiveOutsideWorkspace": "Zoo recursively viewed all files in this directory (outside workspace)",
-		"wantsToViewMultipleDirectories": "Zoo wants to view multiple directories",
-		"wantsToSearch": "Zoo wants to search this directory for <code>{{regex}}</code>",
-		"didSearch": "Zoo searched this directory for <code>{{regex}}</code>",
-		"wantsToSearchOutsideWorkspace": "Zoo wants to search this directory (outside workspace) for <code>{{regex}}</code>",
-		"didSearchOutsideWorkspace": "Zoo searched this directory (outside workspace) for <code>{{regex}}</code>"
-	},
-	"codebaseSearch": {
-		"wantsToSearch": "Zoo wants to search the codebase for <code>{{query}}</code>",
-		"wantsToSearchWithPath": "Zoo wants to search the codebase for <code>{{query}}</code> in <code>{{path}}</code>",
-		"didSearch_one": "Found 1 result",
-		"didSearch_other": "Found {{count}} results",
-		"resultTooltip": "Similarity score: {{score}} (click to open file)"
-	},
-	"commandOutput": "Command Output",
-	"commandExecution": {
-		"abort": "Abort",
-		"running": "Running",
-		"pid": "PID: {{pid}}",
-		"exitStatus": "Exited with status {{exitCode}}",
-		"malformedCommand": "Malformed command: shell syntax error",
-		"manageCommands": "Auto-approved commands",
-		"addToAllowed": "Add to allowed list",
-		"removeFromAllowed": "Remove from allowed list",
-		"addToDenied": "Add to denied list",
-		"removeFromDenied": "Remove from denied list",
-		"abortCommand": "Abort command execution",
-		"expandOutput": "Expand output",
-		"collapseOutput": "Collapse output",
-		"expandManagement": "Expand command management section",
-		"collapseManagement": "Collapse command management section"
-	},
-	"response": "Response",
-	"arguments": "Arguments",
-	"text": {
-		"rooSaid": "Zoo said"
-	},
-	"feedback": {
-		"youSaid": "You said"
-	},
-	"mcp": {
-		"wantsToUseTool": "Zoo wants to use a tool on the {{serverName}} MCP server",
-		"wantsToAccessResource": "Zoo wants to access a resource on the {{serverName}} MCP server"
-	},
-	"modes": {
-		"wantsToSwitch": "Zoo wants to switch to {{mode}} mode",
-		"wantsToSwitchWithReason": "Zoo wants to switch to {{mode}} mode because: {{reason}}",
-		"didSwitch": "Zoo switched to {{mode}} mode",
-		"didSwitchWithReason": "Zoo switched to {{mode}} mode because: {{reason}}"
-	},
-	"subtasks": {
-		"wantsToCreate": "Zoo wants to create a new subtask in {{mode}} mode",
-		"wantsToFinish": "Zoo wants to mark this as completed",
-		"newTaskContent": "Subtask Instructions",
-		"resultContent": "Subtask completed",
-		"defaultResult": "Please continue to the next task.",
-		"completionInstructions": "You can review the results and suggest any corrections or next steps. If everything looks good, confirm to return the result to the parent task.",
-		"goToSubtask": "View task"
-	},
-	"questions": {
-		"hasQuestion": "Zoo has a question"
-	},
-	"taskCompleted": "Task Completed",
-	"error": "Error",
-	"modelResponseIncomplete": "Model Response Incomplete",
-	"modelResponseErrors": {
-		"noToolsUsed": "The model failed to use any tools in its response. This typically happens when the model provides only text/reasoning without calling the required tools to complete the task.",
-		"noToolsUsedDetails": "The model provided text/reasoning but did not call any of the required tools. This usually indicates the model misunderstood the task or is having difficulty determining which tool to use. The model has been automatically prompted to retry with proper tool usage.",
-		"noAssistantMessages": "The model did not provide any response content. This may indicate an issue with the API or the model's output.",
-		"noAssistantMessagesDetails": "The language model returned an empty response without any text or tool calls. This can happen due to API issues, rate limiting, or model-specific problems. The model has been automatically prompted to retry."
-	},
-	"errorDetails": {
-		"link": "Details",
-		"title": "Error Details",
-		"copyToClipboard": "Copy basic error info",
-		"copied": "Copied!",
-		"diagnostics": "Get detailed error info",
-		"proxyProvider": "You seem to be using a proxy-based provider. Make sure to check its logs and to ensure it's not rewriting Zoo's requests."
-	},
-	"diffError": {
-		"title": "Edit Unsuccessful"
-	},
-	"troubleMessage": "Zoo is having trouble...",
-	"powershell": {
-		"issues": "It seems like you're having Windows PowerShell issues, please see this"
-	},
-	"autoApprove": {
-		"tooltipManage": "Manage auto-approval settings",
-		"tooltipStatus": "Auto-approval enabled for: {{toggles}}",
-		"title": "Auto-approve",
-		"all": "All",
-		"none": "None",
-		"description": "Run these actions without asking for permission. Only enable for actions you fully trust.",
-		"selectOptionsFirst": "Select at least one option below to enable auto-approval",
-		"toggleAriaLabel": "Toggle auto-approval",
-		"disabledAriaLabel": "Auto-approval disabled - select options first",
-		"triggerLabelOff": "Auto-approve off",
-		"triggerLabelOffShort": "Off",
-		"triggerLabel_zero": "0 auto-approve",
-		"triggerLabel_one": "1 auto-approved",
-		"triggerLabel_other": "{{count}} auto-approved",
-		"triggerLabelAll": "BRRR"
-	},
-	"announcement": {
-		"title": "Zoo Code {{version}} Released",
-		"support": "Please support Zoo Code by starring us on <githubLink>GitHub</githubLink>.",
-		"release": {
-			"heading": "What's New:",
-			"highlight1": "Claude Sonnet 5 support — the latest Claude model is now available across Anthropic, Bedrock, and Vertex providers.",
-			"highlight2": "Semble v0.4.1 upgrade — flattened result parsing and localized status messages.",
-			"highlight3": "Task-lifecycle status transition guard — a new status transition guard and startup delegation reconciliation prevent invalid task state transitions."
-		},
-		"cloudAgents": {
-			"heading": "New in the Cloud:",
-			"specialized": "Introducing <bold>Explainer</bold>, <bold>Planner</bold>, and <bold>Coder</bold> - three specialized cloud agents to enhance your workflows.",
-			"description": "The agents work together in the cloud and can be triggered from the web or through Slack.",
-			"tryButton": "Try Cloud Agents"
-		}
-	},
-	"reasoning": {
-		"thinking": "Thinking",
-		"seconds": "{{count}}s"
-	},
-	"followUpSuggest": {
-		"copyToInput": "Copy to input (same as shift + click)",
-		"timerPrefix": "Auto-approve enabled. Selecting in {{seconds}}s…"
-	},
-	"costs": {
-		"totalWithSubtasks": "Total Cost (including subtasks): ${{cost}}",
-		"total": "Total Cost: ${{cost}}",
-		"includesSubtasks": "Includes subtask costs"
-	},
-	"codeblock": {
-		"tooltips": {
-			"expand": "Expand code block",
-			"collapse": "Collapse code block",
-			"copy_code": "Copy code"
-		}
-	},
-	"profileViolationWarning": "The current profile isn't compatible with your organization's settings",
-	"shellIntegration": {
-		"title": "Command Execution Warning",
-		"description": "Your command is being executed without VSCode terminal shell integration. To suppress this warning you can disable shell integration in the <strong>Terminal</strong> section of the <settingsLink>Zoo Code settings</settingsLink> or troubleshoot VSCode terminal integration using the link below.",
-		"troubleshooting": "Click here for shell integration documentation."
-	},
-	"ask": {
-		"autoApprovedRequestLimitReached": {
-			"title": "Auto-Approved Request Limit Reached",
-			"description": "Zoo has reached the auto-approved limit of {{count}} API request(s). Would you like to reset the count and proceed with the task?",
-			"button": "Reset and Continue"
-		},
-		"autoApprovedCostLimitReached": {
-			"title": "Auto-Approved Cost Limit Reached",
-			"description": "Zoo has reached the auto-approved cost limit of ${{count}}. Would you like to reset the cost and proceed with the task?",
-			"button": "Reset and Continue"
-		}
-	},
 	"indexingStatus": {
 		"ready": "Index ready",
 		"indexing": "Indexing {{percentage}}%",
@@ -419,6 +425,14 @@
 	},
 	"versionIndicator": {
 		"ariaLabel": "Version {{version}} - Click to view release notes"
+	},
+	"rooCloudCTA": {
+		"title": "RENCODE Cloud is evolving!",
+		"description": "Run remote agents in the cloud, access your tasks from anywhere, collaborate with others and more.",
+		"joinWaitlist": "Sign up to receive the latest updates."
+	},
+	"editMessage": {
+		"placeholder": "Edit message..."
 	},
 	"command": {
 		"triggerDescription": "Trigger the {{name}} command"
@@ -443,19 +457,19 @@
 			"confirm": "Delete"
 		}
 	},
-	"slashCommand": {
-		"wantsToRun": "Zoo wants to run a slash command",
-		"didRun": "Zoo ran a slash command"
-	},
-	"queuedMessages": {
-		"title": "Queued Messages",
-		"clickToEdit": "Click to edit message"
-	},
 	"contextMenu": {
 		"noResults": "No results",
 		"problems": "Problems",
 		"terminal": "Terminal",
 		"url": "Paste URL to fetch contents"
+	},
+	"queuedMessages": {
+		"title": "Queued Messages",
+		"clickToEdit": "Click to edit message"
+	},
+	"slashCommand": {
+		"wantsToRun": "Ren wants to run a slash command",
+		"didRun": "Ren ran a slash command"
 	},
 	"todo": {
 		"partial": "{{completed}} of {{total}} to-dos done",
@@ -474,7 +488,7 @@
 		"openMcpSettings": "Open MCP Settings"
 	},
 	"readCommandOutput": {
-		"title": "Zoo read command output"
+		"title": "Ren is reading command output"
 	},
 	"retiredProvider": {
 		"title": "Provider no longer supported",

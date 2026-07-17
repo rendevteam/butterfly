@@ -27,35 +27,35 @@
 /* Iteration 11 (2026-07-10): Settings tab active color variable */
 :root {
 	--rencode-color-ren: var(--vscode-textLink-foreground);
-	--rencode-color-ren-reasoning: #66fec6;
+	--rencode-color-ren-reasoning: #0079c8;
 	/* Iteration 18 (2026-07-10): "Ren ha dicho" — color for Ren's talk headers */
-	--rencode-color-ren-talk: var(--vscode-textLink-foreground);
-	--rencode-color-human: #f9abff;
+	--rencode-color-ren-talk: #0079c8;
+	--rencode-color-human: #0079c8;
 	--rencode-color-approve: #0b3d33;
-	--rencode-color-dismiss: #411544;
+	--rencode-color-dismiss: #0d283e;
 
 	/* Iteration 10: Button color variables mapped to RENCODE palette */
 	--rencode-btn-primary-bg: var(--rencode-color-ren);
-	--rencode-btn-primary-fg: #ffffff;
+	--rencode-btn-primary-fg: #f1efeb;
 	--rencode-btn-secondary-bg: var(--rencode-color-dismiss);
-	--rencode-btn-secondary-fg: #ffffff;
+	--rencode-btn-secondary-fg: #f1efeb;
 
 	/* Iteration 11: Settings sidebar tab active indicator */
-	--rencode-color-settings-tab-active: #63ffe0;
+	--rencode-color-settings-tab-active: #07473a;
 
 	/* Iteration 11: Settings sidebar Lucide icon color */
-	--rencode-color-settings-icon: #50fdda;
+	--rencode-color-settings-icon: #07473a;
 
 	/* Iteration 12 (2026-07-10): Centralized border radius for UI components (inputs, selects, textareas) */
-	--rencode-radius-input: 2px;
+	--rencode-radius-input: 1px;
 
 	/* Iteration 12: Stop button icon color in ChatTextArea */
-	--rencode-color-stop: #c43c3c;
+	--rencode-color-stop: #DB3907;
 
 	/* Iteration 15 (2026-07-10): Context window progress colors — dynamic threshold at 70% */
 	--rencode-color-context-safe: #00deb1;
-	--rencode-color-context-warning: #e1a49b;
-	--rencode-color-context-bg: color-mix(in srgb, var(--vscode-foreground) 20%, transparent);
+	--rencode-color-context-warning: #fec7be;
+	--rencode-color-context-bg: color-mix(in srgb, var(--vscode-foreground) 35%, transparent);
 }
 
 /* Iteration 13 (2026-07-10): Subtle fade-in for RENCODE logo on welcome screen */
