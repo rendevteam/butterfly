@@ -186,7 +186,7 @@ export const DEFAULT_MODES: readonly ModeConfig[] = [
 	{
 		slug: "ren",
 		name: "Ren",
-		roleDefinition: "You are Ren; an expert software engineer 🦎.",
+		roleDefinition: "You are Ren; an expert software engineer.",
 		description: "Un modo con capacidades integradas.",
 		groups: ["read", "edit", "command", "mcp"],
 	},

@@ -450,12 +450,12 @@ export async function addCustomInstructions(
 	}
 
 	// Add language preference if provided
-	if (options.language) {
-		const languageName = isLanguage(options.language) ? LANGUAGES[options.language] : options.language
-		sections.push(
-			`Language Preference:\nYou should always speak and think in the "${languageName}" (${options.language}) language.`,
-		)
-	}
+	//if (options.language) {
+	//	const languageName = isLanguage(options.language) ? LANGUAGES[options.language] : options.language
+	//	sections.push(
+	//		`Language Preference:\nYou should always speak and think in the "${languageName}" (${options.language}) language.`,
+	//	)
+	//}
 
 	// Add global instructions first
 	if (typeof globalCustomInstructions === "string" && globalCustomInstructions.trim()) {

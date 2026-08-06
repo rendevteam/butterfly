@@ -3,7 +3,7 @@
 	"displayName": "RenCode - Tu asistente de IA personalizable",
 	"description": "Un equipo de desarrollo completo en una sola extensión.",
 	"publisher": "rendevteam",
-	"version": "0.0.8",
+	"version": "0.0.10",
 	"icon": "assets/icons/icon.png",
 	"galleryBanner": {
 		"color": "#617A91",

@@ -1,22 +1,30 @@
 # CHANGELOG
 
-## [0.0.8] — 2026-08-10
+## [0.0.10] — 06/08/2026
 
-### Rendimiento
+### SystemPrompt
 
-- **environment_details optimizado**: Secciones "Open Tabs" y "Workspace Files" condicionadas para no aparecer cuando `maxOpenTabsContext` y `maxWorkspaceFiles` están en 0, eliminando encabezados vacíos redundantes en cada turno.
+- **Reingeniería del System Prompt**: Reestructuración de componentes rules, tool use guidelines, system information e instrucciones personalizadas.
+
+---
+
+## [0.0.9] — 05/08/2026
 
 ### Idioma
 
 - **Español como idioma predeterminado**: Instalaciones nuevas inician en español por defecto, alineado con la filosofía "Español Primero" de RENCODE. Fallback a inglés para locales no reconocidos.
 
-### Herramientas
+---
 
-- **disabledTools por defecto**: `switch_mode` y `new_task` deshabilitados por defecto. `switch_mode` es redundante con modo único "Ren"; `new_task` elimina subtareas innecesarias.
+## [0.0.8] — 20/07/2026
+
+### Rendimiento
+
+- **environment_details optimizado**: Secciones "Open Tabs" y "Workspace Files" condicionadas para no aparecer cuando `maxOpenTabsContext` y `maxWorkspaceFiles` están en 0, eliminando encabezados vacíos redundantes en cada turno.
 
 ---
 
-## [0.0.7] — 2026-07-15
+## [0.0.7] — 15/07/2026
 
 ### Interfaz
 
@@ -24,7 +32,7 @@
 
 ---
 
-## [0.0.6] — 2026-07-15
+## [0.0.6] — 15/07/2026
 
 ### Rendimiento
 
@@ -34,7 +42,7 @@
 
 ---
 
-## [0.0.5] — 2026-07-14
+## [0.0.5] — 14/07/2026
 
 ### Interfaz
 
@@ -42,7 +50,7 @@
 
 ---
 
-## [0.0.4] — 2026-07-14
+## [0.0.4] — 14/07/2026
 
 ### Interfaz
 
@@ -65,7 +73,7 @@
 
 ---
 
-## [0.0.3] — 2026-07-12
+## [0.0.3] — 12/07/2026
 
 ### Nuevo
 
@@ -85,7 +93,7 @@
 
 ---
 
-## [0.0.2] — 2026-07-11
+## [0.0.2] — 11/07/2026
 
 ### Nuevo
 
@@ -104,7 +112,7 @@
 
 ---
 
-## [0.0.1] — 2026-07-10
+## [0.0.1] — 10/07/2026
 
 ### Nuevo
 

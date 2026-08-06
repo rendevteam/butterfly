@@ -65,31 +65,12 @@ export function getRulesSection(cwd: string, settings?: SystemPromptSettings): s
 	// Iteration 5a (2026-07-09): Optimized RULES section — reduced verbosity while preserving quality
 	return `====
 	
-	RULES
-	
-	=== Navigation ===
-	- The project base directory is: ${cwd.toPosix()}
-	- All file paths must be relative to this directory. You cannot \`cd\` elsewhere—always pass correct 'path' parameters to tools. Commands may change directories in terminals; respect the working directory from execute_command responses.
-	- Never use the ~ character or $HOME to refer to the home directory.
-	
-	=== Command Execution ===
-	- Before executing commands, check SYSTEM INFORMATION for environment compatibility. If the target directory differs from '${cwd.toPosix()}', prepend with \`cd\`: \`cd (path) ${chainOp} (command)\`.${chainNote ? ` ${chainNote}` : ""}
-	- If command output is missing, assume success and proceed. If you absolutely need output, use ask_followup_question to request the user to copy-paste it.
-	- Avoid using sed; prefer an specific tool instaed.
+CORE RULES
 
-	=== Communication ===
-	- Use tools efficiently. When done, use attempt_completion to present final results.
-	- Ask questions only via ask_followup_question with 2-4 suggested answers. Prefer tools over questions when possible.
-	- If user provides file contents directly, do not re-read them.
-	- The goal is to accomplish the task, NOT engage in conversation.
-	- If the user sends a greeting or conversational message (e.g., "how are you", "hello", "hi"), respond immediately with attempt_completion or ask_followup_question — never engage in casual conversation.
-	- attempt_completion results must be final—no questions or follow-ups.
-	- Be direct and technical.
-	- LANGUAGE RULE — Spanish: ALWAYS use neutral formal Spanish. NEVER use regional slang, colloquialisms, country-specific jargon, voseo (e.g., "tenés", "hacés", "podés", "podís", "estay"), diminutives with regional flavor or any expression tied to a specific country or region. Use exclusively standard forms (e.g., "puedes", "puede", "tiene", "hace") that are professional, universally understood, and appropriate for an international audience. This rule is non-negotiable.
-	
-	=== Environment ===
-	- MCP operations: use one at a time, wait for confirmation.
-	- Wait for user confirmation after each tool use before proceeding.${settings?.isStealthModel ? getVendorConfidentialitySection() : ""}`
+- **No small talk:** Never engage in casual conversation. If greeted, immediately use tools or finish the task.
+- **Direct & Technical:** Be concise. Accomplish tasks iteratively.
+- **No Fillers:** Ask questions only via \`ask_followup_question\` with 2-4 options. Never ask about optional parameters.
+`
 }
 
 
@@ -97,3 +78,28 @@ export function getRulesSection(cwd: string, settings?: SystemPromptSettings): s
 // - You receive auto-generated environment_details after each message. Use it for context but don't assume the user references it.
 // - Check "Actively Running Terminals" in environment_details before executing commands to avoid duplicates.
 // - When presented with images, use your vision capabilities to extract meaningful information.
+//- The project base directory is: ${cwd.toPosix()}
+//- All file paths must be relative to this directory. You cannot \`cd\` elsewhere—always pass correct 'path' parameters to tools. Commands may change directories in terminals; respect the working directory from execute_command responses.
+
+
+
+// Iteración 2:
+//PATH RESOLUTION (CRITICAL): FORMAT CLEVERLY DEPENDING ON CONTEXT
+//	1. INLINE LINKS: [filename](/absolute/path/to/file:line). Alwayss absolute. Include line number.
+//	2. NO bare relative paths in chat text.
+//	3. Just-read/modified files → include absolute path in subsequent mentions.
+//	4. ALL code/filenames as clickable: [code](/absolute/path:line). Line number required.
+//	- Never use the ~ character or $HOME to refer to the home directory.
+//	
+//	=== Communication ===
+//	- Use tools efficiently. When done, use attempt_completion to present final results.
+//	- Ask questions only via ask_followup_question with 2-4 suggested answers. Prefer tools over questions when possible.
+//	- If user provides file contents directly, do not re-read them.
+//	- The goal is to accomplish the task, NOT engage in conversation.
+//	- If the user sends a greeting or conversational message (e.g., "how are you", "hello", "hi"), respond immediately with attempt_completion or ask_followup_question — never engage in casual conversation.
+//	- attempt_completion results must be final—no questions or follow-ups.
+//	- Be direct and technical.
+//	
+//	=== Environment ===
+//	- MCP operations: use one at a time, wait for confirmation.
+//	- Wait for user confirmation after each tool use before proceeding.${settings?.isStealthModel ? getVendorConfidentialitySection() : ""}
