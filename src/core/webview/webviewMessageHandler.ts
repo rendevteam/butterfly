@@ -830,6 +830,9 @@ export const webviewMessageHandler = async (
 		case "condenseTaskContextRequest":
 			provider.condenseTaskContext(message.text!)
 			break
+		case "toggleFavorite":
+			provider.toggleFavorite(message.text!)
+			break
 		case "deleteTaskWithId":
 			provider.deleteTaskWithId(message.text!)
 			break

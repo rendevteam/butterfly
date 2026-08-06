@@ -54,5 +54,8 @@
 	"subtaskTag": "Subtarea",
 	"deleteWithSubtasks": "Esto también eliminará {{count}} subtareas.",
 	"expandSubtasks": "Expandir subtareas",
-	"collapseSubtasks": "Contraer subtareas"
+	"collapseSubtasks": "Contraer subtareas",
+	"addToFavorites": "Agregar a destacados",
+	"removeFromFavorites": "Quitar de destacados",
+	"favorites": "Destacados"
 }

@@ -8,8 +8,9 @@ import { useCopyToClipboard } from "@/utils/clipboard"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 
 import { DeleteTaskDialog } from "../history/DeleteTaskDialog"
-import { CopyIcon, CheckIcon, DownloadIcon, Trash2Icon, FileJsonIcon, MessageSquareCodeIcon } from "lucide-react"
+import { CopyIcon, CheckIcon, DownloadIcon, Trash2Icon, FileJsonIcon, MessageSquareCodeIcon, Heart } from "lucide-react"
 import { LucideIconButton } from "./LucideIconButton"
+import { StandardTooltip } from "../ui/standard-tooltip"
 
 interface TaskActionsProps {
 	item?: HistoryItem
@@ -43,6 +44,19 @@ export const TaskActions = ({ item, buttonsDisabled }: TaskActionsProps) => {
 			)}
 			{!!item?.size && item.size > 0 && (
 				<>
+					{/* Iteration 28 (2025-08-10): Favorite toggle button */}
+					<StandardTooltip content={item.isFavorite ? t("history:removeFromFavorites") : t("history:addToFavorites")}>
+						<button
+							type="button"
+							className="relative inline-flex items-center justify-center bg-transparent border-none p-1.5 rounded-full text-vscode-foreground opacity-85 transition-all duration-150 focus:outline-none focus-visible:ring-1 focus-visible:ring-vscode-focusBorder active:bg-[rgba(255,255,255,0.1)] cursor-pointer hover:opacity-100 hover:bg-[rgba(255,255,255,0.03)] ren-animate-button-press"
+							style={{ fontSize: 16.5, ...(item.isFavorite ? { color: "var(--rencode-color-favorite)" } : {}) }}
+							onClick={(e) => {
+								e.stopPropagation()
+								vscode.postMessage({ type: "toggleFavorite", text: item.id })
+							}}>
+							<Heart className="size-3.5" fill={item.isFavorite ? "currentColor" : "none"} />
+						</button>
+					</StandardTooltip>
 					<LucideIconButton
 						icon={Trash2Icon}
 						title={t("chat:task.delete")}

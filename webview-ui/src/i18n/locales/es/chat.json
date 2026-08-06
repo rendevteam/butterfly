@@ -144,9 +144,9 @@
 	},
 	"troubleMessage": "Ren está teniendo problemas...",
 	"apiRequest": {
-		"title": "Solicitud API procesada exitosamente.",
+		"title": "Solicitud procesada exitosamente.",
 		"failed": "La solicitud de API ha fallado",
-		"streaming": "Procesando solicitud API...",
+		"streaming": "Procesando solicitud...",
 		"cancelled": "Solicitud API cancelada.",
 		"streamingFailed": "La respuesta de API ha fallado",
 		"rateLimitWait": "Limitación de tasa",

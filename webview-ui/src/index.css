@@ -56,6 +56,9 @@
 	--rencode-color-context-safe: #00deb1;
 	--rencode-color-context-warning: #fec7be;
 	--rencode-color-context-bg: color-mix(in srgb, var(--vscode-foreground) 35%, transparent);
+
+	/* Iteration 28 (2025-08-10): Favorite heart color */
+	--rencode-color-favorite: #ef4444;
 }
 
 /* Iteration 13 (2026-07-10): Subtle fade-in for RENCODE logo on welcome screen */

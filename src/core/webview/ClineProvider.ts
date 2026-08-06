@@ -2011,6 +2011,16 @@ export class ClineProvider
 		await this.postMessageToWebview({ type: "condenseTaskContextResponse", text: taskId })
 	}
 
+	// Iteration 28 (2025-08-10): Toggle favorite status for a task
+	async toggleFavorite(taskId: string): Promise<void> {
+		const existing = this.taskHistoryStore.get(taskId)
+		if (!existing) return
+
+		const updated = { ...existing, isFavorite: !existing.isFavorite }
+		await this.updateTaskHistory(updated)
+		// updateTaskHistory already broadcasts taskHistoryItemUpdated
+	}
+
 	// this function deletes a task from task history, and deletes its checkpoints and delete the task folder
 	// If the task has subtasks (childIds), they will also be deleted recursively
 	async deleteTaskWithId(id: string, cascadeSubtasks: boolean = true) {

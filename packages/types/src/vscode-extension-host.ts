@@ -461,6 +461,7 @@ export interface WebviewMessage {
 		| "exportCurrentTask"
 		| "shareCurrentTask"
 		| "showTaskWithId"
+		| "toggleFavorite"
 		| "deleteTaskWithId"
 		| "exportTaskWithId"
 		| "importSettings"

@@ -13,6 +13,8 @@ export const useTaskSearch = () => {
 	const [lastNonRelevantSort, setLastNonRelevantSort] = useState<SortOption | null>("newest")
 	// Iteration 19 (2026-07-11): Mostrar todas las tareas por defecto en Task History
 	const [showAllWorkspaces, setShowAllWorkspaces] = useState(true)
+	// Iteration 28 (2025-08-10): Favorites filter
+	const [showFavorites, setShowFavorites] = useState(false)
 
 	useEffect(() => {
 		if (searchQuery && sortOption !== "mostRelevant" && !lastNonRelevantSort) {
@@ -26,11 +28,13 @@ export const useTaskSearch = () => {
 
 	const presentableTasks = useMemo(() => {
 		let tasks = taskHistory.filter((item) => item.ts && item.task)
-		if (!showAllWorkspaces) {
+		if (showFavorites) {
+			tasks = tasks.filter((item) => item.isFavorite)
+		} else if (!showAllWorkspaces) {
 			tasks = tasks.filter((item) => item.workspace === cwd)
 		}
 		return tasks
-	}, [taskHistory, showAllWorkspaces, cwd])
+	}, [taskHistory, showAllWorkspaces, cwd, showFavorites])
 
 	const fzf = useMemo(() => {
 		return new Fzf(presentableTasks, {
@@ -89,5 +93,7 @@ export const useTaskSearch = () => {
 		setLastNonRelevantSort,
 		showAllWorkspaces,
 		setShowAllWorkspaces,
+		showFavorites,
+		setShowFavorites,
 	}
 }

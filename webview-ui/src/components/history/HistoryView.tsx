@@ -1,5 +1,5 @@
 import React, { memo, useState, useMemo } from "react"
-import { ArrowLeft } from "lucide-react"
+import { ArrowLeft, Heart } from "lucide-react"
 import { DeleteTaskDialog } from "./DeleteTaskDialog"
 import { BatchDeleteTaskDialog } from "./BatchDeleteTaskDialog"
 import { Virtuoso } from "react-virtuoso"
@@ -41,6 +41,8 @@ const HistoryView = ({ onDone }: HistoryViewProps) => {
 		setLastNonRelevantSort,
 		showAllWorkspaces,
 		setShowAllWorkspaces,
+		showFavorites,
+		setShowFavorites,
 	} = useTaskSearch()
 	const { t } = useAppTranslation()
 
@@ -158,12 +160,20 @@ const HistoryView = ({ onDone }: HistoryViewProps) => {
 					</VSCodeTextField>
 					<div className="flex gap-2">
 						<Select
-							value={showAllWorkspaces ? "all" : "current"}
-							onValueChange={(value) => setShowAllWorkspaces(value === "all")}>
+							value={showFavorites ? "favorites" : showAllWorkspaces ? "all" : "current"}
+							onValueChange={(value) => {
+								if (value === "favorites") {
+									setShowFavorites(true)
+								} else {
+									setShowFavorites(false)
+									setShowAllWorkspaces(value === "all")
+								}
+							}}>
 							<SelectTrigger className="flex-1">
 								<SelectValue>
-									{t("history:workspace.prefix")}{" "}
-									{t(`history:workspace.${showAllWorkspaces ? "all" : "current"}`)}
+									{showFavorites
+										? t("history:favorites")
+										: `${t("history:workspace.prefix")} ${t(`history:workspace.${showAllWorkspaces ? "all" : "current"}`)}`}
 								</SelectValue>
 							</SelectTrigger>
 							<SelectContent>
@@ -177,6 +187,13 @@ const HistoryView = ({ onDone }: HistoryViewProps) => {
 									<div className="flex items-center gap-2">
 										<span className="codicon codicon-folder-opened" />
 										{t("history:workspace.all")}
+									</div>
+								</SelectItem>
+								{/* Iteration 28 (2025-08-10): Favorites filter option */}
+								<SelectItem value="favorites">
+									<div className="flex items-center gap-2">
+										<Heart className="w-4 h-4" style={{ color: "var(--rencode-color-favorite)" }} fill="currentColor" />
+										{t("history:favorites")}
 									</div>
 								</SelectItem>
 							</SelectContent>

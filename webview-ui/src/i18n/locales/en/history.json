@@ -54,5 +54,8 @@
 	"subtaskTag": "Subtask",
 	"deleteWithSubtasks": "This will also delete {{count}} subtask(s).",
 	"expandSubtasks": "Expand subtasks",
-	"collapseSubtasks": "Collapse subtasks"
+	"collapseSubtasks": "Collapse subtasks",
+	"addToFavorites": "Add to favorites",
+	"removeFromFavorites": "Remove from favorites",
+	"favorites": "Favorites"
 }
