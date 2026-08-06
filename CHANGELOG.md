@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [0.0.11] — 06/08/2026
+
+### ✨ Nuevo
+
+- **Conversaciones Destacadas ⭐**: Marca tus conversaciones más importantes con un corazón ❤️ para encontrarlas al instante. El filtro "Destacados" en el historial te permite navegar solo entre las tareas que realmente importan, sin perder tiempo buscando entre docenas de conversaciones.
+
+---
+
 ## [0.0.10] — 06/08/2026
 
 ### SystemPrompt
