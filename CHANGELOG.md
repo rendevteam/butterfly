@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [0.0.12] — 06/08/2026
+
+### ✨ Nuevo
+
+- **Títulos de Conversación ✏️**: Personaliza el nombre de cada conversación con un título descriptivo. Dile adiós a los mensajes genéricos en el historial: ahora cada tarea tiene un nombre claro y significativo que te permite encontrarla al instante.
+
+---
+
 ## [0.0.11] — 06/08/2026
 
 ### ✨ Nuevo
