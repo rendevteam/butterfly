@@ -86,15 +86,16 @@ const TaskItem = ({
 						) : (
 							<div
 								className={cn(
-									"flex-1 min-w-0 overflow-hidden whitespace-pre-wrap font-light text-ellipsis line-clamp-3",
+									"flex-1 min-w-0 overflow-hidden whitespace-pre-wrap text-ellipsis line-clamp-3",
 									{
 										"text-base": !isCompact,
+										"font-medium": !!item.title, // Iteration 02b: Bold for custom titles
 									},
 									!isCompact && isSelectionMode ? "mb-1" : "",
 								)}
 								data-testid="task-content">
 								<StandardTooltip content={item.task}>
-									<span>{item.task}</span>
+									<span>{item.title || item.task}</span>
 								</StandardTooltip>
 							</div>
 						)}

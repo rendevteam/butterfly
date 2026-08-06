@@ -2021,6 +2021,18 @@ export class ClineProvider
 		// updateTaskHistory already broadcasts taskHistoryItemUpdated
 	}
 
+	// Iteration 02b (06/08/2026): Set custom title for a task
+	async setTaskTitle(taskId: string, title: string | undefined): Promise<void> {
+		const existing = this.taskHistoryStore.get(taskId)
+		if (!existing) return
+
+		const updated = {
+			...existing,
+			title: title && title.trim().length > 0 ? title.trim() : undefined,
+		}
+		await this.updateTaskHistory(updated)
+	}
+
 	// this function deletes a task from task history, and deletes its checkpoints and delete the task folder
 	// If the task has subtasks (childIds), they will also be deleted recursively
 	async deleteTaskWithId(id: string, cascadeSubtasks: boolean = true) {

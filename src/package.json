@@ -64,7 +64,8 @@
 				{
 					"type": "webview",
 					"id": "rencode.SidebarProvider",
-					"name": "%views.sidebar.name%"
+					"name": "%views.sidebar.name%",
+					"icon": "assets/icons/icon.svg"
 				}
 			]
 		},
@@ -218,17 +219,17 @@
 					"when": "view == rencode.SidebarProvider"
 				},
 				{
-					"command": "rencode.settingsButtonClicked",
+					"command": "rencode.historyButtonClicked",
 					"group": "navigation@2",
 					"when": "view == rencode.SidebarProvider"
 				},
 				{
-					"command": "rencode.historyButtonClicked",
+					"command": "rencode.marketplaceButtonClicked",
 					"group": "navigation@3",
 					"when": "view == rencode.SidebarProvider"
 				},
 				{
-					"command": "rencode.marketplaceButtonClicked",
+					"command": "rencode.settingsButtonClicked",
 					"group": "navigation@4",
 					"when": "view == rencode.SidebarProvider"
 				}
@@ -240,17 +241,17 @@
 					"when": "activeWebviewPanelId == rencode.TabPanelProvider"
 				},
 				{
-					"command": "rencode.settingsButtonClicked",
+					"command": "rencode.historyButtonClicked",
 					"group": "navigation@2",
 					"when": "activeWebviewPanelId == rencode.TabPanelProvider"
 				},
 				{
-					"command": "rencode.historyButtonClicked",
+					"command": "rencode.marketplaceButtonClicked",
 					"group": "navigation@3",
 					"when": "activeWebviewPanelId == rencode.TabPanelProvider"
 				},
 				{
-					"command": "rencode.marketplaceButtonClicked",
+					"command": "rencode.settingsButtonClicked",
 					"group": "navigation@4",
 					"when": "activeWebviewPanelId == rencode.TabPanelProvider"
 				}

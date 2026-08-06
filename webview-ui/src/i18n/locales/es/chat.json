@@ -17,7 +17,11 @@
 		"condenseContext": "Condensar contexto",
 		"openApiHistory": "Abrir historial de API",
 		"openUiHistory": "Abrir historial de UI",
-		"backToParentTask": "Tarea principal"
+		"backToParentTask": "Tarea principal",
+		"editTitle": "Editar título",
+		"saveTitle": "Guardar título",
+		"cancelTitle": "Cancelar",
+		"titlePlaceholder": "Escribe un título para esta conversación..."
 	},
 	"unpin": "Desfijar",
 	"pin": "Fijar",

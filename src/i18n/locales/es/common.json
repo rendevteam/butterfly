@@ -112,8 +112,8 @@
 			"thinking_complete_recitation": "(Pensamiento completado, pero la salida fue bloqueada debido a la comprobación de recitación.)"
 		},
 		"roo": {
-			"authenticationRequired": "El proveedor Roo requiere autenticación en la nube. Por favor, inicia sesión en Roo Code Cloud.",
-			"routerRemoved": "Roo Code Router ha sido eliminado. Selecciona y configura un proveedor diferente."
+			"authenticationRequired": "El proveedor requiere autenticación en la nube. Por favor, inicia sesión en RenCode Cloud.",
+			"routerRemoved": "RenCode Router ha sido eliminado. Selecciona y configura un proveedor diferente."
 		},
 		"api": {
 			"invalidKeyInvalidChars": "La clave API contiene caracteres inválidos.",
@@ -142,16 +142,16 @@
 			"unexpectedStreamError": "Unexpected error processing response stream",
 			"completionError": "OpenAI Codex completion error: {{message}}"
 		},
-		"rooHistoryImport": "Error al importar el historial de Roo Code: {{error}}"
+		"rooHistoryImport": "Error al importar el historial de RenCode: {{error}}"
 	},
 	"warnings": {
 		"no_terminal_content": "No hay contenido de terminal seleccionado",
 		"missing_task_files": "Los archivos de esta tarea faltan. ¿Deseas eliminarla de la lista de tareas?",
 		"auto_import_failed": "Error al importar automáticamente la configuración de RENCODE: {{error}}",
 		"rooHistoryImport": {
-			"nothingFound": "No se encontró historial de tareas de Roo Code para importar desde {{domain}}.",
-			"alreadyImported_one": "El historial de {{count}} tarea de Roo Code ya ha sido importado en Zoo Code.",
-			"alreadyImported_other": "Los {{count}} historiales de tareas de Roo Code ya han sido importados en Zoo Code."
+			"nothingFound": "No se encontró historial de tareas de RenCode para importar desde {{domain}}.",
+			"alreadyImported_one": "El historial de {{count}} tarea de RenCode ya ha sido importado en RenCode.",
+			"alreadyImported_other": "Los {{count}} historiales de tareas de RenCode ya han sido importados en RenCode."
 		}
 	},
 	"info": {
@@ -170,11 +170,11 @@
 		"mode_exported": "Modo '{{mode}}' exportado correctamente",
 		"mode_imported": "Modo importado correctamente",
 		"roo": {
-			"signInUnavailable": "El inicio de sesión de Roo Code Cloud no está disponible en este momento. Configura otro proveedor para continuar."
+			"signInUnavailable": "El inicio de sesión de RenCode Cloud no está disponible en este momento. Configura otro proveedor para continuar."
 		},
 		"rooHistoryImport": {
-			"success_one": "Se importó {{count}} historial de tarea de Roo Code en Zoo Code.",
-			"success_other": "Se importaron {{count}} historiales de tareas de Roo Code en Zoo Code."
+			"success_one": "Se importó {{count}} historial de tarea de RenCode en RenCode.",
+			"success_other": "Se importaron {{count}} historiales de tareas de RenCode en RenCode."
 		}
 	},
 	"answers": {
@@ -206,7 +206,7 @@
 		"enter_valid_path": "Por favor, ingresa una ruta válida"
 	},
 	"input": {
-		"task_prompt": "¿Qué debe hacer Zoo?",
+		"task_prompt": "¿Qué debe hacer Ren?",
 		"task_placeholder": "Escribe tu tarea aquí"
 	},
 	"settings": {
@@ -236,8 +236,8 @@
 	},
 	"mdm": {
 		"errors": {
-			"cloud_auth_required": "Tu organización requiere autenticación de Zoo Code Cloud. Por favor, inicia sesión para continuar.",
-			"organization_mismatch": "Debes estar autenticado con la cuenta de Zoo Code Cloud de tu organización.",
+			"cloud_auth_required": "Tu organización requiere autenticación de RenCode Cloud. Por favor, inicia sesión para continuar.",
+			"organization_mismatch": "Debes estar autenticado con la cuenta de RenCode Cloud de tu organización.",
 			"verification_failed": "No se pudo verificar la autenticación de la organización."
 		},
 		"info": {
@@ -263,18 +263,18 @@
 	},
 	"zooAuth": {
 		"errors": {
-			"invalid_token_received": "Zoo Code: Se recibió un token de autenticación inválido.",
-			"token_verification_failed": "Zoo Code: Error al verificar el token.",
-			"invalid_token": "Zoo Code: Token inválido.",
-			"could_not_verify_token": "Zoo Code: No se pudo verificar el token.",
-			"session_expired": "Sesión de Zoo Code caducada. Inicia sesión de nuevo para seguir usando Zoo Gateway.",
-			"out_of_credits": "Zoo Gateway: créditos insuficientes. Añade créditos para continuar.",
-			"account_unavailable": "Zoo Gateway: tu cuenta no está disponible. Contacta con soporte.",
-			"budget_exceeded": "Zoo Gateway: presupuesto de uso alcanzado. Espera al restablecimiento o recarga."
+			"invalid_token_received": "RenCode: Se recibió un token de autenticación inválido.",
+			"token_verification_failed": "RenCode: Error al verificar el token.",
+			"invalid_token": "RenCode: Token inválido.",
+			"could_not_verify_token": "RenCode: No se pudo verificar el token.",
+			"session_expired": "Sesión de RenCode caducada. Inicia sesión de nuevo para seguir usando Ren Gateway.",
+			"out_of_credits": "Ren Gateway: créditos insuficientes. Añade créditos para continuar.",
+			"account_unavailable": "Ren Gateway: tu cuenta no está disponible. Contacta con soporte.",
+			"budget_exceeded": "Ren Gateway: presupuesto de uso alcanzado. Espera al restablecimiento o recarga."
 		},
 		"info": {
-			"connected": "Zoo Code: ¡Conectado correctamente! Ahora puedes usar Zoo Code como proveedor de IA.",
-			"disconnected": "Zoo Code: Desconectado correctamente."
+			"connected": "RenCode: ¡Conectado correctamente! Ahora puedes usar RenCode como proveedor de IA.",
+			"disconnected": "RenCode: Desconectado correctamente."
 		},
 		"buttons": {
 			"sign_in": "Iniciar sesión",
@@ -283,9 +283,9 @@
 		}
 	},
 	"codeActions": {
-		"explain": "Explicar con Zoo Code",
-		"fix": "Corregir con Zoo Code",
-		"improve": "Mejorar con Zoo Code",
-		"addToContext": "Añadir a Zoo Code"
+		"explain": "Explicar con RenCode",
+		"fix": "Corregir con RenCode",
+		"improve": "Mejorar prompt con RenCode",
+		"addToContext": "Añadir al contexto de RenCode"
 	}
 }

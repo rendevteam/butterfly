@@ -27,6 +27,7 @@ export const historyItemSchema = z.object({
 	completedByChildId: z.string().optional(), // Child that completed and resumed this parent
 	completionResultSummary: z.string().optional(), // Summary from completed child
 	isFavorite: z.boolean().optional(), // Iteration 01b (06/08/2026): Favorite/bookmark flag
+	title: z.string().max(256).optional(), // Iteration 02b (06/08/2026): User-defined task title
 })
 
 export type HistoryItem = z.infer<typeof historyItemSchema>

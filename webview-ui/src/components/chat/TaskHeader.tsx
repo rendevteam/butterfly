@@ -1,6 +1,6 @@
-import { memo, useRef, useState, useMemo } from "react"
+import { memo, useCallback, useRef, useState, useMemo } from "react"
 import { useTranslation } from "react-i18next"
-import { ChevronUp, ChevronDown, HardDriveDownload, HardDriveUpload, FoldVertical, ArrowLeft } from "lucide-react"
+import { ChevronUp, ChevronDown, HardDriveDownload, HardDriveUpload, FoldVertical, ArrowLeft, Pencil, Check, X } from "lucide-react"
 import prettyBytes from "pretty-bytes"
 
 import type { ClineMessage } from "@roo-code/types"
@@ -59,6 +59,31 @@ const TaskHeader = ({
 	const { apiConfiguration, currentTaskItem } = useExtensionState()
 	const { id: modelId, info: model } = useSelectedModel(apiConfiguration)
 	const [isTaskExpanded, setIsTaskExpanded] = useState(false)
+
+	// Iteration 02b (06/08/2026): Title editing state
+	const [isEditingTitle, setIsEditingTitle] = useState(false)
+	const [titleDraft, setTitleDraft] = useState("")
+
+	const saveTitle = useCallback(() => {
+		const trimmed = titleDraft.trim()
+		if (currentTaskItem) {
+			vscode.postMessage({
+				type: "setTaskTitle",
+				text: JSON.stringify({ id: currentTaskItem.id, title: trimmed || undefined }),
+			})
+		}
+		setIsEditingTitle(false)
+	}, [titleDraft, currentTaskItem])
+
+	const cancelTitle = useCallback(() => {
+		setIsEditingTitle(false)
+		setTitleDraft("")
+	}, [])
+
+	const startEditingTitle = useCallback(() => {
+		setIsEditingTitle(true)
+		setTitleDraft(currentTaskItem?.title || "")
+	}, [currentTaskItem])
 
 	const textContainerRef = useRef<HTMLDivElement>(null)
 	const textRef = useRef<HTMLDivElement>(null)
@@ -150,10 +175,37 @@ const TaskHeader = ({
 				<div className="flex justify-between items-center gap-0">
 					<div className="flex items-center select-none grow min-w-0">
 						<div className="grow min-w-0">
-							{isTaskExpanded && <span className="font-bold">{t("chat:task.title")}</span>}
+							{/* Iteration 02b: Title editing input */}
+							{isTaskExpanded && isEditingTitle && (
+								<div className="flex items-center gap-2 w-full" onClick={(e) => e.stopPropagation()}>
+									<input
+										type="text"
+										value={titleDraft}
+										onChange={(e) => setTitleDraft(e.target.value.slice(0, 256))}
+										onKeyDown={(e) => {
+											if (e.key === "Enter") saveTitle()
+											if (e.key === "Escape") cancelTitle()
+										}}
+										placeholder={t("chat:task.titlePlaceholder")}
+										className="flex-1 bg-vscode-input-background border border-vscode-input-border rounded-sm px-2 py-1 text-sm text-vscode-foreground outline-none"
+										autoFocus
+									/>
+									<LucideIconButton icon={Check} title={t("chat:task.saveTitle")} onClick={saveTitle} />
+									<LucideIconButton icon={X} title={t("chat:task.cancelTitle")} onClick={cancelTitle} />
+								</div>
+							)}
+							{/* Expanded: show custom title or "Mensaje Inicial" */}
+							{isTaskExpanded && !isEditingTitle && (
+								<span className="font-bold">{currentTaskItem?.title || t("chat:task.title")}</span>
+							)}
+							{/* Collapsed: title or message (no edit button here) */}
 							{!isTaskExpanded && (
 								<div className="flex items-center gap-2 whitespace-nowrap overflow-hidden text-ellipsis">
-									<Mention text={task.text} />
+									{currentTaskItem?.title ? (
+										<span className="font-medium">{currentTaskItem.title}</span>
+									) : (
+										<Mention text={task.text} />
+									)}
 								</div>
 							)}
 						</div>
@@ -301,7 +353,7 @@ const TaskHeader = ({
 						{task.images && task.images.length > 0 && <Thumbnails images={task.images} />}
 
 						<div onClick={(e) => e.stopPropagation()}>
-							<TaskActions item={currentTaskItem} buttonsDisabled={buttonsDisabled} />
+							<TaskActions item={currentTaskItem} buttonsDisabled={buttonsDisabled} onEditTitle={startEditingTitle} />
 						</div>
 
 						<div className="pt-3 mt-2 -mx-2.5 px-2.5 border-t border-vscode-sideBar-background">

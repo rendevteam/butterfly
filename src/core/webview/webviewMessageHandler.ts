@@ -833,6 +833,16 @@ export const webviewMessageHandler = async (
 		case "toggleFavorite":
 			provider.toggleFavorite(message.text!)
 			break
+		case "setTaskTitle": {
+			// Iteration 02b (06/08/2026): Set custom title for a task
+			try {
+				const data = JSON.parse(message.text!)
+				provider.setTaskTitle(data.id, data.title)
+			} catch {
+				console.warn("setTaskTitle: failed to parse message data")
+			}
+			break
+		}
 		case "deleteTaskWithId":
 			provider.deleteTaskWithId(message.text!)
 			break

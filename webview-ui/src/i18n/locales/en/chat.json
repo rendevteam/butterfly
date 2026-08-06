@@ -17,7 +17,11 @@
 		"condenseContext": "Condense context",
 		"openApiHistory": "Open API History",
 		"openUiHistory": "Open UI History",
-		"backToParentTask": "Parent task"
+		"backToParentTask": "Parent task",
+		"editTitle": "Edit title",
+		"saveTitle": "Save title",
+		"cancelTitle": "Cancel",
+		"titlePlaceholder": "Write a title for this conversation..."
 	},
 	"unpin": "Unpin",
 	"pin": "Pin",
