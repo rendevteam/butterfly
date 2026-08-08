@@ -1,9 +1,9 @@
 {
 	"name": "rencode",
 	"displayName": "RenCode - Tu asistente de IA personalizable",
-	"description": "Un equipo de desarrollo completo en una sola extensión.",
+	"description": "Usar modelos agénticos nunca fue tan simple!",
 	"publisher": "rendevteam",
-	"version": "0.0.12",
+	"version": "0.0.16",
 	"icon": "assets/icons/icon.png",
 	"galleryBanner": {
 		"color": "#617A91",
