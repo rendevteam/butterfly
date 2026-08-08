@@ -1,20 +1,10 @@
 # CHANGELOG
 
-## [0.0.16] — 07/08/2026
+## [0.0.15] — 08/08/2026
 
 ### Rollback
 
 - **Rollback a 0.0.12**: Eliminación de todo lo relativo a búsqueda web (`search_web`). La implementación presentó problemas significativos y se ha decidido revertir al estado estable 0.0.12, manteniendo todo lo anterior (títulos de conversación, conversaciones destacadas, optimizaciones de system prompt, etc.).
-
----
-
-## [0.0.15] — 07/08/2026
-
-### Interfaz
-
-- **Feedback Visual para Native Tools**: Bloques visuales en chat indicando progreso de herramientas nativas (ícono Globe + animación ellipsis).
-- **Auto-aprobación para Native Tools**: Toggle dedicado `alwaysAllowWebSearch` en panel de auto-aprobación.
-- **System prompt mejorado**: Regla general de flujo de herramientas para evitar respuestas sin tool tras recibir resultados.
 
 ---
 
@@ -23,6 +13,12 @@
 ### Arquitectura
 
 - **Primera Native Tool Propia — `search_web`**: Implementación completa de búsqueda web como herramienta nativa. Retrospectiva documentada de arquitectura 7+2 capas obligatoria para futuras native tools, incluyendo checklist, errores comunes y plantilla reutilizable.
+
+### Interfaz
+
+- **Feedback Visual para Native Tools**: Bloques visuales en chat indicando progreso de herramientas nativas (ícono Globe + animación ellipsis).
+- **Auto-aprobación para Native Tools**: Toggle dedicado `alwaysAllowWebSearch` en panel de auto-aprobación.
+- **System prompt mejorado**: Regla general de flujo de herramientas para evitar respuestas sin tool tras recibir resultados.
 
 ---
 
