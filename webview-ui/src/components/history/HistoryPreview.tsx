@@ -1,4 +1,4 @@
-import { memo } from "react"
+import { memo, useState } from "react"
 
 import { vscode } from "@src/utils/vscode"
 import { useAppTranslation } from "@src/i18n/TranslationContext"
@@ -6,14 +6,22 @@ import { useAppTranslation } from "@src/i18n/TranslationContext"
 import { useTaskSearch } from "./useTaskSearch"
 import { useGroupedTasks } from "./useGroupedTasks"
 import TaskGroupItem from "./TaskGroupItem"
+import { DeleteTaskDialog } from "./DeleteTaskDialog"
 
 const HistoryPreview = () => {
 	const { tasks, searchQuery } = useTaskSearch()
 	const { groups, toggleExpand } = useGroupedTasks(tasks, searchQuery)
 	const { t } = useAppTranslation()
+	// Iteration C2.02b: Use confirmation dialog instead of direct delete
+	const [deleteTaskId, setDeleteTaskId] = useState<string | null>(null)
 
 	const handleViewAllHistory = () => {
 		vscode.postMessage({ type: "switchTab", tab: "history" })
+	}
+
+	// Iteration C2.02b: Delete handler for preview — opens confirmation dialog
+	const handleDelete = (taskId: string) => {
+		setDeleteTaskId(taskId)
 	}
 
 	// Show up to 4 groups (parent + subtasks count as 1 block)
@@ -37,11 +45,19 @@ const HistoryPreview = () => {
 							key={group.parent.id}
 							group={group}
 							variant="compact"
+							onDelete={handleDelete}
 							onToggleExpand={() => toggleExpand(group.parent.id)}
 							onToggleSubtaskExpand={toggleExpand}
 						/>
 					))}
 				</>
+			)}
+			{deleteTaskId && (
+				<DeleteTaskDialog
+					taskId={deleteTaskId}
+					onOpenChange={(open) => !open && setDeleteTaskId(null)}
+					open
+				/>
 			)}
 		</div>
 	)

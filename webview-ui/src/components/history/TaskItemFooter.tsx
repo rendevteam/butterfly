@@ -1,8 +1,6 @@
 import React from "react"
 import type { HistoryItem } from "@roo-code/types"
 import { formatTimeAgo } from "@/utils/format"
-import { CopyButton } from "./CopyButton"
-import { ExportButton } from "./ExportButton"
 import { DeleteButton } from "./DeleteButton"
 import { FavoriteButton } from "./FavoriteButton"
 import { StandardTooltip } from "../ui/standard-tooltip"
@@ -53,16 +51,13 @@ const TaskItemFooter: React.FC<TaskItemFooterProps> = ({
 				)}
 			</div>
 
-			{/* Action Buttons for non-compact view */}
-			{!isSelectionMode && (
-				<div className="flex flex-row gap-0 -mx-1.5 items-center text-vscode-descriptionForeground/60 hover:text-vscode-descriptionForeground opacity-0 group-hover:opacity-100">
-					<CopyButton itemTask={item.task} />
-					{variant === "full" && <ExportButton itemId={item.id} />}
-					{/* Iteration 28 (2025-08-10): Favorite toggle button */}
-					<FavoriteButton itemId={item.id} isFavorite={!!item.isFavorite} />
-					{onDelete && <DeleteButton itemId={item.id} onDelete={onDelete} />}
-				</div>
-			)}
+			{/* Action Buttons for non-compact view — Iteration C2.02b: Simplified to Delete + Favorite */}
+				{!isSelectionMode && (
+					<div className="flex flex-row gap-0 -mx-1.5 items-center text-vscode-descriptionForeground/60 hover:text-vscode-descriptionForeground opacity-0 group-hover:opacity-100">
+						{onDelete && <DeleteButton itemId={item.id} onDelete={onDelete} />}
+						<FavoriteButton itemId={item.id} isFavorite={!!item.isFavorite} />
+					</div>
+				)}
 		</div>
 	)
 }

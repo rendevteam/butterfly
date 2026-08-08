@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## [0.0.16] — En desarrollo
+
+### Interfaz
+
+- **Simplificación botones TaskActions**: Eliminación de botón Copy (redundante) del chat. Orden final: `[Editar título] [Exportar] [Eliminar] | [Favorito]`. Pipe separator restaurado entre acciones destructivas y de preferencia.
+- **Simplificación TaskItemFooter**: Eliminación de CopyButton y ExportButton del footer del historial, manteniendo solo Delete y Favorite para reducir ruido visual.
+- **Confirmación eliminación en HistoryPreview**: El preview del historial en la sidebar ahora usa `DeleteTaskDialog` para confirmar eliminación, homogeneizando el comportamiento con el historial completo y previniendo eliminaciones accidentales.
+
+---
+
 ## [0.0.15] — 08/08/2026
 
 ### Rollback
