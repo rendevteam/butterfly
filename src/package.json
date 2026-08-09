@@ -1,9 +1,9 @@
 {
 	"name": "rencode",
-	"displayName": "RenCode - Tu asistente de IA personalizable",
+	"displayName": "RenCode- Tu asistente de IA personalizable",
 	"description": "Usar modelos agénticos nunca fue tan simple!",
 	"publisher": "rendevteam",
-	"version": "0.0.15",
+	"version": "0.0.16",
 	"icon": "assets/icons/icon.png",
 	"galleryBanner": {
 		"color": "#617A91",
@@ -31,6 +31,8 @@
 	],
 	"keywords": [
 		"cline",
+		"roocode",
+		"zoocode",
 		"claude",
 		"dev",
 		"mcp",
