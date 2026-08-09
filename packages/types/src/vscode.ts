@@ -56,25 +56,10 @@ export type CommandId = (typeof commandIds)[number]
  * Language
  */
 
+// Iteration C3.02 (2025-08-08): Reduced to ES + EN only
 export const languages = [
-	"ca",
-	"de",
-	"en",
 	"es",
-	"fr",
-	"hi",
-	"id",
-	"it",
-	"ja",
-	"ko",
-	"nl",
-	"pl",
-	"pt-BR",
-	"ru",
-	"tr",
-	"vi",
-	"zh-CN",
-	"zh-TW",
+	"en",
 ] as const
 
 export const languagesSchema = z.enum(languages)

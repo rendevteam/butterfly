@@ -4,25 +4,10 @@ import { type Language, isLanguage } from "@roo-code/types"
  * Language name mapping from ISO codes to full language names.
  */
 
+// Iteration C3.02 (2025-08-08): Reduced to ES + EN only
 export const LANGUAGES: Record<Language, string> = {
-	ca: "Català",
-	de: "Deutsch",
-	en: "English",
 	es: "Español",
-	fr: "Français",
-	hi: "हिन्दी",
-	id: "Bahasa Indonesia",
-	it: "Italiano",
-	ja: "日本語",
-	ko: "한국어",
-	nl: "Nederlands",
-	pl: "Polski",
-	"pt-BR": "Português",
-	ru: "Русский",
-	tr: "Türkçe",
-	vi: "Tiếng Việt",
-	"zh-CN": "简体中文",
-	"zh-TW": "繁體中文",
+	en: "English",
 }
 
 /**
