@@ -25,7 +25,7 @@ const HistoryPreview = () => {
 	}
 
 	// Show up to 4 groups (parent + subtasks count as 1 block)
-	const displayGroups = groups.slice(0, 4)
+	const displayGroups = groups.slice(0, 6)
 
 	return (
 		<div className="flex flex-col gap-1">
