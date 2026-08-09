@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## [0.0.17] — En desarrollo
+
+### System Prompt
+
+- **Reordenamiento de secciones**: CORE RULES movida a primera posición (comportamiento antes de identidad). Role Definition relegada a posición secundaria. CAPABILITIES y TOOL USE GUIDELINES agrupadas. Sección TOOL USE vacía eliminada.
+- **TOOL USE GUIDELINES condensada**: 8 bullets → 5 bullets, ~120 tokens ahorrados, sin pérdida de reglas operativas.
+
+### Interfaz
+
+- Botón de envío: `SendHorizontal` reemplazado por `CircleChevronRight` para coherencia visual con íconos circulares del input.
+
+---
+
 ## [0.0.16] — 09/08/2026
 
 ### Interfaz
@@ -117,7 +130,7 @@
 
 ### Limpieza
 
-- **Elementos UI ocultos**: Telemetría, Contacto y Comunidad, Historial Roo Code, Toggle Ctrl+Enter y Terminal Avanzada. (Funciones óptimas activadas por defecto)
+- **Elementos UI removidos**: Telemetría, Contacto y Comunidad, Historial Roo Code, Toggle Ctrl+Enter y Terminal Avanzada. (Funciones óptimas activadas por defecto)
 - **Telemetría desactivada**: Valor predeterminado cambiado a `"disabled"`.
 
 ### Historial

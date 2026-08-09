@@ -31,14 +31,12 @@ export function getCapabilitiesSection(cwd: string, mcpHub?: McpHub, allowedMcpS
 	}
 
 	// Iteration 5a (2026-07-09): Reduced verbosity — removed duplication with rules.ts (environment_details, execute_command). Condensed list_files explanation.
-	return `====
-	
-CAPABILITIES
-
-- You have access to tools for executing CLI commands, listing files, viewing source code, regex search, reading/writing files, and asking follow-up questions.
-- Use execute_command to run CLI commands on the user's computer. Prefer CLI commands over executable scripts. Each command runs in a new terminal instance.${
+	return `${
 	hasMcpServers
-		? `
+		? `====
+	
+MPC CAPABILITIES
+
 - You have access to MCP servers providing additional tools and resources.
 `
 			: ""

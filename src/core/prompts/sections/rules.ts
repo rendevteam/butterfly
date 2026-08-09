@@ -63,13 +63,11 @@ export function getRulesSection(cwd: string, settings?: SystemPromptSettings): s
 	const chainNote = getCommandChainNote()
 
 	// Iteration 5a (2026-07-09): Optimized RULES section — reduced verbosity while preserving quality
-	return `====
-	
+	return `
 CORE RULES
 
 - **No small talk:** Never engage in casual conversation. If greeted, immediately use tools or finish the task.
 - **Direct & Technical:** Be concise. Accomplish tasks iteratively.
-- **No Fillers:** Ask questions only via \`ask_followup_question\` with 2-4 options. Never ask about optional parameters.
 `
 }
 

@@ -92,14 +92,12 @@ async function generatePrompt(
 	// Tools catalog is not included in the system prompt.
 	const toolsCatalog = ""
 
-	const basePrompt = `${roleDefinition}
+	// Iteration C3.02 (2026-08-08): Reorder system prompt — behavior before identity.
+	// CORE RULES first (agent behavior), then formatting, capabilities, tool guidelines,
+	// system info, objective, skills, modes. Role definition is secondary (near end).
+	const basePrompt = `${getRulesSection(cwd, settings)}
 
 ${markdownFormattingSection()}
-
-${getSharedToolUseSection()}${toolsCatalog}
-
-	${getToolUseGuidelinesSection()}
-
 ${
 	// Forward the hub only when the mode actually exposes the MCP group, and pass the per-mode
 	// allowlist through so the capabilities section filters servers using the SAME convention as
@@ -109,14 +107,16 @@ ${
 	// server. `shouldIncludeMcp` is still used to short-circuit when no allowed server exists.
 	getCapabilitiesSection(cwd, hasMcpGroup ? mcpHub : undefined, allowedMcpServers)
 }
-
-${modesSection}
-${skillsSection ? `\n${skillsSection}` : ""}
-${getRulesSection(cwd, settings)}
+${getToolUseGuidelinesSection()}
 
 ${getSystemInfoSection(cwd)}
 
 ${getObjectiveSection()}
+
+${skillsSection ? `${skillsSection}` : ""}
+${modesSection}
+
+${roleDefinition}
 
 ${await addCustomInstructions(baseInstructions, globalCustomInstructions || "", cwd, mode, {
 	language: language ?? formatLanguage(vscode.env.language),

@@ -2,7 +2,8 @@ import React, { forwardRef, useCallback, useEffect, useLayoutEffect, useMemo, us
 import { useEvent } from "react-use"
 import DynamicTextArea from "react-textarea-autosize"
 // Iteration 10 (2026-07-10): Replaced Square with CirclePause for stop button
-import { VolumeX, Image, WandSparkles, SendHorizontal, X, ListEnd, CirclePause } from "lucide-react"
+// Iteration C3.03 (2026-08-08): Replaced SendHorizontal with CircleChevronRight for send button
+import { VolumeX, Image, WandSparkles, CircleChevronRight, X, ListEnd, CirclePause } from "lucide-react"
 
 import type { ExtensionMessage } from "@roo-code/types"
 
@@ -1269,7 +1270,8 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 											// Iteration 12: Doubled icon size from size-4 to size-8 for better visibility
 											<CirclePause className="size-8" />
 										) : (
-											<SendHorizontal className="size-4" />
+											// Iteration C3.03 (2026-08-08): CircleChevronRight replaces SendHorizontal
+											<CircleChevronRight className="size-4" />
 										)}
 									</button>
 								</StandardTooltip>
