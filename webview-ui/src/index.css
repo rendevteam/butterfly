@@ -25,14 +25,25 @@
 /* Iteration 9 (2026-07-09): RENCODE design tokens for icon colors */
 /* Iteration 10 (2026-07-10): Extended palette with approve/dismiss + button variables */
 /* Iteration 11 (2026-07-10): Settings tab active color variable */
+/* Iteration C3.03 (2026-08-08): RENDEV Identity Palette — Brightened for dark theme */
 :root {
-	--rencode-color-ren: var(--vscode-textLink-foreground);
-	--rencode-color-ren-reasoning: #0079c8;
+	/* --- Core RENDEV Colors (brightened for VS Code dark theme) --- */
+	--rencode-color-ren-blue: #6B8EEF;       /* REN - Brightened navy for dark theme */
+	--rencode-color-dev-teal: #2DD4B8;       /* DEV - Brightened mint for dark theme */
+	--rencode-color-dev-teal-dark: #20B89E;  /* Teal medio para hover/bordes */
+
+	/* --- Gradients --- */
+	--rencode-gradient-brand: linear-gradient(135deg, #6B8EEF 0%, #2DD4B8 100%);
+	--rencode-gradient-subtle: linear-gradient(135deg, rgba(107, 142, 239, 0.10) 0%, rgba(45, 212, 184, 0.10) 100%);
+
+	/* --- Role Colors (mapped to RENDEV palette) --- */
+	--rencode-color-ren: var(--rencode-color-ren-blue);
+	--rencode-color-ren-reasoning: var(--rencode-color-ren-blue);
 	/* Iteration 18 (2026-07-10): "Ren ha dicho" — color for Ren's talk headers */
-	--rencode-color-ren-talk: #0079c8;
-	--rencode-color-human: #0079c8;
-	--rencode-color-approve: #0b3d33;
-	--rencode-color-dismiss: #0d283e;
+	--rencode-color-ren-talk: var(--rencode-color-dev-teal);
+	--rencode-color-human: var(--rencode-color-dev-teal);
+	--rencode-color-approve: #15C9A5;
+	--rencode-color-dismiss: #2A2A4A;
 
 	/* Iteration 10: Button color variables mapped to RENCODE palette */
 	--rencode-btn-primary-bg: var(--rencode-color-ren);
@@ -41,24 +52,29 @@
 	--rencode-btn-secondary-fg: #f1efeb;
 
 	/* Iteration 11: Settings sidebar tab active indicator */
-	--rencode-color-settings-tab-active: #0dcaa4;
+	--rencode-color-settings-tab-active: var(--rencode-color-dev-teal);
 
 	/* Iteration 11: Settings sidebar Lucide icon color */
-	--rencode-color-settings-icon: #148d75;
+	--rencode-color-settings-icon: var(--rencode-color-dev-teal);
 
 	/* Iteration 12 (2026-07-10): Centralized border radius for UI components (inputs, selects, textareas) */
-	--rencode-radius-input: 1px;
+	/* Iteration C3.03 (2026-08-08): Increased from 1px to 4px for softer UI */
+	--rencode-radius-input: 4px;
+
+	/* Iteration C3.03 (2026-08-08): Card border radius for history/chat cards */
+	--rencode-radius-card: 6px;
 
 	/* Iteration 12: Stop button icon color in ChatTextArea */
 	--rencode-color-stop: #DB3907;
 
 	/* Iteration 15 (2026-07-10): Context window progress colors — dynamic threshold at 70% */
-	--rencode-color-context-safe: #00deb1;
-	--rencode-color-context-warning: #fec7be;
+	--rencode-color-context-safe: var(--rencode-color-dev-teal);
+	--rencode-color-context-warning: #FEC7BE;
 	--rencode-color-context-bg: color-mix(in srgb, var(--vscode-foreground) 35%, transparent);
 
 	/* Iteration 28 (2025-08-10): Favorite heart color */
-	--rencode-color-favorite: #ef4444;
+	/* Iteration C3.03 (2026-08-08): Warmer coral to match RENDEV palette */
+	--rencode-color-favorite: #E8457C;
 }
 
 /* Iteration 13 (2026-07-10): Subtle fade-in for RENCODE logo on welcome screen */
