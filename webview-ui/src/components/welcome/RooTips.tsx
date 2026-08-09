@@ -28,6 +28,7 @@ const RooTips = () => {
 			<p className="my-0 pr-2">
 				<Trans i18nKey="chat:about" />
 			</p>
+{/* Iteration C3.03 (2025-08-08): Commented out tips and docs — only show "about" text
 			<div className="gap-4">
 				{tips.map((tip) => (
 					<div key={tip.titleKey} className="flex items-start gap-2 mt-2 mr-6 leading-relaxed">
@@ -54,6 +55,7 @@ const RooTips = () => {
 					}}
 				/>
 			</p>
+*/}
 		</div>
 	)
 }
