@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest"
-import { TelemetryService } from "@roo-code/telemetry"
-import { TelemetryEventName, type TelemetrySetting } from "@roo-code/types"
+import { TelemetryService } from "@ren-code/telemetry"
+import { TelemetryEventName, type TelemetrySetting } from "@ren-code/types"
 
 describe("Telemetry Settings Tracking", () => {
 	let mockTelemetryService: {

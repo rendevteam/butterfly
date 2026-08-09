@@ -7,8 +7,8 @@ import { CodeIndexStateManager } from "../state-manager"
 import { SembleCLI } from "./semble-cli"
 import { downloadSemble, isSembleSupportedPlatform, SEMBLE_VERSION } from "./semble-downloader"
 import { ISembleProvider, SembleConfig, SembleContentType, SembleSearchResult, SEMBLE_DEFAULTS } from "./types"
-import { TelemetryService } from "@roo-code/telemetry"
-import { TelemetryEventName } from "@roo-code/types"
+import { TelemetryService } from "@ren-code/telemetry"
+import { TelemetryEventName } from "@ren-code/types"
 import { t } from "../../../i18n"
 
 /**

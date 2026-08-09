@@ -1,6 +1,6 @@
 {
-	"name": "@roo-code/cloud",
-	"description": "Roo Code Cloud services.",
+	"name": "@ren-code/cloud",
+	"description": "RenCode Cloud services.",
 	"version": "0.0.1",
 	"type": "module",
 	"exports": "./src/index.ts",
@@ -12,13 +12,13 @@
 		"clean": "rimraf .turbo"
 	},
 	"dependencies": {
-		"@roo-code/types": "workspace:^",
+		"@ren-code/types": "workspace:^",
 		"jwt-decode": "^4.0.0",
 		"zod": "^3.25.76"
 	},
 	"devDependencies": {
-		"@roo-code/config-eslint": "workspace:^",
-		"@roo-code/config-typescript": "workspace:^",
+		"@ren-code/config-eslint": "workspace:^",
+		"@ren-code/config-typescript": "workspace:^",
 		"@types/node": "20.19.43",
 		"@types/vscode": "1.100.0",
 		"globals": "16.3.0",

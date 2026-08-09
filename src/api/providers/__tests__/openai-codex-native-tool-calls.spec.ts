@@ -407,7 +407,7 @@ describe("OpenAiCodexHandler native tool calls", () => {
 		expect(textChunks.map((c) => c.text).join("")).toBe("hello world")
 	})
 
-	it("identifies SDK requests as Zoo Code", async () => {
+	it("identifies SDK requests as RenCode", async () => {
 		vi.spyOn(openAiCodexOAuthManager, "getAccessToken").mockResolvedValue("test-token")
 		vi.spyOn(openAiCodexOAuthManager, "getAccountId").mockResolvedValue("acct_test")
 
@@ -448,7 +448,7 @@ describe("OpenAiCodexHandler native tool calls", () => {
 		)
 	})
 
-	it("identifies fetch fallback requests as Zoo Code", async () => {
+	it("identifies fetch fallback requests as RenCode", async () => {
 		vi.spyOn(openAiCodexOAuthManager, "getAccessToken").mockResolvedValue("test-token")
 		vi.spyOn(openAiCodexOAuthManager, "getAccountId").mockResolvedValue("acct_test")
 
@@ -496,7 +496,7 @@ describe("OpenAiCodexHandler native tool calls", () => {
 		)
 	})
 
-	it("identifies completePrompt requests as Zoo Code", async () => {
+	it("identifies completePrompt requests as RenCode", async () => {
 		vi.spyOn(openAiCodexOAuthManager, "getAccessToken").mockResolvedValue("test-token")
 		vi.spyOn(openAiCodexOAuthManager, "getAccountId").mockResolvedValue("acct_test")
 

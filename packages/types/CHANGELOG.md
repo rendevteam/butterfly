@@ -1,4 +1,4 @@
-# @roo-code/types
+# @ren-code/types
 
 ## 0.0.1
 

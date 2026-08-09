@@ -1,4 +1,4 @@
-import type { ProviderSettings, OrganizationAllowList, RouterModels } from "@roo-code/types"
+import type { ProviderSettings, OrganizationAllowList, RouterModels } from "@ren-code/types"
 
 // Mock i18next to return translation keys with interpolated values
 vi.mock("i18next", () => ({
@@ -253,7 +253,7 @@ describe("Model Validation Functions", () => {
 				expect(result).toBe("settings:validation.zooGatewaySignIn")
 			})
 
-			it("returns undefined when Zoo Code auth is active without a profile token", () => {
+			it("returns undefined when RenCode auth is active without a profile token", () => {
 				const config: ProviderSettings = {
 					apiProvider: "zoo-gateway",
 					zooGatewayModelId: "anthropic/claude-sonnet-4",

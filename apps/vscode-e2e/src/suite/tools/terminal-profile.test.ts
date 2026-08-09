@@ -15,7 +15,7 @@ import * as fs from "fs/promises"
 import * as path from "path"
 import * as vscode from "vscode"
 
-import { RooCodeEventName, type ClineMessage } from "@roo-code/types"
+import { RooCodeEventName, type ClineMessage } from "@ren-code/types"
 
 import { sleep, waitUntilCompleted } from "../utils"
 import { setDefaultSuiteTimeout } from "../test-utils"
@@ -176,7 +176,7 @@ suite("Terminal Profile", function () {
 					options.shellArgs.includes("--norc")
 				)
 			})
-			assert.ok(profileTerminal, "Expected a Zoo Code terminal created with the configured Bash profile")
+			assert.ok(profileTerminal, "Expected a RenCode terminal created with the configured Bash profile")
 		} finally {
 			api.off(RooCodeEventName.Message, messageHandler)
 		}

@@ -74,7 +74,7 @@ function handleMcpRequest(req: http.IncomingMessage, res: http.ServerResponse, e
 	})
 }
 
-suite("Roo Code MCP OAuth", function () {
+suite("RenCode MCP OAuth", function () {
 	setDefaultSuiteTimeout(this)
 
 	let tempDir: string
@@ -198,7 +198,7 @@ suite("Roo Code MCP OAuth", function () {
 		})
 
 		const workspaceDir = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath || tempDir
-		const rooDir = path.join(workspaceDir, ".roo")
+		const rooDir = path.join(workspaceDir, ".rencode")
 		await fs.mkdir(rooDir, { recursive: true })
 
 		testFiles = { mcpConfig: path.join(rooDir, "mcp.json") }
@@ -230,12 +230,12 @@ suite("Roo Code MCP OAuth", function () {
 			}
 		}
 
-		// Only remove .roo/mcp.json if it's inside the ephemeral tempDir — never
+		// Only remove .rencode/mcp.json if it's inside the ephemeral tempDir — never
 		// touch a real workspace's config.
 		const workspaceDir = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath || tempDir
 		if (workspaceDir === tempDir || workspaceDir.startsWith(tempDir + path.sep)) {
 			try {
-				await fs.unlink(path.join(workspaceDir, ".roo", "mcp.json"))
+				await fs.unlink(path.join(workspaceDir, ".rencode", "mcp.json"))
 			} catch {
 				// ignore
 			}
@@ -266,7 +266,7 @@ suite("Roo Code MCP OAuth", function () {
 	test("Should complete the full OAuth flow when connecting to an OAuth-protected MCP server", async function () {
 		// Write the config to trigger the initial connection attempt.
 		const workspaceDir = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath || tempDir
-		const mcpConfigPath = path.join(workspaceDir, ".roo", "mcp.json")
+		const mcpConfigPath = path.join(workspaceDir, ".rencode", "mcp.json")
 
 		await fs.writeFile(
 			mcpConfigPath,
@@ -327,7 +327,7 @@ suite("Roo Code MCP OAuth", function () {
 	// full OAuth flow runs; if a token is already stored it is reused directly.
 	async function ensureOAuthTokenCached() {
 		const workspaceDir = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath || tempDir
-		const mcpConfigPath = path.join(workspaceDir, ".roo", "mcp.json")
+		const mcpConfigPath = path.join(workspaceDir, ".rencode", "mcp.json")
 
 		await fs.writeFile(
 			mcpConfigPath,
@@ -351,7 +351,7 @@ suite("Roo Code MCP OAuth", function () {
 
 	test("Should reuse stored token on reconnect without re-running the full OAuth flow", async function () {
 		const workspaceDir = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath || tempDir
-		const mcpConfigPath = path.join(workspaceDir, ".roo", "mcp.json")
+		const mcpConfigPath = path.join(workspaceDir, ".rencode", "mcp.json")
 
 		await ensureOAuthTokenCached()
 		endpointsHit.clear()

@@ -1,16 +1,16 @@
-# @roo-code/cli
+# @ren-code/cli
 
-Command Line Interface for Roo Code - Run the Roo Code agent from the terminal without VSCode.
+Command Line Interface for RenCode - Run the RenCode agent from the terminal without VSCode.
 
 ## Overview
 
-This CLI uses the `@roo-code/vscode-shim` package to provide a VSCode API compatibility layer, allowing the main Roo Code extension to run in a Node.js environment.
+This CLI uses the `@ren-code/vscode-shim` package to provide a VSCode API compatibility layer, allowing the main RenCode extension to run in a Node.js environment.
 
 ## Installation
 
 ### Quick Install (Recommended)
 
-Install the Roo Code CLI with a single command:
+Install the RenCode CLI with a single command:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/RooCodeInc/Roo-Code/main/apps/cli/install.sh | sh
@@ -50,7 +50,7 @@ roo upgrade
 ### Uninstalling
 
 ```bash
-rm -rf ~/.roo/cli ~/.local/bin/roo
+rm -rf ~/.rencode/cli ~/.local/bin/roo
 ```
 
 ### Development Installation
@@ -65,7 +65,7 @@ pnpm install
 pnpm --filter ./src bundle
 
 # Build the CLI.
-pnpm --filter @roo-code/cli build
+pnpm --filter @ren-code/cli build
 ```
 
 ## Usage
@@ -134,7 +134,7 @@ printf '{"command":"start","requestId":"1","taskId":"018f7fc8-7c96-7f7c-98aa-2ec
 
 Normal CLI usage is login-free. Use `--provider` with your own API key, or set the provider environment variable directly.
 
-Roo Code Router has been removed from the CLI. The remaining `auth` commands only help inspect or delete any legacy Roo auth token still stored from older releases:
+RenCode Router has been removed from the CLI. The remaining `auth` commands only help inspect or delete any legacy Roo auth token still stored from older releases:
 
 ```bash
 # Check whether a legacy Roo auth token is still stored
@@ -144,7 +144,7 @@ roo auth status
 roo auth logout
 ```
 
-If you never used Roo Code Router, you can ignore this section entirely.
+If you never used RenCode Router, you can ignore this section entirely.
 
 ## Options
 
@@ -219,7 +219,7 @@ The CLI will look for API keys in environment variables if not provided via `--a
 
 2. **ExtensionHost** (`extension-host.ts`):
 
-    - Creates a VSCode API mock using `@roo-code/vscode-shim`
+    - Creates a VSCode API mock using `@ren-code/vscode-shim`
     - Intercepts `require('vscode')` to return the mock
     - Loads and activates the extension bundle
     - Manages bidirectional message flow

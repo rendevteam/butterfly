@@ -1,4 +1,4 @@
-import type { ProviderName, ModelInfo, ProviderSettings } from "@roo-code/types"
+import type { ProviderName, ModelInfo, ProviderSettings } from "@ren-code/types"
 import {
 	anthropicDefaultModelId,
 	bedrockDefaultModelId,
@@ -27,7 +27,7 @@ import {
 	vercelAiGatewayDefaultModelId,
 	opencodeGoDefaultModelId,
 	zooGatewayDefaultModelId,
-} from "@roo-code/types"
+} from "@ren-code/types"
 
 import { MODELS_BY_PROVIDER } from "../constants"
 

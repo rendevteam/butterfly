@@ -1,8 +1,8 @@
 // npx vitest run __tests__/provider-delegation.spec.ts
 
 import { describe, it, expect, vi } from "vitest"
-import type { HistoryItem } from "@roo-code/types"
-import { RooCodeEventName } from "@roo-code/types"
+import type { HistoryItem } from "@ren-code/types"
+import { RooCodeEventName } from "@ren-code/types"
 import { ClineProvider } from "../core/webview/ClineProvider"
 
 const parentHistoryItem: HistoryItem = {

@@ -8,8 +8,8 @@ import {
 	mistralModels,
 	MISTRAL_DEFAULT_TEMPERATURE,
 	ApiProviderError,
-} from "@roo-code/types"
-import { TelemetryService } from "@roo-code/telemetry"
+} from "@ren-code/types"
+import { TelemetryService } from "@ren-code/telemetry"
 
 import { ApiHandlerOptions } from "../../shared/api"
 

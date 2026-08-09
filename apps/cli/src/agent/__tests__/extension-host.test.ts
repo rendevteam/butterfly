@@ -1,10 +1,10 @@
-// pnpm --filter @roo-code/cli test src/agent/__tests__/extension-host.test.ts
+// pnpm --filter @ren-code/cli test src/agent/__tests__/extension-host.test.ts
 
 import { EventEmitter } from "events"
 import fs from "fs"
 
-import type { ExtensionMessage, WebviewMessage } from "@roo-code/types"
-import { setRuntimeConfigValues } from "@roo-code/vscode-shim"
+import type { ExtensionMessage, WebviewMessage } from "@ren-code/types"
+import { setRuntimeConfigValues } from "@ren-code/vscode-shim"
 
 import { DEFAULT_FLAGS } from "@/types/index.js"
 
@@ -12,7 +12,7 @@ import { type ExtensionHostOptions, ExtensionHost } from "../extension-host.js"
 import { ExtensionClient } from "../extension-client.js"
 import { AgentLoopState } from "../agent-state.js"
 
-vi.mock("@roo-code/vscode-shim", () => ({
+vi.mock("@ren-code/vscode-shim", () => ({
 	createVSCodeAPI: vi.fn(() => ({
 		context: { extensionPath: "/test/extension" },
 	})),

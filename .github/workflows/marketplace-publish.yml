@@ -99,8 +99,8 @@ jobs:
 
       - name: Build workspace packages
         run: |
-          pnpm --filter @roo-code/build build
-          pnpm --filter @roo-code/vscode-webview build
+          pnpm --filter @ren-code/build build
+          pnpm --filter @ren-code/vscode-webview build
 
       - name: Package extension
         env:
@@ -138,7 +138,7 @@ jobs:
         run: |
           package_version=$(node -p "require('./src/package.json').version")
           npx @vscode/vsce publish --packagePath "bin/zoo-code-${package_version}.vsix"
-          echo "Published RENCODEOrganization.zoo-code ${package_version} to VS Code Marketplace"
+          echo "Published RENCODEOrganization.rencode ${package_version} to VS Code Marketplace"
 
       - name: Publish to Open VSX Registry
         env:
@@ -146,7 +146,7 @@ jobs:
         run: |
           package_version=$(node -p "require('./src/package.json').version")
           pnpm exec ovsx publish "bin/zoo-code-${package_version}.vsix" --skip-duplicate
-          echo "Published RENCODEOrganization.zoo-code ${package_version} to Open VSX Registry"
+          echo "Published RENCODEOrganization.rencode ${package_version} to Open VSX Registry"
 
       - name: Create GitHub release
         env:

@@ -19,7 +19,7 @@ import {
 	minimaxModels,
 	basetenModels,
 	mimoModels,
-} from "@roo-code/types"
+} from "@ren-code/types"
 
 export const MODELS_BY_PROVIDER: Partial<Record<ProviderName, Record<string, ModelInfo>>> = {
 	anthropic: anthropicModels,

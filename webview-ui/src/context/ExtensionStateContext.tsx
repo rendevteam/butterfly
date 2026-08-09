@@ -21,7 +21,7 @@ import {
 	ORGANIZATION_ALLOW_ALL,
 	DEFAULT_CHECKPOINT_TIMEOUT_SECONDS,
 	DEFAULT_DIFF_FUZZY_THRESHOLD,
-} from "@roo-code/types"
+} from "@ren-code/types"
 
 import { findLastIndex } from "@roo/array"
 

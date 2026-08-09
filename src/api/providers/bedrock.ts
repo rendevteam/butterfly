@@ -31,8 +31,8 @@ import {
 	BEDROCK_SERVICE_TIER_MODEL_IDS,
 	BEDROCK_SERVICE_TIER_PRICING,
 	ApiProviderError,
-} from "@roo-code/types"
-import { TelemetryService } from "@roo-code/telemetry"
+} from "@ren-code/types"
+import { TelemetryService } from "@ren-code/telemetry"
 
 import { ApiStream } from "../transform/stream"
 import { BaseProvider } from "./base-provider"
@@ -440,7 +440,7 @@ export class AwsBedrockHandler extends BaseProvider implements SingleCompletionH
 			if (isAdaptiveThinkingModel) {
 				// Claude 4.7+ (incl. 4.8 and Fable 5) uses adaptive thinking with effort levels —
 				// budget_tokens causes a 400 error.
-				// display: "summarized" surfaces thinking content in Zoo Code UI.
+				// display: "summarized" surfaces thinking content in RenCode UI.
 				// effort "xhigh" remains the recommended level for agentic coding tasks
 				// across 4.7, 4.8, and Fable 5 (4.8 changed the API default to "high"
 				// but the models continue to honour "xhigh" for deeper reasoning).

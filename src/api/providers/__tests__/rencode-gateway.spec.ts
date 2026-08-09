@@ -28,7 +28,7 @@ vitest.mock("../../../i18n", () => ({
 
 import OpenAI from "openai
 
-import { rencodeGatewayDefaultModelId, ZOO_GATEWAY_DEFAULT_TEMPERATURE } from "@roo-code/types
+import { rencodeGatewayDefaultModelId, ZOO_GATEWAY_DEFAULT_TEMPERATURE } from "@ren-code/types
 
 import { ZooGatewayHandler, classifyGatewayApiError, toGatewayStreamError } from "./rencode-gateway"
 import { ApiHandlerOptions } from "../../../shared/api

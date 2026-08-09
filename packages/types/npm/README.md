@@ -8,14 +8,14 @@ The RENCODE extension exposes an API that can be used by other extensions.
 
 To use this API in your extension:
 
-1. Install `@roo-code/types` with npm, pnpm, or yarn.
+1. Install `@ren-code/types` with npm, pnpm, or yarn.
 2. Import the `RooCodeAPI` type.
 3. Load the extension API.
 
 ```typescript
-import { RooCodeAPI } from "@roo-code/types"
+import { RooCodeAPI } from "@ren-code/types"
 
-const extension = vscode.extensions.getExtension<RooCodeAPI>("RENCODEOrganization.zoo-code")
+const extension = vscode.extensions.getExtension<RooCodeAPI>("RENCODEOrganization.rencode")
 
 if (!extension?.isActive) {
 	throw new Error("Extension is not activated")
@@ -43,10 +43,10 @@ await api.pressPrimaryButton()
 await api.pressSecondaryButton()
 ```
 
-**NOTE:** To ensure that the `RENCODEOrganization.zoo-code` extension is activated before your extension, add it to the `extensionDependencies` in your `package.json`:
+**NOTE:** To ensure that the `RENCODEOrganization.rencode` extension is activated before your extension, add it to the `extensionDependencies` in your `package.json`:
 
 ```json
-"extensionDependencies": ["RENCODEOrganization.zoo-code"]
+"extensionDependencies": ["RENCODEOrganization.rencode"]
 ```
 
 For detailed information on the available methods and their usage, refer to the generated declarations in `dist/index.d.ts` or the source types in `packages/types/src/index.ts`.

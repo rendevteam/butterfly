@@ -11,7 +11,7 @@ import {
 	DEFAULT_AUTO_CLOSE_ZOO_OPENED_FILES_AFTER_USER_EDITED,
 	DEFAULT_AUTO_CLOSE_ZOO_OPENED_NEW_FILES,
 	DEFAULT_WRITE_DELAY_MS,
-} from "@roo-code/types"
+} from "@ren-code/types"
 
 import { createDirectoriesForFile } from "../../utils/fs"
 import { arePathsEqual, getReadablePath } from "../../utils/path"
@@ -22,7 +22,7 @@ import { Task } from "../../core/task/Task"
 import { DecorationController } from "./DecorationController"
 
 export const DIFF_VIEW_URI_SCHEME = "cline-diff"
-export const DIFF_VIEW_LABEL_CHANGES = "Original ↔ Zoo's Changes"
+export const DIFF_VIEW_LABEL_CHANGES = "Original ↔ RenCode Changes"
 
 // TODO: https://github.com/cline/cline/pull/3354
 export class DiffViewProvider {
@@ -658,7 +658,7 @@ export class DiffViewProvider {
 	//
 	// The default value of autoCloseZooOpenedFiles is false (opt-in), so by default
 	// branch 4 applies and the edited file stays open. See DEFAULT_AUTO_CLOSE_* in
-	// @roo-code/types for the single source of truth for these defaults.
+	// @ren-code/types for the single source of truth for these defaults.
 	//
 	// keepIfTouchedDiff is passed as true from saveChanges() when the user clicked
 	// or typed inside the diff editor itself.

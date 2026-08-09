@@ -37,7 +37,7 @@ describe("UnboundHandler", () => {
 		vi.clearAllMocks()
 	})
 
-	it("identifies itself as Zoo Code in the Unbound request headers", () => {
+	it("identifies itself as RenCode in the Unbound request headers", () => {
 		new UnboundHandler({
 			unboundApiKey: "test-key",
 			unboundModelId: "openai/gpt-4o",
@@ -141,7 +141,7 @@ describe("UnboundHandler", () => {
 		expect(reasoningChunks).toEqual([{ type: "reasoning", text: "primary thought" }])
 	})
 
-	it("identifies itself as Zoo Code in per-request Unbound metadata", async () => {
+	it("identifies itself as RenCode in per-request Unbound metadata", async () => {
 		const mockCreate = (OpenAI as unknown as any)().chat.completions.create
 		mockCreate.mockResolvedValue({
 			async *[Symbol.asyncIterator]() {

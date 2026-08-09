@@ -130,7 +130,7 @@
 
 ### Limpieza
 
-- **Elementos UI removidos**: Telemetría, Contacto y Comunidad, Historial Roo Code, Toggle Ctrl+Enter y Terminal Avanzada. (Funciones óptimas activadas por defecto)
+- **Elementos UI removidos**: Telemetría, Contacto y Comunidad, Historial RenCode, Toggle Ctrl+Enter y Terminal Avanzada. (Funciones óptimas activadas por defecto)
 - **Telemetría desactivada**: Valor predeterminado cambiado a `"disabled"`.
 
 ### Historial

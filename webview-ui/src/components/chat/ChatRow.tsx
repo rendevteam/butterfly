@@ -12,7 +12,7 @@ import type {
 	ClineAskUseMcpServer,
 	ClineSayTool,
 	CompletionCheckpoint,
-} from "@roo-code/types"
+} from "@ren-code/types"
 
 import { Mode } from "@roo/modes"
 

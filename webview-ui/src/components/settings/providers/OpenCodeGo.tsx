@@ -7,7 +7,7 @@ import {
 	type RouterModels,
 	type ExtensionMessage,
 	opencodeGoDefaultModelId,
-} from "@roo-code/types"
+} from "@ren-code/types"
 
 import type { RouterName } from "@roo/api"
 

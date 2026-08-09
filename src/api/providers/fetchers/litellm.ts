@@ -1,6 +1,6 @@
 import axios from "axios"
 
-import type { ModelRecord } from "@roo-code/types"
+import type { ModelRecord } from "@ren-code/types"
 
 import { DEFAULT_HEADERS } from "../constants"
 /**

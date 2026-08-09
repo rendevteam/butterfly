@@ -1,6 +1,6 @@
 import axios from "axios"
 
-import type { ModelInfo } from "@roo-code/types"
+import type { ModelInfo } from "@ren-code/types"
 
 import type { ApiHandlerOptions } from "../../../shared/api"
 import { getZooCodeBaseUrl, resolveZooGatewaySessionToken } from "../../../services/rencode-auth"

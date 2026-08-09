@@ -1,10 +1,10 @@
 import { serializeError } from "serialize-error"
 import { Anthropic } from "@anthropic-ai/sdk"
 
-import type { ToolName, ClineAsk, ToolProgressStatus } from "@roo-code/types"
-import { ConsecutiveMistakeError, TelemetryEventName } from "@roo-code/types"
-import { TelemetryService } from "@roo-code/telemetry"
-import { customToolRegistry } from "@roo-code/core"
+import type { ToolName, ClineAsk, ToolProgressStatus } from "@ren-code/types"
+import { ConsecutiveMistakeError, TelemetryEventName } from "@ren-code/types"
+import { TelemetryService } from "@ren-code/telemetry"
+import { customToolRegistry } from "@ren-code/core"
 
 import { t } from "../../i18n"
 

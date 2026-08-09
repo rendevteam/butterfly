@@ -1,13 +1,13 @@
 {
-	"name": "@roo-code/types",
+	"name": "@ren-code/types",
 	"version": "1.115.0",
-	"description": "TypeScript type definitions for Zoo Code.",
+	"description": "TypeScript type definitions for RenCode.",
 	"publishConfig": {
 		"access": "public",
-		"name": "@roo-code/types",
+		"name": "@ren-code/types",
 		"registry": "https://registry.npmjs.org/"
 	},
-	"author": "Zoo Code Team",
+	"author": "RenCode Team",
 	"license": "MIT",
 	"repository": {
 		"type": "git",

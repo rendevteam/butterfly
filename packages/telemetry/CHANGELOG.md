@@ -1,3 +1,3 @@
-# @roo-code/telemetry
+# @ren-code/telemetry
 
 ## 0.0.1

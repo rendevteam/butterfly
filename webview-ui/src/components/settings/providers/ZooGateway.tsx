@@ -4,7 +4,7 @@ import {
 	type OrganizationAllowList,
 	type RouterModels,
 	zooGatewayDefaultModelId,
-} from "@roo-code/types"
+} from "@ren-code/types"
 
 import { useExtensionState } from "@src/context/ExtensionStateContext"
 import { getZooCodeAuthUrl } from "@src/oauth/urls"

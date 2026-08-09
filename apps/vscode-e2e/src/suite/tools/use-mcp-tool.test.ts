@@ -3,14 +3,14 @@ import * as fs from "fs/promises"
 import * as path from "path"
 import * as vscode from "vscode"
 
-import { RooCodeEventName, type ClineMessage } from "@roo-code/types"
+import { RooCodeEventName, type ClineMessage } from "@ren-code/types"
 
 import { waitFor, sleep } from "../utils"
 import { setDefaultSuiteTimeout } from "../test-utils"
 
 const FILESYSTEM_SERVER_NAME = "filesystem"
 const TEST_DIR_NAME = "use-mcp-tool-fixture"
-const TEST_CONFIG_RELATIVE_PATH = ".roo/mcp.json"
+const TEST_CONFIG_RELATIVE_PATH = ".rencode/mcp.json"
 const MCP_SERVER_READY_RELATIVE_PATH = `${TEST_DIR_NAME}/mcp-server-ready`
 const READ_FILE_RELATIVE_PATH = `${TEST_DIR_NAME}/mcp-read-target.txt`
 const WRITE_FILE_RELATIVE_PATH = `${TEST_DIR_NAME}/mcp-write-target.txt`
@@ -47,7 +47,7 @@ type TaskRunResult = {
 	errorOccurred: string | null
 }
 
-suite("Roo Code use_mcp_tool Tool", function () {
+suite("RenCode use_mcp_tool Tool", function () {
 	setDefaultSuiteTimeout(this)
 
 	let workspaceDir: string
@@ -179,7 +179,7 @@ suite("Roo Code use_mcp_tool Tool", function () {
 
 		workspaceDir = workspaceFolders[0]!.uri.fsPath
 		testDir = path.join(workspaceDir, TEST_DIR_NAME)
-		rooDir = path.join(workspaceDir, ".roo")
+		rooDir = path.join(workspaceDir, ".rencode")
 		mcpConfigPath = path.join(workspaceDir, TEST_CONFIG_RELATIVE_PATH)
 		mcpServerReadyPath = path.join(workspaceDir, MCP_SERVER_READY_RELATIVE_PATH)
 

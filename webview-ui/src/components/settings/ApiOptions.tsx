@@ -9,7 +9,7 @@ import {
 	type ProviderSettings,
 	isRetiredProvider,
 	DEFAULT_CONSECUTIVE_MISTAKE_LIMIT,
-} from "@roo-code/types"
+} from "@ren-code/types"
 
 import {
 	getProviderServiceConfig,

@@ -1,5 +1,5 @@
 {
-	"name": "@roo-code/types",
+	"name": "@ren-code/types",
 	"version": "0.0.1",
 	"type": "module",
 	"main": "./dist/index.cjs",
@@ -28,8 +28,8 @@
 		"zod": "3.25.76"
 	},
 	"devDependencies": {
-		"@roo-code/config-eslint": "workspace:^",
-		"@roo-code/config-typescript": "workspace:^",
+		"@ren-code/config-eslint": "workspace:^",
+		"@ren-code/config-typescript": "workspace:^",
 		"@types/node": "20.19.43",
 		"globals": "16.3.0",
 		"tsup": "8.5.0",

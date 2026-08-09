@@ -1,6 +1,6 @@
 {
-	"name": "@roo-code/telemetry",
-	"description": "Roo Code telemetry service and clients.",
+	"name": "@ren-code/telemetry",
+	"description": "RenCode telemetry service and clients.",
 	"version": "0.0.1",
 	"type": "module",
 	"exports": "./src/index.ts",
@@ -12,13 +12,13 @@
 		"clean": "rimraf .turbo"
 	},
 	"dependencies": {
-		"@roo-code/types": "workspace:^",
+		"@ren-code/types": "workspace:^",
 		"posthog-node": "^5.0.0",
 		"zod": "^3.25.61"
 	},
 	"devDependencies": {
-		"@roo-code/config-eslint": "workspace:^",
-		"@roo-code/config-typescript": "workspace:^",
+		"@ren-code/config-eslint": "workspace:^",
+		"@ren-code/config-typescript": "workspace:^",
 		"@types/node": "20.19.43",
 		"@types/vscode": "1.100.0",
 		"@vitest/coverage-v8": "4.1.9",

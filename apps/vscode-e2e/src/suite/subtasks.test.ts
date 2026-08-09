@@ -1,6 +1,6 @@
 import * as assert from "assert"
 
-import { RooCodeEventName, type ClineMessage } from "@roo-code/types"
+import { RooCodeEventName, type ClineMessage } from "@ren-code/types"
 
 import { setDefaultSuiteTimeout } from "./test-utils"
 import { sleep, waitFor, waitUntilCompleted } from "./utils"
@@ -17,7 +17,7 @@ import {
 	SUBTASK_XPROFILE_SAME_CHILD_RESULT,
 } from "../fixtures/subtasks"
 
-suite("Roo Code Subtasks", function () {
+suite("RenCode Subtasks", function () {
 	setDefaultSuiteTimeout(this)
 
 	test("child completing on its first response returns to parent", async () => {

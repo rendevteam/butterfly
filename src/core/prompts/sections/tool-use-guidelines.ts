@@ -14,6 +14,7 @@ TOOL USE GUIDELINES
 - Use execute_command for CLI — prefer commands over scripts. Each runs in a new terminal.
 - Missing required parameter? Ask via ask_followup_question with 2-4 options. Never use fillers or ask about optional parameters.
 - When all tasks are done, use attempt_completion to present results.
-- IMPORTANT: attempt_completion is also useful to respond casual conversational questions. It avoids multiple API Calls.
+- IMPORTANT: attempt_completion is also useful to respond casual conversational questions.
+- MANDATORY: After receiving tool results, DO NOT respond with plain text. If the task is complete, immediately use attempt_completion. Responding without a tool will cause the system to reject your message.
 `
 }

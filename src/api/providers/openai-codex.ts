@@ -11,8 +11,8 @@ import {
 	type ReasoningEffort,
 	type ReasoningEffortExtended,
 	ApiProviderError,
-} from "@roo-code/types"
-import { TelemetryService } from "@roo-code/telemetry"
+} from "@ren-code/types"
+import { TelemetryService } from "@ren-code/telemetry"
 
 import { Package } from "../../shared/package"
 import type { ApiHandlerOptions } from "../../shared/api"

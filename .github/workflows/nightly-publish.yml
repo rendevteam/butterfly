@@ -80,8 +80,8 @@ jobs:
         env:
           PKG_RELEASE_CHANNEL: prerelease
         run: |
-          pnpm --filter @roo-code/build build
-          pnpm --filter @roo-code/vscode-webview build
+          pnpm --filter @ren-code/build build
+          pnpm --filter @ren-code/vscode-webview build
 
       - name: Package pre-release VSIX
         if: steps.release-check.outputs.skip != 'true'
@@ -124,7 +124,7 @@ jobs:
           VERSION_NUMBER: ${{ steps.version.outputs.number }}
         run: |
           npx @vscode/vsce publish --pre-release --skip-duplicate --packagePath "bin/zoo-code-${VERSION_NUMBER}.vsix"
-          echo "Published or skipped existing RENCODEOrganization.zoo-code ${VERSION_NUMBER} as a VS Code Marketplace pre-release"
+          echo "Published or skipped existing RENCODEOrganization.rencode ${VERSION_NUMBER} as a VS Code Marketplace pre-release"
 
       # The VSIX built above with `vsce package --pre-release` already carries the
       # Microsoft.VisualStudio.Code.PreRelease manifest property, which is what Open
@@ -146,7 +146,7 @@ jobs:
           set -o pipefail
           publish_output=$(pnpm exec ovsx publish "bin/zoo-code-${VERSION_NUMBER}.vsix" --skip-duplicate 2>&1 | tee /dev/stderr)
           if echo "$publish_output" | grep -q "is already published"; then
-            echo "RENCODEOrganization.zoo-code ${VERSION_NUMBER} was already published to Open VSX; skipped."
+            echo "RENCODEOrganization.rencode ${VERSION_NUMBER} was already published to Open VSX; skipped."
           else
-            echo "Published RENCODEOrganization.zoo-code ${VERSION_NUMBER} as an Open VSX pre-release"
+            echo "Published RENCODEOrganization.rencode ${VERSION_NUMBER} as an Open VSX pre-release"
           fi

@@ -283,10 +283,10 @@ describe("hidden directory exclusion", () => {
 	})
 
 	it("should allow explicit targeting of hidden directories", async () => {
-		// Mock filesystem structure for explicit .roo-memory targeting
+		// Mock filesystem structure for explicit .rencode-memory targeting
 		const mockReaddir = vi.mocked(fs.promises.readdir)
 
-		// Mock .roo-memory directory contents
+		// Mock .rencode-memory directory contents
 		mockReaddir.mockResolvedValueOnce([
 			{ name: "tasks", isDirectory: () => true, isSymbolicLink: () => false },
 			{ name: "context", isDirectory: () => true, isSymbolicLink: () => false },
@@ -296,15 +296,15 @@ describe("hidden directory exclusion", () => {
 		const mockSpawn = vi.mocked(childProcess.spawn)
 		mockSpawn.mockReturnValue(createMockRipgrepProcess() as any)
 
-		// Call listFiles explicitly targeting .roo-memory directory
-		const [result] = await listFiles("/test/.roo-memory", true, 100)
+		// Call listFiles explicitly targeting .rencode-memory directory
+		const [result] = await listFiles("/test/.rencode-memory", true, 100)
 
 		// When explicitly targeting a hidden directory, its subdirectories should be included
 		const directories = result.filter((item) => item.endsWith("/"))
 
-		const hasTasksDir = directories.some((dir) => dir.includes(".roo-memory/tasks/") || dir.includes("tasks/"))
+		const hasTasksDir = directories.some((dir) => dir.includes(".rencode-memory/tasks/") || dir.includes("tasks/"))
 		const hasContextDir = directories.some(
-			(dir) => dir.includes(".roo-memory/context/") || dir.includes("context/"),
+			(dir) => dir.includes(".rencode-memory/context/") || dir.includes("context/"),
 		)
 
 		expect(hasTasksDir).toBe(true)
@@ -312,17 +312,17 @@ describe("hidden directory exclusion", () => {
 	})
 
 	it("should include top-level files when recursively listing a hidden directory that's also in DIRS_TO_IGNORE", async () => {
-		// This test specifically addresses the bug where files at the root level of .roo/temp
+		// This test specifically addresses the bug where files at the root level of .rencode/temp
 		// were being excluded when using recursive listing
 		const mockSpawn = vi.mocked(childProcess.spawn)
 		mockSpawn.mockReturnValue(createMockRipgrepProcess(["teste1.md\n", "22/test2.md\n"]) as any)
 
-		// Mock directory listing for .roo/temp
+		// Mock directory listing for .rencode/temp
 		const mockReaddir = vi.mocked(fs.promises.readdir)
 		mockReaddir.mockResolvedValueOnce([{ name: "22", isDirectory: () => true, isSymbolicLink: () => false }] as any)
 
-		// Call listFiles targeting .roo/temp (which is both hidden and in DIRS_TO_IGNORE)
-		const [files] = await listFiles("/test/.roo/temp", true, 100)
+		// Call listFiles targeting .rencode/temp (which is both hidden and in DIRS_TO_IGNORE)
+		const [files] = await listFiles("/test/.rencode/temp", true, 100)
 
 		// Verify ripgrep was called with correct arguments
 		const [rgPath, args] = mockSpawn.mock.calls[0]

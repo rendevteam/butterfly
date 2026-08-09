@@ -1,7 +1,7 @@
 import * as assert from "assert"
 import { createServer, type IncomingMessage, type ServerResponse } from "http"
 
-import { RooCodeEventName, type ClineMessage } from "@roo-code/types"
+import { RooCodeEventName, type ClineMessage } from "@ren-code/types"
 
 import { setDefaultSuiteTimeout } from "./test-utils"
 

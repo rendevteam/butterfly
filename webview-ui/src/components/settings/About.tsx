@@ -4,7 +4,7 @@ import { Trans } from "react-i18next"
 import { ArrowRightLeft, Download, Upload, TriangleAlert, Bug, Lightbulb, Shield, MessagesSquare } from "lucide-react"
 import { VSCodeButton, VSCodeCheckbox, VSCodeLink } from "@vscode/webview-ui-toolkit/react"
 
-import type { ExtensionMessage, TelemetrySetting } from "@roo-code/types"
+import type { ExtensionMessage, TelemetrySetting } from "@ren-code/types"
 
 import { Package } from "@roo/package"
 
@@ -223,7 +223,7 @@ export const About = ({ telemetrySetting, setTelemetrySetting, debug, setDebug, 
 				</SearchableSetting>
 			</Section>
 
-			{/* Iteration 18 (2026-07-10): Ocultamiento de elementos UI - Bloque Historial de Roo Code */}
+			{/* Iteration 18 (2026-07-10): Ocultamiento de elementos UI - Bloque Historial de RenCode */}
 			{/*
 			<Section className="space-y-0">
 				<SearchableSetting

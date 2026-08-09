@@ -28,7 +28,7 @@ importers:
       '@dotenvx/dotenvx':
         specifier: 1.66.0
         version: 1.66.0
-      '@roo-code/config-typescript':
+      '@ren-code/config-typescript':
         specifier: workspace:^
         version: link:packages/config-typescript
       '@types/node':
@@ -79,13 +79,13 @@ importers:
       '@inkjs/ui':
         specifier: ^2.0.0
         version: 2.0.0(ink@6.6.0(@types/react@18.3.31)(react@19.2.3))
-      '@roo-code/core':
+      '@ren-code/core':
         specifier: workspace:^
         version: link:../../packages/core
-      '@roo-code/types':
+      '@ren-code/types':
         specifier: workspace:^
         version: link:../../packages/types
-      '@roo-code/vscode-shim':
+      '@ren-code/vscode-shim':
         specifier: workspace:^
         version: link:../../packages/vscode-shim
       '@trpc/client':
@@ -119,10 +119,10 @@ importers:
         specifier: ^5.0.0
         version: 5.0.9(@types/react@18.3.31)(react@19.2.3)
     devDependencies:
-      '@roo-code/config-eslint':
+      '@ren-code/config-eslint':
         specifier: workspace:^
         version: link:../../packages/config-eslint
-      '@roo-code/config-typescript':
+      '@ren-code/config-typescript':
         specifier: workspace:^
         version: link:../../packages/config-typescript
       '@types/node':
@@ -155,13 +155,13 @@ importers:
       '@copilotkit/aimock':
         specifier: 1.15.1
         version: 1.15.1(vitest@4.1.9)
-      '@roo-code/config-eslint':
+      '@ren-code/config-eslint':
         specifier: workspace:^
         version: link:../../packages/config-eslint
-      '@roo-code/config-typescript':
+      '@ren-code/config-typescript':
         specifier: workspace:^
         version: link:../../packages/config-typescript
-      '@roo-code/types':
+      '@ren-code/types':
         specifier: workspace:^
         version: link:../../packages/types
       '@types/mocha':
@@ -188,7 +188,7 @@ importers:
 
   apps/vscode-nightly:
     devDependencies:
-      '@roo-code/build':
+      '@ren-code/build':
         specifier: workspace:^
         version: link:../../packages/build
 
@@ -198,10 +198,10 @@ importers:
         specifier: 3.25.76
         version: 3.25.76
     devDependencies:
-      '@roo-code/config-eslint':
+      '@ren-code/config-eslint':
         specifier: workspace:^
         version: link:../config-eslint
-      '@roo-code/config-typescript':
+      '@ren-code/config-typescript':
         specifier: workspace:^
         version: link:../config-typescript
       '@types/node':
@@ -213,7 +213,7 @@ importers:
 
   packages/cloud:
     dependencies:
-      '@roo-code/types':
+      '@ren-code/types':
         specifier: workspace:^
         version: link:../types
       jwt-decode:
@@ -223,10 +223,10 @@ importers:
         specifier: 3.25.76
         version: 3.25.76
     devDependencies:
-      '@roo-code/config-eslint':
+      '@ren-code/config-eslint':
         specifier: workspace:^
         version: link:../config-eslint
-      '@roo-code/config-typescript':
+      '@ren-code/config-typescript':
         specifier: workspace:^
         version: link:../config-typescript
       '@types/node':
@@ -282,7 +282,7 @@ importers:
 
   packages/core:
     dependencies:
-      '@roo-code/types':
+      '@ren-code/types':
         specifier: workspace:^
         version: link:../types
       esbuild:
@@ -301,10 +301,10 @@ importers:
         specifier: 3.25.76
         version: 3.25.76
     devDependencies:
-      '@roo-code/config-eslint':
+      '@ren-code/config-eslint':
         specifier: workspace:^
         version: link:../config-eslint
-      '@roo-code/config-typescript':
+      '@ren-code/config-typescript':
         specifier: workspace:^
         version: link:../config-typescript
       '@types/node':
@@ -319,17 +319,17 @@ importers:
 
   packages/ipc:
     dependencies:
-      '@roo-code/types':
+      '@ren-code/types':
         specifier: workspace:^
         version: link:../types
       node-ipc:
         specifier: ^12.0.0
         version: 12.0.0
     devDependencies:
-      '@roo-code/config-eslint':
+      '@ren-code/config-eslint':
         specifier: workspace:^
         version: link:../config-eslint
-      '@roo-code/config-typescript':
+      '@ren-code/config-typescript':
         specifier: workspace:^
         version: link:../config-typescript
       '@types/node':
@@ -341,7 +341,7 @@ importers:
 
   packages/telemetry:
     dependencies:
-      '@roo-code/types':
+      '@ren-code/types':
         specifier: workspace:^
         version: link:../types
       posthog-node:
@@ -351,10 +351,10 @@ importers:
         specifier: 3.25.76
         version: 3.25.76
     devDependencies:
-      '@roo-code/config-eslint':
+      '@ren-code/config-eslint':
         specifier: workspace:^
         version: link:../config-eslint
-      '@roo-code/config-typescript':
+      '@ren-code/config-typescript':
         specifier: workspace:^
         version: link:../config-typescript
       '@types/node':
@@ -379,10 +379,10 @@ importers:
         specifier: 3.25.76
         version: 3.25.76
     devDependencies:
-      '@roo-code/config-eslint':
+      '@ren-code/config-eslint':
         specifier: workspace:^
         version: link:../config-eslint
-      '@roo-code/config-typescript':
+      '@ren-code/config-typescript':
         specifier: workspace:^
         version: link:../config-typescript
       '@types/node':
@@ -406,10 +406,10 @@ importers:
 
   packages/vscode-shim:
     devDependencies:
-      '@roo-code/config-eslint':
+      '@ren-code/config-eslint':
         specifier: workspace:^
         version: link:../config-eslint
-      '@roo-code/config-typescript':
+      '@ren-code/config-typescript':
         specifier: workspace:^
         version: link:../config-typescript
       '@types/node':
@@ -448,19 +448,19 @@ importers:
       '@qdrant/js-client-rest':
         specifier: ^1.14.0
         version: 1.18.0(typescript@5.9.3)
-      '@roo-code/cloud':
+      '@ren-code/cloud':
         specifier: workspace:^
         version: link:../packages/cloud
-      '@roo-code/core':
+      '@ren-code/core':
         specifier: workspace:^
         version: link:../packages/core
-      '@roo-code/ipc':
+      '@ren-code/ipc':
         specifier: workspace:^
         version: link:../packages/ipc
-      '@roo-code/telemetry':
+      '@ren-code/telemetry':
         specifier: workspace:^
         version: link:../packages/telemetry
-      '@roo-code/types':
+      '@ren-code/types':
         specifier: workspace:^
         version: link:../packages/types
       ai-sdk-provider-poe:
@@ -620,13 +620,13 @@ importers:
       '@ai-sdk/openai-compatible':
         specifier: 2.0.51
         version: 2.0.51(zod@3.25.76)
-      '@roo-code/build':
+      '@ren-code/build':
         specifier: workspace:^
         version: link:../packages/build
-      '@roo-code/config-eslint':
+      '@ren-code/config-eslint':
         specifier: workspace:^
         version: link:../packages/config-eslint
-      '@roo-code/config-typescript':
+      '@ren-code/config-typescript':
         specifier: workspace:^
         version: link:../packages/config-typescript
       '@types/clone-deep':
@@ -737,7 +737,7 @@ importers:
       '@radix-ui/react-tooltip':
         specifier: ^1.1.8
         version: 1.2.6(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@roo-code/types':
+      '@ren-code/types':
         specifier: workspace:^
         version: link:../packages/types
       '@tailwindcss/vite':
@@ -888,10 +888,10 @@ importers:
         specifier: 3.25.76
         version: 3.25.76
     devDependencies:
-      '@roo-code/config-eslint':
+      '@ren-code/config-eslint':
         specifier: workspace:^
         version: link:../packages/config-eslint
-      '@roo-code/config-typescript':
+      '@ren-code/config-typescript':
         specifier: workspace:^
         version: link:../packages/config-typescript
       '@testing-library/jest-dom':

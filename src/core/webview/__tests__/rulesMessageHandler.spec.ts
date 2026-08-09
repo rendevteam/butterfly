@@ -1,4 +1,4 @@
-import type { RuleMetadata, WebviewMessage } from "@roo-code/types"
+import type { RuleMetadata, WebviewMessage } from "@ren-code/types"
 import type { ClineProvider } from "../ClineProvider"
 
 vi.mock("vscode", () => ({
@@ -37,9 +37,9 @@ const mockRules: RuleMetadata[] = [
 		name: "rule.md",
 		scope: "global",
 		kind: "generic",
-		filePath: "/home/.roo/rules/rule.md",
+		filePath: "/home/.rencode/rules/rule.md",
 		relativePath: "rule.md",
-		directoryPath: "/home/.roo/rules",
+		directoryPath: "/home/.rencode/rules",
 	},
 ]
 
@@ -84,7 +84,7 @@ describe("rulesMessageHandler", () => {
 
 	it("handleCreateRule creates, opens, and posts refreshed rules", async () => {
 		const provider = createMockProvider()
-		vi.mocked(createRule).mockResolvedValue("/workspace/.roo/rules/new.md")
+		vi.mocked(createRule).mockResolvedValue("/workspace/.rencode/rules/new.md")
 
 		const result = await handleCreateRule(provider, "/workspace", {
 			type: "createRule",
@@ -93,7 +93,7 @@ describe("rulesMessageHandler", () => {
 
 		expect(result).toEqual(mockRules)
 		expect(createRule).toHaveBeenCalledWith("/workspace", { scope: "project", kind: "generic", fileName: "new.md" })
-		expect(openFile).toHaveBeenCalledWith("/workspace/.roo/rules/new.md")
+		expect(openFile).toHaveBeenCalledWith("/workspace/.rencode/rules/new.md")
 		expect(mockPostMessageToWebview).toHaveBeenCalledWith({ type: "rules", rules: mockRules })
 	})
 
@@ -116,7 +116,7 @@ describe("rulesMessageHandler", () => {
 
 	it("handleOpenRuleFile safely resolves and opens the rule file", async () => {
 		const provider = createMockProvider()
-		vi.mocked(resolveRuleFile).mockResolvedValue("/workspace/.roo/rules/rule.md")
+		vi.mocked(resolveRuleFile).mockResolvedValue("/workspace/.rencode/rules/rule.md")
 
 		await handleOpenRuleFile(provider, "/workspace", {
 			type: "openRuleFile",
@@ -128,7 +128,7 @@ describe("rulesMessageHandler", () => {
 			kind: "generic",
 			relativePath: "rule.md",
 		})
-		expect(openFile).toHaveBeenCalledWith("/workspace/.roo/rules/rule.md")
+		expect(openFile).toHaveBeenCalledWith("/workspace/.rencode/rules/rule.md")
 	})
 
 	it("handleDeleteRule shows an error when required delete values are missing", async () => {
@@ -234,7 +234,7 @@ describe("rulesMessageHandler", () => {
 
 	it("handleCreateRule warns when refresh fails after creation succeeds", async () => {
 		const provider = createMockProvider()
-		vi.mocked(createRule).mockResolvedValue("/workspace/.roo/rules/new.md")
+		vi.mocked(createRule).mockResolvedValue("/workspace/.rencode/rules/new.md")
 		vi.mocked(getRules).mockRejectedValue(new Error("refresh failed"))
 
 		const result = await handleCreateRule(provider, "/workspace", {
@@ -244,7 +244,7 @@ describe("rulesMessageHandler", () => {
 
 		expect(result).toBeUndefined()
 		expect(createRule).toHaveBeenCalledWith("/workspace", { scope: "project", kind: "generic", fileName: "new.md" })
-		expect(openFile).toHaveBeenCalledWith("/workspace/.roo/rules/new.md")
+		expect(openFile).toHaveBeenCalledWith("/workspace/.rencode/rules/new.md")
 		expect(vscode.window.showErrorMessage).not.toHaveBeenCalled()
 		expect(vscode.window.showWarningMessage).toHaveBeenCalledWith(
 			"Rule created, but refreshing the rules list failed.",
@@ -274,7 +274,7 @@ describe("rulesMessageHandler", () => {
 
 	it("handleOpenRulesDirectory resolves and opens the requested rules directory", async () => {
 		const provider = createMockProvider()
-		vi.mocked(getRulesDirectoryPath).mockReturnValue("/workspace/.roo/rules-code")
+		vi.mocked(getRulesDirectoryPath).mockReturnValue("/workspace/.rencode/rules-code")
 
 		await handleOpenRulesDirectory(provider, "/workspace", {
 			type: "openRulesDirectory",
@@ -286,6 +286,6 @@ describe("rulesMessageHandler", () => {
 			kind: "mode",
 			modeSlug: "code",
 		})
-		expect(openFile).toHaveBeenCalledWith("/workspace/.roo/rules-code")
+		expect(openFile).toHaveBeenCalledWith("/workspace/.rencode/rules-code")
 	})
 })

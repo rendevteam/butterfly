@@ -7,7 +7,7 @@ import {
 	type OrganizationAllowList,
 	type ExtensionMessage,
 	litellmDefaultModelId,
-} from "@roo-code/types"
+} from "@ren-code/types"
 
 import { RouterName } from "@roo/api"
 

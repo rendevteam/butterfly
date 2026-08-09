@@ -5,7 +5,7 @@ import DynamicTextArea from "react-textarea-autosize"
 // Iteration C3.03 (2026-08-08): Replaced SendHorizontal with CircleChevronRight for send button
 import { VolumeX, Image, WandSparkles, CircleChevronRight, X, ListEnd, CirclePause } from "lucide-react"
 
-import type { ExtensionMessage } from "@roo-code/types"
+import type { ExtensionMessage } from "@ren-code/types"
 
 import { mentionRegex, mentionRegexGlobal, commandRegexGlobal, unescapeSpaces } from "@roo/context-mentions"
 import { WebviewMessage } from "@roo/WebviewMessage"

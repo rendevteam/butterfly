@@ -241,7 +241,7 @@ export const globalSettingsSchema = z.object({
 	 */
 	autoOpenFiles: z.boolean().optional(),
 	/**
-	 * Font size (in pixels) for the Zoo Code chat/webview UI.
+	 * Font size (in pixels) for the RenCode chat/webview UI.
 	 * When unset (or `null`), the webview inherits VS Code's `--vscode-font-size`.
 	 */
 	chatFontSize: z.number().int().min(8).max(32).nullish(),
@@ -262,7 +262,7 @@ export const globalSettingsSchema = z.object({
 
 	/**
 	 * Path to worktree to auto-open after switching workspaces.
-	 * Used by the worktree feature to open the Roo Code sidebar in a new window.
+	 * Used by the worktree feature to open the RenCode sidebar in a new window.
 	 */
 	worktreeAutoOpenPath: z.string().optional(),
 	/**

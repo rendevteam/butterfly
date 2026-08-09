@@ -30,7 +30,7 @@ describe("auth commands", () => {
 
 		expect(result).toEqual({ authenticated: false })
 		expect(consoleLog.mock.calls.flat().join("\n")).toContain("Normal CLI usage does not require login.")
-		expect(consoleLog.mock.calls.flat().join("\n")).toContain("Roo Code Router has been removed")
+		expect(consoleLog.mock.calls.flat().join("\n")).toContain("RenCode Router has been removed")
 	})
 
 	it("reports optional Roo auth token details when available", async () => {

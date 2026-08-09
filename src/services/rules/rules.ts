@@ -9,8 +9,8 @@ import type {
 	RuleLookupInput,
 	RuleMetadata,
 	RuleScope,
-} from "@roo-code/types"
-import { DEFAULT_MODES, type ModeConfig } from "@roo-code/types"
+} from "@ren-code/types"
+import { DEFAULT_MODES, type ModeConfig } from "@ren-code/types"
 
 import { getGlobalRooDirectory, getProjectRooDirectoryForCwd } from "../roo-config"
 
@@ -392,7 +392,7 @@ function createRuleTemplate(fileName: string, input: CreateRuleInput): string {
 	const title = path.basename(fileName, ".md")
 	const modeLine = input.kind === "mode" ? ` for ${input.modeSlug} mode` : ""
 
-	return `# ${title}\n\nAdd Zoo Code rule guidance${modeLine} here.\n`
+	return `# ${title}\n\nAdd RenCode rule guidance${modeLine} here.\n`
 }
 
 function compareRules(a: RuleMetadata, b: RuleMetadata): number {

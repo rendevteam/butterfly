@@ -65,22 +65,22 @@
 			"description": "Activa el modo de depuración para mostrar botones adicionales en el encabezado de la tarea que permitan ver el historial de conversación de la API y los mensajes de la UI como JSON formateado en archivos temporales."
 		},
 		"rooHistoryImport": {
-			"settingLabel": "Importar historial desde Roo Code",
-			"cardTitle": "Historial de Roo Code",
-			"cardDescription": "Copia las conversaciones guardadas de Roo Code a Ren Code.",
+			"settingLabel": "Importar historial desde RenCode",
+			"cardTitle": "Historial de RenCode",
+			"cardDescription": "Copia las conversaciones guardadas de RenCode a Ren Code.",
 			"statusImporting": "Importando historial",
 			"statusFailed": "Importación fallida",
 			"statusComplete": "Importación completada",
-			"buttonImporting": "Importando desde Roo Code...",
-			"buttonIdle": "Importar historial desde Roo Code",
+			"buttonImporting": "Importando desde RenCode...",
+			"buttonIdle": "Importar historial desde RenCode",
 			"summaryFailedWithFiles": "Se copiaron {{copied}} de {{total}} archivos antes de que se detuviera la importación.",
 			"summaryFailedNoFiles": "La importación se detuvo antes de copiar cualquier archivo.",
 			"summaryCopied": "{{copied}} de {{total}} archivos copiados",
 			"detailFailed": "Inicia un nuevo intento de importación para volver a intentarlo.",
 			"detailTasksImported_one": "Importado {{count}} de {{total}} historial de tareas.",
 			"detailTasksImported_other": "Importados {{count}} de {{total}} historiales de tareas.",
-			"detailPreparing": "Preparando la importación del historial de Roo Code.",
-			"progressAriaLabel": "Progreso de importación del historial de Roo Code"
+			"detailPreparing": "Preparando la importación del historial de RenCode.",
+			"progressAriaLabel": "Progreso de importación del historial de RenCode"
 		}
 	},
 	"slashCommands": {
@@ -119,7 +119,7 @@
 		"footer": "Usa comandos de barra para acceder rápidamente a indicaciones y flujos de trabajo frecuentemente utilizados."
 	},
 	"rules": {
-		"description": "Gestiona los archivos de reglas de Ren Code desde los directorios .roo/rules globales y del espacio de trabajo. Crea reglas generales o específicas de modo sin navegar manualmente por carpetas de configuración.",
+		"description": "Gestiona los archivos de reglas de Ren Code desde los directorios .rencode/rules globales y del espacio de trabajo. Crea reglas generales o específicas de modo sin navegar manualmente por carpetas de configuración.",
 		"workspaceRules": "Reglas del espacio de trabajo",
 		"globalRules": "Reglas globales",
 		"noWorkspaceRules": "Aún no hay reglas en este proyecto.",
@@ -305,7 +305,7 @@
 			},
 			"protected": {
 				"label": "Incluir archivos protegidos",
-				"description": "Permitir a Ren crear y editar archivos protegidos (como .rooignore y archivos de configuración .roo/) sin requerir aprobación."
+				"description": "Permitir a Ren crear y editar archivos protegidos (como .rooignore y archivos de configuración .rencode/) sin requerir aprobación."
 			}
 		},
 		"mcp": {
@@ -761,7 +761,7 @@
 		},
 		"enableSubfolderRules": {
 			"label": "Activar reglas de subcarpetas",
-			"description": "Descubrir y cargar recursivamente archivos .roo/rules y AGENTS.md desde subdirectorios. Útil para monorepos con reglas por paquete."
+			"description": "Descubrir y cargar recursivamente archivos .rencode/rules y AGENTS.md desde subdirectorios. Útil para monorepos con reglas por paquete."
 		}
 	},
 	"terminal": {
@@ -912,9 +912,9 @@
 		},
 		"CUSTOM_TOOLS": {
 			"name": "Habilitar herramientas personalizadas",
-			"description": "Cuando está habilitado, Ren puede cargar y usar herramientas TypeScript/JavaScript personalizadas desde el directorio .roo/tools de tu proyecto o ~/.roo/tools para herramientas globales. Nota: estas herramientas se aprobarán automáticamente.",
+			"description": "Cuando está habilitado, Ren puede cargar y usar herramientas TypeScript/JavaScript personalizadas desde el directorio .rencode/tools de tu proyecto o ~/.rencode/tools para herramientas globales. Nota: estas herramientas se aprobarán automáticamente.",
 			"toolsHeader": "Herramientas personalizadas disponibles",
-			"noTools": "No hay herramientas personalizadas cargadas. Añade archivos .ts o .js al directorio .roo/tools de tu proyecto o ~/.roo/tools para herramientas globales.",
+			"noTools": "No hay herramientas personalizadas cargadas. Añade archivos .ts o .js al directorio .rencode/tools de tu proyecto o ~/.rencode/tools para herramientas globales.",
 			"refreshButton": "Actualizar",
 			"refreshing": "Actualizando...",
 			"refreshSuccess": "Herramientas actualizadas correctamente",

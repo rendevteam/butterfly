@@ -3,7 +3,7 @@ import * as fs from "fs/promises"
 import * as path from "path"
 import * as vscode from "vscode"
 
-import { RooCodeEventName, type ClineMessage } from "@roo-code/types"
+import { RooCodeEventName, type ClineMessage } from "@ren-code/types"
 
 import { waitFor, sleep } from "../utils"
 import { setDefaultSuiteTimeout } from "../test-utils"
@@ -11,7 +11,7 @@ import { setDefaultSuiteTimeout } from "../test-utils"
 const TEST_DIR_NAME = "list-files-tool-fixture"
 const SYMLINK_TEST_DIR_NAME = "list-files-symlink-fixture"
 
-suite("Roo Code list_files Tool", function () {
+suite("RenCode list_files Tool", function () {
 	setDefaultSuiteTimeout(this)
 
 	let workspaceDir: string

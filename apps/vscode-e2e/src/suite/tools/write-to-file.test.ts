@@ -3,7 +3,7 @@ import * as fs from "fs/promises"
 import * as path from "path"
 import * as vscode from "vscode"
 
-import { RooCodeEventName, type ClineMessage } from "@roo-code/types"
+import { RooCodeEventName, type ClineMessage } from "@ren-code/types"
 
 import { waitUntilCompleted, sleep } from "../utils"
 import { setDefaultSuiteTimeout } from "../test-utils"
@@ -14,7 +14,7 @@ const NESTED_FILE_RELATIVE_PATH = `${TEST_DIR_NAME}/nested/deep/directory/write-
 const SIMPLE_FILE_CONTENT = "Hello, this is a test file!"
 const NESTED_FILE_CONTENT = "File in nested directory"
 
-suite("Roo Code write_to_file Tool", function () {
+suite("RenCode write_to_file Tool", function () {
 	setDefaultSuiteTimeout(this)
 
 	let workspaceDir: string

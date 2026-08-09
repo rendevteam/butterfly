@@ -1,8 +1,8 @@
 // npx vitest run __tests__/history-resume-delegation.spec.ts
 
 import { describe, it, expect, vi, beforeEach } from "vitest"
-import { RooCodeEventName } from "@roo-code/types"
-import type { HistoryItem } from "@roo-code/types"
+import { RooCodeEventName } from "@ren-code/types"
+import type { HistoryItem } from "@ren-code/types"
 
 /* vscode mock for Task/Provider imports */
 vi.mock("vscode", () => {

@@ -28,7 +28,7 @@ vitest.mock("../../../i18n", () => ({
 
 import OpenAI from "openai"
 
-import { zooGatewayDefaultModelId, ZOO_GATEWAY_DEFAULT_TEMPERATURE } from "@roo-code/types"
+import { zooGatewayDefaultModelId, ZOO_GATEWAY_DEFAULT_TEMPERATURE } from "@ren-code/types"
 
 import { ZooGatewayHandler, classifyGatewayApiError, toGatewayStreamError } from "../zoo-gateway"
 import { ApiHandlerOptions } from "../../../shared/api"
@@ -226,7 +226,7 @@ describe("ZooGatewayHandler", () => {
 		it("requires authentication at request time when no session token is available", async () => {
 			const handler = new ZooGatewayHandler({})
 			await expect(drainCreateMessage(handler)).rejects.toThrow(
-				"Zoo Gateway requires authentication. Please sign in to Zoo Code first.",
+				"Zoo Gateway requires authentication. Please sign in to RenCode first.",
 			)
 		})
 
@@ -260,7 +260,7 @@ describe("ZooGatewayHandler", () => {
 				for await (const _chunk of stream) {
 					// drain
 				}
-			}).rejects.toThrow("Zoo Gateway requires authentication. Please sign in to Zoo Code first.")
+			}).rejects.toThrow("Zoo Gateway requires authentication. Please sign in to RenCode first.")
 		})
 
 		it("streams text and usage chunks", async () => {

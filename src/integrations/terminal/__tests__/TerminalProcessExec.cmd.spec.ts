@@ -84,7 +84,7 @@ async function testCmdCommand(
 			executeCommand: vi.fn(),
 			cwd: vscode.Uri.file("C:\\test\\path"),
 		},
-		name: "Roo Code",
+		name: "RenCode",
 		processId: Promise.resolve(123),
 		creationOptions: {},
 		exitStatus: undefined,

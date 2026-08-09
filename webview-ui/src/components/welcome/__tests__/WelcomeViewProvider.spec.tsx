@@ -2,7 +2,7 @@
 
 import React from "react"
 import { render, screen, fireEvent } from "@/utils/test-utils"
-import { openRouterDefaultModelId } from "@roo-code/types"
+import { openRouterDefaultModelId } from "@ren-code/types"
 
 import * as ExtensionStateContext from "@src/context/ExtensionStateContext"
 const { ExtensionStateContextProvider } = ExtensionStateContext

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from "react"
 import { useQueryClient } from "@tanstack/react-query"
 
-import type { ExtensionMessage, RouterModels } from "@roo-code/types"
+import type { ExtensionMessage, RouterModels } from "@ren-code/types"
 
 import { useExtensionState } from "@src/context/ExtensionStateContext"
 

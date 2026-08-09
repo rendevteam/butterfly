@@ -1,4 +1,4 @@
-import { deepSeekModels } from "@roo-code/types"
+import { deepSeekModels } from "@ren-code/types"
 
 import { getDeepSeekModels } from "../deepseek"
 

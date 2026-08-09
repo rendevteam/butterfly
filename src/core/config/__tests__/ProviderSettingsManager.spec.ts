@@ -2,17 +2,17 @@
 
 import { ExtensionContext } from "vscode"
 
-import type { ProviderSettings } from "@roo-code/types"
+import type { ProviderSettings } from "@ren-code/types"
 
 import { ProviderSettingsManager, ProviderProfiles, SyncCloudProfilesResult } from "../ProviderSettingsManager"
 
 // `export()` builds an API handler per profile to read model capabilities. Mock
-// buildApiHandler with the real @roo-code/types model definitions so the token-field
+// buildApiHandler with the real @ren-code/types model definitions so the token-field
 // filtering is driven by real capability flags, and so this suite stays isolated from
 // sibling specs that also mock "../../../api" (avoids a cross-file mock leak under
 // Vitest's singleFork pool).
 vi.mock("../../../api", async () => {
-	const types = await vi.importActual<typeof import("@roo-code/types")>("@roo-code/types")
+	const types = await vi.importActual<typeof import("@ren-code/types")>("@ren-code/types")
 	const zaiModels = { ...types.internationalZAiModels, ...types.mainlandZAiModels } as Record<string, unknown>
 	const anthropicModels = types.anthropicModels as Record<string, unknown>
 	const modelInfoFor = (config: { apiProvider?: string; apiModelId?: string }) => {

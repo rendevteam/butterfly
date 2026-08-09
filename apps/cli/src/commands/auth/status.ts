@@ -24,7 +24,7 @@ export async function status(options: StatusOptions = {}): Promise<StatusResult>
 		console.log("No legacy Roo auth token stored.")
 		console.log("")
 		console.log("Normal CLI usage does not require login.")
-		console.log("Roo Code Router has been removed, so no legacy Roo sign-in is required.")
+		console.log("RenCode Router has been removed, so no legacy Roo sign-in is required.")
 		return { authenticated: false }
 	}
 
@@ -39,7 +39,7 @@ export async function status(options: StatusOptions = {}): Promise<StatusResult>
 		console.log("Stored legacy Roo auth token expired.")
 		console.log("")
 		console.log("Standard CLI usage still works without login.")
-		console.log("Roo Code Router has been removed, so you can safely ignore or delete this token.")
+		console.log("RenCode Router has been removed, so you can safely ignore or delete this token.")
 
 		return {
 			authenticated: false,

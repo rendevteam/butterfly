@@ -12,8 +12,8 @@ import {
 	isProviderName,
 	type GlobalSettings,
 	type ProviderSettingsWithId,
-} from "@roo-code/types"
-import { TelemetryService } from "@roo-code/telemetry"
+} from "@ren-code/types"
+import { TelemetryService } from "@ren-code/telemetry"
 
 import { ProviderSettingsManager, providerProfilesSchema } from "./ProviderSettingsManager"
 import { ContextProxy } from "./ContextProxy"

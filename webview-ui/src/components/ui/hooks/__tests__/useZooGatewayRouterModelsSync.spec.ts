@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { renderHook, waitFor } from "@testing-library/react"
 import type { Mock } from "vitest"
 
-import type { ModelInfo, RouterModels } from "@roo-code/types"
+import type { ModelInfo, RouterModels } from "@ren-code/types"
 
 import { useZooGatewayRouterModelsSync } from "../useZooGatewayRouterModelsSync"
 import { fetchRouterModels } from "../useRouterModels"

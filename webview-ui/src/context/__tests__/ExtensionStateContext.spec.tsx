@@ -8,7 +8,7 @@ import {
 	type ClineMessage,
 	DEFAULT_CHECKPOINT_TIMEOUT_SECONDS,
 	DEFAULT_DIFF_FUZZY_THRESHOLD,
-} from "@roo-code/types"
+} from "@ren-code/types"
 
 import { ExtensionStateContextProvider, useExtensionState, mergeExtensionState } from "../ExtensionStateContext"
 
@@ -110,9 +110,9 @@ describe("ExtensionStateContext", () => {
 								name: "rule.md",
 								scope: "global",
 								kind: "generic",
-								filePath: "/home/.roo/rules/rule.md",
+								filePath: "/home/.rencode/rules/rule.md",
 								relativePath: "rule.md",
-								directoryPath: "/home/.roo/rules",
+								directoryPath: "/home/.rencode/rules",
 							},
 						],
 					},
@@ -143,9 +143,9 @@ describe("ExtensionStateContext", () => {
 								name: "rule.md",
 								scope: "global",
 								kind: "generic",
-								filePath: "/home/.roo/rules/rule.md",
+								filePath: "/home/.rencode/rules/rule.md",
 								relativePath: "rule.md",
-								directoryPath: "/home/.roo/rules",
+								directoryPath: "/home/.rencode/rules",
 							},
 						],
 					},

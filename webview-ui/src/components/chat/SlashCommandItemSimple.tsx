@@ -1,6 +1,6 @@
 import React from "react"
 
-import type { Command } from "@roo-code/types"
+import type { Command } from "@ren-code/types"
 
 interface SlashCommandItemSimpleProps {
 	command: Command

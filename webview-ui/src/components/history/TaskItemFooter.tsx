@@ -1,5 +1,5 @@
 import React from "react"
-import type { HistoryItem } from "@roo-code/types"
+import type { HistoryItem } from "@ren-code/types"
 import { formatTimeAgo } from "@/utils/format"
 import { DeleteButton } from "./DeleteButton"
 import { FavoriteButton } from "./FavoriteButton"

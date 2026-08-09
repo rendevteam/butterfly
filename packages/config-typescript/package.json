@@ -1,6 +1,12 @@
 {
-	"name": "@roo-code/config-typescript",
+	"name": "@ren-code/config-typescript",
 	"private": true,
+	"exports": {
+		"./base.json": "./base.json",
+		"./cjs.json": "./cjs.json",
+		"./nextjs.json": "./nextjs.json",
+		"./vscode-library.json": "./vscode-library.json"
+	},
 	"publishConfig": {
 		"access": "public"
 	}

@@ -1,5 +1,5 @@
 <p align="center">
-          <a href="https://marketplace.visualstudio.com/items?itemName=RENCODEOrganization.zoo-code"><img src="https://img.shields.io/badge/VS_Code_Marketplace-007ACC?style=flat&logo=visualstudiocode&logoColor=white" alt="VS Code Marketplace"></a>
+          <a href="https://marketplace.visualstudio.com/items?itemName=RENCODEOrganization.rencode"><img src="https://img.shields.io/badge/VS_Code_Marketplace-007ACC?style=flat&logo=visualstudiocode&logoColor=white" alt="VS Code Marketplace"></a>
           <a href="https://x.com/RENCODEDev"><img src="https://img.shields.io/badge/RENCODE-000000?style=flat&logo=x&logoColor=white" alt="X"></a>
           <a href="https://youtube.com/@roocodeyt?feature=shared"><img src="https://img.shields.io/badge/YouTube-FF0000?style=flat&logo=youtube&logoColor=white" alt="YouTube"></a>
           <a href="https://discord.gg/VxfP4Vx3gX"><img src="https://img.shields.io/badge/Join%20Discord-5865F2?style=flat&logo=discord&logoColor=white" alt="Join Discord"></a>
@@ -16,7 +16,7 @@
 
         ## 私たちは RENCODE です
 
-> Roo チーム 🦘🦘🦘 の[最近の発表](https://x.com/mattrubens/status/2046636598859559114)を見たかもしれません。要するに、チームは [Roomote](https://roomote.dev/) に注力するため、Roo Code の積極的な開発を段階的に縮小しています。この知らせは多くの Roo ユーザーにとってつらいものでした。このプラグインはこのコミュニティにとってとても大切な存在です。
+> Roo チーム 🦘🦘🦘 の[最近の発表](https://x.com/mattrubens/status/2046636598859559114)を見たかもしれません。要するに、チームは [Roomote](https://roomote.dev/) に注力するため、RenCode の積極的な開発を段階的に縮小しています。この知らせは多くの Roo ユーザーにとってつらいものでした。このプラグインはこのコミュニティにとってとても大切な存在です。
 >
 > このプラグインに注いでくれた努力に対して、Roo チーム全員に感謝したいと思います。ここで一人ひとりの名前を挙げることはしませんが、彼らが優れた開発者であり、同じくらい素晴らしい人たちであることに、みんなが同意できるはずです。Roo チームに感謝します。
 >
@@ -26,9 +26,9 @@
 >
 > _-RENCODE Team_
 
-## Roo Code から RENCODE への移行
+## RenCode から RENCODE への移行
 
-Roo Code から RENCODE へ移行するためのクイックガイドは、[Roo→Zoo 移行ガイド](https://docs.rencode.dev/roo-to-zoo-migration) で確認できます。移行中のユーザーをできるだけ支援したいと考えていて、そのために [Reddit](https://www.reddit.com/r/RENCODE) と [Discord](https://discord.gg/VxfP4Vx3gX) を用意しています。困ったことや質問があれば、気軽に参加して聞いてください。
+RenCode から RENCODE へ移行するためのクイックガイドは、[Roo→Zoo 移行ガイド](https://docs.rencode.dev/roo-to-zoo-migration) で確認できます。移行中のユーザーをできるだけ支援したいと考えていて、そのために [Reddit](https://www.reddit.com/r/RENCODE) と [Discord](https://discord.gg/VxfP4Vx3gX) を用意しています。困ったことや質問があれば、気軽に参加して聞いてください。
 
 ## v3.66.0 の新機能
 

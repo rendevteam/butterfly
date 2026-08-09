@@ -46,7 +46,7 @@ export class Terminal extends BaseTerminal {
 				)
 
 				// Preserve profile-specific variables (e.g. locale/PATH), but keep
-				// Zoo Code's shell-integration controls authoritative.
+				// RenCode's shell-integration controls authoritative.
 				if (profileShell.env) {
 					options.env = { ...profileShell.env, ...env }
 				}
@@ -320,7 +320,7 @@ export class Terminal extends BaseTerminal {
 	/**
 	 * Reads profiles from trusted settings scopes only. Workspace settings are
 	 * intentionally excluded because opening a repository must not allow its
-	 * `.vscode/settings.json` to select an executable for Zoo Code to launch.
+	 * `.vscode/settings.json` to select an executable for RenCode to launch.
 	 */
 	public static getConfiguredProfiles(platform: NodeJS.Platform = process.platform): Record<string, unknown> {
 		const platformKey = Terminal.getPlatformProfileKey(platform)

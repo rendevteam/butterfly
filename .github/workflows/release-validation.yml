@@ -51,8 +51,8 @@ jobs:
 
             - name: Build workspace packages
               run: |
-                  pnpm --filter @roo-code/build build
-                  pnpm --filter @roo-code/vscode-webview build
+                  pnpm --filter @ren-code/build build
+                  pnpm --filter @ren-code/vscode-webview build
 
             - name: Bundle extension and verify README sync
               env:

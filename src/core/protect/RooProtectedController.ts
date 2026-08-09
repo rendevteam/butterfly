@@ -17,7 +17,7 @@ export class RooProtectedController {
 		".roomodes",
 		".roorules*",
 		".clinerules*",
-		".roo/**",
+		".rencode/**",
 		".vscode/**",
 		"*.code-workspace",
 		".rooprotected", // For future use

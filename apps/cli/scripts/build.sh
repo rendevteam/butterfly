@@ -1,5 +1,5 @@
 #!/bin/bash
-# Roo Code CLI Local Build Script
+# RenCode CLI Local Build Script
 #
 # Usage:
 #   ./apps/cli/scripts/build.sh [options]
@@ -116,7 +116,7 @@ build() {
     pnpm bundle
 
     step "3/6" "Building CLI..."
-    pnpm --filter @roo-code/cli build
+    pnpm --filter @ren-code/cli build
 
     info "Build complete"
 }
@@ -146,7 +146,7 @@ create_tarball() {
     node -e "
       const pkg = require('$CLI_DIR/package.json');
       const newPkg = {
-        name: '@roo-code/cli',
+        name: '@ren-code/cli',
         version: '$VERSION',
         type: 'module',
         dependencies: {
@@ -316,7 +316,7 @@ print_summary() {
     echo ""
 
     if [ "$LOCAL_INSTALL" = true ]; then
-        echo "  Installed to: ~/.roo/cli"
+        echo "  Installed to: ~/.rencode/cli"
         echo "  Binary: ~/.local/bin/roo"
         echo ""
         echo "  Test it out:"
@@ -340,7 +340,7 @@ main() {
     echo ""
     printf "${BLUE}${BOLD}"
     echo "  ╭─────────────────────────────────╮"
-    echo "  │   Roo Code CLI Local Build      │"
+    echo "  │   RenCode CLI Local Build      │"
     echo "  ╰─────────────────────────────────╯"
     printf "${NC}"
     echo ""

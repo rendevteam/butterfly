@@ -1,7 +1,7 @@
 {
-	"name": "@roo-code/cli",
+	"name": "@ren-code/cli",
 	"version": "0.1.17",
-	"description": "Roo Code CLI - Run the Roo Code agent from the command line",
+	"description": "RenCode CLI - Run the RenCode agent from the command line",
 	"private": true,
 	"type": "module",
 	"main": "dist/index.js",
@@ -23,9 +23,9 @@
 	},
 	"dependencies": {
 		"@inkjs/ui": "^2.0.0",
-		"@roo-code/core": "workspace:^",
-		"@roo-code/types": "workspace:^",
-		"@roo-code/vscode-shim": "workspace:^",
+		"@ren-code/core": "workspace:^",
+		"@ren-code/types": "workspace:^",
+		"@ren-code/vscode-shim": "workspace:^",
 		"@trpc/client": "^11.8.1",
 		"@vscode/ripgrep": "^1.15.9",
 		"commander": "^12.1.0",
@@ -38,8 +38,8 @@
 		"zustand": "^5.0.0"
 	},
 	"devDependencies": {
-		"@roo-code/config-eslint": "workspace:^",
-		"@roo-code/config-typescript": "workspace:^",
+		"@ren-code/config-eslint": "workspace:^",
+		"@ren-code/config-typescript": "workspace:^",
 		"@types/node": "20.19.43",
 		"@types/react": "18.3.31",
 		"@vitest/coverage-v8": "4.1.9",

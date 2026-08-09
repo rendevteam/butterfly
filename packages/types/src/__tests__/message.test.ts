@@ -1,4 +1,4 @@
-// pnpm --filter @roo-code/types test src/__tests__/message.test.ts
+// pnpm --filter @ren-code/types test src/__tests__/message.test.ts
 
 import {
 	clineAsks,

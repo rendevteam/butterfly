@@ -64,7 +64,7 @@ describe("importRooTaskHistory", () => {
 	})
 
 	it("resolves Roo and Zoo storage roots from extension domains and configured custom paths", async () => {
-		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.zoo-code")
+		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.rencode")
 		const rooCustomStoragePath = path.join(tempRoot, "roo-custom")
 		const zooCustomStoragePath = path.join(tempRoot, "zoo-custom")
 
@@ -75,29 +75,29 @@ describe("importRooTaskHistory", () => {
 
 		const result = await resolveRooHistoryImportPaths(zooGlobalStoragePath)
 
-		expect(result.rooExtensionDomain).toBe("RooVeterinaryInc.roo-cline")
-		expect(result.zooExtensionDomain).toBe("ZooCodeOrganization.zoo-code")
+		expect(result.rooExtensionDomain).toBe("RooVeterinaryInc.rencode-cline")
+		expect(result.zooExtensionDomain).toBe("ZooCodeOrganization.rencode")
 		expect(result.rooStorageRoots).toEqual([
-			path.join(tempRoot, "globalStorage", "rooveterinaryinc.roo-cline"),
+			path.join(tempRoot, "globalStorage", "rooveterinaryinc.rencode-cline"),
 			rooCustomStoragePath,
 		])
 		expect(result.zooStorageRoot).toBe(zooCustomStoragePath)
 	})
 
 	it("falls back to the default Roo storage root when reading Roo custom storage fails", async () => {
-		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.zoo-code")
+		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.rencode")
 
 		mockStorageConfiguration({ throwOnRoo: true })
 
 		const result = await resolveRooHistoryImportPaths(zooGlobalStoragePath)
 
-		expect(result.rooStorageRoots).toEqual([path.join(tempRoot, "globalStorage", "rooveterinaryinc.roo-cline")])
+		expect(result.rooStorageRoots).toEqual([path.join(tempRoot, "globalStorage", "rooveterinaryinc.rencode-cline")])
 		expect(result.zooStorageRoot).toBe(zooGlobalStoragePath)
 	})
 
 	it("dedupes Roo storage roots when the custom path matches the default Roo storage root", async () => {
-		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.zoo-code")
-		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.roo-cline")
+		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.rencode")
+		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.rencode-cline")
 
 		mockStorageConfiguration({ roo: rooDefaultStorageRoot })
 
@@ -107,8 +107,8 @@ describe("importRooTaskHistory", () => {
 	})
 
 	it("copies Roo task directories into the active Zoo storage root", async () => {
-		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.zoo-code")
-		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.roo-cline")
+		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.rencode")
+		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.rencode-cline")
 		const rooCustomStorageRoot = path.join(tempRoot, "roo-custom")
 		const zooCustomStorageRoot = path.join(tempRoot, "zoo-custom")
 
@@ -155,8 +155,8 @@ describe("importRooTaskHistory", () => {
 	})
 
 	it("does not overwrite an existing Zoo task directory when the same Roo history is imported again", async () => {
-		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.zoo-code")
-		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.roo-cline")
+		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.rencode")
+		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.rencode-cline")
 
 		mockStorageConfiguration()
 
@@ -192,8 +192,8 @@ describe("importRooTaskHistory", () => {
 	})
 
 	it("deterministically keeps the first importable Roo task when duplicate task IDs exist across roots", async () => {
-		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.zoo-code")
-		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.roo-cline")
+		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.rencode")
+		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.rencode-cline")
 		const rooCustomStorageRoot = path.join(tempRoot, "roo-custom")
 
 		mockStorageConfiguration({ roo: rooCustomStorageRoot })
@@ -241,8 +241,8 @@ describe("importRooTaskHistory", () => {
 	})
 
 	it("reports Roo history import progress as files are copied", async () => {
-		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.zoo-code")
-		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.roo-cline")
+		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.rencode")
+		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.rencode-cline")
 		const onProgress = vi.fn()
 
 		mockStorageConfiguration()
@@ -305,8 +305,8 @@ describe("importRooTaskHistory", () => {
 	})
 
 	it("imports only top-level task history files and skips checkpoint directories", async () => {
-		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.zoo-code")
-		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.roo-cline")
+		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.rencode")
+		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.rencode-cline")
 		const zooCustomStorageRoot = path.join(tempRoot, "shared-storage")
 
 		mockStorageConfiguration({
@@ -373,8 +373,8 @@ describe("importRooTaskHistory", () => {
 	})
 
 	it("ignores missing Roo task roots while still importing from available roots", async () => {
-		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.zoo-code")
-		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.roo-cline")
+		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.rencode")
+		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.rencode-cline")
 		const rooMissingCustomStorageRoot = path.join(tempRoot, "roo-missing")
 
 		mockStorageConfiguration({ roo: rooMissingCustomStorageRoot })
@@ -405,8 +405,8 @@ describe("importRooTaskHistory", () => {
 	})
 
 	it("skips tasks that do not have an importable history_item.json", async () => {
-		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.zoo-code")
-		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.roo-cline")
+		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.rencode")
+		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.rencode-cline")
 
 		mockStorageConfiguration()
 
@@ -428,8 +428,8 @@ describe("importRooTaskHistory", () => {
 	})
 
 	it("does not delete an existing Zoo task when the Roo task is missing history_item.json", async () => {
-		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.zoo-code")
-		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.roo-cline")
+		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.rencode")
+		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.rencode-cline")
 		const existingZooTaskDirectory = path.join(zooGlobalStoragePath, "tasks", "task-existing")
 
 		mockStorageConfiguration()
@@ -447,8 +447,8 @@ describe("importRooTaskHistory", () => {
 	})
 
 	it("does not overwrite an existing Zoo task when the Roo task is otherwise importable", async () => {
-		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.zoo-code")
-		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.roo-cline")
+		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.rencode")
+		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.rencode-cline")
 		const existingZooTaskDirectory = path.join(zooGlobalStoragePath, "tasks", "task-existing")
 
 		mockStorageConfiguration()
@@ -472,8 +472,8 @@ describe("importRooTaskHistory", () => {
 	})
 
 	it("rejects task IDs containing dots or underscore prefixes to prevent traversal", async () => {
-		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.zoo-code")
-		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.roo-cline")
+		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.rencode")
+		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.rencode-cline")
 
 		mockStorageConfiguration()
 
@@ -504,8 +504,8 @@ describe("importRooTaskHistory", () => {
 	})
 
 	it("rejects tasks whose history_item.json id field does not match the directory name or contains unsafe characters", async () => {
-		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.zoo-code")
-		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.roo-cline")
+		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.rencode")
+		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.rencode-cline")
 
 		mockStorageConfiguration()
 
@@ -553,8 +553,8 @@ describe("importRooTaskHistory", () => {
 	})
 
 	it("rethrows unexpected task-root errors while importing Roo history", async () => {
-		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.zoo-code")
-		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.roo-cline")
+		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.rencode")
+		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.rencode-cline")
 
 		mockStorageConfiguration()
 
@@ -575,8 +575,8 @@ describe("importRooTaskHistory", () => {
 	})
 
 	it("imports the complete file set when two calls run concurrently against the same Roo task", async () => {
-		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.zoo-code")
-		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.roo-cline")
+		const zooGlobalStoragePath = path.join(tempRoot, "globalStorage", "zoocodeorganization.rencode")
+		const rooDefaultStorageRoot = path.join(tempRoot, "globalStorage", "rooveterinaryinc.rencode-cline")
 
 		mockStorageConfiguration()
 

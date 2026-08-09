@@ -46,7 +46,7 @@ logs
 .idea/
 .qodo/
 .vercel
-.roo/mcp.json
+.rencode/mcp.json
 
 # Qdrant
 qdrant_storage/

@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from "react"
 // Iteration 14 (2026-07-10): Replaced Database with HardDrive for cleaner iconography
 import { HardDrive } from "lucide-react"
 
-import type { IndexingStatus, IndexingStatusUpdateMessage } from "@roo-code/types"
+import type { IndexingStatus, IndexingStatusUpdateMessage } from "@ren-code/types"
 
 import { cn } from "@src/lib/utils"
 import { vscode } from "@src/utils/vscode"

@@ -1,7 +1,7 @@
 import { render, screen, fireEvent, waitFor } from "@/utils/test-utils"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 
-import type { RuleMetadata } from "@roo-code/types"
+import type { RuleMetadata } from "@ren-code/types"
 
 import { ExtensionStateContextProvider } from "@/context/ExtensionStateContext"
 import { vscode } from "@/utils/vscode"
@@ -83,9 +83,9 @@ const mockRules: RuleMetadata[] = [
 		name: "workspace-rule.md",
 		scope: "project",
 		kind: "generic",
-		filePath: "/workspace/.roo/rules/workspace-rule.md",
+		filePath: "/workspace/.rencode/rules/workspace-rule.md",
 		relativePath: "workspace-rule.md",
-		directoryPath: "/workspace/.roo/rules",
+		directoryPath: "/workspace/.rencode/rules",
 	},
 	{
 		id: "global:mode:code:global-code.md",
@@ -94,9 +94,9 @@ const mockRules: RuleMetadata[] = [
 		kind: "mode",
 		modeSlug: "code",
 		modeName: "Code",
-		filePath: "/home/.roo/rules-code/global-code.md",
+		filePath: "/home/.rencode/rules-code/global-code.md",
 		relativePath: "global-code.md",
-		directoryPath: "/home/.roo/rules-code",
+		directoryPath: "/home/.rencode/rules-code",
 	},
 ]
 

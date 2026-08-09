@@ -3,13 +3,13 @@ import * as fs from "fs/promises"
 import * as path from "path"
 import * as vscode from "vscode"
 
-import { historyItemSchema } from "@roo-code/types"
+import { historyItemSchema } from "@ren-code/types"
 
 import { GlobalFileNames } from "../../shared/globalFileNames"
 import { Package } from "../../shared/package"
 import { getStorageBasePath } from "../../utils/storage"
 
-const ROO_EXTENSION_DOMAIN = "RooVeterinaryInc.roo-cline"
+const ROO_EXTENSION_DOMAIN = "RooVeterinaryInc.rencode-cline"
 const ROO_STORAGE_DIRECTORY = ROO_EXTENSION_DOMAIN.toLowerCase()
 const ROO_CONFIGURATION_SECTION = "roo-cline"
 const IMPORTABLE_TASK_FILE_NAMES = [

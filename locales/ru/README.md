@@ -1,5 +1,5 @@
 <p align="center">
-          <a href="https://marketplace.visualstudio.com/items?itemName=RENCODEOrganization.zoo-code"><img src="https://img.shields.io/badge/VS_Code_Marketplace-007ACC?style=flat&logo=visualstudiocode&logoColor=white" alt="VS Code Marketplace"></a>
+          <a href="https://marketplace.visualstudio.com/items?itemName=RENCODEOrganization.rencode"><img src="https://img.shields.io/badge/VS_Code_Marketplace-007ACC?style=flat&logo=visualstudiocode&logoColor=white" alt="VS Code Marketplace"></a>
           <a href="https://x.com/RENCODEDev"><img src="https://img.shields.io/badge/RENCODE-000000?style=flat&logo=x&logoColor=white" alt="X"></a>
           <a href="https://youtube.com/@roocodeyt?feature=shared"><img src="https://img.shields.io/badge/YouTube-FF0000?style=flat&logo=youtube&logoColor=white" alt="YouTube"></a>
           <a href="https://discord.gg/VxfP4Vx3gX"><img src="https://img.shields.io/badge/Join%20Discord-5865F2?style=flat&logo=discord&logoColor=white" alt="Join Discord"></a>
@@ -16,7 +16,7 @@
 
         ## Мы — RENCODE
 
-> Возможно, ты видел [недавнее объявление](https://x.com/mattrubens/status/2046636598859559114) команды Roo 🦘🦘🦘. Коротко: команда постепенно сворачивает активную разработку Roo Code, сосредоточившись на [Roomote](https://roomote.dev/). Эта новость тяжело далась многим пользователям Roo; этот плагин очень много значит для этого сообщества.
+> Возможно, ты видел [недавнее объявление](https://x.com/mattrubens/status/2046636598859559114) команды Roo 🦘🦘🦘. Коротко: команда постепенно сворачивает активную разработку RenCode, сосредоточившись на [Roomote](https://roomote.dev/). Эта новость тяжело далась многим пользователям Roo; этот плагин очень много значит для этого сообщества.
 >
 > Мы хотим поблагодарить всю команду Roo за работу, которую они вложили в этот плагин. Мы не будем перечислять здесь каждого по имени, но все можем согласиться, что это выдающиеся разработчики и, что не менее важно, невероятные люди. Спасибо команде Roo.
 >
@@ -26,9 +26,9 @@
 >
 > _-RENCODE Team_
 
-## Переход с Roo Code на RENCODE
+## Переход с RenCode на RENCODE
 
-Короткое руководство по переходу с Roo Code на RENCODE можно найти в [гайде по миграции Roo→Zoo](https://docs.rencode.dev/roo-to-zoo-migration). Мы хотим как можно лучше помочь пользователям во время перехода, и именно для этого у нас есть [Reddit](https://www.reddit.com/r/RENCODE) и [Discord](https://discord.gg/VxfP4Vx3gX). Если у тебя возникнут проблемы или вопросы, заходи и спрашивай.
+Короткое руководство по переходу с RenCode на RENCODE можно найти в [гайде по миграции Roo→Zoo](https://docs.rencode.dev/roo-to-zoo-migration). Мы хотим как можно лучше помочь пользователям во время перехода, и именно для этого у нас есть [Reddit](https://www.reddit.com/r/RENCODE) и [Discord](https://discord.gg/VxfP4Vx3gX). Если у тебя возникнут проблемы или вопросы, заходи и спрашивай.
 
 ## Что нового в v3.66.0
 

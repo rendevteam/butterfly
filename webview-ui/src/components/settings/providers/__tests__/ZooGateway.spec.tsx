@@ -1,6 +1,6 @@
 import React from "react"
 import { render, screen, waitFor } from "@/utils/test-utils"
-import type { ModelInfo, ProviderSettings, RouterModels } from "@roo-code/types"
+import type { ModelInfo, ProviderSettings, RouterModels } from "@ren-code/types"
 
 import { ZooGateway, pickZooGatewayDefaultModelId } from "../ZooGateway"
 

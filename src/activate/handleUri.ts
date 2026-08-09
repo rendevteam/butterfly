@@ -5,7 +5,7 @@ import { ClineProvider } from "../core/webview/ClineProvider"
 import { handleAuthCallback as handleZooCodeAuthCallback, setZooCodeUserInfo } from "../services/rencode-auth"
 
 /**
- * Persist the Zoo Code session token to every active provider instance.
+ * Persist the RenCode session token to every active provider instance.
  *
  * The profile settings write (handleZooCodeCallback) must run on any active
  * instance — not just the visible one — so the zoo-gateway zooSessionToken is

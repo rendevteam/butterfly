@@ -6,9 +6,9 @@ import { pbkdf2Sync } from "crypto"
 import NodeCache from "node-cache"
 import { z } from "zod"
 
-import type { ProviderName, ModelRecord } from "@roo-code/types"
-import { modelInfoSchema, TelemetryEventName } from "@roo-code/types"
-import { TelemetryService } from "@roo-code/telemetry"
+import type { ProviderName, ModelRecord } from "@ren-code/types"
+import { modelInfoSchema, TelemetryEventName } from "@ren-code/types"
+import { TelemetryService } from "@ren-code/telemetry"
 
 import { safeWriteJson } from "../../../utils/safeWriteJson"
 

@@ -5,8 +5,8 @@ import * as path from "path"
 
 import * as vscode from "vscode"
 
-import type { ProviderName } from "@roo-code/types"
-import { TelemetryService } from "@roo-code/telemetry"
+import type { ProviderName } from "@ren-code/types"
+import { TelemetryService } from "@ren-code/telemetry"
 
 import { importSettings, importSettingsFromFile, importSettingsWithFeedback, exportSettings } from "../importExport"
 import { ProviderSettingsManager } from "../ProviderSettingsManager"
@@ -936,7 +936,7 @@ describe("importExport", () => {
 				})
 
 				expect(result.success).toBe(true)
-				expect((result as { warnings?: string[] }).warnings?.[0]).toContain("Roo Code Router was removed")
+				expect((result as { warnings?: string[] }).warnings?.[0]).toContain("RenCode Router was removed")
 
 				const importedProfiles = mockProviderSettingsManager.import.mock.calls[0][0]
 				expect(importedProfiles.currentApiConfigName).toBe("router-profile")

@@ -65,21 +65,21 @@
 			"description": "Enable debug mode to show additional buttons in the task header for viewing API conversation history and UI messages as prettified JSON in temporary files."
 		},
 		"rooHistoryImport": {
-			"settingLabel": "Import history from Roo Code",
-			"cardTitle": "Roo Code history",
-			"cardDescription": "Copy saved Roo Code conversations into RENCODE.",
+			"settingLabel": "Import history from RenCode",
+			"cardTitle": "RenCode history",
+			"cardDescription": "Copy saved RenCode conversations into RENCODE.",
 			"statusImporting": "Importing history",
 			"statusFailed": "Import failed",
 			"statusComplete": "Import complete",
-			"buttonImporting": "Importing from Roo Code...",
-			"buttonIdle": "Import history from Roo Code",
+			"buttonImporting": "Importing from RenCode...",
+			"buttonIdle": "Import history from RenCode",
 			"summaryFailedWithFiles": "{{copied}} of {{total}} files copied before the import stopped.",
 			"summaryFailedNoFiles": "The import stopped before any files were copied.",
 			"summaryCopied": "{{copied}} of {{total}} files copied",
 			"detailFailed": "Start a new import attempt to try again.",
 			"detailTasksImported_one": "Imported {{count}} of {{total}} task history.",
 			"detailTasksImported_other": "Imported {{count}} of {{total}} task histories.",
-			"detailPreparing": "Preparing Roo Code history import.",
+			"detailPreparing": "Preparing RenCode history import.",
 			"progressAriaLabel": "Roo history import progress"
 		}
 	},
@@ -119,7 +119,7 @@
 		"footer": "Use slash commands for quick access to frequently used prompts and workflows."
 	},
 	"rules": {
-		"description": "Manage RENCODE rule files from global and workspace .roo/rules directories. Create general rules or mode-specific rules without manually browsing configuration folders.",
+		"description": "Manage RENCODE rule files from global and workspace .rencode/rules directories. Create general rules or mode-specific rules without manually browsing configuration folders.",
 		"workspaceRules": "Workspace Rules",
 		"globalRules": "Global Rules",
 		"noWorkspaceRules": "No rules in this project yet.",
@@ -387,7 +387,7 @@
 			},
 			"protected": {
 				"label": "Include protected files",
-				"description": "Allow Ren to create and edit protected files (like .rooignore and .roo/ configuration files) without requiring approval."
+				"description": "Allow Ren to create and edit protected files (like .rooignore and .rencode/ configuration files) without requiring approval."
 			}
 		},
 		"mcp": {
@@ -845,7 +845,7 @@
 		},
 		"enableSubfolderRules": {
 			"label": "Enable subfolder rules",
-			"description": "Recursively discover and load .roo/rules and AGENTS.md files from subdirectories. Useful for monorepos with per-package rules."
+			"description": "Recursively discover and load .rencode/rules and AGENTS.md files from subdirectories. Useful for monorepos with per-package rules."
 		}
 	},
 	"terminal": {
@@ -996,9 +996,9 @@
 		},
 		"CUSTOM_TOOLS": {
 			"name": "Enable custom tools",
-			"description": "When enabled, Ren can load and use custom TypeScript/JavaScript tools from your project's .roo/tools directory or ~/.roo/tools for global tools. Note: these tools will automatically be auto-approved.",
+			"description": "When enabled, Ren can load and use custom TypeScript/JavaScript tools from your project's .rencode/tools directory or ~/.rencode/tools for global tools. Note: these tools will automatically be auto-approved.",
 			"toolsHeader": "Available Custom Tools",
-			"noTools": "No custom tools loaded. Add .ts or .js files to your project's .roo/tools directory or ~/.roo/tools for global tools.",
+			"noTools": "No custom tools loaded. Add .ts or .js files to your project's .rencode/tools directory or ~/.rencode/tools for global tools.",
 			"refreshButton": "Refresh",
 			"refreshing": "Refreshing...",
 			"refreshSuccess": "Tools refreshed successfully",

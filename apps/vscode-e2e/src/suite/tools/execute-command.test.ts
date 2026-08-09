@@ -3,7 +3,7 @@ import * as fs from "fs/promises"
 import * as path from "path"
 import * as vscode from "vscode"
 
-import { RooCodeEventName, type ClineMessage } from "@roo-code/types"
+import { RooCodeEventName, type ClineMessage } from "@ren-code/types"
 
 import { sleep, waitUntilCompleted } from "../utils"
 import { setDefaultSuiteTimeout } from "../test-utils"
@@ -14,7 +14,7 @@ const SIMPLE_FILE_RELATIVE_PATH = `${TEST_DIR_NAME}/simple-echo.txt`
 const MULTI_COMMAND_FILE_RELATIVE_PATH = `${TEST_DIR_NAME}/multi-command.txt`
 const CUSTOM_CWD_OUTPUT_RELATIVE_PATH = `${CUSTOM_CWD_RELATIVE_PATH}/output.txt`
 
-suite("Roo Code execute_command Tool", function () {
+suite("RenCode execute_command Tool", function () {
 	setDefaultSuiteTimeout(this)
 
 	let workspaceDir: string
