@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## [0.0.17] — En desarrollo
+## [0.0.17] — 10/08/2026 - Stable
 
 ### System Prompt
 
