@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## [0.0.19] — 11/08/2026
+
+### Optimización
+- **Tokens ahorrados en environment_details**: Evitar emitir etiquetas `<environment_details>` vacías cuando no hay información de entorno disponible (~4-6 tokens ahorrados por turno).
+
+---
+
+## [0.0.18] — 10/08/2026
+
+### Actualización menor en interfaz  
+- Se actualiza iconografía y sonidos de la extensión.  
+
+---
+
+
 ## [0.0.17] — 10/08/2026 - Stable
 
 ### System Prompt

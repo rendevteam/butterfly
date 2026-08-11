@@ -260,5 +260,12 @@ export async function getEnvironmentDetails(cline: Task, includeFileDetails: boo
 			? state.apiConfiguration.todoListEnabled
 			: true
 	const reminderSection = todoListEnabled ? formatReminderSection(cline.todoList) : ""
+
+	// Skip emitting empty <environment_details> tags when there's no content.
+	// This saves ~4-6 tokens per turn when no environment info is available.
+	if (!details.trim() && !reminderSection) {
+		return ""
+	}
+
 	return `<environment_details>\n${details.trim()}\n${reminderSection}\n</environment_details>`
 }
