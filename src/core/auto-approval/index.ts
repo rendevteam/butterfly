@@ -22,6 +22,8 @@ export type AutoApprovalState =
 	| "alwaysAllowSubtasks"
 	| "alwaysAllowExecute"
 	| "alwaysAllowFollowupQuestions"
+	// C4.01 (2026-08-11): Auto-approval for search_web
+	| "alwaysAllowSearchWeb"
 
 // Some of these actions have additional settings associated with them.
 export type AutoApprovalStateOptions =
@@ -159,6 +161,11 @@ export async function checkAutoApproval({
 
 		if (["newTask", "finishTask"].includes(tool?.tool)) {
 			return state.alwaysAllowSubtasks === true ? { decision: "approve" } : { decision: "ask" }
+		}
+
+		// C4.01 (2026-08-11): Auto-approval for search_web
+		if (tool?.tool === "searchWeb") {
+			return state.alwaysAllowSearchWeb === true ? { decision: "approve" } : { decision: "ask" }
 		}
 
 		const isOutsideWorkspace = !!tool.isOutsideWorkspace

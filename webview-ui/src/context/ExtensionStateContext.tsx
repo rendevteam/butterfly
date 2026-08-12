@@ -55,6 +55,9 @@ export interface ExtensionStateContextType extends ExtensionState {
 	setHasOpenedModeSelector: (value: boolean) => void // Setter for the new property
 	alwaysAllowFollowupQuestions: boolean // New property for follow-up questions auto-approve
 	setAlwaysAllowFollowupQuestions: (value: boolean) => void // Setter for the new property
+	// C4.01 (2026-08-11): Auto-approval for search_web
+	alwaysAllowSearchWeb: boolean
+	setAlwaysAllowSearchWeb: (value: boolean) => void
 	followupAutoApproveTimeoutMs: number | undefined // Timeout in ms for auto-approving follow-up questions
 	setFollowupAutoApproveTimeoutMs: (value: number) => void // Setter for the timeout
 	marketplaceItems?: any[]
@@ -285,6 +288,8 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 	const [marketplaceItems, setMarketplaceItems] = useState<any[]>([])
 	const [alwaysAllowFollowupQuestions, setAlwaysAllowFollowupQuestions] = useState(false) // Add state for follow-up questions auto-approve
 	const [followupAutoApproveTimeoutMs, setFollowupAutoApproveTimeoutMs] = useState<number | undefined>(undefined) // Will be set from global settings
+	// C4.01 (2026-08-11): Auto-approval for search_web
+	const [alwaysAllowSearchWeb, setAlwaysAllowSearchWeb] = useState(false)
 	const [marketplaceInstalledMetadata, setMarketplaceInstalledMetadata] = useState<MarketplaceInstalledMetadata>({
 		project: {},
 		global: {},
@@ -324,9 +329,13 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 						setAlwaysAllowFollowupQuestions((newState as any).alwaysAllowFollowupQuestions)
 					}
 					// Update followupAutoApproveTimeoutMs if present in state message
-					if ((newState as any).followupAutoApproveTimeoutMs !== undefined) {
-						setFollowupAutoApproveTimeoutMs((newState as any).followupAutoApproveTimeoutMs)
-					}
+						if ((newState as any).followupAutoApproveTimeoutMs !== undefined) {
+							setFollowupAutoApproveTimeoutMs((newState as any).followupAutoApproveTimeoutMs)
+						}
+						// C4.01 (2026-08-11): Update alwaysAllowSearchWeb if present in state message
+						if ((newState as any).alwaysAllowSearchWeb !== undefined) {
+							setAlwaysAllowSearchWeb((newState as any).alwaysAllowSearchWeb)
+						}
 					// Update includeTaskHistoryInEnhance if present in state message
 					if ((newState as any).includeTaskHistoryInEnhance !== undefined) {
 						setIncludeTaskHistoryInEnhance((newState as any).includeTaskHistoryInEnhance)
@@ -529,6 +538,8 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 		profileThresholds: state.profileThresholds ?? {},
 		alwaysAllowFollowupQuestions,
 		followupAutoApproveTimeoutMs,
+		// C4.01 (2026-08-11): Auto-approval for search_web
+		alwaysAllowSearchWeb,
 		taskSyncEnabled: state.taskSyncEnabled,
 		setExperimentEnabled: (id, enabled) =>
 			setState((prevState) => ({ ...prevState, experiments: { ...prevState.experiments, [id]: enabled } })),
@@ -545,6 +556,8 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 		setAlwaysAllowModeSwitch: (value) => setState((prevState) => ({ ...prevState, alwaysAllowModeSwitch: value })),
 		setAlwaysAllowSubtasks: (value) => setState((prevState) => ({ ...prevState, alwaysAllowSubtasks: value })),
 		setAlwaysAllowFollowupQuestions,
+		// C4.01 (2026-08-11): Auto-approval for search_web
+		setAlwaysAllowSearchWeb,
 		setFollowupAutoApproveTimeoutMs: (value) =>
 			setState((prevState) => ({ ...prevState, followupAutoApproveTimeoutMs: value })),
 		setShowAnnouncement: (value) => setState((prevState) => ({ ...prevState, shouldShowAnnouncement: value })),

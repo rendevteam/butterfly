@@ -498,5 +498,9 @@
 		"title": "Proveedor ya no compatible",
 		"message": "Este proveedor ya no está disponible. Selecciona un proveedor compatible para continuar.",
 		"openSettings": "Abrir configuración"
+	},
+	"searchWeb": {
+		"inProgress": "Ren está buscando «{{query}}» en la web...",
+		"didComplete": "Ren buscó «{{query}}» en la web"
 	}
 }

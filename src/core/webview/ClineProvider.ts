@@ -2343,6 +2343,8 @@ export class ClineProvider
 			codebaseIndexModels,
 			profileThresholds,
 			alwaysAllowFollowupQuestions,
+			// C4.01 (2026-08-11): Auto-approval for search_web
+			alwaysAllowSearchWeb,
 			followupAutoApproveTimeoutMs,
 			includeDiagnosticMessages,
 			maxDiagnosticMessages,
@@ -2435,6 +2437,8 @@ export class ClineProvider
 			alwaysAllowMcp: alwaysAllowMcp ?? false,
 			alwaysAllowModeSwitch: alwaysAllowModeSwitch ?? false,
 			alwaysAllowSubtasks: alwaysAllowSubtasks ?? false,
+			// C4.01 (2026-08-11): Auto-approval for search_web
+			alwaysAllowSearchWeb: alwaysAllowSearchWeb ?? false,
 			allowedMaxRequests,
 			allowedMaxCost,
 			autoCondenseContext: autoCondenseContext ?? true,
@@ -2455,7 +2459,7 @@ export class ClineProvider
 				telemetrySetting !== "unset" && lastShownAnnouncementId !== this.latestAnnouncementId,
 			allowedCommands: mergedAllowedCommands,
 			deniedCommands: mergedDeniedCommands,
-			soundVolume: soundVolume ?? 0.5,
+			soundVolume: soundVolume ?? 0.25,
 			writeDelayMs: writeDelayMs ?? DEFAULT_WRITE_DELAY_MS,
 			diffFuzzyThreshold: diffFuzzyThreshold ?? DEFAULT_DIFF_FUZZY_THRESHOLD,
 			terminalShellIntegrationTimeout: terminalShellIntegrationTimeout ?? Terminal.defaultShellIntegrationTimeout,
@@ -2656,6 +2660,8 @@ export class ClineProvider
 			alwaysAllowModeSwitch: stateValues.alwaysAllowModeSwitch ?? false,
 			alwaysAllowSubtasks: stateValues.alwaysAllowSubtasks ?? false,
 			alwaysAllowFollowupQuestions: stateValues.alwaysAllowFollowupQuestions ?? false,
+			// C4.01 (2026-08-11): Auto-approval for search_web
+			alwaysAllowSearchWeb: stateValues.alwaysAllowSearchWeb ?? false,
 			followupAutoApproveTimeoutMs: stateValues.followupAutoApproveTimeoutMs ?? 60000,
 			diagnosticsEnabled: stateValues.diagnosticsEnabled ?? true,
 			allowedMaxRequests: stateValues.allowedMaxRequests,

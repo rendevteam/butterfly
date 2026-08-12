@@ -38,6 +38,8 @@ export const AutoApproveDropdown = ({ disabled = false, triggerClassName = "" }:
 		setAlwaysAllowModeSwitch,
 		setAlwaysAllowSubtasks,
 		setAlwaysAllowFollowupQuestions,
+		// C4.01 (2026-08-11): Auto-approval for search_web
+		setAlwaysAllowSearchWeb,
 	} = useExtensionState()
 
 	const toggles = useAutoApprovalToggles()
@@ -68,7 +70,11 @@ export const AutoApproveDropdown = ({ disabled = false, triggerClassName = "" }:
 				case "alwaysAllowFollowupQuestions":
 					setAlwaysAllowFollowupQuestions(value)
 					break
-			}
+				// C4.01 (2026-08-11): Auto-approval for search_web
+				case "alwaysAllowSearchWeb":
+					setAlwaysAllowSearchWeb(value)
+					break
+				}
 
 			// If enabling any option, ensure autoApprovalEnabled is true.
 			if (value && !autoApprovalEnabled) {
@@ -85,6 +91,8 @@ export const AutoApproveDropdown = ({ disabled = false, triggerClassName = "" }:
 			setAlwaysAllowModeSwitch,
 			setAlwaysAllowSubtasks,
 			setAlwaysAllowFollowupQuestions,
+			// C4.01 (2026-08-11): Auto-approval for search_web
+			setAlwaysAllowSearchWeb,
 			setAutoApprovalEnabled,
 		],
 	)

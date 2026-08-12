@@ -14,6 +14,8 @@ export function useAutoApprovalToggles() {
 		alwaysAllowModeSwitch,
 		alwaysAllowSubtasks,
 		alwaysAllowFollowupQuestions,
+		// C4.01 (2026-08-11): Auto-approval for search_web
+		alwaysAllowSearchWeb,
 	} = useExtensionState()
 
 	const toggles = useMemo(
@@ -25,6 +27,7 @@ export function useAutoApprovalToggles() {
 			alwaysAllowModeSwitch,
 			alwaysAllowSubtasks,
 			alwaysAllowFollowupQuestions,
+			alwaysAllowSearchWeb,
 		}),
 		[
 			alwaysAllowReadOnly,
@@ -34,6 +37,7 @@ export function useAutoApprovalToggles() {
 			alwaysAllowModeSwitch,
 			alwaysAllowSubtasks,
 			alwaysAllowFollowupQuestions,
+			alwaysAllowSearchWeb,
 		],
 	)
 

@@ -13,6 +13,8 @@ type AutoApproveToggles = Pick<
 	| "alwaysAllowSubtasks"
 	| "alwaysAllowExecute"
 	| "alwaysAllowFollowupQuestions"
+	// C4.01 (2026-08-11): Auto-approval for search_web
+	| "alwaysAllowSearchWeb"
 >
 
 export type AutoApproveSetting = keyof AutoApproveToggles
@@ -32,6 +34,14 @@ export const autoApproveSettingsConfig: Record<AutoApproveSetting, AutoApproveCo
 		descriptionKey: "settings:autoApprove.readOnly.description",
 		icon: "eye",
 		testId: "always-allow-readonly-toggle",
+	},
+	// C4.01 (2026-08-11): Auto-approval for search_web
+	alwaysAllowSearchWeb: {
+		key: "alwaysAllowSearchWeb",
+		labelKey: "settings:autoApprove.searchWeb.label",
+		descriptionKey: "settings:autoApprove.searchWeb.description",
+		icon: "globe",
+		testId: "always-allow-search-web-toggle",
 	},
 	alwaysAllowWrite: {
 		key: "alwaysAllowWrite",

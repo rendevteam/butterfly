@@ -66,6 +66,7 @@ import {
 	FileCode2,
 	FileDiff,
 	FolderTree,
+	Globe,
 	Image,
 	ListTree,
 	MessageCircle,
@@ -1024,6 +1025,22 @@ export const ChatRowContent = ({
 							</div>
 						)}
 					</>
+				)
+			// C4.01 (2026-08-11): search_web native tool feedback
+			case "searchWeb":
+				return (
+					<div style={headerStyle}>
+						<Globe className="size-4" style={{ color: "var(--rencode-color-ren)" }} />
+						<AnimatedEllipsis
+							text={
+								message.type === "ask"
+									? t("chat:searchWeb.inProgress", { query: tool.query })
+									: t("chat:searchWeb.didComplete", { query: tool.query })
+							}
+							animate={isLast}
+							style={{ fontWeight: "bold" }}
+						/>
+					</div>
 				)
 			default:
 				return null

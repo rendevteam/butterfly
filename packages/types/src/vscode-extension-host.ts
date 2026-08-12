@@ -274,6 +274,8 @@ export type ExtensionState = Pick<
 	| "alwaysAllowSubtasks"
 	| "alwaysAllowFollowupQuestions"
 	| "alwaysAllowExecute"
+	// C4.01 (2026-08-11): Auto-approval for search_web
+	| "alwaysAllowSearchWeb"
 	| "followupAutoApproveTimeoutMs"
 	| "allowedCommands"
 	| "deniedCommands"
@@ -805,6 +807,7 @@ export interface ClineSayTool {
 		| "appliedDiff"
 		| "newFileCreated"
 		| "codebaseSearch"
+		| "searchWeb"
 		| "readFile"
 		| "readCommandOutput"
 		| "listFilesTopLevel"

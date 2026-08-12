@@ -498,5 +498,9 @@
 		"title": "Provider no longer supported",
 		"message": "This provider is no longer available. Select a supported provider to continue.",
 		"openSettings": "Open Settings"
+	},
+	"searchWeb": {
+		"inProgress": "Ren is searching the web for «{{query}}»...",
+		"didComplete": "Ren searched the web for «{{query}}»"
 	}
 }

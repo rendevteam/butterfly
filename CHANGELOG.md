@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [0.0.20] — 12/08/2026
+
+### ✨ Nuevo - Búsqueda web reimplementada  
+- Se reimplementa la herramienta nativa de búsqueda web, con un enfoque más conservador, limitando la cantidad de resultados por búsqueda, evitando overhead en las salidas. Actualmente se emplea la API del [Metabuscador RENDEV SearXNG](https://searxng.rendev.cl/)
+
+---
+
 ## [0.0.19] — 11/08/2026
 
 ### Optimización

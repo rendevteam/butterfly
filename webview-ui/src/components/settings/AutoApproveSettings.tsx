@@ -29,6 +29,8 @@ type AutoApproveSettingsProps = HTMLAttributes<HTMLDivElement> & {
 	alwaysAllowSubtasks?: boolean
 	alwaysAllowExecute?: boolean
 	alwaysAllowFollowupQuestions?: boolean
+	// C4.01 (2026-08-11): Auto-approval for search_web
+	alwaysAllowSearchWeb?: boolean
 	followupAutoApproveTimeoutMs?: number
 	allowedCommands?: string[]
 	allowedMaxRequests?: number | undefined
@@ -45,6 +47,8 @@ type AutoApproveSettingsProps = HTMLAttributes<HTMLDivElement> & {
 		| "alwaysAllowSubtasks"
 		| "alwaysAllowExecute"
 		| "alwaysAllowFollowupQuestions"
+		// C4.01 (2026-08-11): Auto-approval for search_web
+		| "alwaysAllowSearchWeb"
 		| "followupAutoApproveTimeoutMs"
 		| "allowedCommands"
 		| "allowedMaxRequests"
@@ -64,6 +68,8 @@ export const AutoApproveSettings = ({
 	alwaysAllowSubtasks,
 	alwaysAllowExecute,
 	alwaysAllowFollowupQuestions,
+	// C4.01 (2026-08-11): Auto-approval for search_web
+	alwaysAllowSearchWeb,
 	followupAutoApproveTimeoutMs = 60000,
 	allowedCommands,
 	allowedMaxRequests,
@@ -157,7 +163,12 @@ export const AutoApproveSettings = ({
 						alwaysAllowSubtasks={alwaysAllowSubtasks}
 						alwaysAllowExecute={alwaysAllowExecute}
 						alwaysAllowFollowupQuestions={alwaysAllowFollowupQuestions}
-						onToggle={(key, value) => setCachedStateField(key, value)}
+						// C4.01 (2026-08-11): Auto-approval for search_web
+						alwaysAllowSearchWeb={alwaysAllowSearchWeb}
+						onToggle={(key, value) => {
+							setCachedStateField(key, value)
+							vscode.postMessage({ type: "updateSettings", updatedSettings: { [key]: value } })
+						}}
 					/>
 
 					<MaxLimitInputs

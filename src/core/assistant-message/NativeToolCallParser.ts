@@ -500,6 +500,16 @@ export class NativeToolCallParser {
 				}
 				break
 
+			case "search_web":
+				if (partialArgs.query !== undefined) {
+					nativeArgs = {
+						query: partialArgs.query,
+						engines: partialArgs.engines,
+						limit: partialArgs.limit,
+					}
+				}
+				break
+
 			case "generate_image":
 				if (partialArgs.prompt !== undefined || partialArgs.path !== undefined) {
 					nativeArgs = {
@@ -842,6 +852,16 @@ export class NativeToolCallParser {
 					}
 					break
 
+				case "search_web":
+					if (args.query !== undefined) {
+						nativeArgs = {
+							query: args.query,
+							engines: args.engines,
+							limit: args.limit,
+						} as NativeArgsFor<TName>
+					}
+					break
+	
 				case "generate_image":
 					if (args.prompt !== undefined && args.path !== undefined) {
 						nativeArgs = {

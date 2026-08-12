@@ -24,6 +24,8 @@ describe("AutoApproveToggle", () => {
 		alwaysAllowSubtasks: false,
 		alwaysAllowExecute: true,
 		alwaysAllowFollowupQuestions: false,
+		// C4.01 (2026-08-11): Auto-approval for search_web
+		alwaysAllowSearchWeb: false,
 		onToggle: mockOnToggle,
 	}
 

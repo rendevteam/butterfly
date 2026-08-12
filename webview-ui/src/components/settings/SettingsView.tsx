@@ -202,6 +202,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		customSupportPrompts,
 		profileThresholds,
 		alwaysAllowFollowupQuestions,
+		// C4.01 (2026-08-11): Auto-approval for search_web
+		alwaysAllowSearchWeb,
 		followupAutoApproveTimeoutMs,
 		includeDiagnosticMessages,
 		maxDiagnosticMessages,
@@ -402,7 +404,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 					autoCondenseContext,
 					autoCondenseContextPercent,
 					soundEnabled: soundEnabled ?? true,
-					soundVolume: soundVolume ?? 0.5,
+					soundVolume: soundVolume ?? 0.25,
 					ttsEnabled,
 					ttsSpeed,
 					enableCheckpoints: enableCheckpoints ?? false,
@@ -431,6 +433,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 					maxDiagnosticMessages: maxDiagnosticMessages ?? 10,
 					alwaysAllowSubtasks,
 					alwaysAllowFollowupQuestions: alwaysAllowFollowupQuestions ?? false,
+					// C4.01 (2026-08-11): Auto-approval for search_web
+					alwaysAllowSearchWeb: alwaysAllowSearchWeb ?? false,
 					followupAutoApproveTimeoutMs,
 					includeTaskHistoryInEnhance: includeTaskHistoryInEnhance ?? true,
 					reasoningBlockCollapsed: reasoningBlockCollapsed ?? false,
@@ -833,6 +837,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 								alwaysAllowSubtasks={alwaysAllowSubtasks}
 								alwaysAllowExecute={alwaysAllowExecute}
 								alwaysAllowFollowupQuestions={alwaysAllowFollowupQuestions}
+								// C4.01 (2026-08-11): Auto-approval for search_web
+								alwaysAllowSearchWeb={alwaysAllowSearchWeb}
 								followupAutoApproveTimeoutMs={followupAutoApproveTimeoutMs}
 								allowedCommands={allowedCommands}
 								allowedMaxRequests={allowedMaxRequests ?? undefined}

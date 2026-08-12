@@ -325,6 +325,10 @@
 			"description": "Seleccionar automáticamente la primera respuesta sugerida para preguntas de seguimiento después del tiempo de espera configurado",
 			"timeoutLabel": "Tiempo de espera antes de seleccionar automáticamente la primera respuesta"
 		},
+		"searchWeb": {
+			"label": "Búsqueda Web",
+			"description": "Ejecutar búsquedas web automáticamente sin requerir aprobación"
+		},
 		"execute": {
 			"label": "Ejecutar",
 			"description": "Ejecutar automáticamente comandos de terminal permitidos sin requerir aprobación",
