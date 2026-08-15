@@ -21,7 +21,7 @@ export const DEFAULT_MAX_LEVELS = 0
  */
 function getReadFileSupportsNote(supportsImages: boolean): string {
 	if (supportsImages) {
-		return `Supports text extraction from PDF and DOCX files. Automatically processes and returns image files (PNG, JPG, JPEG, GIF, BMP, SVG, WEBP, ICO, AVIF) for visual analysis. May not handle other binary files properly.`
+		return `Supports text extraction from PDF and DOCX files, and processes image files for visual analysis. May not handle other binary files properly.`
 	}
 	return `Supports text extraction from PDF and DOCX files, but may not handle other binary files properly.`
 }
@@ -61,22 +61,8 @@ export function createReadFileTool(options: ReadFileToolOptions = {}): OpenAI.Ch
 	const { supportsImages = false } = options
 
 	// Build description based on capabilities
-	const descriptionIntro =
-		"Read a file and return its contents with line numbers for diffing or discussion. IMPORTANT: This tool reads exactly one file per call. If you need multiple files, issue multiple parallel read_file calls."
-
-	const modeDescription =
-		` Supports two modes: 'slice' (default) reads lines sequentially with offset/limit; 'indentation' extracts complete semantic code blocks around an anchor line based on indentation hierarchy.` +
-		` Slice mode is ideal for initial file exploration, understanding overall structure, reading configuration/data files, or when you need a specific line range. Use it when you don't have a target line number.` +
-		` PREFER indentation mode when you have a specific line number from search results, error messages, or definition lookups - it guarantees complete, syntactically valid code blocks without mid-function truncation.` +
-		` IMPORTANT: Indentation mode requires anchor_line to be useful. Without it, only header content (imports) is returned.`
-
-	const limitNote = ` By default, returns up to ${DEFAULT_LINE_LIMIT} lines per file. Lines longer than ${MAX_LINE_LENGTH} characters are truncated.`
-
 	const description =
-		descriptionIntro +
-		modeDescription +
-		limitNote +
-		" " +
+		`Read a file and return its contents with line numbers. Reads exactly one file per call; for multiple files, issue parallel read_file calls. By default returns up to ${DEFAULT_LINE_LIMIT} lines; lines longer than ${MAX_LINE_LENGTH} characters are truncated. ` +
 		getReadFileSupportsNote(supportsImages) +
 		` Example: { path: 'src/app.ts' }` +
 		` Example (indentation mode): { path: 'src/app.ts', mode: 'indentation', indentation: { anchor_line: 42 } }`
@@ -85,7 +71,7 @@ export function createReadFileTool(options: ReadFileToolOptions = {}): OpenAI.Ch
 		anchor_line: {
 			type: "integer",
 			description:
-				"1-based line number to anchor the extraction. REQUIRED for meaningful indentation mode results. The extractor finds the semantic block (function, method, class) containing this line and returns it completely. Without anchor_line, indentation mode defaults to line 1 and returns only imports/header content. Obtain anchor_line from: search results, error stack traces, definition lookups, codebase_search results, or condensed file summaries (e.g., '14--28 | export class UserService' means anchor_line=14).",
+				"1-based line number anchoring the extraction. Obtain from: search results, error stack traces, definition lookups, or condensed file summaries (e.g., '14--28 | export class UserService' means anchor_line=14).",
 		},
 		max_levels: {
 			type: "integer",
@@ -117,7 +103,7 @@ export function createReadFileTool(options: ReadFileToolOptions = {}): OpenAI.Ch
 			type: "string",
 			enum: ["slice", "indentation"],
 			description:
-				"Reading mode. 'slice' (default): read lines sequentially with offset/limit - use for general file exploration or when you don't have a target line number (may truncate code mid-function). 'indentation': extract complete semantic code blocks containing anchor_line - PREFERRED when you have a line number because it guarantees complete, valid code blocks. WARNING: Do not use indentation mode without specifying indentation.anchor_line, or you will only get header content.",
+				"'slice' (default): read lines sequentially with offset/limit. 'indentation': extract the complete semantic code block containing anchor_line — PREFERRED when you have a line number from search results, error messages, or definition lookups.",
 		},
 		offset: {
 			type: "integer",
@@ -130,7 +116,7 @@ export function createReadFileTool(options: ReadFileToolOptions = {}): OpenAI.Ch
 		indentation: {
 			type: "object",
 			description:
-				"Indentation mode options. Only used when mode='indentation'. You MUST specify anchor_line for useful results - it determines which code block to extract.",
+				"Indentation mode options. Only used when mode='indentation'. Requires anchor_line; without it, only header content is returned.",
 			properties: indentationProperties,
 			required: [],
 			additionalProperties: false,

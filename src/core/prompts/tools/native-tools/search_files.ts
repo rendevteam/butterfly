@@ -1,18 +1,15 @@
 import type OpenAI from "openai"
 
-const SEARCH_FILES_DESCRIPTION = `Request to perform a regex search across files in a specified directory, providing context-rich results. This tool searches for patterns or specific content across multiple files, displaying each match with encapsulating context.
+const SEARCH_FILES_DESCRIPTION = `Search for a regex pattern across files, returning each match with surrounding context.
 
-Craft your regex patterns carefully to balance specificity and flexibility. Use this tool to find code patterns, TODO comments, function definitions, or any text-based information across the project. The results include surrounding context, so analyze the surrounding code to better understand the matches. Leverage this tool in combination with other tools for more comprehensive analysis.
+Scope your search to keep results manageable: use a specific regex, a narrow directory, and a file_pattern to limit file types. If a search returns too many results, refine it (narrow the regex, path, or file_pattern) rather than processing them all.
 
 Parameters:
-- path: (required) The path of the directory to search in (relative to the current workspace directory). This directory will be recursively searched.
-- regex: (required) The regular expression pattern to search for. Uses Rust regex syntax.
-- file_pattern: (optional) Glob pattern to filter files (e.g., '*.ts' for TypeScript files). If not provided, it will search all files (*).
+- path: (required) The directory to search (relative to the workspace). Searched recursively.
+- regex: (required) The pattern to search for. Uses Rust regex syntax.
+- file_pattern: (optional) Glob to filter files (e.g., '*.ts'). Null to search all files.
 
-Example: Searching for all .ts files in the current directory
-{ "path": ".", "regex": ".*", "file_pattern": "*.ts" }
-
-Example: Searching for function definitions in JavaScript files
+Example: Finding function definitions in JavaScript files
 { "path": "src", "regex": "function\\s+\\w+", "file_pattern": "*.js" }`
 
 const PATH_PARAMETER_DESCRIPTION = `Directory to search recursively, relative to the workspace`

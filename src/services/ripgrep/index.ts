@@ -72,7 +72,7 @@ interface SearchLineResult {
 	column?: number
 }
 // Constants
-const MAX_RESULTS = 300
+const MAX_RESULTS = 50
 const MAX_LINE_LENGTH = 500
 
 /**
@@ -263,15 +263,20 @@ function formatResults(fileResults: SearchFileResult[], cwd: string): string {
 		output += `Found ${totalResults === 1 ? "1 result" : `${totalResults.toLocaleString()} results`}.\n\n`
 	}
 
-	// Group results by file name
-	fileResults.slice(0, MAX_RESULTS).forEach((file) => {
-		const relativeFilePath = path.relative(cwd, file.file)
-		if (!groupedResults[relativeFilePath]) {
-			groupedResults[relativeFilePath] = []
-
-			groupedResults[relativeFilePath].push(...file.searchResults)
+	// Group results by file name, capping at MAX_RESULTS total matches
+	let matchCount = 0
+	for (const file of fileResults) {
+		for (const match of file.searchResults) {
+			if (matchCount >= MAX_RESULTS) break
+			const relativeFilePath = path.relative(cwd, file.file)
+			if (!groupedResults[relativeFilePath]) {
+				groupedResults[relativeFilePath] = []
+			}
+			groupedResults[relativeFilePath].push(match)
+			matchCount++
 		}
-	})
+		if (matchCount >= MAX_RESULTS) break
+	}
 
 	for (const [filePath, fileResults] of Object.entries(groupedResults)) {
 		output += `# ${filePath.toPosix()}\n`

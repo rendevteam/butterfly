@@ -26,7 +26,6 @@ export const formatResponse = {
 	toolError: (error?: string) =>
 		JSON.stringify({
 			status: "error",
-			message: "The tool execution failed",
 			error,
 		}),
 
@@ -39,20 +38,12 @@ export const formatResponse = {
 			suggestion: "Try to continue without this file, or ask the user to update the .rooignore file",
 		}),
 
-	noToolsUsed: () => {
-		const instructions = getToolInstructionsReminder()
-
-		return `[ERROR] You did not use a tool in your previous response! Please retry with a tool use.
-
-${instructions}
-
-# Next Steps (SYS MSJ)
-
-If you have completed the user's task, use the attempt_completion tool.
-If you require additional information from the user, use the ask_followup_question tool.
-Otherwise, if you have not completed the task and do not need additional information, then proceed with the next step of the task.
-`
-	},
+	noToolsUsed: () =>
+		`[ERROR] You responded without a tool call. Retry using a tool:
+- If you already wrote the answer in your previous message, wrap THAT SAME answer in attempt_completion — NEVER restate or repeat it.
+- If you need information from the user, use ask_followup_question.
+- Otherwise, use the next tool to continue the task.
+`,
 
 	tooManyMistakes: (feedback?: string) =>
 		JSON.stringify({
@@ -60,11 +51,8 @@ Otherwise, if you have not completed the task and do not need additional informa
 			feedback,
 		}),
 
-	missingToolParameterError: (paramName: string) => {
-		const instructions = getToolInstructionsReminder()
-
-		return `Missing value for required parameter '${paramName}'. Please retry with complete response.\n\n${instructions}`
-	},
+	missingToolParameterError: (paramName: string) =>
+		`Missing value for required parameter '${paramName}'. Please retry with complete response.`,
 
 	invalidMcpToolArgumentError: (serverName: string, toolName: string) =>
 		JSON.stringify({
@@ -214,17 +202,4 @@ const formatImagesIntoBlocks = (images?: string[]): Anthropic.ImageBlockParam[] 
 				} as Anthropic.ImageBlockParam
 			})
 		: []
-}
-
-const toolUseInstructionsReminderNative = `# Reminder: Instructions for Tool Use
-
-Tools are invoked using the platform's native tool calling mechanism. Each tool requires specific parameters as defined in the tool descriptions. Refer to the tool definitions provided in your system instructions for the correct parameter structure and usage examples.
-
-Always ensure you provide all required parameters for the tool you wish to use.`
-
-/**
- * Gets the tool use instructions reminder.
- */
-function getToolInstructionsReminder(): string {
-	return toolUseInstructionsReminderNative
 }

@@ -1,5 +1,40 @@
 # CHANGELOG
 
+## [0.0.23] — 14/08/2026
+
+### Ingeniería de SystemPrompt — Ciclo 2 (continuación)
+
+- **`search_web` — resiliencia de engines**: la estrategia de búsqueda pasó de serial ("prefer google cse; duckduckgo as fallback") a paralela (`"google cse,duckduckgo"` en una sola llamada). Diagnóstico en vivo: los engines del SearXNG son intermitentes (`google cse` cayó horas después de la auditoría); SearXNG hace failover transparente al recibir múltiples engines.
+- **`search_files` — control de volumen de resultados**: se añadió instrucción de acotamiento (regex específico + directorio estrecho + file_pattern) y se eliminó el ejemplo con regex catch-all (`.*`). En el motor de búsqueda (`ripgrep/index.ts`), `MAX_RESULTS` bajó de 300 a 50 y se corrigió el límite para que cuente **matches** (antes cortaba por **archivos**, lo que permitía volcar cientos de matches concentrados en pocos archivos). El mensaje de truncamiento, el tope y el corte ahora son consistentes.
+- **`write_to_file`**: descripción 218 → ~95 palabras (−56%). Se eliminó la duplicación "primarily for new files" ×2 y el filler de "best practices"; la regla de contenido completo vive una sola vez (parámetro `content`).
+- **`list_files`**: corregido el wording "or not provided" (el parámetro `recursive` es obligatorio y nunca se omite — contradictorio con el schema).
+- **`apply_diff`**: recorte de redundancias (regla de exact match y recomendación de `:start_line:` se repetían entre la descripción y los bullets CRITICAL). Lógica y formato de la tool intactos.
+
+---
+
+## [0.0.22] — 14/08/2026
+
+### Ingeniería de SystemPrompt — Native tools y respuestas de error
+
+Auditoría e ingeniería de las definiciones de prompt de las herramientas nativas, eliminando inconsistencias, contradicciones y verboseo. **Reducción neta de tokens en todas las definiciones modificadas.**
+
+- **`execute_command`**: descripción 64 → 29 palabras. Se elimina el claim inexacto "each runs in a new terminal" (el terminal se reutiliza por tarea en el provider VSCode) y se reemplaza por la conducta accionable (chaining + cwd). Ejemplos 4 → 2 de alto impacto.
+- **`attempt_completion`**: descripción ~170 → ~115 palabras. Se documenta el caso conversacional (respuesta directa sin tools) como ciudadano de primera, y se elimina la hipérbole "code corruption and system failure".
+- **`search_web`**: descripción ~130 → ~85 palabras. Se corrigen los engines recomendados tras verificación en vivo del SearXNG (`google` no existe; `brave`/`startpage` rotos en runtime). Se añade bullet anti-repetición: entregar la respuesta vía `attempt_completion`, no en texto plano.
+- **`ask_followup_question`**: se documenta el uso como punto de control (confirmar dirección antes de pasos costosos), no solo para información faltante. 4 ejemplos del espectro completo. Se elimina el parámetro legacy `mode` del schema.
+- **`read_file`**: descripción ~330 → ~135 palabras. La guía de modos (slice/indentation) se consolida en el parámetro `mode` (antes estaba en 4 lugares). Se elimina la lista de formatos de imagen (el código soporta 11, el prompt listaba 9).
+- **Respuestas de error** (`responses.ts`): `noToolsUsed()` ahora le indica al modelo envolver su respuesta anterior en `attempt_completion` sin repetirla (corrige el bug de repetición de tokens). Se elimina el reminder redundante de ~55 tokens que se inyectaba en cada error.
+- **Guidelines**: bullet de `attempt_completion` fusionado (2 → 1) incluyendo el caso conversacional.
+
+---
+
+## [0.0.21] — 14/08/2026
+
+### Mejoras en búsqueda web
+- Ahora se entrega feedback instantáneo de lo que visualiza el modelo. Esto da mayor control al usuario respecto a las fuentes sobre las cuales trabajará.
+
+---
+
 ## [0.0.20] — 12/08/2026
 
 ### ✨ Nuevo - Búsqueda web reimplementada  
