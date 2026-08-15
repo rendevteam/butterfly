@@ -1,5 +1,40 @@
 # CHANGELOG
 
+## [0.0.24] — 14/08/2026
+
+### Ingeniería de SystemPrompt — Cierre de native tools (ciclo 5.1)
+
+Se cierran las 3 tools restantes del plan de ingeniería de prompts. **Las 12 native tools de la sesión quedan auditadas y optimizadas.**
+
+| Tool | Antes (palabras) | Después (palabras) | Ahorro | Hallazgo clave corregido |
+|------|:---:|:---:|:---:|---|
+| `skill` | 51 | 29 | **−43%** | 🔴 Ejemplos citaban skills inexistentes (`create-mcp-server`, `create-mode`) |
+| `read_command_output` | ~150 | ~90 | **−40%** | 🔴 Claim falso del trigger (`[OUTPUT TRUNCATED - …]` nunca se emite; se corrige al formato real) + guía anti-ruido (search preferido, limit concreto) |
+| `update_todo_list` | ~250 | ~142 | **−43%** | 🟡 Redundancia intro/Core Principles/When to Use; param duplicaba el schema |
+
+**Ahorro acumulado de la reingeniería de prompts (ciclos 1 → 5):**
+
+| Superficie | Antes | Después | Ahorro |
+|------------|:---:|:---:|:---:|
+| `read_file` description | ~330 | ~135 | −59% |
+| `write_to_file` description | 218 | ~95 | −56% |
+| `execute_command` description | 64 | 29 | −55% |
+| `update_todo_list` description | ~250 | ~142 | −43% |
+| `skill` description | 51 | 29 | −43% |
+| `read_command_output` description | ~150 | ~90 | −40% |
+| `search_web` description | ~130 | ~85 | −35% |
+| `list_files` description | ~60 | ~40 | −33% |
+| `attempt_completion` description | ~170 | ~115 | −32% |
+| `apply_diff` description | 62 | 41 | −34% |
+| `search_files` description | ~90 | ~70 | −22% |
+| `noToolsUsed()` (respuestas de error) | ~90 tokens | ~35 | −61% |
+| `missingToolParameterError` | +55 tokens de reminder | 0 | −100% |
+| **Total (descripciones de tools)** | **~1,575 palabras** | **~870 palabras** | **≈ −45% (~700 palabras ≈ 900+ tokens por sesión)** |
+
+> Los prompts de tools se inyectan en **cada sesión** del agente: el ahorro se paga en cada conversación, no una sola vez. Además se corrigieron 8 bugs reales verificados en código (claims falsos, ejemplos inválidos contra el schema, formatos inexistentes).
+
+---
+
 ## [0.0.23] — 14/08/2026
 
 ### Ingeniería de SystemPrompt — Ciclo 2 (continuación)
