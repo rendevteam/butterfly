@@ -501,6 +501,10 @@
 	},
 	"searchWeb": {
 		"inProgress": "Ren is searching the web for «{{query}}»...",
-		"didComplete": "Ren searched the web for «{{query}}»"
+		"didFind": "Ren found the following results on the Internet",
+		"resultsFound": "{{count}} results found",
+		"showMore": "Show {{count}} more results",
+		"hide": "Hide",
+		"source": "Source"
 	}
 }

@@ -501,6 +501,10 @@
 	},
 	"searchWeb": {
 		"inProgress": "Ren está buscando «{{query}}» en la web...",
-		"didComplete": "Ren buscó «{{query}}» en la web"
+		"didFind": "Ren encontró los siguientes resultados en Internet",
+		"resultsFound": "{{count}} resultados encontrados",
+		"showMore": "Ver {{count}} resultados más",
+		"hide": "Ocultar",
+		"source": "Fuente"
 	}
 }

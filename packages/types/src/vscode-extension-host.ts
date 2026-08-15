@@ -878,6 +878,14 @@ export interface ClineSayTool {
 	description?: string
 	// Properties for skill tool
 	skill?: string
+	// C4.03 (2026-08-12): Visual search results (UI only, not sent to model)
+	searchResults?: Array<{
+		title: string
+		domain: string
+		snippet: string
+		engine: string
+		url: string
+	}>
 }
 
 export interface ClineAskUseMcpServer {

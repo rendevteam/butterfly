@@ -9,7 +9,7 @@ interface SearchWebParams {
 	limit?: number | null
 }
 
-const SEARXNG_URL = "https://searxng.rendev.cl" //El usuario debe ser capaz de modificar esta URL desde el frontend y guardarse. En caso de que desee usar otro motor; sin embargo, se sugerirá.
+const SEARXNG_URL = "https://searxng.rendev.cl"
 
 interface SearXNGResult {
 	url: string
@@ -25,11 +25,21 @@ interface SearXNGResponse {
 	results: SearXNGResult[]
 }
 
+// C4.03 (2026-08-12): Visual results panel - UI-only structure (not sent to model)
+interface SearchResultUI {
+	title: string
+	domain: string
+	snippet: string
+	engine: string
+	url: string
+}
+
 function fetchSearXNG(query: string, engines?: string | null, limit?: number | null): Promise<SearXNGResponse> {
 	return new Promise((resolve, reject) => {
 		const params = new URLSearchParams({ q: query, format: "json" })
 		if (engines) params.set("engines", engines)
-		if (limit) params.set("categories", "general")
+		// C4.03 fix: was incorrectly setting "categories" instead of "limit"
+		if (limit) params.set("limit", String(limit))
 
 		const url = `${SEARXNG_URL}/search?${params.toString()}`
 
@@ -98,10 +108,24 @@ export class SearchWebTool extends BaseTool<"search_web"> {
 				return
 			}
 
-			const formatted = results.slice(0, limit ?? 10).map((r, i) => formatResult(i + 1, r)).join("\n\n")
-
+			const displayResults = results.slice(0, limit ?? 10)
+			const formatted = displayResults.map((r, i) => formatResult(i + 1, r)).join("\n\n")
+	
 			const result = `Search results for "${query}" (${results.length} results found, showing ${Math.min(results.length, limit ?? 10)}):\n\n${formatted}`
-
+	
+			// C4.03 (2026-08-12): Send visual results to UI only (not to model, zero token overhead)
+			const uiResults: SearchResultUI[] = displayResults.map(r => ({
+				title: r.title,
+				domain: r.url.split("/")[2]?.replace("www.", "") || r.url,
+				snippet: r.content?.trim() || "",
+				engine: r.engine,
+				url: r.url,
+			}))
+			await task.say(
+				"search_web_result",
+				JSON.stringify({ query, results: uiResults })
+			)
+	
 			pushToolResult(result)
 		} catch (error) {
 			task.didToolFailInCurrentTurn = true

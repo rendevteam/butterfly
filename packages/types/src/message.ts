@@ -171,6 +171,8 @@ export const clineSays = [
 	"user_edit_todos",
 	"too_many_tools_warning",
 	"tool",
+	// C4.03 (2026-08-12): Visual search results panel (UI only, not sent to model)
+	"search_web_result",
 ] as const
 
 export const clineSaySchema = z.enum(clineSays)

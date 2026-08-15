@@ -51,6 +51,8 @@ import { CommandExecutionError } from "./CommandExecutionError"
 import { AutoApprovedRequestLimitWarning } from "./AutoApprovedRequestLimitWarning"
 import { InProgressRow, CondensationResultRow, CondensationErrorRow, TruncationResultRow } from "./context-management"
 import CodebaseSearchResultsDisplay from "./CodebaseSearchResultsDisplay"
+// C4.03 (2026-08-12): Visual search results panel
+import SearchResultsPanel from "./SearchResultsPanel"
 import { appendImages } from "@src/utils/imageUtils"
 import { McpExecution } from "./McpExecution"
 import { ChatTextArea } from "./ChatTextArea"
@@ -67,6 +69,7 @@ import {
 	FileDiff,
 	FolderTree,
 	Globe,
+	GlobeCheck,
 	Image,
 	ListTree,
 	MessageCircle,
@@ -1035,7 +1038,7 @@ export const ChatRowContent = ({
 							text={
 								message.type === "ask"
 									? t("chat:searchWeb.inProgress", { query: tool.query })
-									: t("chat:searchWeb.didComplete", { query: tool.query })
+									: t("chat:searchWeb.didFind", { query: tool.query })
 							}
 							animate={isLast}
 							style={{ fontWeight: "bold" }}
@@ -1442,7 +1445,32 @@ export const ChatRowContent = ({
 					const { results = [] } = parsed?.content || {}
 
 					return <CodebaseSearchResultsDisplay results={results} />
-				case "user_edit_todos":
+					// C4.03 (2026-08-12): Visual search results panel (UI only, not sent to model)
+					case "search_web_result": {
+						let searchParsed: { query: string; results: Array<{ title: string; domain: string; snippet: string; engine: string; url: string }> } | null = null
+						try {
+							if (message.text) {
+								searchParsed = JSON.parse(message.text)
+							}
+						} catch (error) {
+							console.error("Failed to parse search_web_result content:", error)
+						}
+						if (!searchParsed) {
+							return null
+						}
+						return (
+							<div>
+								<div style={headerStyle}>
+									<GlobeCheck className="size-4" style={{ color: successColor }} />
+									<span style={{ fontWeight: "bold" }}>
+										{t("chat:searchWeb.didFind")}
+									</span>
+								</div>
+								<SearchResultsPanel results={searchParsed.results} totalResults={searchParsed.results.length} />
+							</div>
+						)
+					}
+					case "user_edit_todos":
 					return <UpdateTodoListToolBlock userEdited onChange={() => {}} />
 				case "tool" as any:
 					// Handle say tool messages
