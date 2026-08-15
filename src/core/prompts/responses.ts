@@ -40,7 +40,7 @@ export const formatResponse = {
 
 	noToolsUsed: () =>
 		`[ERROR] You responded without a tool call. Retry using a tool:
-- If you already wrote the answer in your previous message, wrap THAT SAME answer in attempt_completion — NEVER restate or repeat it.
+- If you already wrote the answer in your previous message, invoke attempt_completion. DO NOT restate or repeat provided information.
 - If you need information from the user, use ask_followup_question.
 - Otherwise, use the next tool to continue the task.
 `,
