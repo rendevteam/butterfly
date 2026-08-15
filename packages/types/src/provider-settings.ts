@@ -190,6 +190,8 @@ export type ProviderSettingsEntry = z.infer<typeof providerSettingsEntrySchema>
 const baseProviderSettingsSchema = z.object({
 	includeMaxTokens: z.boolean().optional(),
 	todoListEnabled: z.boolean().optional(),
+	// C6.01 (2026-08-15): Availability flag for web tools (search_web + fetch_url)
+	webSearchEnabled: z.boolean().optional(),
 	modelTemperature: z.number().nullish(),
 	rateLimitSeconds: z.number().optional(),
 	consecutiveMistakeLimit: z.number().min(0).optional(),

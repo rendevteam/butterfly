@@ -102,6 +102,8 @@ export async function buildNativeToolsArrayWithRestrictions(options: BuildToolsO
 	// Build settings object for tool filtering.
 	const filterSettings = {
 		todoListEnabled: apiConfiguration?.todoListEnabled ?? true,
+		// C6.01 (2026-08-15): Web tools availability (search_web + fetch_url)
+		webSearchEnabled: apiConfiguration?.webSearchEnabled ?? true,
 		disabledTools,
 		modelInfo,
 	}

@@ -38,6 +38,8 @@ import { applyDiffTool as applyDiffToolClass } from "../tools/ApplyDiffTool"
 import { isValidToolName, validateToolUse } from "../tools/validateToolUse"
 import { codebaseSearchTool } from "../tools/CodebaseSearchTool"
 import { searchWebTool } from "../tools/SearchWebTool"
+// C6.01 (2026-08-15): fetch_url native tool
+import { fetchUrlTool } from "../tools/FetchUrlTool"
 
 import { formatResponse } from "../prompts/responses"
 import { sanitizeToolUseId } from "../../utils/tool-id"
@@ -757,6 +759,14 @@ export async function presentAssistantMessage(cline: Task) {
 					break
 				case "search_web":
 					await searchWebTool.handle(cline, block as ToolUse<"search_web">, {
+						askApproval,
+						handleError,
+						pushToolResult,
+					})
+					break
+				// C6.01 (2026-08-15): fetch_url native tool
+				case "fetch_url":
+					await fetchUrlTool.handle(cline, block as ToolUse<"fetch_url">, {
 						askApproval,
 						handleError,
 						pushToolResult,

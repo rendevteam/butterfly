@@ -164,7 +164,8 @@ export async function checkAutoApproval({
 		}
 
 		// C4.01 (2026-08-11): Auto-approval for search_web
-		if (tool?.tool === "searchWeb") {
+		// C6.01 (2026-08-15): Dual toggle — also covers fetch_url
+		if (tool?.tool === "searchWeb" || tool?.tool === "fetchUrl") {
 			return state.alwaysAllowSearchWeb === true ? { decision: "approve" } : { decision: "ask" }
 		}
 

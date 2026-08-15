@@ -510,6 +510,17 @@ export class NativeToolCallParser {
 				}
 				break
 
+			// C6.01 (2026-08-15): fetch_url native tool
+			case "fetch_url":
+				if (partialArgs.url !== undefined) {
+					nativeArgs = {
+						url: partialArgs.url,
+						format: partialArgs.format,
+						maxChars: partialArgs.maxChars,
+					}
+				}
+				break
+
 			case "generate_image":
 				if (partialArgs.prompt !== undefined || partialArgs.path !== undefined) {
 					nativeArgs = {
@@ -861,7 +872,17 @@ export class NativeToolCallParser {
 						} as NativeArgsFor<TName>
 					}
 					break
-	
+
+				// C6.01 (2026-08-15): fetch_url native tool
+				case "fetch_url":
+					if (args.url !== undefined) {
+						nativeArgs = {
+							url: args.url,
+							format: args.format,
+							maxChars: args.maxChars,
+						} as NativeArgsFor<TName>
+					}
+					break
 				case "generate_image":
 					if (args.prompt !== undefined && args.path !== undefined) {
 						nativeArgs = {

@@ -808,6 +808,8 @@ export interface ClineSayTool {
 		| "newFileCreated"
 		| "codebaseSearch"
 		| "searchWeb"
+		// C6.01 (2026-08-15): fetch_url visual feedback
+		| "fetchUrl"
 		| "readFile"
 		| "readCommandOutput"
 		| "listFilesTopLevel"
@@ -844,6 +846,8 @@ export interface ClineSayTool {
 	lineNumber?: number
 	startLine?: number // Starting line for read_file operations (for navigation on click)
 	query?: string
+	// C6.01 (2026-08-15): fetch_url
+	url?: string
 	batchFiles?: Array<{
 		path: string
 		lineSnippet: string

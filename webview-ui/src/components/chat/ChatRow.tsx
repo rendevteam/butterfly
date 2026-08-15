@@ -70,6 +70,7 @@ import {
 	FolderTree,
 	Globe,
 	GlobeCheck,
+	Link,
 	Image,
 	ListTree,
 	MessageCircle,
@@ -1039,6 +1040,22 @@ export const ChatRowContent = ({
 								message.type === "ask"
 									? t("chat:searchWeb.inProgress", { query: tool.query })
 									: t("chat:searchWeb.didFind", { query: tool.query })
+							}
+							animate={isLast}
+							style={{ fontWeight: "bold" }}
+						/>
+					</div>
+				)
+			// C6.01 (2026-08-15): fetch_url native tool feedback
+			case "fetchUrl":
+				return (
+					<div style={headerStyle}>
+						<Link className="size-4" style={{ color: "var(--rencode-color-ren)" }} />
+						<AnimatedEllipsis
+							text={
+								message.type === "ask"
+									? t("chat:fetchUrl.inProgress", { url: tool.url })
+									: t("chat:fetchUrl.didComplete", { url: tool.url })
 							}
 							animate={isLast}
 							style={{ fontWeight: "bold" }}

@@ -113,6 +113,8 @@ export type NativeToolArgs = {
 	skill: { skill: string; args?: string }
 	search_files: { path: string; regex: string; file_pattern?: string | null }
 	search_web: { query: string; engines?: string | null; limit?: number | null }
+	// C6.01 (2026-08-15): fetch_url native tool
+	fetch_url: { url: string; format?: string | null; maxChars?: number | null }
 	switch_mode: { mode_slug: string; reason: string }
 	update_todo_list: { todos: string }
 	use_mcp_tool: { server_name: string; tool_name: string; arguments?: Record<string, unknown> }
@@ -291,13 +293,15 @@ export const TOOL_DISPLAY_NAMES: Record<ToolName, string> = {
 	skill: "load skill",
 	generate_image: "generate images",
 	search_web: "search the web",
+	// C6.01 (2026-08-15): fetch_url native tool
+	fetch_url: "fetch a URL",
 	custom_tool: "use custom tools",
 } as const
 
 // Define available tool groups.
 export const TOOL_GROUPS: Record<ToolGroup, ToolGroupConfig> = {
 	read: {
-		tools: ["read_file", "search_files", "list_files", "codebase_search", "search_web"],
+		tools: ["read_file", "search_files", "list_files", "codebase_search", "search_web", "fetch_url"],
 	},
 	edit: {
 		tools: ["apply_diff", "write_to_file", "generate_image"],

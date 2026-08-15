@@ -86,6 +86,8 @@ import { ApiErrorMessage } from "./ApiErrorMessage"
 import { ThinkingBudget } from "./ThinkingBudget"
 import { Verbosity } from "./Verbosity"
 import { TodoListSettingsControl } from "./TodoListSettingsControl"
+// C6.01 (2026-08-15): Web tools availability toggle
+import { WebSearchSettingsControl } from "./WebSearchSettingsControl"
 import { TemperatureControl } from "./TemperatureControl"
 import { RateLimitSecondsControl } from "./RateLimitSecondsControl"
 import { ConsecutiveMistakeLimitControl } from "./ConsecutiveMistakeLimitControl"
@@ -744,6 +746,11 @@ const ApiOptions = ({
 							<CollapsibleContent className="space-y-3">
 								<TodoListSettingsControl
 									todoListEnabled={apiConfiguration.todoListEnabled}
+									onChange={(field, value) => setApiConfigurationField(field, value)}
+								/>
+								{/* C6.01 (2026-08-15): Web tools availability (search_web + fetch_url) */}
+								<WebSearchSettingsControl
+									webSearchEnabled={apiConfiguration.webSearchEnabled}
 									onChange={(field, value) => setApiConfigurationField(field, value)}
 								/>
 								{selectedModelInfo?.supportsTemperature !== false && (

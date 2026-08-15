@@ -506,5 +506,9 @@
 		"showMore": "Ver {{count}} resultados más",
 		"hide": "Ocultar",
 		"source": "Fuente"
+	},
+	"fetchUrl": {
+		"inProgress": "Ren está obteniendo el contenido de «{{url}}»...",
+		"didComplete": "Ren obtuvo el contenido de «{{url}}»"
 	}
 }

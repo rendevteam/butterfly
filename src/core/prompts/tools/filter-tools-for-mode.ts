@@ -285,6 +285,12 @@ export function filterNativeToolsForMode(
 		allowedToolNames.delete("update_todo_list")
 	}
 
+	// C6.01 (2026-08-15): Conditionally exclude web tools if web search is disabled in settings
+	if (settings?.webSearchEnabled === false) {
+		allowedToolNames.delete("search_web")
+		allowedToolNames.delete("fetch_url")
+	}
+
 	// Conditionally exclude generate_image if experiment is not enabled
 	if (!experiments?.imageGeneration) {
 		allowedToolNames.delete("generate_image")

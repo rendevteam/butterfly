@@ -7,6 +7,8 @@ import attemptCompletion from "./attempt_completion"
 import codebaseSearch from "./codebase_search"
 import editTool from "./edit"
 import executeCommand from "./execute_command"
+// C6.01 (2026-08-15): fetch_url native tool
+import fetchUrl from "./fetch_url"
 import generateImage from "./generate_image"
 import listFiles from "./list_files"
 import newTask from "./new_task"
@@ -55,6 +57,8 @@ export function getNativeTools(options: NativeToolsOptions = {}): OpenAI.Chat.Ch
 		attemptCompletion,
 		codebaseSearch,
 		searchWeb,
+		// C6.01 (2026-08-15): fetch_url native tool
+		fetchUrl,
 		executeCommand,
 		generateImage,
 		listFiles,

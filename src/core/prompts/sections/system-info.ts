@@ -15,12 +15,18 @@ export function getSystemInfoSection(cwd: string): string {
 		osInfo = `${platform} ${release}`
 	}
 
+	// C6.01 microiteración 2 (2026-08-15): Current Date for relative-date questions
+	const now = new Date()
+	const monthNames = ["Jan.", "Feb.", "Mar.", "Apr.", "May", "Jun.", "Jul.", "Aug.", "Sep.", "Oct.", "Nov.", "Dec."]
+	const currentDate = `${now.getDate()} ${monthNames[now.getMonth()]} ${now.getFullYear()}`
+
 	const details = `====
 
 SYSTEM INFORMATION
 
 Operating System: ${osInfo}
 Default Shell: ${getShell()}
+Current Date: ${currentDate}
 `
 	return details
 }

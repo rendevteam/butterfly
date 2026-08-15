@@ -408,8 +408,8 @@
 			"timeoutLabel": "Time to wait before auto-selecting the first answer"
 		},
 		"searchWeb": {
-			"label": "Web Search",
-			"description": "Execute web searches automatically without requiring approval"
+			"label": "Web Search & Fetch",
+			"description": "Execute web searches and URL fetches automatically without requiring approval"
 		},
 		"execute": {
 			"label": "Execute",
@@ -946,6 +946,10 @@
 		"todoList": {
 			"label": "Enable todo list tool",
 			"description": "When enabled, Ren can create and manage todo lists to track task progress. This helps organize complex tasks into manageable steps."
+		},
+		"webSearch": {
+			"label": "Web Search & Fetch",
+			"description": "Enables the web search (search_web) and URL fetch (fetch_url) tools. When disabled, Ren has no access to these tools."
 		}
 	},
 	"experimental": {

@@ -326,8 +326,8 @@
 			"timeoutLabel": "Tiempo de espera antes de seleccionar automáticamente la primera respuesta"
 		},
 		"searchWeb": {
-			"label": "Búsqueda Web",
-			"description": "Ejecutar búsquedas web automáticamente sin requerir aprobación"
+			"label": "Búsqueda y fetch web",
+			"description": "Ejecutar búsquedas web y fetch de URLs automáticamente sin requerir aprobación"
 		},
 		"execute": {
 			"label": "Ejecutar",
@@ -862,6 +862,10 @@
 		"todoList": {
 			"label": "Habilitar herramienta de lista de tareas",
 			"description": "Cuando está habilitado, Ren puede crear y gestionar listas de tareas para hacer seguimiento del progreso. Esto ayuda a organizar tareas complejas en pasos manejables."
+		},
+		"webSearch": {
+			"label": "Búsqueda y fetch web",
+			"description": "Habilita las herramientas de búsqueda web (search_web) y fetch de URLs (fetch_url). Cuando está deshabilitado, Ren no tiene acceso a estas herramientas."
 		}
 	},
 	"experimental": {

@@ -44,6 +44,8 @@ export const providerProfilesSchema = z.object({
 			openAiHeadersMigrated: z.boolean().optional(),
 			consecutiveMistakeLimitMigrated: z.boolean().optional(),
 			todoListEnabledMigrated: z.boolean().optional(),
+			// C6.01 (2026-08-15): Web tools availability flag migration
+			webSearchEnabledMigrated: z.boolean().optional(),
 			claudeCodeLegacySettingsMigrated: z.boolean().optional(),
 			routerProviderMigrated: z.boolean().optional(),
 		})
@@ -70,6 +72,7 @@ export class ProviderSettingsManager {
 			openAiHeadersMigrated: true, // Mark as migrated on fresh installs
 			consecutiveMistakeLimitMigrated: true, // Mark as migrated on fresh installs
 			todoListEnabledMigrated: true, // Mark as migrated on fresh installs
+			webSearchEnabledMigrated: true, // Mark as migrated on fresh installs (C6.01)
 			claudeCodeLegacySettingsMigrated: true, // Mark as migrated on fresh installs
 			routerProviderMigrated: true, // Mark as migrated on fresh installs
 		},
@@ -143,6 +146,7 @@ export class ProviderSettingsManager {
 						openAiHeadersMigrated: false,
 						consecutiveMistakeLimitMigrated: false,
 						todoListEnabledMigrated: false,
+						webSearchEnabledMigrated: false, // C6.01
 						claudeCodeLegacySettingsMigrated: false,
 						routerProviderMigrated: false,
 					} // Initialize with default values
@@ -178,6 +182,13 @@ export class ProviderSettingsManager {
 				if (!providerProfiles.migrations.todoListEnabledMigrated) {
 					await this.migrateTodoListEnabled(providerProfiles)
 					providerProfiles.migrations.todoListEnabledMigrated = true
+					isDirty = true
+				}
+	
+				// C6.01 (2026-08-15): Migrate web tools availability flag (default: enabled)
+				if (!providerProfiles.migrations.webSearchEnabledMigrated) {
+					await this.migrateWebSearchEnabled(providerProfiles)
+					providerProfiles.migrations.webSearchEnabledMigrated = true
 					isDirty = true
 				}
 
@@ -281,6 +292,19 @@ export class ProviderSettingsManager {
 			}
 		} catch (error) {
 			console.error(`[MigrateTodoListEnabled] Failed to migrate todo list enabled setting:`, error)
+		}
+	}
+
+	// C6.01 (2026-08-15): Default web tools (search_web + fetch_url) to enabled for existing profiles
+	private async migrateWebSearchEnabled(providerProfiles: ProviderProfiles) {
+		try {
+			for (const [_name, apiConfig] of Object.entries(providerProfiles.apiConfigs)) {
+				if (apiConfig.webSearchEnabled === undefined) {
+					apiConfig.webSearchEnabled = true
+				}
+			}
+		} catch (error) {
+			console.error(`[MigrateWebSearchEnabled] Failed to migrate web search enabled setting:`, error)
 		}
 	}
 

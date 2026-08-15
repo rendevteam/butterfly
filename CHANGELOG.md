@@ -1,5 +1,31 @@
 # CHANGELOG
 
+## [0.0.25] — 15/08/2026
+
+### ✨ Nueva native tool: `fetch_url`
+
+Segunda native tool propia del proyecto. Obtiene el contenido de una URL y lo devuelve al modelo en **markdown limpio** (JS-rendered, sin HTML muerto) vía Jina Reader (`r.jina.ai`). Cero dependencias nuevas (`https` nativo, patrón `SearchWebTool.ts`).
+
+**Disponibilidad condicional (mecanismo nuevo y reutilizable):**
+- Nuevo flag `webSearchEnabled` por perfil (default `true`, con migración). Si está desactivado, **`search_web` y `fetch_url` quedan ocultas** al modelo (system prompt + tool list).
+- UI: checkbox "Búsqueda y fetch web" en ApiOptions → Advanced.
+
+**Auto-aprobación:** el toggle existente `alwaysAllowSearchWeb` ahora cubre **ambas** tools (búsqueda y fetch) — cero migración del key.
+
+**Comportamiento (refinado en microiteraciones 2-5 tras pruebas runtime):**
+- **Solo HTTPS** — las URLs `http://` se rechazan en validación.
+- **Gatille explícito:** el fetch solo se ejecuta cuando el usuario pide profundizar en un resultado o provee una URL; de lo contrario se responde desde los snippets de `search_web` (anti-overfetching vía ingeniería de prompt).
+- **Detección de URLs muertas:** Jina devuelve HTTP 200 incluso cuando la URL destino es 404/403; ahora se detecta (`Warning: Target URL returned error`) y se devuelve un error accionable para que el modelo pruebe otra URL.
+- **Fail-fast 10s** (timeout de socket + header `X-Timeout`), con límite de 3 fetches por tema vía prompt.
+- `maxChars` default 5000, hard cap 20000; el mensaje de truncado es coherente en el máximo (no sugiere re-fetch imposible).
+- Feedback visual en chat (bloque con ícono `Link` + AnimatedEllipsis) y strings ES/EN.
+
+### System prompt: `Current Date`
+
+Se añade la fecha actual a la sección `SYSTEM INFORMATION` (formato `15 Aug. 2026` — mes en texto para evitar la ambigüedad DD/MM vs MM/DD). El modelo ya no adivina "mañana" en preguntas con fecha relativa (clima, deadlines). La fecha se congela al iniciar cada tarea (se reconstruye al condensar contexto), sin impacto en prompt caching.
+
+---
+
 ## [0.0.24] — 14/08/2026
 
 ### Ingeniería de SystemPrompt — Cierre de native tools (ciclo 5.1)

@@ -46,6 +46,7 @@ export const toolNames = [
 	"skill",
 	"generate_image",
 	"search_web",
+	"fetch_url",
 	"custom_tool",
 ] as const
 
