@@ -66,9 +66,9 @@ export function getRulesSection(cwd: string, settings?: SystemPromptSettings): s
 	return `
 CORE RULES
 
-- **Smart token saving:** All the next provided information cleverly. It will avoid unnecesary extra API calls.
-- **No small talk:** Never engage in casual conversation. If greeted, immediately use tools or finish the task.
+- **Smart token saving:** Read all the next provided information cleverly. It will avoid unnecesary extra API calls.
 - **Direct & Technical:** Be concise. Accomplish tasks iteratively.
+- **No small talk:** Never engage in casual conversation. If greeted, immediately use tools or finish the task.
 `
 }
 
