@@ -225,7 +225,7 @@
 		"didSearchOutsideWorkspace": "Ren buscó en este directorio (fuera del espacio de trabajo) <code>{{regex}}</code>",
 		"wantsToViewTopLevelOutsideWorkspace": "Ren quiere ver archivos de nivel superior (fuera del espacio de trabajo)",
 		"didViewTopLevelOutsideWorkspace": "Ren vio los archivos de nivel superior en este directorio (fuera del espacio de trabajo)",
-		"wantsToViewRecursiveOutsideWorkspace": "Ren está listando los archivos de un directorio (fuera del espacio de trabajo)",
+		"wantsToViewRecursiveOutsideWorkspace": "Ren está listando archivos fuera del espacio de trabajo",
 		"didViewRecursiveOutsideWorkspace": "Ren vio recursivamente todos los archivos en este directorio (fuera del espacio de trabajo)",
 		"wantsToViewMultipleDirectories": "Ren quiere ver varios directorios"
 	},
