@@ -23,60 +23,126 @@
 @plugin "tailwindcss-animate";
 
 /* Iteration 9 (2026-07-09): RENCODE design tokens for icon colors */
-/* Iteration 10 (2026-07-10): Extended palette with approve/dismiss + button variables */
-/* Iteration 11 (2026-07-10): Settings tab active color variable */
-/* Iteration C3.03 (2026-08-08): RENDEV Identity Palette — Brightened for dark theme */
+/* Iteration C8.01 (2026-08-16): RENDEV Minimal 2026 — reescritura completa del sistema de tokens */
+/* Paleta canónica RENDEV: #203285 (RENAVY) · #06c79c (RENMINT) · #0e9894 (RENCYAN) */
+/* La base visual proviene de los tokens nativos de VS Code (integración dark/light nativa); */
+/* la identidad RENDEV solo vive en acentos pequeños y de propósito (íconos, anillos de foco, */
+/* botón primario, barra de contexto). Cada color de marca existe en dos variantes: */
+/* base (light) y -dark (dark), conmutables vía @media (prefers-color-scheme: dark). */
 :root {
-	/* --- Core RENDEV Colors (brightened for VS Code dark theme) --- */
-	--rencode-color-ren-blue: #6B8EEF;       /* REN - Brightened navy for dark theme */
-	--rencode-color-dev-teal: #2DD4B8;       /* DEV - Brightened mint for dark theme */
+	/* --- 1. Paleta canónica RENDEV (light) --- */
+	--rencode-rennavy: #203285;
+	--rencode-rennavy-strong: #16235f; /* hover/activo del primario */
+	--rencode-renmint: #06c79c;
+	--rencode-rencyan: #0e9894;
 
-	/* --- Role Colors (mapped to RENDEV palette) --- */
-	--rencode-color-ren: var(--rencode-color-ren-blue);
-	--rencode-color-ren-reasoning: var(--rencode-color-ren-blue);
-	/* Iteration 18 (2026-07-10): "Ren ha dicho" — color for Ren's talk headers */
-	--rencode-color-ren-talk: var(--rencode-color-dev-teal);
-	--rencode-color-human: var(--rencode-color-dev-teal);
+	/* --- 1b. Variantes dark (brilladas para contraste sobre fondo oscuro) --- */
+	--rencode-rennavy-dark: #7d97f5;
+	--rencode-rennavy-strong-dark: #9db1f8;
+	--rencode-renmint-dark: #2fe0b5;
+	--rencode-rencyan-dark: #1fc0b6;
+	/* C8.01b (2026-08-16): teal oscuro legible sobre fondo claro (la menta #06c79c queda muy pálida en light) */
+	--rencode-teal-dark: #0f766e;
 
-	/* Iteration 10: Button color variables mapped to RENCODE palette */
-	/* Iteration C3.04 (2026-08-08): Theme-aware button colors via VS Code native tokens */
-	--rencode-btn-primary-bg: var(--vscode-button-background);
-	--rencode-btn-primary-fg: var(--vscode-button-foreground);
+	/* --- 2. Roles semánticos (resuelven a la variante según tema) --- */
+	--rencode-color-ren: var(--rencode-rennavy);
+	--rencode-color-ren-reasoning: var(--rencode-rennavy);
+	/* "Ren ha dicho" — cian profundo */
+	--rencode-color-ren-talk: var(--rencode-rencyan);
+	/* Input del usuario — menta */
+	--rencode-color-human: var(--rencode-renmint);
+
+	/* C8.01c (2026-08-17): halo de foco neutro para el input (foreground, no marca) */
+	--rencode-ring-input: 0 0 0 3px color-mix(in srgb, var(--vscode-foreground) 20%, transparent);
+	/* C8.01: halo de foco suave (sustituye el outline duro de 1px por un ring de 3px) */
+	--rencode-ring-human: 0 0 0 3px color-mix(in srgb, var(--rencode-color-human) 28%, transparent);
+	--rencode-ring-ren: 0 0 0 3px color-mix(in srgb, var(--rencode-color-ren) 30%, transparent);
+
+	/* C8.01b (2026-08-16): borde sutil en reposo del campo de chat (presente en dark y light) */
+	--rencode-input-border: color-mix(in srgb, var(--vscode-foreground) 14%, transparent);
+
+	/* --- 3. Botones --- */
+	/* C8.01b (2026-08-16): primario indigo desaturado — conserva la identidad navy de RENDEV
+	   pero sin la agresión del #203285 puro (feedback: "demasiado agresivo") */
+	--rencode-btn-primary-bg: #374375;
+	--rencode-btn-primary-fg: #f5f6fb;
+	--rencode-btn-primary-hover: #485892;
+	--rencode-btn-primary-active: #31406f;
+	--rencode-btn-primary-shadow: 0 1px 2px color-mix(in srgb, var(--rencode-rennavy) 20%, transparent);
+	/* Secundario: neutro, delegado al tema de VS Code */
 	--rencode-btn-secondary-bg: var(--vscode-button-secondaryBackground);
 	--rencode-btn-secondary-fg: var(--vscode-button-secondaryForeground);
 
-	/* Iteration 11: Settings sidebar tab active indicator */
-	--rencode-color-settings-tab-active: var(--rencode-color-dev-teal);
+	/* --- 4. Superficies minimalistas (hover/active de iconos y chips) --- */
+	/* Sustituyen los rgba(255,255,255,…) hardcodeados: funcionan en dark y light */
+	--rencode-surface-hover: color-mix(in srgb, var(--vscode-foreground) 7%, transparent);
+	--rencode-surface-active: color-mix(in srgb, var(--vscode-foreground) 13%, transparent);
+	--rencode-surface-border: color-mix(in srgb, var(--vscode-foreground) 18%, transparent);
+	--rencode-surface-chip-bg: color-mix(in srgb, var(--vscode-foreground) 4%, transparent);
 
-	/* Iteration 11: Settings sidebar Lucide icon color */
-	--rencode-color-settings-icon: var(--rencode-color-dev-teal);
+	/* --- 5. Indicadores y acentos --- */
+	--rencode-color-settings-tab-active: var(--rencode-renmint);
+	--rencode-color-settings-icon: var(--rencode-rencyan);
 
-	/* Iteration 12 (2026-07-10): Centralized border radius for UI components (inputs, selects, textareas) */
-	/* Iteration C3.03 (2026-08-08): Increased from 1px to 4px for softer UI */
-	--rencode-radius-input: 4px;
+	/* C8.01 (2026-08-16): Stop — rojo desaturado, sobrio */
+	--rencode-color-stop: #e5484d;
 
-	/* Iteration 12: Stop button icon color in ChatTextArea */
-	--rencode-color-stop: #DB3907;
+	/* C8.01 (2026-08-16): Éxito/éxito de tarea — acento menta de marca (RENMINT) */
+	--rencode-color-success: var(--rencode-renmint);
 
-	/* Iteration 15 (2026-07-10): Context window progress colors — dynamic threshold at 70% */
-	--rencode-color-context-safe: var(--rencode-color-dev-teal);
-	--rencode-color-context-warning: #FEC7BE;
-	--rencode-color-context-bg: color-mix(in srgb, var(--vscode-foreground) 35%, transparent);
+	/* Iteration 15 (2026-07-10): Context window progress — umbral 70% */
+	/* C8.01b (2026-08-16): light usa teal oscuro (legible); dark usa menta (vía media query) */
+	--rencode-color-context-safe: var(--rencode-teal-dark);
+	--rencode-color-context-warning: #f5a3a0;
+	--rencode-color-context-bg: color-mix(in srgb, var(--vscode-foreground) 22%, transparent);
 
-	/* Iteration 28 (2025-08-10): Favorite heart color */
-	/* Iteration C3.03 (2026-08-08): Warmer coral to match RENDEV palette */
-	--rencode-color-favorite: #E8457C;
+	/* Favorite heart — coral cálido */
+	--rencode-color-favorite: #e8457c;
+
+	/* --- 6. Geometría --- */
+	/* C8.01: radius unificado — inputs 6px, superficies/cards 8px */
+	--rencode-radius-input: 6px;
+	--rencode-radius-surface: 8px;
 }
 
-/* Iteration 13 (2026-07-10): Subtle fade-in for RENCODE logo on welcome screen */
+/* C8.01 (2026-08-16): Variante dark — colores brillados + botón primario NAVY oscuro con texto claro (marca) */
+@media (prefers-color-scheme: dark) {
+	:root {
+		--rencode-color-ren: var(--rencode-rennavy-dark);
+		--rencode-color-ren-reasoning: var(--rencode-rennavy-dark);
+		--rencode-color-ren-talk: var(--rencode-rencyan-dark);
+		--rencode-color-human: var(--rencode-renmint-dark);
+		/* C8.01b (2026-08-16): indigo desaturado en dark — menos agresivo que #24389c */
+		--rencode-btn-primary-bg: #46569c;
+		--rencode-btn-primary-fg: #f4f6fb;
+		--rencode-btn-primary-hover: #5466b4;
+		--rencode-btn-primary-active: #3a4885;
+		--rencode-btn-primary-shadow: 0 1px 3px color-mix(in srgb, var(--rencode-rennavy) 40%, transparent);
+		--rencode-color-settings-tab-active: var(--rencode-renmint-dark);
+		--rencode-color-settings-icon: var(--rencode-rencyan-dark);
+		--rencode-color-success: var(--rencode-renmint-dark);
+		--rencode-color-context-safe: var(--rencode-renmint-dark);
+		--rencode-color-context-warning: #f3b0ad;
+	}
+}
+
+/* C8.01 (2026-08-16): Fade-in sutil para el logo — solo opacidad, sin escala (más sobrio) */
 @keyframes roo-hero-fade {
 	from {
 		opacity: 0;
-		transform: scale(0.95);
 	}
 	to {
 		opacity: 1;
-		transform: scale(1);
+	}
+}
+
+/* C8.01 (2026-08-16): Elevación sutil para chips/cards al pasar el cursor */
+@keyframes ren-lift {
+	from {
+		transform: translateY(0);
+	}
+	to {
+		transform: translateY(-1px);
 	}
 }
 
@@ -216,7 +282,7 @@
 		--card-foreground: var(--vscode-editor-foreground);
 		--popover: var(--vscode-menu-background, var(--vscode-editor-background));
 		--popover-foreground: var(--vscode-menu-foreground, var(--vscode-editor-foreground));
-		/* Iteration 10 (2026-07-10): Map primary/secondary to RENCODE button variables */
+		/* C8.01 (2026-08-16): Map primary/secondary to RENCODE button variables (RENAVY primario) */
 		--primary: var(--rencode-btn-primary-bg);
 		--primary-foreground: var(--rencode-btn-primary-fg);
 		--secondary: var(--rencode-btn-secondary-bg);
@@ -294,9 +360,10 @@
 }
 
 /* Form Element Focus States */
-
+/* C8.01 (2026-08-16): Halo suave de marca (RENMINT) en vez de outline duro genérico */
 textarea:focus {
-	outline: 1.5px solid var(--vscode-focusBorder, #007fd4);
+	outline: none;
+	box-shadow: var(--rencode-ring-human);
 }
 
 .focus\:outline-0 {
@@ -664,16 +731,13 @@ input[cmdk-input]:focus {
 	40% { opacity: 1; }
 }
 
+/* C8.01c (2026-08-17): puntos sin espaciado extra — fluyen como texto normal */
 .ren-ellipsis-animated {
-	display: inline-flex;
-	align-items: center;
-	gap: 1px;
+	display: inline;
 }
 
 .ren-ellipsis-dot {
-	display: inline-block;
-	width: 1ch;
-	text-align: center;
+	display: inline;
 	animation: ren-ellipsis-dot 1.2s ease-in-out infinite;
 }
 
@@ -708,15 +772,13 @@ input[cmdk-input]:focus {
 /* Iteración 21: Keyframes para animaciones sutiles del chat */
 /* Iteración 25 (2026-07-15): Eliminado ren-chat-row-enter (rompía cálculos de Virtuoso) */
 
-/* Pulse sutil para badges e indicadores de estado */
+/* C8.01 (2026-08-16): Pulse sobrio — solo opacidad, sin escala */
 @keyframes ren-badge-pulse {
 	0%, 100% {
 		opacity: var(--rencode-anim-opacity-visible);
-		transform: scale(1);
 	}
 	50% {
-		opacity: var(--rencode-anim-opacity-subtle);
-		transform: scale(0.97);
+		opacity: 0.55;
 	}
 }
 

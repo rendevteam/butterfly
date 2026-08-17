@@ -300,7 +300,8 @@ export const ChatRowContent = ({
 
 	const normalColor = "var(--vscode-foreground)"
 	const errorColor = "var(--vscode-errorForeground)"
-	const successColor = "var(--vscode-charts-green)"
+	/* C8.01b (2026-08-16): todos los iconos de acción/completado comparten un único color de marca */
+	const successColor = "var(--rencode-color-ren)"
 	const cancelledColor = "var(--vscode-descriptionForeground)"
 
 	const [icon, title] = useMemo(() => {
@@ -330,7 +331,7 @@ export const ChatRowContent = ({
 					) : (
 						<span
 							className="codicon codicon-server"
-							style={{ color: normalColor, marginBottom: "-1.5px" }}></span>
+							style={{ color: "var(--rencode-color-ren)", marginBottom: "-1.5px" }}></span>
 					),
 					<span style={{ color: normalColor, fontWeight: "bold" }}>
 						{mcpServerUse.type === "use_mcp_tool"
@@ -341,7 +342,7 @@ export const ChatRowContent = ({
 			case "completion_result":
 				return [
 					<CircleCheckBig className="size-4" style={{ color: successColor }} />,
-					<span className="text-xs" style={{ color: "var(--vscode-foreground)", fontWeight: "bold" }}>{t("chat:taskCompleted")}</span>,
+					<span className="text-sm" style={{ color: "var(--vscode-foreground)", fontWeight: "bold" }}>{t("chat:taskCompleted")}</span>,
 				]
 			case "api_req_rate_limit_wait":
 				return []
@@ -372,13 +373,13 @@ export const ChatRowContent = ({
 						)
 					) : cost !== null && cost !== undefined ? (
 						// Iteración 09 apéndice (2026-07-11): CircleCheck para API exitosa
-						<CircleCheck className="size-4" style={{ color: normalColor }} />
+						<CircleCheck className="size-4" style={{ color: "var(--rencode-color-ren)" }} />
 					) : apiRequestFailedMessage ? (
 						getIconSpan("error", errorColor)
 					) : isLast ? (
 						<ProgressIndicator />
 					) : (
-						getIconSpan("arrow-swap", normalColor)
+						getIconSpan("arrow-swap", "var(--rencode-color-ren)")
 					),
 					apiReqCancelReason !== null && apiReqCancelReason !== undefined ? (
 						apiReqCancelReason === "user_cancelled" ? (
@@ -421,6 +422,9 @@ export const ChatRowContent = ({
 
 	const headerStyle: React.CSSProperties = {
 		display: "flex",
+		/* C8.01c (2026-08-17): volver a center para que el ícono se centre visualmente
+		   con el bloque de texto (una o múltiples líneas). flex-start dejaba el ícono
+		   pegado arriba, fuera de la zona visual del texto, y parecía más pequeño. */
 		alignItems: "center",
 		gap: "10px",
 		cursor: "default",
@@ -497,7 +501,7 @@ export const ChatRowContent = ({
 									style={{ color: "var(--vscode-editorWarning-foreground)", marginBottom: "-1.5px" }}
 								/>
 							) : (
-								<WandSparkles className="size-4" style={{ color: "var(--rencode-color-ren)" }} />
+								<WandSparkles className="size-4 shrink-0" style={{ color: "var(--rencode-color-ren)" }} />
 							)}
 							<AnimatedEllipsis text={tool.isProtected
 								? t("chat:fileOperations.wantsToEditProtected")
@@ -530,7 +534,7 @@ export const ChatRowContent = ({
 									style={{ color: "var(--vscode-editorWarning-foreground)", marginBottom: "-1.5px" }}
 								/>
 							) : (
-								<Plus className="size-4" style={{ color: "var(--rencode-color-ren)" }} />
+								<Plus className="size-4 shrink-0" style={{ color: "var(--rencode-color-ren)" }} />
 							)}
 							<span style={{ fontWeight: "bold" }}>
 								{tool.isProtected
@@ -561,7 +565,7 @@ export const ChatRowContent = ({
 			case "codebaseSearch": {
 				return (
 					<div style={headerStyle}>
-						<Search className="size-4" style={{ color: "var(--rencode-color-ren)" }} />
+						<Search className="size-4 shrink-0" style={{ color: "var(--rencode-color-ren)" }} />
 						<span style={{ fontWeight: "bold" }}>
 							{tool.path ? (
 								<Trans
@@ -658,7 +662,7 @@ export const ChatRowContent = ({
 				return (
 					<>
 						<div style={headerStyle}>
-							<BookOpen className="size-4" style={{ color: "var(--rencode-color-ren)" }} />
+							<BookOpen className="size-4 shrink-0" style={{ color: "var(--rencode-color-ren)" }} />
 							<span style={{ fontWeight: "bold" }}>
 								{message.type === "ask" ? t("chat:skill.wantsToLoad") : t("chat:skill.didLoad")}
 							</span>
@@ -778,7 +782,7 @@ export const ChatRowContent = ({
 				return (
 					<>
 						<div style={headerStyle}>
-							<Search className="size-4" style={{ color: "var(--rencode-color-ren)" }} />
+							<Search className="size-4 shrink-0" style={{ color: "var(--rencode-color-ren)" }} />
 							<span style={{ fontWeight: "bold" }}>
 								{message.type === "ask" ? (
 									<Trans
@@ -885,7 +889,7 @@ export const ChatRowContent = ({
 				return (
 					<>
 						<div style={headerStyle}>
-							<Split className="size-4" style={{ color: "var(--rencode-color-ren)" }} />
+							<Split className="size-4 shrink-0" style={{ color: "var(--rencode-color-ren)" }} />
 							<span style={{ fontWeight: "bold" }}>
 								<Trans
 									i18nKey="chat:subtasks.wantsToCreate"
@@ -915,7 +919,7 @@ export const ChatRowContent = ({
 				return (
 					<>
 						<div style={headerStyle}>
-							<CheckCheck className="size-4" style={{ color: "var(--rencode-color-ren)" }} />
+							<CheckCheck className="size-4 shrink-0" style={{ color: "var(--rencode-color-ren)" }} />
 							<span style={{ fontWeight: "bold" }}>{t("chat:subtasks.wantsToFinish")}</span>
 						</div>
 						<div className="text-muted-foreground pl-6">
@@ -928,7 +932,7 @@ export const ChatRowContent = ({
 				return (
 					<>
 						<div style={headerStyle}>
-							<Play className="size-4" style={{ color: "var(--rencode-color-ren)" }} />
+							<Play className="size-4 shrink-0" style={{ color: "var(--rencode-color-ren)" }} />
 							<span style={{ fontWeight: "bold" }}>
 								{message.type === "ask"
 									? t("chat:slashCommand.wantsToRun")
@@ -1004,7 +1008,7 @@ export const ChatRowContent = ({
 									style={{ color: "var(--vscode-editorWarning-foreground)", marginBottom: "-1.5px" }}
 								/>
 							) : (
-								<Image className="size-4" style={{ color: "var(--rencode-color-ren)" }} />
+								<Image className="size-4 shrink-0" style={{ color: "var(--rencode-color-ren)" }} />
 							)}
 							<span style={{ fontWeight: "bold" }}>
 								{message.type === "ask"
@@ -1034,7 +1038,7 @@ export const ChatRowContent = ({
 			case "searchWeb":
 				return (
 					<div style={headerStyle}>
-						<Globe className="size-4" style={{ color: "var(--rencode-color-ren)" }} />
+						<Globe className="size-4 shrink-0" style={{ color: "var(--rencode-color-ren)" }} />
 						<AnimatedEllipsis
 							text={
 								message.type === "ask"
@@ -1050,7 +1054,7 @@ export const ChatRowContent = ({
 			case "fetchUrl":
 				return (
 					<div style={headerStyle}>
-						<Link className="size-4" style={{ color: "var(--rencode-color-ren)" }} />
+						<Link className="size-4 shrink-0" style={{ color: "var(--rencode-color-ren)" }} />
 						<AnimatedEllipsis
 							text={
 								message.type === "ask"
@@ -1243,7 +1247,7 @@ export const ChatRowContent = ({
 					return (
 						<div className="group">
 							<div style={headerStyle}>
-								<Bot className="w-4 shrink-0" style={{ color: "var(--rencode-color-ren-talk)" }} aria-label="Ren icon" />
+								<Bot className="w-4 shrink-0" style={{ color: "var(--rencode-color-ren)" }} aria-label="Ren icon" />
 								<span style={{ fontWeight: "bold" }}>{t("chat:text.rooSaid")}</span>
 								<div style={{ flexGrow: 1 }} />
 								<OpenMarkdownPreviewButton markdown={message.text} />
@@ -1265,17 +1269,12 @@ export const ChatRowContent = ({
 						<div className="group">
 							<div style={headerStyle}>
 								{/* Iteración 09 apéndice (2026-07-11): MessageSquareDot para "Has dicho" */}
-								<MessageSquareDot className="w-4 shrink-0" style={{ color: "var(--rencode-color-human)" }} aria-label="User icon" />
+								<MessageSquareDot className="w-4 shrink-0" style={{ color: "var(--rencode-color-ren)" }} aria-label="User icon" />
 								{/* Iteration 16 (2026-07-10): Text uses --vscode-foreground to reduce oversaturation; icon retains semantic color */}
 								<span style={{ color: "var(--vscode-foreground)", fontWeight: "bold" }}>{t("chat:feedback.youSaid")}</span>
 							</div>
-							<div
-								className={cn(
-									"ml-6 border rounded-sm overflow-hidden whitespace-pre-wrap",
-									isEditing
-										? "bg-vscode-editor-background text-vscode-editor-foreground"
-										: "cursor-text p-1 bg-vscode-editor-background text-vscode-editor-foreground",
-								)}>
+							{/* C8.01c (2026-08-17): mismo estilo que mensaje del agente (pl-6, sin caja) */}
+							<div className="pl-6">
 								{isEditing ? (
 									<div className="flex flex-col gap-2">
 										<ChatTextArea
@@ -1299,7 +1298,7 @@ export const ChatRowContent = ({
 								) : (
 									<div className="flex justify-between">
 										<div
-											className="flex-grow px-2 py-1 wrap-anywhere rounded-lg transition-colors"
+											className="flex-grow wrap-anywhere"
 											onClick={(e) => {
 												e.stopPropagation()
 												if (!isStreaming) {
@@ -1478,7 +1477,7 @@ export const ChatRowContent = ({
 						return (
 							<div>
 								<div style={headerStyle}>
-									<GlobeCheck className="size-4" style={{ color: successColor }} />
+									<GlobeCheck className="size-4 shrink-0" style={{ color: successColor }} />
 									<span style={{ fontWeight: "bold" }}>
 										{t("chat:searchWeb.didFind")}
 									</span>

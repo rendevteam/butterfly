@@ -120,7 +120,8 @@ export const FollowUpSuggest = ({
 							variant="outline"
 							// ren-animate-button-press: efecto de presión al hacer clic
 							className={cn(
-								"text-left whitespace-normal break-words w-full h-auto px-3 py-2 justify-start pr-8 rounded-xl ren-animate-button-press",
+								/* C8.01 (2026-08-16): radius unificado + borde neutro temático */
+								"text-left whitespace-normal break-words w-full h-auto px-3 py-2 justify-start pr-8 rounded-[var(--rencode-radius-surface)] ren-animate-button-press",
 								isFirstSuggestion &&
 									countdown !== null &&
 									!suggestionSelected &&

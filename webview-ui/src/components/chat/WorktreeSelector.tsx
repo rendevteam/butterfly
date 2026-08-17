@@ -95,7 +95,7 @@ export const WorktreeSelector = ({ disabled = false }: WorktreeSelectorProps) =>
 						"transition-all duration-150 focus:outline-none focus-visible:ring-1 focus-visible:ring-vscode-focusBorder focus-visible:ring-inset",
 						disabled
 							? "opacity-50 cursor-not-allowed"
-							: "opacity-90 hover:opacity-100 hover:bg-[rgba(255,255,255,0.03)] hover:border-[rgba(255,255,255,0.15)] cursor-pointer",
+							: "opacity-90 hover:opacity-100 hover:bg-[var(--rencode-surface-hover)] hover:border-[var(--rencode-surface-border)] cursor-pointer",
 					)}>
 					<span className="font-semibold mr-2">{t("worktrees:selector.worktree")}:</span>
 					<GitBranch className="w-3 h-3" />

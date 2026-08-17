@@ -10,7 +10,9 @@ const buttonVariants = cva(
 	{
 		variants: {
 			variant: {
-				primary: "bg-primary text-primary-foreground hover:bg-primary/70",
+				/* C8.01 (2026-08-16): Primario RENNAVY con hover/active de marca y sombra sutil */
+				primary:
+					"bg-primary text-primary-foreground shadow-[var(--rencode-btn-primary-shadow)] hover:bg-[var(--rencode-btn-primary-hover)] active:bg-[var(--rencode-btn-primary-active)]",
 				secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/70",
 				ghost: "hover:bg-accent hover:text-accent-foreground",
 				destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",

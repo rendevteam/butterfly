@@ -74,7 +74,8 @@ export const TaskActions = ({ item, buttonsDisabled, onEditTitle }: TaskActionsP
 						<StandardTooltip content={item.isFavorite ? t("history:removeFromFavorites") : t("history:addToFavorites")}>
 						<button
 							type="button"
-							className="relative inline-flex items-center justify-center bg-transparent border-none p-1.5 rounded-full text-vscode-foreground opacity-85 transition-all duration-150 focus:outline-none focus-visible:ring-1 focus-visible:ring-vscode-focusBorder active:bg-[rgba(255,255,255,0.1)] cursor-pointer hover:opacity-100 hover:bg-[rgba(255,255,255,0.03)] ren-animate-button-press"
+							/* C8.01 (2026-08-16): superficies neutras vía tokens (funcionan en dark y light) */
+							className="relative inline-flex items-center justify-center bg-transparent border-none p-1.5 rounded-full text-vscode-foreground opacity-85 transition-all duration-150 focus:outline-none focus-visible:ring-1 focus-visible:ring-vscode-focusBorder active:bg-[var(--rencode-surface-active)] cursor-pointer hover:opacity-100 hover:bg-[var(--rencode-surface-hover)] ren-animate-button-press"
 							style={{ fontSize: 16.5, ...(item.isFavorite ? { color: "var(--rencode-color-favorite)" } : {}) }}
 							onClick={(e) => {
 								e.stopPropagation()

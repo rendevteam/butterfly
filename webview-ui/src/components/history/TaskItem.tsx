@@ -49,7 +49,9 @@ const TaskItem = ({
 			className={cn(
 				"cursor-pointer group relative overflow-hidden",
 				"text-vscode-foreground/80 hover:text-vscode-foreground transition-colors",
-				hasSubtasks ? "rounded-t-xl" : "rounded-xl",
+				/* C8.01 (2026-08-16): radius unificado + hover superficial sutil */
+				"hover:bg-[var(--rencode-surface-hover)]",
+				hasSubtasks ? "rounded-t-[var(--rencode-radius-surface)]" : "rounded-[var(--rencode-radius-surface)]",
 				className,
 			)}
 			onClick={handleClick}>

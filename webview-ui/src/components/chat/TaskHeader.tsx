@@ -141,9 +141,10 @@ const TaskHeader = ({
 			<div
 				className={cn(
 					"px-3 pt-2.5 pb-2 flex flex-col gap-1.5 relative z-1 cursor-pointer",
-					"bg-vscode-input-background hover:bg-vscode-input-background/90",
+					/* C8.01 (2026-08-16): superficie minimalista — radius unificado, borde sutil, sin sombra pesada */
+					"bg-vscode-input-background hover:bg-[color-mix(in_srgb,var(--vscode-input-background)_92%,var(--vscode-foreground))]",
 					"text-vscode-foreground/80 hover:text-vscode-foreground",
-					"shadow-lg shadow-vscode-sideBar-background/50 rounded-xl",
+					"rounded-[var(--rencode-radius-surface)] border border-[var(--rencode-surface-border)]",
 					hasTodos && "border-b-0",
 				)}
 				onClick={(e) => {

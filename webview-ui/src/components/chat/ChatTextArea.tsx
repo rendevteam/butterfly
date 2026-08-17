@@ -1100,10 +1100,12 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 									"cursor-text",
 									"py-2 pl-2",
 									isFocused
-										? "border border-[var(--rencode-color-human)] outline outline-[var(--rencode-color-human)]"
+										? /* C8.01d (2026-08-17): borde discreto igual que reposo, sin halo de color */
+											"border border-[var(--rencode-input-border)]"
 										: isDraggingOver
 											? "border-2 border-dashed border-[var(--rencode-color-human)]"
-											: "border border-transparent",
+											: /* C8.01d (2026-08-17): borde estático en reposo (no transparente) */
+												"border border-[var(--rencode-input-border)]",
 									isDraggingOver
 										? "bg-[color-mix(in_srgb,var(--vscode-input-background)_95%,var(--rencode-color-human))]"
 										: "bg-vscode-input-background",
@@ -1263,12 +1265,12 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 											// Iteration 12 (2026-07-10): Use --rencode-color-stop variable for stop icon color
 											isStreaming
 												? "text-[var(--rencode-color-stop)] hover:text-vscode-foreground"
-												: "text-vscode-descriptionForeground hover:text-vscode-foreground",
+												: /* C8.01d (2026-08-17): ícono de enviar azul marino sobrio (RENAVY) */
+													"text-[var(--rencode-rennavy)] hover:text-vscode-foreground",
 										)}>
 										{isStreaming ? (
-											// Iteration 10: CirclePause (Lucide) replaces filled Square — stroke-based, matching other icons
-											// Iteration 12: Doubled icon size from size-4 to size-8 for better visibility
-											<CirclePause className="size-8" />
+											// C8.01d (2026-08-17): size-4 para igualar con el ícono de enviar
+											<CirclePause className="size-4" />
 										) : (
 											// Iteration C3.03 (2026-08-08): CircleChevronRight replaces SendHorizontal
 											<CircleChevronRight className="size-4" />
