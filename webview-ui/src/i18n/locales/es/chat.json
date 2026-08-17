@@ -219,7 +219,7 @@
 		"didViewTopLevel": "Ren vio los archivos de nivel superior en este directorio",
 		"wantsToViewRecursive": "Ren está listando los archivos de un directorio",
 		"didViewRecursive": "Ren vio recursivamente todos los archivos en este directorio",
-		"wantsToSearch": "Ren está buscando los términos <code>{{regex}}</code>...",
+		"wantsToSearch": "Ren está buscando los términos <code>{{regex}}</code>",
 		"didSearch": "Ren buscó en este directorio <code>{{regex}}</code>",
 		"wantsToSearchOutsideWorkspace": "Ren quiere buscar en este directorio (fuera del espacio de trabajo) <code>{{regex}}</code>",
 		"didSearchOutsideWorkspace": "Ren buscó en este directorio (fuera del espacio de trabajo) <code>{{regex}}</code>",
