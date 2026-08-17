@@ -1036,10 +1036,11 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 									"text-vscode-editor-font-size",
 									"leading-vscode-editor-line-height",
 									isFocused
-										? "border border-[var(--rencode-color-human)] outline outline-[var(--rencode-color-human)]"
+										? /* C8.03b (2026-08-17): sin outline ni borde — el outline generaba arcos en las esquinas */
+											""
 										: isDraggingOver
 											? "border-2 border-dashed border-[var(--rencode-color-human)]"
-											: "border border-transparent",
+											: "",
 									"pl-2",
 									"py-2",
 									isEditMode ? "pr-20" : "pr-9",
@@ -1100,15 +1101,16 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 									"cursor-text",
 									"py-2 pl-2",
 									isFocused
-										? /* C8.01d (2026-08-17): borde discreto igual que reposo, sin halo de color */
-											"border border-[var(--rencode-input-border)]"
+										? /* C8.03 (2026-08-17): sin borde — diferenciación por background */
+											""
 										: isDraggingOver
 											? "border-2 border-dashed border-[var(--rencode-color-human)]"
-											: /* C8.01d (2026-08-17): borde estático en reposo (no transparente) */
-												"border border-[var(--rencode-input-border)]",
+											: /* C8.03 (2026-08-17): sin borde en reposo */
+												"",
 									isDraggingOver
 										? "bg-[color-mix(in_srgb,var(--vscode-input-background)_95%,var(--rencode-color-human))]"
-										: "bg-vscode-input-background",
+										: /* C8.03c (2026-08-17): background ligeramente más oscuro (88%) para diferenciación sin bordes */
+											"bg-[color-mix(in_srgb,var(--vscode-input-background)_88%,var(--vscode-foreground))]",
 									"transition-background-color duration-150 ease-in-out",
 									"will-change-background-color",
 									"min-h-[94px]",

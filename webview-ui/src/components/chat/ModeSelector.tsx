@@ -223,17 +223,16 @@ export const ModeSelector = ({
 					data-testid="mode-selector-trigger"
 					className={cn(
 						"inline-flex items-center relative whitespace-nowrap px-1.5 py-1 text-xs",
-						/* C8.01 (2026-08-16): chip con borde neutro temático */
-						"bg-[var(--rencode-surface-chip-bg)] border border-[var(--rencode-surface-border)] rounded-md text-vscode-foreground",
+						/* C8.03 (2026-08-17): chip sin borde — diferenciación solo por background sobrio */
+						"bg-[var(--rencode-surface-chip-bg)] rounded-md text-vscode-foreground",
 						"transition-all duration-150 focus:outline-none focus-visible:ring-1 focus-visible:ring-vscode-focusBorder focus-visible:ring-inset",
 						disabled
 							? "opacity-50 cursor-not-allowed"
-							: "opacity-90 hover:opacity-100 hover:bg-[var(--rencode-surface-hover)] hover:border-[var(--rencode-surface-border)] cursor-pointer",
+							: "opacity-90 hover:opacity-100 hover:bg-[var(--rencode-surface-hover)] cursor-pointer",
 						triggerClassName,
-						/* C8.01 (2026-08-16): nudge de primer uso en el mismo lenguaje de chips
-						   (tinte de marca + borde de marca) en vez de bloque sólido bg-primary */
+						/* C8.03 (2026-08-17): nudge de primer uso — tinte de marca sin borde */
 						!disabled && !hasOpenedModeSelector
-							? "bg-[color-mix(in_srgb,var(--rencode-color-ren)_14%,transparent)] border-[color-mix(in_srgb,var(--rencode-color-ren)_45%,transparent)] opacity-100"
+							? "bg-[color-mix(in_srgb,var(--rencode-color-ren)_14%,transparent)] opacity-100"
 							: null,
 					)}>
 					<span className="truncate">{selectedMode?.name || ""}</span>

@@ -360,10 +360,11 @@
 }
 
 /* Form Element Focus States */
-/* C8.01 (2026-08-16): Halo suave de marca (RENMINT) en vez de outline duro genérico */
+/* C8.03b (2026-08-17): Sin box-shadow en textarea — generaba arcos visibles en las esquinas
+   (el box-shadow no respeta border-radius). La diferenciación del input es solo por background */
 textarea:focus {
 	outline: none;
-	box-shadow: var(--rencode-ring-human);
+	box-shadow: none;
 }
 
 .focus\:outline-0 {

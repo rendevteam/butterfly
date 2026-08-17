@@ -141,11 +141,10 @@ const TaskHeader = ({
 			<div
 				className={cn(
 					"px-3 pt-2.5 pb-2 flex flex-col gap-1.5 relative z-1 cursor-pointer",
-					/* C8.01 (2026-08-16): superficie minimalista — radius unificado, borde sutil, sin sombra pesada */
-					"bg-vscode-input-background hover:bg-[color-mix(in_srgb,var(--vscode-input-background)_92%,var(--vscode-foreground))]",
+					/* C8.03c (2026-08-17): sin borde — diferenciación por background ligeramente más oscuro (88%) */
+					"bg-[color-mix(in_srgb,var(--vscode-input-background)_88%,var(--vscode-foreground))] hover:bg-[color-mix(in_srgb,var(--vscode-input-background)_82%,var(--vscode-foreground))]",
 					"text-vscode-foreground/80 hover:text-vscode-foreground",
-					"rounded-[var(--rencode-radius-surface)] border border-[var(--rencode-surface-border)]",
-					hasTodos && "border-b-0",
+					"rounded-[var(--rencode-radius-surface)]",
 				)}
 				onClick={(e) => {
 					// Don't expand if clicking on todos section
