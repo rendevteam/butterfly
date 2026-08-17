@@ -670,8 +670,8 @@ export const ChatRowContent = ({
 						<div
 							style={{
 								marginTop: "4px",
-								backgroundColor: "var(--vscode-editor-background)",
-								border: "1px solid var(--vscode-editorGroup-border)",
+								/* C8.04 (2026-08-17): Background Opacity First — sin borde, diferenciación por background */
+								backgroundColor: "color-mix(in srgb, var(--vscode-editor-background) 92%, var(--vscode-foreground))",
 								borderRadius: "4px",
 								overflow: "hidden",
 								cursor: "pointer",
@@ -898,7 +898,7 @@ export const ChatRowContent = ({
 								/>
 							</span>
 						</div>
-						<div className="border-l border-muted-foreground/80 ml-2 pl-4 pb-1">
+						<div className="border-l-2 border-[var(--rencode-color-ren)]/40 ml-2 pl-4 pb-1">
 							<MarkdownBlock markdown={tool.content} />
 							<div>
 								{childTaskId && !isFollowedBySubtaskResult && (
@@ -942,8 +942,8 @@ export const ChatRowContent = ({
 						<div
 							style={{
 								marginTop: "4px",
-								backgroundColor: "var(--vscode-editor-background)",
-								border: "1px solid var(--vscode-editorGroup-border)",
+								/* C8.04 (2026-08-17): Background Opacity First — sin borde, diferenciación por background */
+								backgroundColor: "color-mix(in srgb, var(--vscode-editor-background) 92%, var(--vscode-foreground))",
 								borderRadius: "4px",
 								overflow: "hidden",
 								cursor: "pointer",
@@ -1087,7 +1087,7 @@ export const ChatRowContent = ({
 					// Get the child task ID that produced this result
 					const completedChildTaskId = currentTaskItem?.completedByChildId
 					return (
-						<div className="border-l border-muted-foreground/80 ml-2 pl-4 pt-2 pb-1 -mt-5">
+						<div className="border-l-2 border-[var(--rencode-color-ren)]/40 ml-2 pl-4 pt-2 pb-1 -mt-5">
 							<div style={headerStyle}>
 								<span style={{ fontWeight: "bold" }}>{t("chat:subtasks.resultContent")}</span>
 								<Check className="size-3" />
@@ -1139,7 +1139,8 @@ export const ChatRowContent = ({
 									{title}
 								</div>
 								<div
-									className="text-xs text-vscode-dropdown-foreground border-vscode-dropdown-border/50 border px-1.5 py-0.5 rounded-lg"
+									/* C8.04 (2026-08-17): Background Opacity First — sin borde, chip bg */
+									className="text-xs text-vscode-dropdown-foreground bg-[var(--rencode-surface-chip-bg)] px-1.5 py-0.5 rounded-lg"
 									style={{ opacity: cost !== null && cost !== undefined && cost > 0 ? 1 : 0 }}>
 									${Number(cost || 0)?.toFixed(4)}
 								</div>
@@ -1389,7 +1390,7 @@ export const ChatRowContent = ({
 								<div style={{ flexGrow: 1 }} />
 								<OpenMarkdownPreviewButton markdown={message.text} />
 							</div>
-							<div className="border-l border-green-600/30 ml-2 pl-4 pb-1">
+							<div className="border-l-2 border-[var(--rencode-color-ren)]/40 ml-2 pl-4 pb-1">
 								<Markdown markdown={message.text} />
 								{!message.partial && enableCheckpoints !== false && completionCheckpoint ? (
 									<SeeNewChangesButtons key={completionCheckpoint.ts} />
@@ -1703,7 +1704,8 @@ export const ChatRowContent = ({
 								{icon}
 								{title}
 							</div>
-							<div className="w-full bg-vscode-editor-background border border-vscode-border rounded-xs p-2 mt-2">
+							/* C8.04 (2026-08-17): Background Opacity First — sin borde, diferenciación por background */
+							<div className="w-full bg-[color-mix(in_srgb,var(--vscode-editor-background)_92%,var(--vscode-foreground))] rounded-xs p-2 mt-2">
 								{useMcpServer.type === "access_mcp_resource" && (
 									<McpResourceRow
 										item={{

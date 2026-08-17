@@ -28,7 +28,9 @@ export const BatchFilePermission = memo(({ files = [], onPermissionResponse, ts 
 	return (
 		<div className="pt-[5px]">
 			{/* Individual files */}
-			<div className="flex flex-col gap-0 border border-border rounded-md p-1">
+			{/* C8.04 (2026-08-17): Background Opacity First — sin borde, diferenciación por background */}
+			{/* C8.04f (2026-08-17): gap entre items + padding en wrapper para apilamiento limpio */}
+			<div className="flex flex-col gap-1 rounded-md p-1.5 bg-[var(--rencode-surface-chip-bg)]">
 				{files.map((file, index) => {
 					return (
 						<div key={`${file.path}-${index}-${ts}`} className="flex items-center gap-2">

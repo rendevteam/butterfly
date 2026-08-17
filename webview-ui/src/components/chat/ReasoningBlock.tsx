@@ -74,10 +74,11 @@ export const ReasoningBlock = ({ content, isStreaming, isLast }: ReasoningBlockP
 			{(content?.trim()?.length ?? 0) > 0 && !isCollapsed && (
 				<div
 					ref={contentRef}
-					className="border-l border-vscode-descriptionForeground/20 ml-2 pl-4 pb-1 text-xs text-vscode-descriptionForeground break-words">
+					className="border-l-2 border-[var(--rencode-color-ren)]/40 ml-2 pl-4 pb-1 text-xs text-vscode-descriptionForeground break-words">
 					<MarkdownBlock markdown={content} />
 				</div>
 			)}
 		</div>
 	)
 }
+

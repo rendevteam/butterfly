@@ -1267,8 +1267,8 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 											// Iteration 12 (2026-07-10): Use --rencode-color-stop variable for stop icon color
 											isStreaming
 												? "text-[var(--rencode-color-stop)] hover:text-vscode-foreground"
-												: /* C8.01d (2026-08-17): ícono de enviar azul marino sobrio (RENAVY) */
-													"text-[var(--rencode-rennavy)] hover:text-vscode-foreground",
+												: /* C8.04g (2026-08-17): ícono de enviar verde completion (RENMINT) para mejor legibilidad */
+													"text-[var(--rencode-color-success)] hover:text-vscode-foreground",
 										)}>
 										{isStreaming ? (
 											// C8.01d (2026-08-17): size-4 para igualar con el ícono de enviar

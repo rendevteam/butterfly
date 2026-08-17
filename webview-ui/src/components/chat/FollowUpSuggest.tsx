@@ -117,16 +117,17 @@ export const FollowUpSuggest = ({
 				return (
 					<div key={`${suggestion.answer}-${ts}`} className="w-full relative group">
 						<Button
-							variant="outline"
+							variant="ghost"
 							// ren-animate-button-press: efecto de presión al hacer clic
 							className={cn(
-								/* C8.01 (2026-08-16): radius unificado + borde neutro temático */
+								/* C8.04 (2026-08-17): Background Opacity First — sin borde, diferenciación por background */
 								"text-left whitespace-normal break-words w-full h-auto px-3 py-2 justify-start pr-8 rounded-[var(--rencode-radius-surface)] ren-animate-button-press",
+								"bg-[var(--rencode-surface-chip-bg)] hover:bg-[var(--rencode-surface-hover)]",
 								isFirstSuggestion &&
 									countdown !== null &&
 									!suggestionSelected &&
 									!isAnswered &&
-									"border-vscode-foreground/60 rounded-b-none -mb-1",
+									"rounded-b-none",
 							)}
 							onClick={(event) => handleSuggestionClick(suggestion, event)}
 							aria-label={suggestion.answer}>

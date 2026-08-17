@@ -31,12 +31,13 @@ export const IconButton: React.FC<IconButtonProps> = ({
 				"text-vscode-foreground opacity-85",
 				"transition-all duration-150",
 				/* C8.01 (2026-08-16): superficies neutras vía tokens (funcionan en dark y light) */
-				"hover:opacity-100 hover:bg-[var(--rencode-surface-hover)] hover:border-[var(--rencode-surface-border)]",
+				/* C8.04 (2026-08-17): Background Opacity First — sin hover:border */
+				"hover:opacity-100 hover:bg-[var(--rencode-surface-hover)]",
 				"focus:outline-none focus-visible:ring-1 focus-visible:ring-vscode-focusBorder",
 				"active:bg-[var(--rencode-surface-active)]",
 				!disabled && "cursor-pointer",
 				disabled &&
-					"opacity-40 cursor-not-allowed grayscale-[30%] hover:bg-transparent hover:border-transparent active:bg-transparent",
+					"opacity-40 cursor-not-allowed grayscale-[30%] hover:bg-transparent active:bg-transparent",
 				className,
 			)}
 			disabled={disabled}
