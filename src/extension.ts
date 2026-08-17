@@ -40,6 +40,11 @@ import { MdmService } from "./services/mdm/MdmService"
 import { migrateSettings } from "./utils/migrateSettings"
 import { autoImportSettings } from "./utils/autoImportSettings"
 import { API } from "./extension/api"
+import {
+	AutocompleteService,
+	describeAutocompleteStatus,
+	type RecentUserMessages,
+} from "./core/autocomplete/AutocompleteService"
 
 import {
 	handleUri,
@@ -291,6 +296,27 @@ export async function activate(context: vscode.ExtensionContext) {
 			providedCodeActionKinds: CodeActionProvider.providedCodeActionKinds,
 		}),
 	)
+
+	// C7.01 (2026-08-16): Autocompletado — primer segundo consumidor de LLM,
+	// desacoplado de Task. Config persistida en "Guardar" (Configuración →
+	// Autocompletado). Los últimos mensajes de usuario provienen SOLO de la
+	// tarea activa (decisión C7.01).
+	const getRecentUserMessages = (): RecentUserMessages | undefined => {
+		const messages = provider.getCurrentTask()?.clineMessages ?? []
+		return {
+			messages: messages
+				.filter((message) => message.type === "say" && message.say === "user_feedback" && message.text)
+				.map((message) => message.text!),
+		}
+	}
+	const autocompleteService = new AutocompleteService(outputChannel, getRecentUserMessages)
+	context.subscriptions.push(
+		vscode.languages.registerInlineCompletionItemProvider({ pattern: "**/*" }, autocompleteService),
+	)
+	context.subscriptions.push(autocompleteService)
+	provider.setAutocompleteService(autocompleteService)
+	// Config inicial (persistida) → aplica antes de que el usuario escriba.
+	autocompleteService.setSettings(contextProxy.getValue("autocompleteSettings") as Record<string, unknown> | undefined)
 
 	registerCodeActions(context)
 	registerTerminalActions(context)

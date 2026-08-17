@@ -98,6 +98,54 @@ export const MAX_CHECKPOINT_TIMEOUT_SECONDS = 60
 export const DEFAULT_CHECKPOINT_TIMEOUT_SECONDS = 15
 
 /**
+ * C7.01 (2026-08-16): Autocompletado inteligente — configuración del modelo.
+ *
+ * El autocompletado es un segundo consumidor de LLM desacoplado de `Task`
+ * (ver `src/core/autocomplete/`). Local-first: el default apunta a Ollama.
+ * La UI (pestaña "Autocompletado") guarda este objeto como un solo blob vía
+ * `updateSettings` → `contextProxy.setValue("autocompleteSettings", …)` →
+ * persiste con el botón "Guardar".
+ */
+export const autocompleteSettingsSchema = z.object({
+	/** Habilita/deshabilita el autocompletado. @default false */
+	enabled: z.boolean().optional(),
+	/** Base URL OpenAI-compatible (local-first). @default http://localhost:11434/v1 */
+	baseUrl: z.string().optional(),
+	/** Clave API (Ollama acepta cualquier valor). */
+	apiKey: z.string().optional(),
+	/** Modelo pequeño sin razonamiento. @default qwen2.5-coder:1.5b */
+	modelId: z.string().optional(),
+	/** Contexto adicional opcional. */
+	context: z
+		.object({
+			/** Incluir los últimos mensajes del usuario de la tarea activa. @default false */
+			includeRecentMessages: z.boolean().optional(),
+			/** Número de mensajes a incluir. @default 3 */
+			recentMessageCount: z.number().int().min(0).max(10).optional(),
+			/** Tope de caracteres del bloque de mensajes. @default 800 */
+			recentMessageMaxChars: z.number().int().min(100).max(4000).optional(),
+		})
+		.optional(),
+})
+
+export type AutocompleteSettings = z.infer<typeof autocompleteSettingsSchema>
+
+/** Valores por defecto (fuente única de verdad para UI y backend). */
+export const DEFAULT_AUTOCOMPLETE_SETTINGS: Required<AutocompleteSettings> & {
+	context: NonNullable<AutocompleteSettings["context"]>
+} = {
+	enabled: false,
+	baseUrl: "http://localhost:11434/v1",
+	apiKey: "ollama",
+	modelId: "qwen2.5-coder:1.5b",
+	context: {
+		includeRecentMessages: false,
+		recentMessageCount: 3,
+		recentMessageMaxChars: 800,
+	},
+}
+
+/**
  * GlobalSettings
  */
 
@@ -272,6 +320,10 @@ export const globalSettingsSchema = z.object({
 	 * @default true
 	 */
 	showWorktreesInHomeScreen: z.boolean().optional(),
+	/**
+	 * C7.01 (2026-08-16): Autocompletado inteligente — configuración del modelo.
+	 */
+	autocompleteSettings: autocompleteSettingsSchema.optional(),
 
 	/**
 	 * List of native tool names to globally disable.

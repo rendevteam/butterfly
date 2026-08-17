@@ -42,7 +42,8 @@
 		"language": "Idioma",
 		"about": "Exportar Configuración",
 		"skills": "Skills",
-		"rules": "Reglas"
+		"rules": "Reglas",
+		"autocomplete": "Autocompletado"
 	},
 	"about": {
 		"bugReport": {
@@ -1138,5 +1139,46 @@
 			"descriptionTooLong": "La descripción debe tener como máximo 1024 caracteres"
 		},
 		"footer": "Crea tus propias skills con el modo Skill Writer, disponible en el <MarketplaceLink>Modes Marketplace</MarketplaceLink>."
+	},
+	"autocomplete": {
+		"enabled": {
+			"label": "Habilitar autocompletado",
+			"description": "Sugerencias de código en el editor (ghost text). Se aceptan con Tab y se descartan con Escape."
+		},
+		"provider": {
+			"label": "Proveedor de API",
+			"fixed": "OpenAI Compatible"
+		},
+		"baseUrl": {
+			"label": "URL base",
+			"description": "Endpoint OpenAI-compatible. Local-first: apunta a Ollama por defecto (http://localhost:11434/v1)."
+		},
+		"apiKey": {
+			"label": "Clave API",
+			"placeholder": "ollama",
+			"description": "Ollama acepta cualquier valor. Para gateways remotos, usa tu clave."
+		},
+		"model": {
+			"label": "Modelo",
+			"description": "Usa un modelo muy pequeño y sin razonamiento (p. ej. qwen2.5-coder:1.5b). Evita modelos R1/thinking.",
+			"loading": "Cargando modelos…",
+			"emptyList": "Sin modelos listados. Escribe un nombre para usar uno manual.",
+			"hint": "La extensión obtiene la lista de modelos disponibles en <baseUrl>{{baseUrl}}/models</baseUrl>."
+		},
+		"context": {
+			"title": "Contexto",
+			"recentMessages": {
+				"label": "Incluir últimos mensajes del usuario",
+				"description": "Añade los últimos mensajes de la conversación activa como contexto (solo la tarea activa)."
+			},
+			"recentMessageCount": {
+				"label": "Número de mensajes",
+				"description": "Cuántos mensajes de usuario incluir (máx. 10)."
+			},
+			"recentMessageMaxChars": {
+				"label": "Límite de caracteres",
+				"description": "Tope de caracteres del bloque de mensajes."
+			}
+		}
 	}
 }

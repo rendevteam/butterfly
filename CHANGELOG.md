@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## [0.0.27] — 16/08/2026
+
+### ✨ Nueva feature: Autocompletado (ghost text)
+
+**Primer segundo consumidor de LLM** del proyecto, **desacoplado de `Task`/`ClineProvider`** (0 archivos tocados en el core): vive en `src/core/autocomplete/` + 1 registro en `activate()`. El monorepo queda probado estructuralmente.
+
+**Qué hace:** sugerencias de código en el editor (ghost text) con un modelo pequeño local. Se aceptan con `Tab` y se descartan con `Escape` (nativos de la API de VS Code).
+
+- **Pestaña "Autocompletado"** en Configuración (tras Proveedores, ícono `WandSparkles`): toggle *Habilitar* (off por defecto) · Proveedor (fijo "OpenAI Compatible") · **URL base** · **Clave API** · **Modelo** (selector "inteligente" que lista los modelos de `{baseUrl}/models`, con entrada manual de fallback) · Contexto (toggle "últimos mensajes del usuario", solo tarea activa).
+- **Persistencia completa** vía "Guardar" (sobrevive a recargas) + **status bar** (`$(lightbulb) Autocompletado: activo/desactivado`).
+- **Motor:** fetch nativo (cero deps), `AbortController` + **sequence guard** anti-flicker + debounce 100ms. Local-first (default Ollama `localhost:11434/v1`).
+
+**Ingeniería del mecanismo (C7.02):** prompt de continuación (sin `suffix`, sin opt-out) + sanitizer que **descarta eco, fences, refusals ("Lo siento…") y reflejo de prompt** + muestreo determinista (`top_k 5`, `temp 0.2`, `max_tokens 64`) + completar en línea vacía. Validado en vivo en el endpoint local.
+
+> **Nota de modelo:** para calidad real conviene un **7B+ o un FIM dedicado** (p. ej. `starcoder2`); un instruct de 1.5B no es un modelo FIM. El mecanismo ya está listo para aprovechar un modelo bueno (cambiar el modelo en la pestaña).
+
+---
+
 ## [0.0.25] — 15/08/2026
 
 ### ✨ Nueva native tool: `fetch_url`

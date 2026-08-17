@@ -53,6 +53,11 @@ import {
 } from "@ren-code/types"
 import { RateLimitClock, createRateLimitClock } from "../task/RateLimitClock"
 import { aggregateTaskCostsRecursive, type AggregatedCosts } from "./aggregateTaskCosts"
+// C7.01 (2026-08-16): Autocompletado — servicio + status bar
+import {
+	AutocompleteService,
+	describeAutocompleteStatus,
+} from "../autocomplete/AutocompleteService"
 import { TelemetryService } from "@ren-code/telemetry"
 import { CloudService, getRooCodeApiUrl } from "@ren-code/cloud"
 
@@ -194,6 +199,11 @@ export class ClineProvider
 	private globalStateWriteThroughTimer: ReturnType<typeof setTimeout> | null = null
 	private static readonly GLOBAL_STATE_WRITE_THROUGH_DEBOUNCE_MS = 5000 // 5 seconds
 	private static readonly PENDING_OPERATION_TIMEOUT_MS = 30000 // 30 seconds
+
+	// C7.01 (2026-08-16): Autocompletado — referencia al servicio + status bar
+	private autocompleteService?: AutocompleteService
+	private autocompleteStatusBar?: vscode.StatusBarItem
+	private static readonly AUTOCOMPLETE_STATUS_BAR_PRIORITY = 0
 
 	private runDelegationTransition<T>(parentTaskId: string, fn: () => Promise<T>): Promise<T> {
 		this.delegationTransitionLocks ??= new Map()
@@ -689,6 +699,9 @@ export class ClineProvider
 		this.skillsManager = undefined
 		this.marketplaceManager?.cleanup()
 		this.customModesManager?.dispose()
+		// C7.01 (2026-08-16): Autocompletado — limpiar status bar
+		this.autocompleteStatusBar?.dispose()
+		this.autocompleteStatusBar = undefined
 		this.taskHistoryStore.dispose()
 		this.flushGlobalStateWriteThrough()
 		this.log("Disposed all disposables")
@@ -2362,6 +2375,8 @@ export class ClineProvider
 			autoCloseZooOpenedNewFiles,
 			// Iteration 17 (2026-07-10): Auto-open files in editor tabs
 			autoOpenFiles,
+			// C7.01 (2026-08-16): Autocompletado — config del modelo
+			autocompleteSettings,
 		} = await this.getState()
 
 		let cloudOrganizations: CloudOrganizationMembership[] = []
@@ -2550,6 +2565,8 @@ export class ClineProvider
 			autoCloseZooOpenedNewFiles: autoCloseZooOpenedNewFiles ?? DEFAULT_AUTO_CLOSE_ZOO_OPENED_NEW_FILES,
 			// Iteration 17 (2026-07-10): Auto-open files in editor tabs
 			autoOpenFiles: autoOpenFiles ?? false,
+			// C7.01 (2026-08-16): Autocompletado — config del modelo (lección C4.01 Bug 7: en AMBAS)
+			autocompleteSettings,
 			openAiCodexIsAuthenticated: await (async () => {
 				try {
 					const { openAiCodexOAuthManager } = await import("../../integrations/openai-codex/oauth")
@@ -2727,6 +2744,8 @@ export class ClineProvider
 			reasoningBlockCollapsed: stateValues.reasoningBlockCollapsed ?? false,
 			// Iteration 17 (2026-07-10): Auto-open files in editor tabs — disabled by default
 			autoOpenFiles: stateValues.autoOpenFiles ?? false,
+			// C7.01 (2026-08-16): Autocompletado — config del modelo (persistida en "Guardar")
+			autocompleteSettings: stateValues.autocompleteSettings,
 			chatFontSize: stateValues.chatFontSize,
 			enterBehavior: stateValues.enterBehavior ?? "send",
 			cloudUserInfo,
@@ -2887,6 +2906,36 @@ export class ClineProvider
 
 	public async setValues(values: RooCodeSettings) {
 		await this.contextProxy.setValues(values)
+	}
+
+	// C7.01 (2026-08-16): Autocompletado — referencia al servicio + status bar
+	public setAutocompleteService(service: AutocompleteService): void {
+		this.autocompleteService = service
+		this.autocompleteStatusBar = vscode.window.createStatusBarItem(
+			vscode.StatusBarAlignment.Left,
+			ClineProvider.AUTOCOMPLETE_STATUS_BAR_PRIORITY,
+		)
+		this.refreshAutocompleteStatus()
+		this.autocompleteStatusBar.show()
+	}
+
+	/** C7.01 (2026-08-16): Autocompletado — acceso al servicio (para updateSettings). */
+	public getAutocompleteService(): AutocompleteService | undefined {
+		return this.autocompleteService
+	}
+
+	/** Actualiza el texto del status bar según el estado del autocompletado. */
+	public refreshAutocompleteStatus(): void {
+		if (!this.autocompleteService || !this.autocompleteStatusBar) {
+			return
+		}
+		const { short, tooltip } = describeAutocompleteStatus(
+			this.autocompleteService.getStatus(),
+			this.autocompleteService.getResolvedConfig(),
+		)
+		this.autocompleteStatusBar.text = `$(lightbulb) ${short}`
+		this.autocompleteStatusBar.tooltip = tooltip
+		this.autocompleteStatusBar.name = "Autocompletado RenCode"
 	}
 
 	// dev

@@ -42,7 +42,8 @@
 		"ui": "UI",
 		"experimental": "Experimental",
 		"language": "Language",
-		"about": "About RENCODE"
+		"about": "About RENCODE",
+		"autocomplete": "Autocomplete"
 	},
 	"about": {
 		"bugReport": {
@@ -1137,6 +1138,47 @@
 			"input": "Input",
 			"output": "Output",
 			"cacheReads": "Cache reads"
+		}
+	},
+	"autocomplete": {
+		"enabled": {
+			"label": "Enable autocomplete",
+			"description": "Code suggestions in the editor (ghost text). Accept with Tab, dismiss with Escape."
+		},
+		"provider": {
+			"label": "API provider",
+			"fixed": "OpenAI Compatible"
+		},
+		"baseUrl": {
+			"label": "Base URL",
+			"description": "OpenAI-compatible endpoint. Local-first: defaults to Ollama (http://localhost:11434/v1)."
+		},
+		"apiKey": {
+			"label": "API key",
+			"placeholder": "ollama",
+			"description": "Ollama accepts any value. For remote gateways, use your key."
+		},
+		"model": {
+			"label": "Model",
+			"description": "Use a very small, non-reasoning model (e.g. qwen2.5-coder:1.5b). Avoid R1/thinking models.",
+			"loading": "Loading models…",
+			"emptyList": "No listed models. Type a name to use a manual one.",
+			"hint": "The extension fetches the list of available models from <baseUrl>{{baseUrl}}/models</baseUrl>."
+		},
+		"context": {
+			"title": "Context",
+			"recentMessages": {
+				"label": "Include recent user messages",
+				"description": "Adds the latest messages from the active conversation as context (active task only)."
+			},
+			"recentMessageCount": {
+				"label": "Number of messages",
+				"description": "How many user messages to include (max 10)."
+			},
+			"recentMessageMaxChars": {
+				"label": "Character limit",
+				"description": "Max characters for the messages block."
+			}
 		}
 	}
 }

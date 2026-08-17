@@ -41,6 +41,8 @@ export interface ExtensionMessage {
 		| "routerModels"
 		| "zooGatewayCredentialsReady"
 		| "openAiModels"
+		// C7.01 (2026-08-16): Autocompletado — modelos listados del endpoint configurado
+		| "autocompleteModels"
 		| "ollamaModels"
 		| "lmStudioModels"
 		| "vsCodeLmModels"
@@ -136,6 +138,8 @@ export interface ExtensionMessage {
 	clineMessage?: ClineMessage
 	routerModels?: RouterModels
 	openAiModels?: string[]
+	// C7.01 (2026-08-16): Autocompletado — modelos disponibles en el endpoint configurado
+	autocompleteModels?: string[]
 	ollamaModels?: ModelRecord
 	lmStudioModels?: ModelRecord
 	vsCodeLmModels?: { vendor?: string; family?: string; version?: string; id?: string }[]
@@ -325,7 +329,9 @@ export type ExtensionState = Pick<
 	| "requestDelaySeconds"
 	| "showWorktreesInHomeScreen"
 	| "disabledTools"
-> & {
+	// C7.01 (2026-08-16): Autocompletado inteligente — configuración del modelo
+	| "autocompleteSettings"
+	> & {
 	lockApiConfigAcrossModes?: boolean
 	version: string
 	clineMessages: ClineMessage[]
@@ -473,6 +479,8 @@ export interface WebviewMessage {
 		| "flushRouterModels"
 		| "requestRouterModels"
 		| "requestOpenAiModels"
+		// C7.01 (2026-08-16): Autocompletado — pedir listado de modelos
+		| "requestAutocompleteModels"
 		| "requestOllamaModels"
 		| "requestLmStudioModels"
 		| "requestRooModels"

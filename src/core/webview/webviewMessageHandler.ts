@@ -70,6 +70,8 @@ import { playTts, setTtsEnabled, setTtsSpeed, stopTts } from "../../utils/tts"
 import { searchCommits } from "../../utils/git"
 import { exportSettings, importSettingsWithFeedback } from "../config/importExport"
 import { getOpenAiModels } from "../../api/providers/openai"
+// C7.01 (2026-08-16): Autocompletado — listado de modelos del endpoint configurado
+import { getAutocompleteModels } from "../autocomplete/fetchModels"
 import { getVsCodeLmModels } from "../../api/providers/vscode-lm"
 import { openMention } from "../mentions"
 import { resolveImageMentions } from "../mentions/resolveImageMentions"
@@ -770,18 +772,23 @@ export const webviewMessageHandler = async (
 							...(value as Record<ExperimentId, boolean>),
 						}
 					} else if (key === "customSupportPrompts") {
-						if (!value) {
-							continue
+							if (!value) {
+								continue
+							}
+						} else if (key === "autocompleteSettings") {
+							// C7.01 (2026-08-16): Autocompletado — aplicar la config recién
+							// guardada al servicio (reactivo, sin esperar la hidratación del webview).
+							provider.getAutocompleteService()?.setSettings((newValue ?? {}) as Record<string, unknown>)
+							provider.refreshAutocompleteStatus()
 						}
+	
+						await provider.contextProxy.setValue(key as keyof RooCodeSettings, newValue)
 					}
-
-					await provider.contextProxy.setValue(key as keyof RooCodeSettings, newValue)
+	
+					await provider.postStateToWebview()
 				}
-
-				await provider.postStateToWebview()
-			}
-
-			break
+	
+				break
 
 		case "terminalOperation":
 			if (message.terminalOperation) {
@@ -1287,6 +1294,17 @@ export const webviewMessageHandler = async (
 				provider.postMessageToWebview({ type: "openAiModels", openAiModels })
 			}
 
+			break
+		case "requestAutocompleteModels":
+			// C7.01 (2026-08-16): Autocompletado — listar modelos de {baseUrl}/models
+			// (mismo base que el motor usa para {baseUrl}/chat/completions).
+			{
+				const autocompleteModels = await getAutocompleteModels(
+					message?.values?.baseUrl,
+					message?.values?.apiKey,
+				)
+				provider.postMessageToWebview({ type: "autocompleteModels", autocompleteModels })
+			}
 			break
 		case "requestVsCodeLmModels":
 			const vsCodeLmModels = await getVsCodeLmModels()

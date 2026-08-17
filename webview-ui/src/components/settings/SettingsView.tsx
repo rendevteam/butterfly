@@ -31,6 +31,7 @@ import {
 	GitCommitVertical,
 	DraftingCompass,
 	ListChecks,
+	WandSparkles,
 } from "lucide-react"
 
 import {
@@ -74,6 +75,7 @@ import { AutoApproveSettings } from "./AutoApproveSettings"
 import { CheckpointSettings } from "./CheckpointSettings"
 import { NotificationSettings } from "./NotificationSettings"
 import { ContextManagementSettings } from "./ContextManagementSettings"
+import { AutocompleteSettings } from "./AutocompleteSettings"
 import { TerminalSettings } from "./TerminalSettings"
 import { ExperimentalSettings } from "./ExperimentalSettings"
 import { LanguageSettings } from "./LanguageSettings"
@@ -104,6 +106,8 @@ export interface SettingsViewRef {
 
 export const sectionNames = [
 	"providers",
+	// C7.01 (2026-08-16): Autocompletado — tras "Proveedores" (decisión del usuario)
+	"autocomplete",
 	"autoApprove",
 	"slashCommands",
 	"skills",
@@ -222,6 +226,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		autoCloseZooOpenedNewFiles,
 		// Iteration 17 (2026-07-10): Auto-open files in editor tabs
 		autoOpenFiles,
+		// C7.01 (2026-08-16): Autocompletado — config del modelo
+		autocompleteSettings,
 	} = cachedState
 
 	const apiConfiguration = useMemo(() => cachedState.apiConfiguration ?? {}, [cachedState.apiConfiguration])
@@ -449,6 +455,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 					autoCloseZooOpenedNewFiles: autoCloseZooOpenedNewFiles ?? DEFAULT_AUTO_CLOSE_ZOO_OPENED_NEW_FILES,
 					// Iteration 17 (2026-07-10): Auto-open files in editor tabs — persist setting
 					autoOpenFiles: autoOpenFiles ?? false,
+					// C7.01 (2026-08-16): Autocompletado — persist config del modelo (blob)
+					autocompleteSettings,
 					profileThresholds,
 					imageGenerationProvider,
 					openRouterImageApiKey,
@@ -544,6 +552,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		() => [
 			// Iteración 09 apéndice (2026-07-11): Server para Providers
 			{ id: "providers", icon: Server },
+			// C7.01 (2026-08-16): WandSparkles para Autocompletado
+			{ id: "autocomplete", icon: WandSparkles },
 			// Iteración 09 apéndice (2026-07-11): UserCog para Modos
 			{ id: "modes", icon: UserCog },
 			// Iteración 09 apéndice (2026-07-11): DraftingCompass para Skills
@@ -822,6 +832,14 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 									/>
 								</Section>
 							</div>
+						)}
+
+						{/* C7.01 (2026-08-16): Autocompletado Section */}
+						{renderTab === "autocomplete" && (
+							<AutocompleteSettings
+								value={autocompleteSettings}
+								onChange={(value) => setCachedStateField("autocompleteSettings", value)}
+							/>
 						)}
 
 						{/* Auto-Approve Section */}
