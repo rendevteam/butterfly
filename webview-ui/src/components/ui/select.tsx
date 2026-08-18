@@ -52,7 +52,7 @@ function SelectContent({
 				className={cn(
 					"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 relative z-50 max-h-72 min-w-[8rem] overflow-hidden rounded-xs shadow-xs",
 					"bg-popover",
-					"border border-vscode-focusBorder",
+					"border border-vscode-dropdown-border",
 					"text-popover-foreground",
 					position === "popper" &&
 						"data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1",
@@ -94,7 +94,7 @@ function SelectItem({ className, children, ...props }: React.ComponentProps<type
 			data-slot="select-item"
 			className={cn(
 				"[&_svg:not([class*='text-'])]:text-muted-foreground relative flex w-full items-center gap-2 py-1.5 pr-8 pl-2 outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
-				"focus:bg-vscode-list-activeSelectionBackground focus:text-vscode-list-activeSelectionForeground",
+				"focus:bg-[var(--rencode-surface-hover)] focus:text-vscode-list-activeSelectionForeground",
 				"text-vscode-dropdown-foreground text-sm",
 				"rounded-xs active:opacity-90 cursor-pointer",
 				className,
@@ -157,3 +157,4 @@ export {
 	SelectTrigger,
 	SelectValue,
 }
+

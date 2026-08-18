@@ -49,7 +49,6 @@ export const QueuedMessages = ({ queue, onRemove, onUpdate }: QueuedMessagesProp
 					return (
 						<div
 							key={message.id}
-							/* C8.04 (2026-08-17): Background Opacity First — sin borde, diferenciación por background */
 							className="bg-[color-mix(in_srgb,var(--vscode-editor-background)_92%,var(--vscode-foreground))] rounded-xs p-1 overflow-hidden whitespace-pre-wrap flex-shrink-0">
 							<div className="flex justify-between">
 								<div className="flex-grow px-2 py-1 wrap-anywhere">

@@ -91,7 +91,6 @@ export const MarketplaceItemCard: React.FC<MarketplaceItemCardProps> = ({ item, 
 
 	return (
 		<>
-			/* C8.01 (2026-08-16): radius unificado + hover superficial sutil */
 			<div className="border border-vscode-panel-border rounded-[var(--rencode-radius-surface)] cursor-default p-3 transition-colors bg-vscode-editor-background hover:bg-[var(--rencode-surface-hover)]">
 				<div className="flex gap-2 items-start justify-between">
 					<div className="flex gap-2 items-start">

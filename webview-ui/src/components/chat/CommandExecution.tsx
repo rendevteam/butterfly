@@ -240,7 +240,6 @@ export const CommandExecution = ({ executionId, text, icon, title }: CommandExec
 				</div>
 			</div>
 
-			/* C8.04 (2026-08-17): Background Opacity First — sin borde, diferenciación por background */
 			<div className="bg-[color-mix(in_srgb,var(--vscode-editor-background)_92%,var(--vscode-foreground))] rounded-xs ml-6 mt-2">
 				<div className="p-2">
 					<CodeBlock source={command} language="shell" />

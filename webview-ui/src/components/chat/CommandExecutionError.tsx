@@ -12,7 +12,6 @@ export const CommandExecutionError = () => {
 	}, [])
 
 	return (
-		/* C8.04 (2026-08-17): Background Opacity First — sin borde, diferenciación por background warning */
 		<div className="text-sm bg-[color-mix(in_srgb,var(--vscode-editor-background)_92%,var(--vscode-editorWarning-foreground))] rounded-lg p-3 ml-6">
 			<div className="flex flex-col gap-2">
 				<div className="flex items-center">

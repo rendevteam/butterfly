@@ -194,7 +194,7 @@
 		"wantsToFetch": "Ren wants to fetch detailed instructions to help with the current task"
 	},
 	"fileOperations": {
-		"wantsToRead": "Ren is reading a file",
+		"wantsToRead": "Ren is reading a file...",
 		"wantsToReadOutsideWorkspace": "Ren wants to read this file outside of the workspace",
 		"didRead": "Ren read this file",
 		"wantsToEdit": "Ren is editing a file. In progress...",
@@ -215,9 +215,9 @@
 		"didGenerateImage": "Ren generated an image"
 	},
 	"directoryOperations": {
-		"wantsToViewTopLevel": "Ren wants to view top level files",
+		"wantsToViewTopLevel": "Ren wants to view top level files...",
 		"didViewTopLevel": "Ren viewed the top level files in this directory",
-		"wantsToViewRecursive": "Ren is listing the files of a directory",
+		"wantsToViewRecursive": "Ren is listing the files of a directory...",
 		"didViewRecursive": "Ren recursively viewed all files in this directory",
 		"wantsToSearch": "Ren is searching for <code>{{regex}}...</code>",
 		"didSearch": "Ren searched this directory for <code>{{regex}}</code>",

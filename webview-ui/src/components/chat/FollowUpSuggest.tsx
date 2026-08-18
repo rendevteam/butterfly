@@ -120,7 +120,6 @@ export const FollowUpSuggest = ({
 							variant="ghost"
 							// ren-animate-button-press: efecto de presión al hacer clic
 							className={cn(
-								/* C8.04 (2026-08-17): Background Opacity First — sin borde, diferenciación por background */
 								"text-left whitespace-normal break-words w-full h-auto px-3 py-2 justify-start pr-8 rounded-[var(--rencode-radius-surface)] ren-animate-button-press",
 								"bg-[var(--rencode-surface-chip-bg)] hover:bg-[var(--rencode-surface-hover)]",
 								isFirstSuggestion &&

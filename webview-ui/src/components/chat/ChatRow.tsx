@@ -300,7 +300,6 @@ export const ChatRowContent = ({
 
 	const normalColor = "var(--vscode-foreground)"
 	const errorColor = "var(--vscode-errorForeground)"
-	/* C8.01b (2026-08-16): todos los iconos de acción/completado comparten un único color de marca */
 	const successColor = "var(--rencode-color-ren)"
 	const cancelledColor = "var(--vscode-descriptionForeground)"
 
@@ -422,9 +421,6 @@ export const ChatRowContent = ({
 
 	const headerStyle: React.CSSProperties = {
 		display: "flex",
-		/* C8.01c (2026-08-17): volver a center para que el ícono se centre visualmente
-		   con el bloque de texto (una o múltiples líneas). flex-start dejaba el ícono
-		   pegado arriba, fuera de la zona visual del texto, y parecía más pequeño. */
 		alignItems: "center",
 		gap: "10px",
 		cursor: "default",
@@ -618,8 +614,8 @@ export const ChatRowContent = ({
 					<>
 						<div style={headerStyle}>
 							<FileCode2 className="w-4 shrink-0" style={{ color: "var(--rencode-color-ren)" }} aria-label="Read file icon" />
-							<span style={{ fontWeight: "bold" }}>
-								{message.type === "ask"
+							<AnimatedEllipsis
+								text={message.type === "ask"
 									? tool.isOutsideWorkspace
 										? t("chat:fileOperations.wantsToReadOutsideWorkspace")
 										: tool.additionalFileCount && tool.additionalFileCount > 0
@@ -628,7 +624,9 @@ export const ChatRowContent = ({
 												})
 											: t("chat:fileOperations.wantsToRead")
 									: t("chat:fileOperations.didRead")}
-							</span>
+								animate={isLast}
+								style={{ fontWeight: "bold" }}
+							/>
 						</div>
 						<div className="pl-6">
 							<ToolUseBlock>
@@ -670,7 +668,6 @@ export const ChatRowContent = ({
 						<div
 							style={{
 								marginTop: "4px",
-								/* C8.04 (2026-08-17): Background Opacity First — sin borde, diferenciación por background */
 								backgroundColor: "color-mix(in srgb, var(--vscode-editor-background) 92%, var(--vscode-foreground))",
 								borderRadius: "4px",
 								overflow: "hidden",
@@ -731,15 +728,17 @@ export const ChatRowContent = ({
 					<>
 						<div style={headerStyle}>
 							<ListTree className="w-4 shrink-0" style={{ color: "var(--rencode-color-ren)" }} aria-label="List files icon" />
-							<span style={{ fontWeight: "bold" }}>
-								{message.type === "ask"
+							<AnimatedEllipsis
+								text={message.type === "ask"
 									? tool.isOutsideWorkspace
 										? t("chat:directoryOperations.wantsToViewTopLevelOutsideWorkspace")
 										: t("chat:directoryOperations.wantsToViewTopLevel")
 									: tool.isOutsideWorkspace
 										? t("chat:directoryOperations.didViewTopLevelOutsideWorkspace")
 										: t("chat:directoryOperations.didViewTopLevel")}
-							</span>
+								animate={isLast}
+								style={{ fontWeight: "bold" }}
+							/>
 						</div>
 						<div className="pl-6">
 							<CodeAccordion
@@ -942,7 +941,6 @@ export const ChatRowContent = ({
 						<div
 							style={{
 								marginTop: "4px",
-								/* C8.04 (2026-08-17): Background Opacity First — sin borde, diferenciación por background */
 								backgroundColor: "color-mix(in srgb, var(--vscode-editor-background) 92%, var(--vscode-foreground))",
 								borderRadius: "4px",
 								overflow: "hidden",
@@ -1139,7 +1137,6 @@ export const ChatRowContent = ({
 									{title}
 								</div>
 								<div
-									/* C8.04 (2026-08-17): Background Opacity First — sin borde, chip bg */
 									className="text-xs text-vscode-dropdown-foreground bg-[var(--rencode-surface-chip-bg)] px-1.5 py-0.5 rounded-lg"
 									style={{ opacity: cost !== null && cost !== undefined && cost > 0 ? 1 : 0 }}>
 									${Number(cost || 0)?.toFixed(4)}
@@ -1704,7 +1701,6 @@ export const ChatRowContent = ({
 								{icon}
 								{title}
 							</div>
-							/* C8.04 (2026-08-17): Background Opacity First — sin borde, diferenciación por background */
 							<div className="w-full bg-[color-mix(in_srgb,var(--vscode-editor-background)_92%,var(--vscode-foreground))] rounded-xs p-2 mt-2">
 								{useMcpServer.type === "access_mcp_resource" && (
 									<McpResourceRow

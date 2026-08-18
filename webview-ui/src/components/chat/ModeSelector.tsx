@@ -223,14 +223,12 @@ export const ModeSelector = ({
 					data-testid="mode-selector-trigger"
 					className={cn(
 						"inline-flex items-center relative whitespace-nowrap px-1.5 py-1 text-xs",
-						/* C8.03 (2026-08-17): chip sin borde — diferenciación solo por background sobrio */
 						"bg-[var(--rencode-surface-chip-bg)] rounded-md text-vscode-foreground",
 						"transition-all duration-150 focus:outline-none focus-visible:ring-1 focus-visible:ring-vscode-focusBorder focus-visible:ring-inset",
 						disabled
 							? "opacity-50 cursor-not-allowed"
 							: "opacity-90 hover:opacity-100 hover:bg-[var(--rencode-surface-hover)] cursor-pointer",
 						triggerClassName,
-						/* C8.03 (2026-08-17): nudge de primer uso — tinte de marca sin borde */
 						!disabled && !hasOpenedModeSelector
 							? "bg-[color-mix(in_srgb,var(--rencode-color-ren)_14%,transparent)] opacity-100"
 							: null,

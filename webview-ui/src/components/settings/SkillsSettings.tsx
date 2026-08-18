@@ -167,7 +167,7 @@ export const SkillsSettings: React.FC = () => {
 			return (
 				<div
 					key={`${skill.source}-${skill.name}-${skill.modeSlugs?.join(",") || "any"}`}
-					className="p-2.5 px-2 rounded-xl border border-transparent">
+					className="p-2.5 px-2 rounded-xl bg-[var(--rencode-surface-chip-bg)]">
 					<div className="flex items-start justify-between gap-2 flex-col min-[400px]:flex-row overflow-hidden">
 						<div className="flex-1 min-w-0">
 							{/* Skill name */}

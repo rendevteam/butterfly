@@ -53,8 +53,6 @@ const TaskGroupItem = ({
 		<div
 			data-testid={`task-group-${parent.id}`}
 			className={cn(
-				/* C8.01 (2026-08-16): radius unificado con el sistema de superficies */
-				/* C8.04e (2026-08-17): Background Opacity First — sin borde, diferenciación por background */
 				"bg-vscode-editor-background rounded-[var(--rencode-radius-surface)] overflow-hidden",
 				className,
 			)}>

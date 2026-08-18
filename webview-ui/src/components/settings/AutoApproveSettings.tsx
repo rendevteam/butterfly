@@ -182,7 +182,7 @@ export const AutoApproveSettings = ({
 				{/* ADDITIONAL SETTINGS */}
 
 				{alwaysAllowReadOnly && (
-					<div className="flex flex-col gap-3 pl-3 border-l-2 border-vscode-button-background">
+					<div className="flex flex-col gap-3 pl-3 border-l-2 border-[var(--rencode-color-ren)]/40">
 						<div className="flex items-center gap-4 font-bold">
 							<span className="codicon codicon-eye" />
 							<div>{t("settings:autoApprove.readOnly.label")}</div>
@@ -209,7 +209,7 @@ export const AutoApproveSettings = ({
 				)}
 
 				{alwaysAllowWrite && (
-					<div className="flex flex-col gap-3 pl-3 border-l-2 border-vscode-button-background">
+					<div className="flex flex-col gap-3 pl-3 border-l-2 border-[var(--rencode-color-ren)]/40">
 						<div className="flex items-center gap-4 font-bold">
 							<span className="codicon codicon-edit" />
 							<div>{t("settings:autoApprove.write.label")}</div>
@@ -252,7 +252,7 @@ export const AutoApproveSettings = ({
 				)}
 
 				{alwaysAllowFollowupQuestions && (
-					<div className="flex flex-col gap-3 pl-3 border-l-2 border-vscode-button-background">
+					<div className="flex flex-col gap-3 pl-3 border-l-2 border-[var(--rencode-color-ren)]/40">
 						<div className="flex items-center gap-4 font-bold">
 							<span className="codicon codicon-question" />
 							<div>{t("settings:autoApprove.followupQuestions.label")}</div>
@@ -282,7 +282,7 @@ export const AutoApproveSettings = ({
 				)}
 
 				{alwaysAllowExecute && (
-					<div className="flex flex-col gap-3 pl-3 border-l-2 border-vscode-button-background">
+					<div className="flex flex-col gap-3 pl-3 border-l-2 border-[var(--rencode-color-ren)]/40">
 						<div className="flex items-center gap-4 font-bold">
 							<span className="codicon codicon-terminal" />
 							<div>{t("settings:autoApprove.execute.label")}</div>

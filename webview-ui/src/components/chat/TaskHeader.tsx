@@ -141,7 +141,6 @@ const TaskHeader = ({
 			<div
 				className={cn(
 					"px-3 pt-2.5 pb-2 flex flex-col gap-1.5 relative z-1 cursor-pointer",
-					/* C8.03c (2026-08-17): sin borde — diferenciación por background ligeramente más oscuro (88%) */
 					"bg-[color-mix(in_srgb,var(--vscode-input-background)_88%,var(--vscode-foreground))] hover:bg-[color-mix(in_srgb,var(--vscode-input-background)_82%,var(--vscode-foreground))]",
 					"text-vscode-foreground/80 hover:text-vscode-foreground",
 					"rounded-[var(--rencode-radius-surface)]",
@@ -287,7 +286,7 @@ const TaskHeader = ({
 										return (
 											<>
 												<CircularProgress percentage={percentage} strokeColor={contextColor} />
-												<span style={{ color: contextColor }}>Ventana de contexto utilizada: {percentage}%</span>
+												<span style={{ color: contextColor, fontWeight: 600 }}>Ventana de contexto utilizada: {percentage}%</span>
 											</>
 										)
 									})()}

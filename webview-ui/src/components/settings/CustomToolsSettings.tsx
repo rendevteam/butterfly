@@ -116,7 +116,10 @@ export const CustomToolsSettings = ({ enabled, onChange }: CustomToolsSettingsPr
 					</div>
 
 					{refreshError && (
-						<div className="p-2 bg-vscode-inputValidation-errorBackground text-vscode-errorForeground rounded text-sm border border-vscode-inputValidation-errorBorder">
+						<div
+							className="p-2 text-vscode-errorForeground rounded text-sm"
+							style={{ backgroundColor: "color-mix(in srgb, var(--vscode-editor-background) 92%, var(--vscode-errorForeground))" }}
+						>
 							{t("settings:experimental.CUSTOM_TOOLS.refreshError")}: {refreshError}
 						</div>
 					)}
@@ -129,7 +132,9 @@ export const CustomToolsSettings = ({ enabled, onChange }: CustomToolsSettingsPr
 						processedTools.map((tool) => (
 							<div
 								key={tool.name}
-								className="bg-vscode-editor-background border border-vscode-panel-border rounded space-y-3 p-3">
+								className="rounded space-y-3 p-3"
+								style={{ backgroundColor: "color-mix(in srgb, var(--vscode-editor-background) 92%, var(--vscode-foreground))" }}
+							>
 								<div className="space-y-1">
 									<div className="font-medium text-vscode-foreground">{tool.name}</div>
 									{tool.source && (
@@ -151,7 +156,7 @@ export const CustomToolsSettings = ({ enabled, onChange }: CustomToolsSettingsPr
 											{tool.parameters.map((param) => (
 												<div
 													key={param.name}
-													className="flex items-start gap-2 text-xs pl-2 py-1 border-l-2 border-vscode-panel-border">
+													className="flex items-start gap-2 text-xs pl-2 py-1 border-l-2 border-[var(--rencode-color-ren)]/40">
 													<code className="text-vscode-textLink-foreground font-mono">
 														{param.name}
 													</code>

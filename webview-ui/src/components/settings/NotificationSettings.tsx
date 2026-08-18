@@ -46,7 +46,7 @@ export const NotificationSettings = ({
 				</SearchableSetting>
 
 				{ttsEnabled && (
-					<div className="flex flex-col gap-3 pl-3 border-l-2 border-vscode-button-background">
+					<div className="flex flex-col gap-3 pl-3 border-l-2 border-[var(--rencode-color-ren)]/40">
 						<SearchableSetting
 							settingId="notifications-tts-speed"
 							section="notifications"
@@ -85,7 +85,7 @@ export const NotificationSettings = ({
 				</SearchableSetting>
 
 				{soundEnabled && (
-					<div className="flex flex-col gap-3 pl-3 border-l-2 border-vscode-button-background">
+					<div className="flex flex-col gap-3 pl-3 border-l-2 border-[var(--rencode-color-ren)]/40">
 						<SearchableSetting
 							settingId="notifications-sound-volume"
 							section="notifications"

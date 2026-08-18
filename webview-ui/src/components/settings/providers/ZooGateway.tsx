@@ -80,7 +80,10 @@ export const ZooGateway = ({
 
 	return (
 		<>
-			<div className="flex flex-col gap-1 rounded-md border border-vscode-panel-border p-2">
+			<div
+				className="flex flex-col gap-1 rounded-md p-2"
+				style={{ backgroundColor: "color-mix(in srgb, var(--vscode-editor-background) 92%, var(--vscode-foreground))" }}
+			>
 				<div className="flex items-center justify-between">
 					<label className="block text-sm font-medium">{t("settings:providers.zooGateway.account")}</label>
 					{zooCodeIsAuthenticated && zooCodeUserEmail && (

@@ -113,7 +113,6 @@ export const CreateSlashCommandDialog: React.FC<CreateSlashCommandDialogProps> =
 							onChange={handleNameChange}
 							placeholder={t("settings:slashCommands.createDialog.namePlaceholder")}
 							maxLength={64}
-							/* C8.01 (2026-08-16): radius de input unificado */
 							className="w-full bg-vscode-input-background text-vscode-input-foreground border border-vscode-input-border rounded-[var(--rencode-radius-input)] px-3 py-2 text-sm focus:outline-none focus:border-vscode-focusBorder"
 						/>
 						<span className="text-xs text-vscode-descriptionForeground">

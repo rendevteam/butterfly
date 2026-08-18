@@ -121,7 +121,10 @@ export const ModelInfoView = ({
 					<div className="text-xs text-vscode-descriptionForeground mb-1">
 						{t("settings:serviceTier.pricingTableTitle")}
 					</div>
-					<div className="border border-vscode-dropdown-border rounded-xs overflow-hidden">
+					<div
+						className="rounded-xs overflow-hidden"
+						style={{ backgroundColor: "color-mix(in srgb, var(--vscode-editor-background) 92%, var(--vscode-foreground))" }}
+					>
 						<table className="w-full text-sm">
 							<thead className="bg-vscode-dropdown-background">
 								<tr>
@@ -138,14 +141,14 @@ export const ModelInfoView = ({
 								</tr>
 							</thead>
 							<tbody>
-								<tr className="border-t border-vscode-dropdown-border/60">
+								<tr className="border-t border-vscode-dropdown-border/20">
 									<td className="px-3 py-1.5">{t("settings:serviceTier.standard")}</td>
 									<td className="px-3 py-1.5 text-right">{fmt(modelInfo?.inputPrice)}</td>
 									<td className="px-3 py-1.5 text-right">{fmt(modelInfo?.outputPrice)}</td>
 									<td className="px-3 py-1.5 text-right">{fmt(modelInfo?.cacheReadsPrice)}</td>
 								</tr>
 								{allowedTierNames.includes("flex") && (
-									<tr className="border-t border-vscode-dropdown-border/60">
+									<tr className="border-t border-vscode-dropdown-border/20">
 										<td className="px-3 py-1.5">{t("settings:serviceTier.flex")}</td>
 										<td className="px-3 py-1.5 text-right">
 											{fmt(
@@ -168,7 +171,7 @@ export const ModelInfoView = ({
 									</tr>
 								)}
 								{allowedTierNames.includes("priority") && (
-									<tr className="border-t border-vscode-dropdown-border/60">
+									<tr className="border-t border-vscode-dropdown-border/20">
 										<td className="px-3 py-1.5">{t("settings:serviceTier.priority")}</td>
 										<td className="px-3 py-1.5 text-right">
 											{fmt(

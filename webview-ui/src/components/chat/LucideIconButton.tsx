@@ -27,7 +27,6 @@ export const LucideIconButton = forwardRef<HTMLButtonElement, LucideIconButtonPr
 						"text-vscode-foreground opacity-85",
 						"transition-all duration-150",
 						"focus:outline-none focus-visible:ring-1 focus-visible:ring-vscode-focusBorder",
-						/* C8.01 (2026-08-16): superficies neutras vía tokens (funcionan en dark y light) */
 						"active:bg-[var(--rencode-surface-active)]",
 						!disabled && "cursor-pointer hover:opacity-100 hover:bg-[var(--rencode-surface-hover)]",
 						disabled && "cursor-not-allowed opacity-40 hover:bg-transparent active:bg-transparent",

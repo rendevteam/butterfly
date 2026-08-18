@@ -194,7 +194,7 @@
 		"wantsToFetch": "Ren quiere obtener instrucciones detalladas para ayudar con la tarea actual"
 	},
 	"fileOperations": {
-		"wantsToRead": "Ren está leyendo un archivo",
+		"wantsToRead": "Ren está leyendo un archivo...",
 		"wantsToReadOutsideWorkspace": "Ren quiere leer este archivo fuera del espacio de trabajo",
 		"didRead": "Ren leyó este archivo",
 		"wantsToEdit": "Ren está editando un archivo. En proceso...",
@@ -207,7 +207,7 @@
 		"wantsToInsertWithLineNumber": "Ren quiere insertar contenido en este archivo en la línea {{lineNumber}}",
 		"wantsToInsertAtEnd": "Ren quiere añadir contenido al final de este archivo",
 		"wantsToReadAndXMore": "Ren quiere leer este archivo y {{count}} más",
-		"wantsToReadMultiple": "Ren está leyendo archivos en paralelo",
+		"wantsToReadMultiple": "Ren está leyendo archivos en paralelo...",
 		"wantsToApplyBatchChanges": "Ren quiere aplicar cambios a múltiples archivos",
 		"wantsToGenerateImage": "Ren quiere generar una imagen",
 		"wantsToGenerateImageOutsideWorkspace": "Ren quiere generar una imagen fuera del espacio de trabajo",
@@ -215,9 +215,9 @@
 		"didGenerateImage": "Ren generó una imagen"
 	},
 	"directoryOperations": {
-		"wantsToViewTopLevel": "Ren está revisando archivos de nivel superior",
+		"wantsToViewTopLevel": "Ren está revisando archivos de nivel superior...",
 		"didViewTopLevel": "Ren vio los archivos de nivel superior en este directorio",
-		"wantsToViewRecursive": "Ren está listando los archivos de un directorio",
+		"wantsToViewRecursive": "Ren está listando los archivos de un directorio...",
 		"didViewRecursive": "Ren vio recursivamente todos los archivos en este directorio",
 		"wantsToSearch": "Ren está buscando los términos <code>{{regex}}</code>",
 		"didSearch": "Ren buscó en este directorio <code>{{regex}}</code>",

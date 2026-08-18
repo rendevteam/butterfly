@@ -88,7 +88,7 @@ export const RulesSettings: React.FC = () => {
 
 	const renderRuleItem = useCallback(
 		(rule: RuleMetadata) => (
-			<div key={rule.id} className="p-2.5 px-2 rounded-xl border border-transparent">
+			<div key={rule.id} className="p-2.5 px-2 rounded-xl bg-[var(--rencode-surface-chip-bg)]">
 				<div className="flex items-start justify-between gap-2 flex-col min-[400px]:flex-row overflow-hidden">
 					<div className="flex-1 min-w-0">
 						<div className="flex items-center gap-2 overflow-hidden">

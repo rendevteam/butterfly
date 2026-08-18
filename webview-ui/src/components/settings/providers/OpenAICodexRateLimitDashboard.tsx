@@ -129,7 +129,10 @@ export const OpenAICodexRateLimitDashboard: React.FC<OpenAICodexRateLimitDashboa
 
 	if (isLoading && !rateLimits) {
 		return (
-			<div className="bg-vscode-editor-background border border-vscode-panel-border rounded-md p-3">
+			<div
+				className="rounded-md p-3"
+				style={{ backgroundColor: "color-mix(in srgb, var(--vscode-editor-background) 92%, var(--vscode-foreground))" }}
+			>
 				<div className="text-sm text-vscode-descriptionForeground">
 					{t("settings:providers.openAiCodexRateLimits.loading")}
 				</div>
@@ -139,7 +142,10 @@ export const OpenAICodexRateLimitDashboard: React.FC<OpenAICodexRateLimitDashboa
 
 	if (error) {
 		return (
-			<div className="bg-vscode-editor-background border border-vscode-panel-border rounded-md p-3">
+			<div
+				className="rounded-md p-3"
+				style={{ backgroundColor: "color-mix(in srgb, var(--vscode-editor-background) 92%, var(--vscode-foreground))" }}
+			>
 				<div className="flex items-center justify-between">
 					<div className="text-sm text-vscode-errorForeground">
 						{t("settings:providers.openAiCodexRateLimits.loadError")}
@@ -187,7 +193,10 @@ export const OpenAICodexRateLimitDashboard: React.FC<OpenAICodexRateLimitDashboa
 	}
 
 	return (
-		<div className="bg-vscode-editor-background border border-vscode-panel-border rounded-md p-3">
+		<div
+			className="rounded-md p-3"
+			style={{ backgroundColor: "color-mix(in srgb, var(--vscode-editor-background) 92%, var(--vscode-foreground))" }}
+		>
 			<div className="mb-3">
 				<div className="text-sm font-medium text-vscode-foreground">
 					{t("settings:providers.openAiCodexRateLimits.title", { planLabel })}

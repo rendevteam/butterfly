@@ -158,7 +158,7 @@ const PromptsSettings = ({
 					/>
 
 					{activeSupportOption === "ENHANCE" && (
-						<div className="mt-4 flex flex-col gap-3 pl-3 border-l-2 border-vscode-button-background">
+						<div className="mt-4 flex flex-col gap-3 pl-3 border-l-2 border-[var(--rencode-color-ren)]/40">
 							<div>
 								<label className="block font-medium mb-1">
 									{t("prompts:supportPrompts.enhance.apiConfiguration")}

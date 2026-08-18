@@ -116,7 +116,7 @@ export const TerminalSettings = ({
 							<div>{t("settings:terminal.basic.label")}</div>
 						</div>
 					</div>
-					<div className="flex flex-col gap-3 pl-3 border-l-2 border-vscode-button-background">
+					<div className="flex flex-col gap-3 pl-3 border-l-2 border-[var(--rencode-color-ren)]/40">
 						<SearchableSetting
 							settingId="terminal-output-preview-size"
 							section="terminal"
@@ -163,7 +163,7 @@ export const TerminalSettings = ({
 							{t("settings:terminal.advanced.description")}
 						</div>
 					</div>
-					<div className="flex flex-col gap-3 pl-3 border-l-2 border-vscode-button-background">
+					<div className="flex flex-col gap-3 pl-3 border-l-2 border-[var(--rencode-color-ren)]/40">
 						<SearchableSetting
 							settingId="terminal-shell-integration-disabled"
 							section="terminal"

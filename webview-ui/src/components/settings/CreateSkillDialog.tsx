@@ -197,7 +197,6 @@ export const CreateSkillDialog: React.FC<CreateSkillDialogProps> = ({
 							onChange={handleNameChange}
 							placeholder={t("settings:skills.createDialog.namePlaceholder")}
 							maxLength={64}
-							/* C8.01 (2026-08-16): radius de input unificado */
 							className="w-full bg-vscode-input-background text-vscode-input-foreground border border-vscode-input-border rounded-[var(--rencode-radius-input)] px-3 py-2 focus:outline-none focus:border-vscode-focusBorder"
 						/>
 						{nameError && <span className="text-xs text-vscode-errorForeground">{t(nameError)}</span>}

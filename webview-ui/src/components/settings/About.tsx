@@ -203,7 +203,10 @@ export const About = ({ telemetrySetting, setTelemetrySetting, debug, setDebug, 
 					label={t("settings:about.manageSettings")}>
 					{/* Iteration 18 (2026-07-10): Ocultamiento de elementos UI - Título "Gestionar Configuración" */}
 					{/* <h3>{t("settings:about.manageSettings")}</h3> */}
-					<div className="flex flex-wrap items-center gap-2">
+					<div
+						className="flex flex-wrap items-center gap-2 rounded-lg p-3"
+						style={{ backgroundColor: "color-mix(in srgb, var(--vscode-editor-background) 92%, var(--vscode-foreground))" }}
+					>
 						<Button onClick={() => vscode.postMessage({ type: "exportSettings" })} className="w-28">
 							<Upload className="p-0.5" />
 							{t("settings:footer.settings.export")}
@@ -230,9 +233,12 @@ export const About = ({ telemetrySetting, setTelemetrySetting, debug, setDebug, 
 					settingId="about-import-roo-history"
 					section="about"
 					label={t("settings:about.rooHistoryImport.settingLabel")}>
-					<div className="space-y-3 rounded-lg border border-vscode-focusBorder/40 bg-vscode-editorWidget-background/40 p-3">
+					<div
+						className="space-y-3 rounded-lg p-3"
+						style={{ backgroundColor: "color-mix(in srgb, var(--vscode-editor-background) 92%, var(--vscode-foreground))" }}
+					>
 						<div className="flex items-start gap-3">
-							<div className="rounded-md border border-vscode-focusBorder/30 bg-vscode-button-background/15 p-2 text-vscode-button-background">
+							<div className="rounded-md bg-[var(--rencode-surface-chip-bg)] p-2 text-vscode-button-background">
 								<ArrowRightLeft className="size-4" />
 							</div>
 							<div className="min-w-0">
@@ -245,7 +251,10 @@ export const About = ({ telemetrySetting, setTelemetrySetting, debug, setDebug, 
 							</div>
 						</div>
 						{shouldShowImportProgress && (
-							<div className="space-y-2 rounded-md border border-vscode-focusBorder/25 bg-vscode-editor-background/70 p-3">
+							<div
+								className="space-y-2 rounded-md p-3"
+								style={{ backgroundColor: "color-mix(in srgb, var(--vscode-editor-background) 92%, var(--vscode-foreground))" }}
+							>
 								<div className="flex items-center justify-between gap-3 text-sm" aria-live="polite">
 									<div className="flex items-center gap-2 text-vscode-foreground">
 										{isImporting ? (

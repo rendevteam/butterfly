@@ -427,7 +427,8 @@ const ApiOptions = ({
 
 			{isRetiredSelectedProvider ? (
 				<div
-					className="rounded-md border border-vscode-panel-border px-3 py-2 text-sm text-vscode-descriptionForeground"
+					className="rounded-md px-3 py-2 text-sm text-vscode-descriptionForeground"
+					style={{ backgroundColor: "color-mix(in srgb, var(--vscode-editor-background) 92%, var(--vscode-foreground))" }}
 					data-testid="retired-provider-message">
 					{t("settings:providers.retiredProviderMessage")}
 				</div>
