@@ -1,6 +1,13 @@
 # CHANGELOG
 
-## [0.0.27] — 16/08/2026
+## [0.0.29] — 17/08/2026
+
+### Mejoras visuales
+
+- Se realizan mejoras visuales transversales al CharRow y SettingsView.
+
+
+## [0.0.28] — 16/08/2026
 
 ### ✨ Nueva feature: Autocompletado (ghost text)
 
