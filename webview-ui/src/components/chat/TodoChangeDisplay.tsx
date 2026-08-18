@@ -56,10 +56,10 @@ export function TodoChangeDisplay({ previousTodos, newTodos }: TodoChangeDisplay
 
 	return (
 		<div data-todo-changes className="overflow-hidden">
-			<div className="flex items-center gap-2">
-				{/* C8.04g (2026-08-17): color unificado con íconos de ChatRow (--rencode-color-ren) */}
-				<ListChecks className="size-4 shrink-0" style={{ color: "var(--rencode-color-ren)" }} />
-				<span className="flex-1 overflow-hidden text-ellipsis whitespace-nowrap text-base font-semibold">
+			<div className="flex items-center gap-2" style={{ gap: "var(--rencode-chatrow-header-gap)" }}>
+				{/* C8.06 (2026-08-18): ícono y título estandarizados con tokens centralizados */}
+				<ListChecks className="rencode-chatrow-icon" />
+				<span className="flex-1 overflow-hidden text-ellipsis whitespace-nowrap" style={{ fontSize: "var(--rencode-chatrow-title-size)", fontWeight: "var(--rencode-chatrow-title-weight)", color: "var(--rencode-chatrow-title)" }}>
 					{t("chat:todo.updated")}
 				</span>
 			</div>

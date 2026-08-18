@@ -144,9 +144,9 @@ export const RulesSettings: React.FC = () => {
 				<div className="flex flex-col gap-1">
 					{hasWorkspace && (
 						<>
-							<div className="flex items-center gap-2 px-2 py-2 mt-2 cursor-default">
-								<Folder className="size-4 shrink-0" />
-								<span className="font-medium text-lg">{t("settings:rules.workspaceRules")}</span>
+							<div className="flex items-center px-2 py-2 mt-2 cursor-default" style={{ gap: "var(--rencode-settings-section-gap)" }}>
+								<Folder className="rencode-chatrow-icon" />
+								<span className="rencode-settings-section-title">{t("settings:rules.workspaceRules")}</span>
 							</div>
 							{projectRules.length > 0 ? (
 								projectRules.map(renderRuleItem)
@@ -158,9 +158,9 @@ export const RulesSettings: React.FC = () => {
 						</>
 					)}
 
-					<div className="flex items-center gap-2 px-2 py-2 mt-2 cursor-default">
-						<Globe className="size-4 shrink-0" />
-						<span className="font-medium text-lg">{t("settings:rules.globalRules")}</span>
+					<div className="flex items-center px-2 py-2 mt-2 cursor-default" style={{ gap: "var(--rencode-settings-section-gap)" }}>
+						<Globe className="rencode-chatrow-icon" />
+						<span className="rencode-settings-section-title">{t("settings:rules.globalRules")}</span>
 					</div>
 					{globalRules.length > 0 ? (
 						globalRules.map(renderRuleItem)

@@ -247,9 +247,9 @@ export const SkillsSettings: React.FC = () => {
 					{/* Project Skills Section - Only show if in a workspace */}
 					{hasWorkspace && (
 						<>
-							<div className="flex items-center gap-2 px-2 py-2 mt-2 cursor-default">
-								<Folder className="size-4 shrink-0" />
-								<span className="font-medium text-lg">{t("settings:skills.workspaceSkills")}</span>
+							<div className="flex items-center px-2 py-2 mt-2 cursor-default" style={{ gap: "var(--rencode-settings-section-gap)" }}>
+								<Folder className="rencode-chatrow-icon" />
+								<span className="rencode-settings-section-title">{t("settings:skills.workspaceSkills")}</span>
 							</div>
 							{projectSkills.length > 0 ? (
 								projectSkills.map(renderSkillItem)
@@ -262,9 +262,9 @@ export const SkillsSettings: React.FC = () => {
 					)}
 
 					{/* Global Skills Section */}
-					<div className="flex items-center gap-2 px-2 py-2 mt-2 cursor-default">
-						<Globe className="size-4 shrink-0" />
-						<span className="font-medium text-lg">{t("settings:skills.globalSkills")}</span>
+					<div className="flex items-center px-2 py-2 mt-2 cursor-default" style={{ gap: "var(--rencode-settings-section-gap)" }}>
+						<Globe className="rencode-chatrow-icon" />
+						<span className="rencode-settings-section-title">{t("settings:skills.globalSkills")}</span>
 					</div>
 					{globalSkills.length > 0 ? (
 						globalSkills.map(renderSkillItem)

@@ -235,8 +235,8 @@ export const ErrorRow = memo(
 				<div className="group pr-2">
 					{errorTitle && (
 						<div className={headerClassName || "flex items-center justify-between gap-2 break-words"}>
-							<MessageCircleWarning className="w-4 text-vscode-errorForeground" />
-							<span className="font-bold grow cursor-default">{errorTitle}</span>
+							<MessageCircleWarning className="rencode-chatrow-icon" style={{ color: "var(--vscode-errorForeground)" }} />
+							<span className="grow cursor-default" style={{ fontSize: "var(--rencode-chatrow-title-size)", fontWeight: "var(--rencode-chatrow-title-weight)" }}>{errorTitle}</span>
 							<div className="flex items-center gap-2">
 								{docsURL && (
 									<a
@@ -266,7 +266,7 @@ export const ErrorRow = memo(
 							</div>
 						</div>
 					)}
-					<div className="ml-2 pl-4 mt-1 pt-0.5 border-l-2 border-[var(--rencode-color-ren)]/40">
+					<div className="rencode-border-l ml-2 pl-4 mt-1 pt-0.5">
 						<p
 							className={
 								messageClassName ||

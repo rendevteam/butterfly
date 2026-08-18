@@ -36,8 +36,8 @@ export const WarningRow: React.FC<WarningRowProps> = ({ title, message, docsURL,
 	return (
 		<div className="group pr-2 py-2">
 			<div className="flex items-center justify-between gap-2 break-words">
-				<TriangleAlert className="w-4 text-vscode-editorWarning-foreground shrink-0" />
-				<span className="font-bold text-vscode-editorWarning-foreground grow cursor-default">{title}</span>
+				<TriangleAlert className="rencode-chatrow-icon" style={{ color: "var(--vscode-editorWarning-foreground)" }} />
+				<span className="grow cursor-default" style={{ fontSize: "var(--rencode-chatrow-title-size)", fontWeight: "var(--rencode-chatrow-title-weight)", color: "var(--vscode-editorWarning-foreground)" }}>{title}</span>
 				{docsURL && (
 					<a
 						href={docsURL}
@@ -51,7 +51,7 @@ export const WarningRow: React.FC<WarningRowProps> = ({ title, message, docsURL,
 					</a>
 				)}
 			</div>
-			<div className="cursor-default ml-2 pl-4 mt-1 pt-0.5 border-l-2 border-[var(--rencode-color-ren)]/40">
+			<div className="rencode-border-l cursor-default ml-2 pl-4 mt-1 pt-0.5">
 				<p className="my-0 font-light whitespace-pre-wrap break-words text-vscode-descriptionForeground">
 					{message}
 					{actionText && onAction && (

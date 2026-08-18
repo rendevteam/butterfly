@@ -177,9 +177,9 @@ export const SlashCommandsSettings: React.FC = () => {
 					{/* Project Commands Section - Only show if in a workspace */}
 					{hasWorkspace && (
 						<>
-							<div className="flex items-center gap-2 px-2 py-2 mt-2 cursor-default">
-								<Folder className="size-4 shrink-0" />
-								<span className="font-medium text-lg">
+							<div className="flex items-center px-2 py-2 mt-2 cursor-default" style={{ gap: "var(--rencode-settings-section-gap)" }}>
+								<Folder className="rencode-chatrow-icon" />
+								<span className="rencode-settings-section-title">
 									{t("settings:slashCommands.workspaceCommands")}
 								</span>
 							</div>
@@ -194,9 +194,9 @@ export const SlashCommandsSettings: React.FC = () => {
 					)}
 
 					{/* Global Commands Section */}
-					<div className="flex items-center gap-2 px-2 py-2 mt-2 cursor-default">
-						<Globe className="size-4 shrink-0" />
-						<span className="font-medium text-lg">{t("settings:slashCommands.globalCommands")}</span>
+					<div className="flex items-center px-2 py-2 mt-2 cursor-default" style={{ gap: "var(--rencode-settings-section-gap)" }}>
+						<Globe className="rencode-chatrow-icon" />
+						<span className="rencode-settings-section-title">{t("settings:slashCommands.globalCommands")}</span>
 					</div>
 					{globalCommands.length > 0 ? (
 						globalCommands.map(renderCommandItem)

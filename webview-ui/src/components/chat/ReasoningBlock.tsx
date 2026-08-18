@@ -54,10 +54,10 @@ export const ReasoningBlock = ({ content, isStreaming, isLast }: ReasoningBlockP
 				<div className="flex items-center gap-2">
 					{/* Iteración 09 apéndice (2026-07-11): Astroid para bloque de reasoning/thinking con animación sutil */}
 						<Astroid
-							className={cn("w-4", isStreaming && isLast && "animate-spin")}
+							className={cn("rencode-chatrow-icon", isStreaming && isLast && "animate-spin")}
 							style={{ color: "var(--rencode-color-ren-reasoning)", animationDuration: "3s" }}
 						/>
-					<AnimatedEllipsis text={t("chat:reasoning.thinking")} animate={isStreaming && isLast} className="font-bold text-vscode-foreground" />
+					<AnimatedEllipsis text={t("chat:reasoning.thinking")} animate={isStreaming && isLast} style={{ fontSize: "var(--rencode-chatrow-title-size)", fontWeight: "var(--rencode-chatrow-title-weight)", color: "var(--rencode-chatrow-title)" }} />
 					{elapsed > 0 && (
 						<span className="text-sm text-vscode-descriptionForeground mt-0.5">{secondsLabel}</span>
 					)}
@@ -74,7 +74,7 @@ export const ReasoningBlock = ({ content, isStreaming, isLast }: ReasoningBlockP
 			{(content?.trim()?.length ?? 0) > 0 && !isCollapsed && (
 				<div
 					ref={contentRef}
-					className="border-l-2 border-[var(--rencode-color-ren)]/40 ml-2 pl-4 pb-1 text-xs text-vscode-descriptionForeground break-words">
+					className="rencode-border-l ml-2 pl-4 pb-1 text-xs text-vscode-descriptionForeground break-words">
 					<MarkdownBlock markdown={content} />
 				</div>
 			)}

@@ -111,12 +111,12 @@ export const TerminalSettings = ({
 				{/* Basic Settings */}
 				<div className="flex flex-col gap-3">
 					<div className="flex flex-col gap-1">
-						<div className="flex items-center gap-2 font-bold">
+						<div className="rencode-settings-subtitle flex items-center" style={{ gap: "var(--rencode-settings-subtitle-gap)" }}>
 							<span className="codicon codicon-settings-gear" />
 							<div>{t("settings:terminal.basic.label")}</div>
 						</div>
 					</div>
-					<div className="flex flex-col gap-3 pl-3 border-l-2 border-[var(--rencode-color-ren)]/40">
+					<div className="flex flex-col gap-3 pl-3 rencode-border-l">
 						<SearchableSetting
 							settingId="terminal-output-preview-size"
 							section="terminal"
@@ -155,15 +155,15 @@ export const TerminalSettings = ({
 				{/*
 				<div className="flex flex-col gap-3">
 					<div className="flex flex-col gap-1">
-						<div className="flex items-center gap-2 font-bold">
-							<span className="codicon codicon-tools" />
+						<div className="rencode-settings-subtitle flex items-center" style={{ gap: "var(--rencode-settings-subtitle-gap)" }}>
+								<span className="codicon codicon-tools" />
 							<div>{t("settings:terminal.advanced.label")}</div>
 						</div>
 						<div className="text-vscode-descriptionForeground">
 							{t("settings:terminal.advanced.description")}
 						</div>
 					</div>
-					<div className="flex flex-col gap-3 pl-3 border-l-2 border-[var(--rencode-color-ren)]/40">
+					<div className="flex flex-col gap-3 pl-3 rencode-border-l">
 						<SearchableSetting
 							settingId="terminal-shell-integration-disabled"
 							section="terminal"

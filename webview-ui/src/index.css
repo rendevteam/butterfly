@@ -103,6 +103,33 @@
 	/* C8.01: radius unificado — inputs 6px, superficies/cards 8px */
 	--rencode-radius-input: 6px;
 	--rencode-radius-surface: 8px;
+
+	/* --- 7. ChatRow: tokens de diseño centralizados (C8.06, 2026-08-17) --- */
+	/* Color de íconos en headers de ChatRow (unificación cromática con marca RENDEV) */
+	--rencode-chatrow-icon: var(--rencode-color-ren);
+	/* Color de títulos en headers de ChatRow ("Tarea completada", "Ren ha dicho", etc.) */
+	--rencode-chatrow-title: var(--vscode-foreground);
+	/* Tamaño de fuente de títulos en headers de ChatRow (unificación: text-sm = 14px) */
+	--rencode-chatrow-title-size: 14px;
+	/* Grosor de fuente de títulos en headers de ChatRow */
+	--rencode-chatrow-title-weight: 700;
+	/* Tamaño de íconos en headers de ChatRow (w-4/size-4 = 16px) */
+	--rencode-chatrow-icon-size: 16px;
+	/* Espaciado entre ícono y título en headers de ChatRow */
+	--rencode-chatrow-header-gap: 10px;
+	/* Línea decorativa de indentación (hilo conductor visual, C8.04d) */
+	--rencode-chatrow-border-l-width: 2px;
+	--rencode-chatrow-border-l-color: color-mix(in srgb, var(--rencode-color-ren) 40%, transparent);
+
+	/* --- 8. Settings: tokens de diseño centralizados (C8.07, 2026-08-18) --- */
+	/* Títulos de sección principal (cards de Rules/Skills/SlashCommands) */
+	--rencode-settings-section-title-size: 18px;
+	--rencode-settings-section-title-weight: 500;
+	--rencode-settings-section-gap: 8px;
+	/* Títulos de sub-settings (encabezados dentro de rencode-border-l) */
+	--rencode-settings-subtitle-size: 14px;
+	--rencode-settings-subtitle-weight: 700;
+	--rencode-settings-subtitle-gap: 8px;
 }
 
 /* C8.01 (2026-08-16): Variante dark — colores brillados + botón primario NAVY oscuro con texto claro (marca) */
@@ -356,6 +383,33 @@
 
 	.animate-smooth-bounce {
 		animation: smooth-bounce 1s ease-in-out infinite;
+	}
+
+	/* C8.06 (2026-08-17): Línea decorativa de indentación (hilo conductor visual, C8.04d) */
+	.rencode-border-l {
+		border-left-width: var(--rencode-chatrow-border-l-width);
+		border-left-style: solid;
+		border-left-color: var(--rencode-chatrow-border-l-color);
+	}
+
+	/* C8.06 (2026-08-17): Ícono estándar en headers de ChatRow */
+	.rencode-chatrow-icon {
+		width: var(--rencode-chatrow-icon-size);
+		height: var(--rencode-chatrow-icon-size);
+		flex-shrink: 0;
+		color: var(--rencode-chatrow-icon-color, var(--rencode-chatrow-icon));
+	}
+
+	/* C8.07 (2026-08-18): Títulos de sección principal en Settings (cards de Rules/Skills/SlashCommands) */
+	.rencode-settings-section-title {
+		font-size: var(--rencode-settings-section-title-size);
+		font-weight: var(--rencode-settings-section-title-weight);
+	}
+
+	/* C8.07 (2026-08-18): Títulos de sub-settings en Settings (encabezados dentro de secciones) */
+	.rencode-settings-subtitle {
+		font-size: var(--rencode-settings-subtitle-size);
+		font-weight: var(--rencode-settings-subtitle-weight);
 	}
 }
 

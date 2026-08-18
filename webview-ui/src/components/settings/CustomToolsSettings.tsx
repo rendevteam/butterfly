@@ -156,7 +156,7 @@ export const CustomToolsSettings = ({ enabled, onChange }: CustomToolsSettingsPr
 											{tool.parameters.map((param) => (
 												<div
 													key={param.name}
-													className="flex items-start gap-2 text-xs pl-2 py-1 border-l-2 border-[var(--rencode-color-ren)]/40">
+													className="flex items-start gap-2 text-xs pl-2 py-1 rencode-border-l">
 													<code className="text-vscode-textLink-foreground font-mono">
 														{param.name}
 													</code>

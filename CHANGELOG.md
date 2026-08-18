@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## [0.0.30] — 18/08/2026
+
+### Centralización de tokens de diseño (ChatRow + Settings)
+
+Unificación del sistema de diseño del webview en tokens CSS centralizados (`index.css`), eliminando los valores hardcodeados repetidos en cada componente. Cambiar una propiedad globalmente (color, tamaño, peso, grosor, espaciado) ahora se hace en un solo lugar.
+
+- **ChatRow:** tokens `--rencode-chatrow-*` (color de íconos, color/tamaño/peso de títulos, tamaño de ícono, gap del header, grosor/color de la línea de indentación) + clases utilitarias `.rencode-border-l` y `.rencode-chatrow-icon`. Se eliminaron ~25 `fontWeight: "bold"` y ~20 `size-4 shrink-0` redundantes: los headers ahora heredan de un único `headerStyle`.
+- **Settings:** tokens `--rencode-settings-*` + clases `.rencode-settings-section-title` (sección 18px/500) y `.rencode-settings-subtitle` (sub-setting 14px/700), unificando los dos niveles jerárquicos de títulos y el espaciado entre ícono y texto.
+- **Componentes alineados:** ChatRow, ErrorRow, WarningRow, ReasoningBlock, TodoChangeDisplay, y secciones de Settings (Rules, Skills, Slash Commands, Auto-approve, Terminal, Context Management, Custom Tools).
+
+---
+
 ## [0.0.29] — 17/08/2026
 
 ### Mejoras visuales

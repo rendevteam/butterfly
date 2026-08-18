@@ -514,8 +514,8 @@ export const ContextManagementSettings = ({
 					</VSCodeCheckbox>
 				</SearchableSetting>
 				{autoCondenseContext && (
-					<div className="flex flex-col gap-3 pl-3 border-l-2 border-[var(--rencode-color-ren)]/40">
-						<div className="flex items-center gap-4 font-bold">
+					<div className="flex flex-col gap-3 pl-3 rencode-border-l">
+						<div className="rencode-settings-subtitle flex items-center" style={{ gap: "var(--rencode-settings-subtitle-gap)" }}>
 							<FoldVertical size={16} />
 							<div>{t("settings:contextManagement.condensingThreshold.label")}</div>
 						</div>
