@@ -100,17 +100,17 @@
 	"enqueueMessage": "Agregar mensaje a la cola (se enviará después de que termine la tarea actual)",
 	"scrollToBottom": "Desplazarse al final del chat",
 	"scrollToLatestCheckpoint": "Desplazarse al checkpoint anterior",
-	"about": "Aquí encontrarás tu historial de tareas recientes. Renómbralas, crea favoritos y continúa cuando gustes.",
+	"about": "Aquí encontrarás tu historial de tareas recientes. Renómbrolas, crea favoritos y continúa cuando gustes.",
 	"docs": "Consulta nuestra <DocsLink>documentación</DocsLink> para saber más.",
 	"onboarding": "Tu lista de tareas en este espacio de trabajo está vacía.",
 	"rooTips": {
 		"customizableModes": {
 			"title": "Todo en uno",
-			"description": "Olvídate de configurar múltiples modos para trabajar de manera eficiente y resolutiva. Ren es capaz de llevar a cabo todo tipo de tareas."
+			"description": "Olvídate de configurar múltiples modos para trabajar de manera eficiente y resolutiva. {{agentName}} es capaz de llevar a cabo todo tipo de tareas."
 		},
 		"modelAgnostic": {
 			"title": "Utiliza el proveedor que desees",
-			"description": "Tanto si eres entusiasta de los modelos OpenSource, como si tienes un proveedor favorito, Ren es la herramienta indicada."
+			"description": "Tanto si eres entusiasta de los modelos OpenSource, como si tienes un proveedor favorito, {{agentName}} es la herramienta indicada."
 		}
 	},
 	"selectMode": "Seleccionar modo de interacción",
@@ -132,7 +132,7 @@
 		"title": "Modos",
 		"marketplace": "Marketplace de Modos",
 		"settings": "Configuración de Modos",
-		"description": "Personalidades especializadas que adaptan el comportamiento de Ren.",
+		"description": "Personalidades especializadas que adaptan el comportamiento de {{agentName}}.",
 		"searchPlaceholder": "Buscar modos...",
 		"noResults": "No se encontraron resultados"
 	},
@@ -146,7 +146,7 @@
 	"diffError": {
 		"title": "Edición fallida"
 	},
-	"troubleMessage": "Ren está teniendo problemas...",
+	"troubleMessage": "{{agentName}} está teniendo problemas...",
 	"apiRequest": {
 		"title": "Solicitud procesada exitosamente.",
 		"failed": "La solicitud de API ha fallado",
@@ -191,48 +191,48 @@
 		"current": "Actual"
 	},
 	"instructions": {
-		"wantsToFetch": "Ren quiere obtener instrucciones detalladas para ayudar con la tarea actual"
+		"wantsToFetch": "{{agentName}} quiere obtener instrucciones detalladas para ayudar con la tarea actual"
 	},
 	"fileOperations": {
-		"wantsToRead": "Ren está leyendo un archivo...",
-		"wantsToReadOutsideWorkspace": "Ren quiere leer este archivo fuera del espacio de trabajo",
-		"didRead": "Ren leyó este archivo",
-		"wantsToEdit": "Ren está editando un archivo. En proceso...",
-		"wantsToEditOutsideWorkspace": "Ren quiere editar este archivo fuera del espacio de trabajo",
-		"wantsToEditProtected": "Ren quiere editar un archivo de configuración protegido",
-		"wantsToCreate": "Ren quiere crear un nuevo archivo",
-		"wantsToSearchReplace": "Roo quiere realizar búsqueda y reemplazo en este archivo",
-		"didSearchReplace": "Roo realizó búsqueda y reemplazo en este archivo",
-		"wantsToInsert": "Ren quiere insertar contenido en este archivo",
-		"wantsToInsertWithLineNumber": "Ren quiere insertar contenido en este archivo en la línea {{lineNumber}}",
-		"wantsToInsertAtEnd": "Ren quiere añadir contenido al final de este archivo",
-		"wantsToReadAndXMore": "Ren quiere leer este archivo y {{count}} más",
-		"wantsToReadMultiple": "Ren está leyendo archivos en paralelo...",
-		"wantsToApplyBatchChanges": "Ren quiere aplicar cambios a múltiples archivos",
-		"wantsToGenerateImage": "Ren quiere generar una imagen",
-		"wantsToGenerateImageOutsideWorkspace": "Ren quiere generar una imagen fuera del espacio de trabajo",
-		"wantsToGenerateImageProtected": "Ren quiere generar una imagen en una ubicación protegida",
-		"didGenerateImage": "Ren generó una imagen"
+		"wantsToRead": "{{agentName}} está leyendo un archivo...",
+		"wantsToReadOutsideWorkspace": "{{agentName}} quiere leer este archivo fuera del espacio de trabajo",
+		"didRead": "{{agentName}} leyó este archivo",
+		"wantsToEdit": "{{agentName}} está editando un archivo. En proceso...",
+		"wantsToEditOutsideWorkspace": "{{agentName}} quiere editar este archivo fuera del espacio de trabajo",
+		"wantsToEditProtected": "{{agentName}} quiere editar un archivo de configuración protegido",
+		"wantsToCreate": "{{agentName}} quiere crear un nuevo archivo",
+		"wantsToSearchReplace": "{{agentName}} quiere realizar búsqueda y reemplazo en este archivo",
+		"didSearchReplace": "{{agentName}} realizó búsqueda y reemplazo en este archivo",
+		"wantsToInsert": "{{agentName}} quiere insertar contenido en este archivo",
+		"wantsToInsertWithLineNumber": "{{agentName}} quiere insertar contenido en este archivo en la línea {{lineNumber}}",
+		"wantsToInsertAtEnd": "{{agentName}} quiere añadir contenido al final de este archivo",
+		"wantsToReadAndXMore": "{{agentName}} quiere leer este archivo y {{count}} más",
+		"wantsToReadMultiple": "{{agentName}} está leyendo archivos en paralelo...",
+		"wantsToApplyBatchChanges": "{{agentName}} quiere aplicar cambios a múltiples archivos",
+		"wantsToGenerateImage": "{{agentName}} quiere generar una imagen",
+		"wantsToGenerateImageOutsideWorkspace": "{{agentName}} quiere generar una imagen fuera del espacio de trabajo",
+		"wantsToGenerateImageProtected": "{{agentName}} quiere generar una imagen en una ubicación protegida",
+		"didGenerateImage": "{{agentName}} generó una imagen"
 	},
 	"directoryOperations": {
-		"wantsToViewTopLevel": "Ren está revisando archivos de nivel superior...",
-		"didViewTopLevel": "Ren vio los archivos de nivel superior en este directorio",
-		"wantsToViewRecursive": "Ren está listando los archivos de un directorio...",
-		"didViewRecursive": "Ren vio recursivamente todos los archivos en este directorio",
-		"wantsToSearch": "Ren está buscando los términos <code>{{regex}}</code>",
-		"didSearch": "Ren buscó en este directorio <code>{{regex}}</code>",
-		"wantsToSearchOutsideWorkspace": "Ren quiere buscar en este directorio (fuera del espacio de trabajo) <code>{{regex}}</code>",
-		"didSearchOutsideWorkspace": "Ren buscó en este directorio (fuera del espacio de trabajo) <code>{{regex}}</code>",
-		"wantsToViewTopLevelOutsideWorkspace": "Ren quiere ver archivos de nivel superior (fuera del espacio de trabajo)",
-		"didViewTopLevelOutsideWorkspace": "Ren vio los archivos de nivel superior en este directorio (fuera del espacio de trabajo)",
-		"wantsToViewRecursiveOutsideWorkspace": "Ren está listando archivos fuera del espacio de trabajo",
-		"didViewRecursiveOutsideWorkspace": "Ren vio recursivamente todos los archivos en este directorio (fuera del espacio de trabajo)",
-		"wantsToViewMultipleDirectories": "Ren quiere ver varios directorios"
+		"wantsToViewTopLevel": "{{agentName}} está revisando archivos de nivel superior...",
+		"didViewTopLevel": "{{agentName}} vio los archivos de nivel superior en este directorio",
+		"wantsToViewRecursive": "{{agentName}} está listando los archivos de un directorio...",
+		"didViewRecursive": "{{agentName}} vio recursivamente todos los archivos en este directorio",
+		"wantsToSearch": "{{agentName}} está buscando los términos <code>{{regex}}</code>",
+		"didSearch": "{{agentName}} buscó en este directorio <code>{{regex}}</code>",
+		"wantsToSearchOutsideWorkspace": "{{agentName}} quiere buscar en este directorio (fuera del espacio de trabajo) <code>{{regex}}</code>",
+		"didSearchOutsideWorkspace": "{{agentName}} buscó en este directorio (fuera del espacio de trabajo) <code>{{regex}}</code>",
+		"wantsToViewTopLevelOutsideWorkspace": "{{agentName}} quiere ver archivos de nivel superior (fuera del espacio de trabajo)",
+		"didViewTopLevelOutsideWorkspace": "{{agentName}} vio los archivos de nivel superior en este directorio (fuera del espacio de trabajo)",
+		"wantsToViewRecursiveOutsideWorkspace": "{{agentName}} está listando archivos fuera del espacio de trabajo",
+		"didViewRecursiveOutsideWorkspace": "{{agentName}} vio recursivamente todos los archivos en este directorio (fuera del espacio de trabajo)",
+		"wantsToViewMultipleDirectories": "{{agentName}} quiere ver varios directorios"
 	},
 	"commandOutput": "Salida del comando",
 	"commandExecution": {
 		"abort": "Abortar",
-		"running": "Ren está usando la consola",
+		"running": "{{agentName}} está usando la consola",
 		"pid": "PID: {{pid}}",
 		"exitStatus": "Salió con el estado {{exitCode}}",
 		"malformedCommand": "Comando mal formado: error de sintaxis del shell",
@@ -250,24 +250,24 @@
 	"response": "Respuesta",
 	"arguments": "Argumentos",
 	"text": {
-		"rooSaid": "Ren ha dicho"
+		"rooSaid": "{{agentName}} ha dicho"
 	},
 	"feedback": {
 		"youSaid": "Has dicho"
 	},
 	"mcp": {
-		"wantsToUseTool": "Ren quiere usar una herramienta en el servidor MCP {{serverName}}",
-		"wantsToAccessResource": "Ren quiere acceder a un recurso en el servidor MCP {{serverName}}"
+		"wantsToUseTool": "{{agentName}} quiere usar una herramienta en el servidor MCP {{serverName}}",
+		"wantsToAccessResource": "{{agentName}} quiere acceder a un recurso en el servidor MCP {{serverName}}"
 	},
 	"modes": {
-		"wantsToSwitch": "Ren quiere cambiar a modo <code>{{mode}}</code>",
-		"wantsToSwitchWithReason": "Ren quiere cambiar a modo <code>{{mode}}</code> porque: {{reason}}",
-		"didSwitch": "Ren cambió a modo <code>{{mode}}</code>",
-		"didSwitchWithReason": "Ren cambió a modo <code>{{mode}}</code> porque: {{reason}}"
+		"wantsToSwitch": "{{agentName}} quiere cambiar a modo <code>{{mode}}</code>",
+		"wantsToSwitchWithReason": "{{agentName}} quiere cambiar a modo <code>{{mode}}</code> porque: {{reason}}",
+		"didSwitch": "{{agentName}} cambió a modo <code>{{mode}}</code>",
+		"didSwitchWithReason": "{{agentName}} cambió a modo <code>{{mode}}</code> porque: {{reason}}"
 	},
 	"subtasks": {
-		"wantsToCreate": "Ren quiere crear una nueva subtarea en modo <code>{{mode}}</code>",
-		"wantsToFinish": "Ren quiere finalizar esta subtarea",
+		"wantsToCreate": "{{agentName}} quiere crear una nueva subtarea en modo <code>{{mode}}</code>",
+		"wantsToFinish": "{{agentName}} quiere finalizar esta subtarea",
 		"newTaskContent": "Instrucciones de la subtarea",
 		"completionContent": "Subtarea completada",
 		"resultContent": "Resultados de la subtarea",
@@ -276,7 +276,7 @@
 		"goToSubtask": "Ver tarea"
 	},
 	"questions": {
-		"hasQuestion": "Ren tiene una pregunta"
+		"hasQuestion": "{{agentName}} tiene una pregunta"
 	},
 	"taskCompleted": "Tarea completada",
 	"modelResponseIncomplete": "Respuesta del modelo incompleta",
@@ -292,7 +292,7 @@
 		"copyToClipboard": "Copiar al portapapeles",
 		"copied": "¡Copiado!",
 		"diagnostics": "Obtener información de error detallada",
-		"proxyProvider": "Parece que estás usando un proveedor basado en proxy. Asegúrate de revisar sus registros y de que no está reescribiendo las solicitudes de Ren."
+		"proxyProvider": "Parece que estás usando un proveedor basado en proxy. Asegúrate de revisar sus registros y de que no está reescribiendo las solicitudes de {{agentName}}."
 	},
 	"powershell": {
 		"issues": "Parece que estás teniendo problemas con Windows PowerShell, por favor consulta esta"
@@ -335,8 +335,8 @@
 		}
 	},
 	"skill": {
-		"wantsToLoad": "Ren quiere cargar una habilidad",
-		"didLoad": "Ren cargó una habilidad"
+		"wantsToLoad": "{{agentName}} quiere cargar una habilidad",
+		"didLoad": "{{agentName}} cargó una habilidad"
 	},
 	"followUpSuggest": {
 		"copyToInput": "Copiar a la entrada (o Shift + clic)",
@@ -379,18 +379,18 @@
 	"ask": {
 		"autoApprovedRequestLimitReached": {
 			"title": "Límite de Solicitudes Auto-aprobadas Alcanzado",
-			"description": "Ren ha alcanzado el límite auto-aprobado de {{count}} solicitud(es) API. ¿Deseas reiniciar el contador y continuar con la tarea?",
+			"description": "{{agentName}} ha alcanzado el límite auto-aprobado de {{count}} solicitud(es) API. ¿Deseas reiniciar el contador y continuar con la tarea?",
 			"button": "Reiniciar y Continuar"
 		},
 		"autoApprovedCostLimitReached": {
 			"title": "Límite de Costo Auto-Aprobado Alcanzado",
-			"description": "Ren ha alcanzado el límite de costo autoaprobado de ${{count}}. ¿Le gustaría reiniciar el costo y continuar con la tarea?",
+			"description": "{{agentName}} ha alcanzado el límite de costo autoaprobado de ${{count}}. ¿Le gustaría reiniciar el costo y continuar con la tarea?",
 			"button": "Reiniciar y continuar"
 		}
 	},
 	"codebaseSearch": {
-		"wantsToSearch": "Ren quiere buscar en la base de código <code>{{query}}</code>",
-		"wantsToSearchWithPath": "Ren quiere buscar en la base de código <code>{{query}}</code> en <code>{{path}}</code>",
+		"wantsToSearch": "{{agentName}} quiere buscar en la base de código <code>{{query}}</code>",
+		"wantsToSearchWithPath": "{{agentName}} quiere buscar en la base de código <code>{{query}}</code> en <code>{{path}}</code>",
 		"didSearch_one": "Se encontró 1 resultado",
 		"didSearch_other": "Se encontraron {{count}} resultados",
 		"resultTooltip": "Puntuación de similitud: {{score}} (haz clic para abrir el archivo)"
@@ -472,8 +472,8 @@
 		"clickToEdit": "Haz clic para editar el mensaje"
 	},
 	"slashCommand": {
-		"wantsToRun": "Ren quiere ejecutar un comando slash",
-		"didRun": "Ren ejecutó un comando slash"
+		"wantsToRun": "{{agentName}} quiere ejecutar un comando slash",
+		"didRun": "{{agentName}} ejecutó un comando slash"
 	},
 	"todo": {
 		"partial": "{{completed}} de {{total}} tareas realizadas",
@@ -492,7 +492,7 @@
 		"openMcpSettings": "Abrir configuración de MCP"
 	},
 	"readCommandOutput": {
-		"title": "Ren está leyendo la salida de un comando"
+		"title": "{{agentName}} está leyendo la salida de un comando"
 	},
 	"retiredProvider": {
 		"title": "Proveedor ya no compatible",
@@ -500,15 +500,15 @@
 		"openSettings": "Abrir configuración"
 	},
 	"searchWeb": {
-		"inProgress": "Ren está buscando «{{query}}» en la web...",
-		"didFind": "Ren encontró los siguientes resultados en Internet",
+		"inProgress": "{{agentName}} está buscando «{{query}}» en la web...",
+		"didFind": "{{agentName}} encontró los siguientes resultados en Internet",
 		"resultsFound": "{{count}} resultados encontrados",
 		"showMore": "Ver {{count}} resultados más",
 		"hide": "Ocultar",
 		"source": "Fuente"
 	},
 	"fetchUrl": {
-		"inProgress": "Ren está obteniendo el contenido de «{{url}}»...",
-		"didComplete": "Ren obtuvo el contenido de «{{url}}»"
+		"inProgress": "{{agentName}} está obteniendo el contenido de «{{url}}»...",
+		"didComplete": "{{agentName}} obtuvo el contenido de «{{url}}»"
 	}
 }

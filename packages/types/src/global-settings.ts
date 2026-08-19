@@ -98,6 +98,26 @@ export const MAX_CHECKPOINT_TIMEOUT_SECONDS = 60
 export const DEFAULT_CHECKPOINT_TIMEOUT_SECONDS = 15
 
 /**
+ * C9.01 (2026-08-18): Agent naming — default identity of the assistant.
+ *
+ * The user can personalize the agent's display name and a representative
+ * emoji during onboarding. These are the fallback values used when the
+ * user has not configured anything (or chose to "skip"). The internal
+ * agent identity remains "Ren" (the display alias only affects the
+ * presentation layer, see ciclo9/agent-naming.md).
+ * @default "Ren"
+ */
+export const DEFAULT_AGENT_NAME = "Ren"
+
+/**
+ * C9.01 (2026-08-18): Default representative emoji for the agent.
+ * Used in onboarding/preview. In v1 it is NOT injected into chat status
+ * messages (see ciclo9/agent-naming.md, decision D1).
+ * @default "🦎"
+ */
+export const DEFAULT_AGENT_EMOJI = "🦎"
+
+/**
  * C7.01 (2026-08-16): Autocompletado inteligente — configuración del modelo.
  *
  * El autocompletado es un segundo consumidor de LLM desacoplado de `Task`
@@ -330,6 +350,26 @@ export const globalSettingsSchema = z.object({
 	 * Tools in this list will be excluded from prompt generation and rejected at execution time.
 	 */
 	disabledTools: z.array(toolNamesSchema).optional(),
+
+	/**
+	 * C9.01 (2026-08-18): Agent naming — the display name the user gives
+	 * to their assistant during onboarding. Injected into the chat status
+	 * messages via i18next `defaultVariables` (`{{agentName}}`) and into the
+	 * system prompt role definition. When unset/null, the UI and prompt fall
+	 * back to `DEFAULT_AGENT_NAME` ("Ren").
+	 * `nullish` (not `optional`) so that "reset to default" can persist `null`
+	 * (same convention as `chatFontSize`).
+	 * @default "Ren" (via DEFAULT_AGENT_NAME)
+	 */
+	agentName: z.string().max(24).nullish(),
+	/**
+	 * C9.01 (2026-08-18): A representative emoji chosen by the user. In v1 it
+	 * is used only in onboarding/preview and the Personalización settings tab
+	 * (not injected into status messages). When unset/null, the UI falls back
+	 * to `DEFAULT_AGENT_EMOJI` ("🦎").
+	 * @default "🦎" (via DEFAULT_AGENT_EMOJI)
+	 */
+	agentEmoji: z.string().max(8).nullish(),
 })
 
 export type GlobalSettings = z.infer<typeof globalSettingsSchema>

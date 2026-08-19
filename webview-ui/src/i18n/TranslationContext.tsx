@@ -1,5 +1,6 @@
 import React, { createContext, useContext, ReactNode, useEffect, useCallback } from "react"
 import { useTranslation } from "react-i18next"
+import { DEFAULT_AGENT_EMOJI, DEFAULT_AGENT_NAME } from "@ren-code/types"
 import i18next, { loadTranslations } from "./setup"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 
@@ -31,6 +32,26 @@ export const TranslationProvider: React.FC<{ children: ReactNode }> = ({ childre
 	useEffect(() => {
 		i18n.changeLanguage(extensionState.language)
 	}, [i18n, extensionState.language])
+
+	// C9.01 (2026-08-18): Agent naming — inject the personalized agent name/emoji
+	// into every translation via i18next `defaultVariables`. This makes `{{agentName}}`
+	// and `{{agentEmoji}}` resolve globally in the chat strings (es/en chat.json)
+	// without having to pass the value at each call site. Falls back to the
+	// defaults ("Ren" / "🦎") when the user has not configured anything.
+	// See ciclo9/agent-naming.md.
+	useEffect(() => {
+		// Defensive: some test mocks provide an i18next instance without `options`.
+		if (!i18n.options) {
+			;(i18n as unknown as { options: unknown }).options = { interpolation: {} }
+		}
+		if (!i18n.options.interpolation) {
+			i18n.options.interpolation = { escapeValue: false }
+		}
+		i18n.options.interpolation.defaultVariables = {
+			agentName: extensionState.agentName?.trim() || DEFAULT_AGENT_NAME,
+			agentEmoji: extensionState.agentEmoji || DEFAULT_AGENT_EMOJI,
+		}
+	}, [i18n, extensionState.agentName, extensionState.agentEmoji])
 
 	// Memoize the translation function to prevent unnecessary re-renders
 	const translate = useCallback(

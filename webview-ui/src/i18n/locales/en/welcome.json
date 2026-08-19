@@ -4,6 +4,21 @@
 		"introduction": "With a range of built-in and extensible Modes, RENCODE lets you plan, architect, code, debug and boost your productivity like never before.",
 		"getStarted": "Choose your provider"
 	},
+	"agentNaming": {
+		"heading": "Give your assistant some personality!",
+		"description": "Next, you can choose a name for your companion on your development and productivity adventures.",
+		"nameLabel": "Assistant name",
+		"nameHint": "It will appear exactly as you type it. You can change it later if you wish.",
+		"namePlaceholder": "Ren",
+		"emojiLabel": "Representative emoji",
+		"emojiHint": "Pick one from the palette or type your own. You can also skip it.",
+		"emojiCustomPlaceholder": "Or type an emoji…",
+		"emojiCustomInvalid": "That doesn't look like an emoji. Try one like 🦎 or 🚀.",
+		"skip": "Skip — Use Ren 🦎",
+		"previewLabel": "Preview",
+		"previewToggle": "Preview",
+		"continue": "Choose your provider"
+	},
 	"providerSignup": {
 		"heading": "Choose your provider",
 		"chooseProvider": "RENCODE needs an LLM provider to work. Choose one to get started, you can add more later.",

@@ -1,5 +1,29 @@
 # CHANGELOG
 
+## [0.0.31] — 18/08/2026
+
+### ✨ Nueva feature: Personalización del nombre y emoji del agente (Agent Naming)
+
+El usuario ahora puede darle **nombre** y **emoji representativo** a su asistente, tanto durante el onboarding como desde **Settings → Personalización**. El nombre se aplica a toda la capa de presentación: mensajes del chat **y** system prompt.
+
+**Onboarding** (tras la Bienvenida, antes de la Selección de Proveedor):
+- **Nuevo paso:** "¡Dale personalidad a tu asistente!" con input de nombre, paleta de emojis + entrada libre validada, opción de *Omitir* (usa `Ren` 🦎) y **vista previa en vivo**.
+- **Inyección centralizada:** el nombre se resuelve vía `i18next` `defaultVariables` en un solo punto, sin modificar cada mensaje. Los ~60 strings de chat (es + en) usan `{{agentName}}`.
+- **Comportamiento por defecto sin cambios:** si el usuario no configura nada, se muestra `Ren` (emoji `🦎`). La identidad interna del agente sigue siendo `Ren` (solo la capa de presentación usa el alias).
+
+**Settings → Personalización** (nueva pestaña, tras "Modos"):
+- Editar nombre (máx 24) y elegir emoji (paleta + entrada libre).
+- Botón **"Restaurar valores predeterminados"** (→ `Ren` 🦎). El guardado pasa por el `handleSubmit` central de la vista, coherente con el resto de ajustes.
+
+**System prompt (identidad del agente):**
+- El **modo unificado** se renombró `ren` → `code` / `Ren` → `Code` (neutro en identidad; la capacidad la definen los tool groups, no el nombre).
+- La `roleDefinition` ahora es un template (`You are {{agentName}}; an expert software engineer.`) que se resuelve con el nombre configurado en **todos** los call-sites del prompt: petición principal, reintentos (fallback) y **previsualización/copia** desde Modos.
+- Los mensajes del chat y el system prompt usan el mismo `agentName`, por lo que la personalización es **transversal**.
+
+**Alcance:** el nombre (texto) se inyecta en chat y system prompt; el emoji se captura y se muestra en el onboarding/settings (v1: la inyección del emoji en mensajes de estado queda para una iteración posterior).
+
+---
+
 ## [0.0.30] — 18/08/2026
 
 ### Centralización de tokens de diseño (ChatRow + Settings)

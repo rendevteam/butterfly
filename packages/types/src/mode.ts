@@ -184,9 +184,9 @@ export type CustomSupportPrompts = z.infer<typeof customSupportPromptsSchema>
 
 export const DEFAULT_MODES: readonly ModeConfig[] = [
 	{
-		slug: "ren",
-		name: "Ren",
-		roleDefinition: "You are Ren; an expert software engineer.",
+		slug: "code",
+		name: "Code",
+		roleDefinition: "You are {{agentName}}; an expert software engineer.",
 		description: "Un modo con capacidades integradas.",
 		groups: ["read", "edit", "command"],
 	},

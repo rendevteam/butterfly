@@ -9,4 +9,10 @@ export interface SystemPromptSettings {
 	newTaskRequireTodos: boolean
 	/** When true, model should hide vendor/company identity in responses */
 	isStealthModel?: boolean
+	/**
+	 * C9.02 (2026-08-18): Personalized agent display name, injected into the
+	 * role definition template (`{{agentName}}`). Falls back to the default
+	 * ("Ren") when unset. See ciclo9/c9.02-personalization.md.
+	 */
+	agentName?: string
 }

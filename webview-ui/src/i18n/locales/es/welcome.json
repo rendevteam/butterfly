@@ -4,6 +4,21 @@
 		"introduction": "Con una variedad de Modos integrados y extensibles, RENCODE te permite planificar, arquitectar, codificar, depurar y aumentar tu productividad como nunca antes.",
 		"getStarted": "Elige tu proveedor"
 	},
+	"agentNaming": {
+		"heading": "¡Dale personalidad a tu asistente!",
+		"description": "A continuación podrás elegir el nombre para tu compañero en tus aventuras de desarrollo y productividad.",
+		"nameLabel": "Nombre de tu asistente",
+		"nameHint": "Se verá tal cual lo ingreses. Lo puedes modificar más adelante si deseas.",
+		"namePlaceholder": "Ren",
+		"emojiLabel": "Emoji representativo",
+		"emojiHint": "Elige uno de la paleta o escribe el tuyo. También puedes omitirlo.",
+		"emojiCustomPlaceholder": "O escribe un emoji…",
+		"emojiCustomInvalid": "Eso no parece un emoji. Prueba con uno como 🦎 o 🚀.",
+		"skip": "Omitir — Usar Ren 🦎",
+		"previewLabel": "Vista previa",
+		"previewToggle": "Previsualizar",
+		"continue": "Elige tu proveedor"
+	},
 	"providerSignup": {
 		"heading": "Elige tu proveedor",
 		"chooseProvider": "RENCODE necesita un proveedor de LLM para funcionar. Elige uno para comenzar, puedes añadir más después.",

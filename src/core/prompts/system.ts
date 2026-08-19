@@ -1,6 +1,12 @@
 import * as vscode from "vscode"
 
-import { type ModeConfig, type PromptComponent, type CustomModePrompts, type TodoItem } from "@ren-code/types"
+import {
+	DEFAULT_AGENT_NAME,
+	type ModeConfig,
+	type PromptComponent,
+	type CustomModePrompts,
+	type TodoItem,
+} from "@ren-code/types"
 
 import { Mode, modes, defaultModeSlug, getModeBySlug, getGroupName, getModeSelection } from "../../shared/modes"
 import { DiffStrategy } from "../../shared/tools"
@@ -64,6 +70,14 @@ async function generatePrompt(
 	const modeConfig = getModeBySlug(mode, customModeConfigs) || modes.find((m) => m.slug === mode) || modes[0]
 	const { roleDefinition, baseInstructions } = getModeSelection(mode, promptComponent, customModeConfigs)
 
+	// C9.02 (2026-08-18): Resolve the personalized agent name in the role definition.
+	// Only the *default* role definition carries the `{{agentName}}` template; a
+	// user-customized roleDefinition (customModePrompts) is used verbatim.
+	const resolvedRoleDefinition = roleDefinition.replace(
+		/\{\{agentName\}\}/g,
+		(settings?.agentName?.trim() || DEFAULT_AGENT_NAME) as string,
+	)
+
 	// Check if MCP functionality should be included
 	const hasMcpGroup = modeConfig.groups.some((groupEntry) => getGroupName(groupEntry) === "mcp")
 	const allowedMcpServers = modeConfig.allowedMcpServers
@@ -116,7 +130,7 @@ ${getObjectiveSection()}
 ${skillsSection ? `${skillsSection}` : ""}
 ${modesSection}
 
-${roleDefinition}
+${resolvedRoleDefinition}
 
 ${await addCustomInstructions(baseInstructions, globalCustomInstructions || "", cwd, mode, {
 	language: language ?? formatLanguage(vscode.env.language),

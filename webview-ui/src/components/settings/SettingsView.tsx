@@ -32,6 +32,7 @@ import {
 	DraftingCompass,
 	ListChecks,
 	WandSparkles,
+	Palette,
 } from "lucide-react"
 
 import {
@@ -86,6 +87,8 @@ import { SlashCommandsSettings } from "./SlashCommandsSettings"
 import { SkillsSettings } from "./SkillsSettings"
 import { RulesSettings } from "./RulesSettings"
 import { UISettings } from "./UISettings"
+// C9.02 (2026-08-18): Personalización — nombre/emoji del agente
+import { PersonalizationSettings } from "./PersonalizationSettings"
 import ModesView from "../modes/ModesView"
 import McpView from "../mcp/McpView"
 import { WorktreesView } from "../worktrees/WorktreesView"
@@ -117,6 +120,8 @@ export const sectionNames = [
 	"contextManagement",
 	"terminal",
 	"modes",
+	// C9.02 (2026-08-18): Personalización — tras "Modos" (decisión del usuario)
+	"personalization",
 	"mcp",
 	"worktrees",
 	"prompts",
@@ -218,6 +223,9 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		reasoningBlockCollapsed,
 		chatFontSize,
 		enterBehavior,
+		// C9.02 (2026-08-18): Personalización — nombre/emoji del agente
+		agentName,
+		agentEmoji,
 		includeCurrentTime,
 		includeCurrentCost,
 		maxGitStatusFiles,
@@ -457,6 +465,9 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 					autoOpenFiles: autoOpenFiles ?? false,
 					// C7.01 (2026-08-16): Autocompletado — persist config del modelo (blob)
 					autocompleteSettings,
+					// C9.02 (2026-08-18): Personalización — persist nombre/emoji del agente
+					agentName: agentName ?? null,
+					agentEmoji: agentEmoji ?? null,
 					profileThresholds,
 					imageGenerationProvider,
 					openRouterImageApiKey,
@@ -556,6 +567,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 			{ id: "autocomplete", icon: WandSparkles },
 			// Iteración 09 apéndice (2026-07-11): UserCog para Modos
 			{ id: "modes", icon: UserCog },
+			// C9.02 (2026-08-18): Palette para Personalización
+			{ id: "personalization", icon: Palette },
 			// Iteración 09 apéndice (2026-07-11): DraftingCompass para Skills
 			{ id: "skills", icon: DraftingCompass },
 			// Iteración 09 apéndice (2026-07-11): SquareSlash para Comandos de Barra
@@ -941,6 +954,15 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 
 						{/* Modes Section */}
 						{renderTab === "modes" && <ModesView />}
+	
+						{/* C9.02 (2026-08-18): Personalización Section */}
+						{renderTab === "personalization" && (
+							<PersonalizationSettings
+								agentName={agentName}
+								agentEmoji={agentEmoji}
+								setCachedStateField={setCachedStateField}
+							/>
+						)}
 
 						{/* MCP Section */}
 						{renderTab === "mcp" && <McpView />}

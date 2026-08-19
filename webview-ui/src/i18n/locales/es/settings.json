@@ -43,7 +43,20 @@
 		"about": "Exportar Configuración",
 		"skills": "Skills",
 		"rules": "Reglas",
-		"autocomplete": "Autocompletado"
+		"autocomplete": "Autocompletado",
+		"personalization": "Personalización"
+	},
+	"personalization": {
+		"section": "Personalización",
+		"nameLabel": "Nombre de tu asistente",
+		"nameHint": "Se verá en todos los mensajes del chat y en las respuestas del agente.",
+		"namePlaceholder": "Ren",
+		"emojiLabel": "Emoji representativo",
+		"emojiHint": "Elige uno de la paleta o escribe el tuyo. También puedes omitirlo.",
+		"emojiCustomPlaceholder": "O escribe un emoji…",
+		"emojiCustomInvalid": "Eso no parece un emoji. Prueba con uno como 🦎 o 🚀.",
+		"skipEmoji": "Omitir emoji",
+		"previewLabel": "Vista previa"
 	},
 	"about": {
 		"bugReport": {

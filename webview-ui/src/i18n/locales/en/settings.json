@@ -43,7 +43,20 @@
 		"experimental": "Experimental",
 		"language": "Language",
 		"about": "About RENCODE",
-		"autocomplete": "Autocomplete"
+		"autocomplete": "Autocomplete",
+		"personalization": "Personalization"
+	},
+	"personalization": {
+		"section": "Personalization",
+		"nameLabel": "Assistant name",
+		"nameHint": "Shown in all chat messages and the agent's responses.",
+		"namePlaceholder": "Ren",
+		"emojiLabel": "Representative emoji",
+		"emojiHint": "Pick one from the palette or type your own. You can also skip it.",
+		"emojiCustomPlaceholder": "Or type an emoji…",
+		"emojiCustomInvalid": "That doesn't look like an emoji. Try one like 🦎 or 🚀.",
+		"skipEmoji": "Skip emoji",
+		"previewLabel": "Preview"
 	},
 	"about": {
 		"bugReport": {

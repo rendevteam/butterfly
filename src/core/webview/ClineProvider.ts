@@ -2345,6 +2345,9 @@ export class ClineProvider
 			reasoningBlockCollapsed,
 			chatFontSize,
 			enterBehavior,
+			// C9.01 (2026-08-18): Agent naming
+			agentName,
+			agentEmoji,
 			cloudUserInfo,
 			cloudIsAuthenticated,
 			sharingEnabled,
@@ -2517,6 +2520,9 @@ export class ClineProvider
 			reasoningBlockCollapsed: reasoningBlockCollapsed ?? true,
 			chatFontSize,
 			enterBehavior: enterBehavior ?? "send",
+			// C9.01 (2026-08-18): Agent naming — identity chosen in onboarding.
+			agentName,
+			agentEmoji,
 			cloudUserInfo,
 			cloudIsAuthenticated: cloudIsAuthenticated ?? false,
 			cloudAuthSkipModel: this.context.globalState.get<boolean>("roo-auth-skip-model") ?? false,
@@ -2748,6 +2754,9 @@ export class ClineProvider
 			autocompleteSettings: stateValues.autocompleteSettings,
 			chatFontSize: stateValues.chatFontSize,
 			enterBehavior: stateValues.enterBehavior ?? "send",
+			// C9.01 (2026-08-18): Agent naming
+			agentName: stateValues.agentName,
+			agentEmoji: stateValues.agentEmoji,
 			cloudUserInfo,
 			cloudIsAuthenticated,
 			sharingEnabled,

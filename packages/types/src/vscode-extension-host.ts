@@ -331,6 +331,9 @@ export type ExtensionState = Pick<
 	| "disabledTools"
 	// C7.01 (2026-08-16): Autocompletado inteligente — configuración del modelo
 	| "autocompleteSettings"
+	// C9.01 (2026-08-18): Agent naming — identidad personalizada del asistente
+	| "agentName"
+	| "agentEmoji"
 	> & {
 	lockApiConfigAcrossModes?: boolean
 	version: string

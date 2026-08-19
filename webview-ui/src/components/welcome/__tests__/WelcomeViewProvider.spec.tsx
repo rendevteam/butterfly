@@ -25,6 +25,14 @@ vi.mock("@src/components/ui", () => ({
 			{children}
 		</button>
 	),
+	Input: ({ value, onChange, ...rest }: any) => (
+		<input
+			value={value}
+			onChange={onChange}
+			data-testid={rest["data-testid"]}
+			placeholder={rest.placeholder}
+		/>
+	),
 }))
 
 vi.mock("../../settings/ApiOptions", () => ({
@@ -54,6 +62,7 @@ vi.mock("../RooHero", () => ({
 vi.mock("lucide-react", () => ({
 	ArrowLeft: () => <span data-testid="arrow-left-icon">left</span>,
 	Brain: () => <span data-testid="brain-icon">brain</span>,
+	Sparkles: () => <span data-testid="sparkles-icon">sparkles</span>,
 }))
 
 vi.mock("@src/utils/vscode", () => ({
@@ -121,34 +130,50 @@ describe("WelcomeViewProvider", () => {
 		expect(screen.getByText(/welcome:importSettings/)).toBeInTheDocument()
 	})
 
-	it("opens provider setup when Get Started is clicked", () => {
-		const { setApiConfiguration } = renderWelcomeViewProvider()
+	it("opens the agent-naming step when Get Started is clicked on the landing", () => {
+		renderWelcomeViewProvider()
 
 		fireEvent.click(screen.getByTestId("button-primary"))
 
-		// Router account marketing copy should be removed
-		expect(screen.queryByTestId("trans-welcome:landing.accountMention")).not.toBeInTheDocument()
-		expect(screen.queryByText(/welcome:landing.noAccount/)).not.toBeInTheDocument()
-
-		expect(screen.getByTestId("api-options")).toBeInTheDocument()
-		expect(screen.getByTestId("api-options")).toHaveAttribute("data-provider", "openrouter")
-		expect(screen.getByTestId("api-options")).toHaveAttribute("data-model", openRouterDefaultModelId)
-		expect(setApiConfiguration).toHaveBeenCalledWith({
-			apiProvider: "openrouter",
-			openRouterModelId: openRouterDefaultModelId,
-		})
-		expect(screen.getByTestId("trans-welcome:providerSignup.chooseProvider")).toBeInTheDocument()
-		expect(vscode.postMessage).not.toHaveBeenCalledWith(expect.objectContaining({ type: "upsertApiConfiguration" }))
+		// C9.01: the wizard now goes landing → naming → provider
+		expect(screen.getByText(/welcome:agentNaming.heading/)).toBeInTheDocument()
+		expect(screen.queryByTestId("api-options")).not.toBeInTheDocument()
 	})
 
-	it("moves to provider selection when 'Get Started' is clicked on landing", () => {
+	it("persists the chosen agent name/emoji and continues to the provider step", () => {
+		renderWelcomeViewProvider()
+
+		fireEvent.click(screen.getByTestId("button-primary")) // landing → naming
+		fireEvent.change(screen.getByTestId("agent-naming-name"), { target: { value: "Ada" } })
+		fireEvent.click(screen.getByTestId("agent-naming-emoji-🚀"))
+		fireEvent.click(screen.getByTestId("button-primary")) // naming → provider (continue)
+
+		expect(vscode.postMessage).toHaveBeenCalledWith({
+			type: "updateSettings",
+			updatedSettings: { agentName: "Ada", agentEmoji: "🚀" },
+		})
+		expect(screen.getByTestId("api-options")).toBeInTheDocument()
+		expect(screen.getByTestId("trans-welcome:providerSignup.chooseProvider")).toBeInTheDocument()
+	})
+
+	it("skipping the naming step posts no identity and continues to the provider step", () => {
+		renderWelcomeViewProvider()
+
+		fireEvent.click(screen.getByTestId("button-primary")) // landing → naming
+		fireEvent.click(screen.getByTestId("agent-naming-skip"))
+
+		expect(vscode.postMessage).not.toHaveBeenCalledWith(expect.objectContaining({ type: "updateSettings" }))
+		expect(screen.getByTestId("api-options")).toBeInTheDocument()
+	})
+
+	it("moves to the naming step when 'Get Started' is clicked on landing", () => {
 		renderWelcomeViewProvider()
 
 		const getStartedButton = screen.getByTestId("button-primary")
 		fireEvent.click(getStartedButton)
 
-		expect(screen.getByTestId("api-options")).toBeInTheDocument()
-		expect(screen.getByTestId("trans-welcome:providerSignup.chooseProvider")).toBeInTheDocument()
+		expect(screen.getByText(/welcome:agentNaming.heading/)).toBeInTheDocument()
+		expect(screen.queryByTestId("api-options")).not.toBeInTheDocument()
 	})
 
 	it("treats the built-in Anthropic default as empty onboarding config", () => {
@@ -159,7 +184,8 @@ describe("WelcomeViewProvider", () => {
 			},
 		})
 
-		fireEvent.click(screen.getByTestId("button-primary"))
+		fireEvent.click(screen.getByTestId("button-primary")) // landing → naming
+		fireEvent.click(screen.getByTestId("button-primary")) // naming → provider
 
 		expect(screen.getByTestId("api-options")).toHaveAttribute("data-provider", "openrouter")
 		expect(screen.getByTestId("api-options")).toHaveAttribute("data-model", openRouterDefaultModelId)
@@ -175,19 +201,22 @@ describe("WelcomeViewProvider", () => {
 		expect(screen.getByTestId("tab-content")).toHaveClass("justify-center")
 	})
 
-	it("does not enter auth-in-progress state after clicking 'Get Started' on landing", () => {
+	it("does not enter auth-in-progress state after reaching the provider step", () => {
 		renderWelcomeViewProvider()
 
 		const getStartedButton = screen.getByTestId("button-primary")
-		fireEvent.click(getStartedButton)
+		fireEvent.click(getStartedButton) // landing → naming
+		fireEvent.click(screen.getByTestId("button-primary")) // naming → provider
 
 		expect(screen.queryByTestId("progress-ring")).not.toBeInTheDocument()
 		expect(screen.getByTestId("api-options")).toBeInTheDocument()
 	})
 
 	describe("Provider Selection Screen", () => {
+		// C9.01: the wizard is now 3 steps (landing → naming → provider)
 		const navigateToProviderSelection = () => {
-			fireEvent.click(screen.getByTestId("button-primary"))
+			fireEvent.click(screen.getByTestId("button-primary")) // landing → naming
+			fireEvent.click(screen.getByTestId("button-primary")) // naming → provider
 		}
 
 		it("shows provider configuration without Router selection controls", () => {
@@ -220,13 +249,13 @@ describe("WelcomeViewProvider", () => {
 			expect(apiOptions).toBeInTheDocument()
 		})
 
-		it("returns to landing when Back is clicked", () => {
+		it("returns to the naming step when Back is clicked on the provider step", () => {
 			renderWelcomeViewProvider()
 			navigateToProviderSelection()
 
 			fireEvent.click(screen.getByTestId("button-secondary"))
 
-			expect(screen.getByText(/welcome:landing.greeting/)).toBeInTheDocument()
+			expect(screen.getByText(/welcome:agentNaming.heading/)).toBeInTheDocument()
 			expect(screen.queryByTestId("api-options")).not.toBeInTheDocument()
 		})
 	})
@@ -239,8 +268,9 @@ describe("WelcomeViewProvider", () => {
 		}
 		renderWelcomeViewProvider({ apiConfiguration })
 
-		fireEvent.click(screen.getByTestId("button-primary"))
-		fireEvent.click(screen.getByText(/welcome:providerSignup.finish/))
+		fireEvent.click(screen.getByTestId("button-primary")) // landing → naming
+		fireEvent.click(screen.getByTestId("button-primary")) // naming → provider
+		fireEvent.click(screen.getByText(/welcome:providerSignup.finish/)) // finish
 
 		expect(vscode.postMessage).toHaveBeenCalledWith({
 			type: "upsertApiConfiguration",
@@ -249,11 +279,11 @@ describe("WelcomeViewProvider", () => {
 		})
 	})
 
-	it("returns to landing from provider setup", () => {
+	it("returns to the naming step, then landing, when Back is clicked", () => {
 		renderWelcomeViewProvider()
 
-		fireEvent.click(screen.getByTestId("button-primary"))
-		fireEvent.click(screen.getByTestId("button-secondary"))
+		fireEvent.click(screen.getByTestId("button-primary")) // landing → naming
+		fireEvent.click(screen.getByTestId("button-secondary")) // naming → landing (back)
 
 		expect(screen.getByText(/welcome:landing.greeting/)).toBeInTheDocument()
 		expect(screen.queryByTestId("api-options")).not.toBeInTheDocument()

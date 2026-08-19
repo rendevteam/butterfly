@@ -14,6 +14,7 @@ import ApiOptions from "../settings/ApiOptions"
 import { Tab, TabContent } from "../common/Tab"
 
 import RooHero from "./RooHero"
+import AgentNamingStep from "./AgentNamingStep"
 
 const DEFAULT_WELCOME_API_CONFIGURATION: ProviderSettings = {
 	apiProvider: "openrouter",
@@ -38,12 +39,23 @@ const getWelcomeApiConfiguration = (
 	return apiConfiguration
 }
 
+// C9.01 (2026-08-18): the onboarding wizard is now three steps:
+//   landing → naming (new) → provider
+type WelcomeStep = "landing" | "naming" | "provider"
+
 const WelcomeViewProvider = () => {
-	const { apiConfiguration, currentApiConfigName, setApiConfiguration, uriScheme, zooCodeIsAuthenticated } =
-		useExtensionState()
+	const {
+		apiConfiguration,
+		currentApiConfigName,
+		setApiConfiguration,
+		uriScheme,
+		zooCodeIsAuthenticated,
+		agentName,
+		agentEmoji,
+	} = useExtensionState()
 	const { t } = useAppTranslation()
 	const [errorMessage, setErrorMessage] = useState<string | undefined>(undefined)
-	const [showProviderSetup, setShowProviderSetup] = useState(false)
+	const [step, setStep] = useState<WelcomeStep>("landing")
 	const [welcomeApiConfiguration, setWelcomeApiConfiguration] = useState<ProviderSettings>()
 	const effectiveApiConfiguration =
 		welcomeApiConfiguration ?? getWelcomeApiConfiguration(apiConfiguration, zooCodeIsAuthenticated)
@@ -59,17 +71,36 @@ const WelcomeViewProvider = () => {
 		[effectiveApiConfiguration, setApiConfiguration],
 	)
 
-	const handleGetStarted = useCallback(() => {
-		if (!showProviderSetup) {
+	// Step 1 → 2: leave the landing and go to the agent-naming step.
+	const handleLandingContinue = useCallback(() => {
+		setStep("naming")
+	}, [])
+
+	// Step 2 → 3: persist the chosen identity (if any) and go to the provider step.
+	const handleIdentityContinue = useCallback(
+		(identity: { agentName?: string; agentEmoji?: string }) => {
+			const updatedSettings: Record<string, unknown> = {}
+			if (identity.agentName !== undefined) {
+				updatedSettings.agentName = identity.agentName
+			}
+			if (identity.agentEmoji !== undefined) {
+				updatedSettings.agentEmoji = identity.agentEmoji
+			}
+			if (Object.keys(updatedSettings).length > 0) {
+				vscode.postMessage({ type: "updateSettings", updatedSettings })
+			}
+
 			const initialApiConfiguration = getWelcomeApiConfiguration(apiConfiguration, zooCodeIsAuthenticated)
 			setWelcomeApiConfiguration(initialApiConfiguration)
-
 			setApiConfiguration(initialApiConfiguration)
 
-			setShowProviderSetup(true)
-			return
-		}
+			setStep("provider")
+		},
+		[apiConfiguration, setApiConfiguration, zooCodeIsAuthenticated],
+	)
 
+	// Step 3: finalize — validate the provider and persist it.
+	const handleProviderFinish = useCallback(() => {
 		const error = validateApiConfiguration(effectiveApiConfiguration, undefined, undefined, zooCodeIsAuthenticated)
 
 		if (error) {
@@ -83,16 +114,9 @@ const WelcomeViewProvider = () => {
 			text: currentApiConfigName,
 			apiConfiguration: effectiveApiConfiguration,
 		})
-	}, [
-		showProviderSetup,
-		apiConfiguration,
-		setApiConfiguration,
-		effectiveApiConfiguration,
-		currentApiConfigName,
-		zooCodeIsAuthenticated,
-	])
+	}, [effectiveApiConfiguration, currentApiConfigName, zooCodeIsAuthenticated])
 
-	if (!showProviderSetup) {
+	if (step === "landing") {
 		return (
 			<Tab>
 				<TabContent className="relative flex flex-col gap-4 p-6 justify-center">
@@ -106,8 +130,8 @@ const WelcomeViewProvider = () => {
 					</div>
 
 					<div className="mt-2 flex gap-2 items-center">
-						<Button onClick={handleGetStarted} variant="primary">
-							{t("welcome:providerSignup.heading")}
+						<Button onClick={handleLandingContinue} variant="primary" data-testid="button-primary">
+							{t("welcome:agentNaming.heading")}
 						</Button>
 					</div>
 
@@ -123,6 +147,22 @@ const WelcomeViewProvider = () => {
 		)
 	}
 
+	if (step === "naming") {
+		return (
+			<Tab>
+				<TabContent className="flex flex-col gap-4 p-6">
+					<AgentNamingStep
+						initialName={agentName}
+						initialEmoji={agentEmoji}
+						onBack={() => setStep("landing")}
+						onContinue={handleIdentityContinue}
+					/>
+				</TabContent>
+			</Tab>
+		)
+	}
+
+	// step === "provider"
 	return (
 		<Tab>
 			<TabContent className="flex flex-col gap-4 p-6">
@@ -145,11 +185,11 @@ const WelcomeViewProvider = () => {
 				</div>
 
 				<div className="-mt-4 flex gap-2">
-					<Button onClick={() => setShowProviderSetup(false)} variant="secondary">
+					<Button onClick={() => setStep("naming")} variant="secondary">
 						<ArrowLeft className="size-4" />
 						{t("welcome:providerSignup.goBack")}
 					</Button>
-					<Button onClick={handleGetStarted} variant="primary">
+					<Button onClick={handleProviderFinish} variant="primary">
 						{t("welcome:providerSignup.finish")} →
 					</Button>
 				</div>

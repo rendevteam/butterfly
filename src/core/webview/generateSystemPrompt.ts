@@ -18,6 +18,8 @@ export const generateSystemPrompt = async (provider: ClineProvider, message: Web
 		experiments,
 		language,
 		enableSubfolderRules,
+		// C9.02 (2026-08-18): Agent naming — nombre personalizado para el role definition
+		agentName,
 	} = await provider.getState()
 
 	const diffStrategy = new MultiSearchReplaceDiffStrategy()
@@ -60,6 +62,8 @@ export const generateSystemPrompt = async (provider: ClineProvider, message: Web
 				.getConfiguration(Package.name)
 				.get<boolean>("newTaskRequireTodos", false),
 			isStealthModel: modelInfo?.isStealthModel,
+			// C9.02 (2026-08-18): inyecta el nombre en la previsualización del system prompt
+			agentName: agentName ?? undefined,
 		},
 		undefined, // todoList
 		undefined, // modelId

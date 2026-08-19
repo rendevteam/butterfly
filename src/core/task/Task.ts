@@ -3751,6 +3751,8 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 			language,
 			apiConfiguration,
 			enableSubfolderRules,
+			// C9.02 (2026-08-18): Agent naming — identity injected into the role definition
+			agentName,
 		} = state ?? {}
 
 		return await (async () => {
@@ -3784,6 +3786,8 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 						.getConfiguration(Package.name)
 						.get<boolean>("newTaskRequireTodos", false),
 					isStealthModel: modelInfo?.isStealthModel,
+					// C9.02 (2026-08-18): personalized agent name for the role definition
+					agentName,
 				},
 				undefined, // todoList
 				this.api.getModel().id,
