@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react"
 import { HTMLAttributes } from "react"
-import { Sparkles } from "lucide-react"
 
 import { DEFAULT_AGENT_NAME, AGENT_BORDER_COLORS, type AgentBorderColor } from "@ren-code/types"
 import type { ExtensionStateContextType } from "@src/context/ExtensionStateContext"
@@ -10,6 +9,7 @@ import { Input } from "@src/components/ui"
 
 import { SetCachedStateField } from "./types"
 import { Section } from "./Section"
+import { SectionHeader } from "./SectionHeader"
 import { SearchableSetting } from "./SearchableSetting"
 
 /**
@@ -109,14 +109,15 @@ export const PersonalizationSettings = ({
 	)
 
 	return (
-		<Section {...props}>
-			<div className="flex flex-col gap-4 pt-2">
-				<div className="flex items-center gap-2">
-					<Sparkles className="size-6 text-[var(--rencode-color-ren)]" strokeWidth={1.5} />
-					<h2 className="m-0 rencode-settings-section-title">{t("settings:personalization.section")}</h2>
-				</div>
+		<div {...props}>
+			<SectionHeader description={t("settings:personalization.sectionHint")}>
+				{t("settings:personalization.section")}
+			</SectionHeader>
 
-				{/* Nombre */}
+			<Section>
+				<div className="flex flex-col gap-4">
+
+					{/* Nombre */}
 				<SearchableSetting settingId="agentName" section="personalization" label={t("settings:personalization.nameLabel")}>
 					<p className="text-vscode-descriptionForeground text-sm">{t("settings:personalization.nameHint")}</p>
 					<div className="flex flex-col gap-1 mt-2 max-w-xs">
@@ -208,19 +209,20 @@ export const PersonalizationSettings = ({
 					<p className="text-sm font-semibold m-0">{t("settings:personalization.previewLabel")}</p>
 					<div className="flex flex-col gap-2 rounded-lg border border-[var(--vscode-panel-border)] bg-[var(--vscode-textCodeBlock-background)] p-3 max-w-md">
 						<div className="flex items-center gap-2">
-							<span className="rencode-chatrow-icon" aria-hidden>
-								<Sparkles strokeWidth={1.5} />
+							<span
+								className="rencode-chatrow-icon"
+								style={{ fontSize: 16, display: "flex", alignItems: "center", justifyContent: "center" }}
+								aria-hidden>
+								{effectiveEmoji || "🦎"}
 							</span>
-							<span className="font-bold">
-								{effectiveName}
-								{effectiveEmoji ? ` ${effectiveEmoji}` : ""}
-							</span>
+							<span className="font-bold">{effectiveName}</span>
 						</div>
 						<p className="text-sm m-0 text-vscode-foreground">{preview("chat:fileOperations.wantsToRead")}</p>
 						<p className="text-sm m-0 text-vscode-foreground">{preview("chat:fileOperations.wantsToEdit")}</p>
 					</div>
 				</div>
 			</div>
-		</Section>
+			</Section>
+		</div>
 	)
 }

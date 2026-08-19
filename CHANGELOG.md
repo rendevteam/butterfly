@@ -1,5 +1,28 @@
 # CHANGELOG
 
+## [0.0.33] — 20/08/2026
+
+### ✨ Unificación de acento + Consistencia tipográfica (C9.04)
+
+El color elegido por el usuario (C9.03) ahora también se aplica a los **botones primarios** y **sliders** de la interfaz, para que toda la UI adopte el acento de forma coherente. Además, la pestaña "Personalización" se alinea tipográficamente con el resto de secciones.
+
+**Botones primarios:**
+- Al elegir un color de la paleta (Menta, Cian, Coral, Ámbar), los **botones primarios** de la interfaz adoptan ese color.
+- El texto del botón se mantiene **blanco** en ambos temas (light y dark) para garantizar legibilidad.
+- Hover (más claro) y Active (más oscuro) proporcionan feedback de interacción consistente.
+- **Navy (default):** conserva el indigo desaturado original — sin cambios si el usuario no personaliza.
+
+**Sliders:**
+- La **pista (range)** y el **thumb** de los sliders adoptan el acento personalizable.
+- Afecta todos los sliders en Settings (Contexto, UI, etc.).
+
+**Consistencia tipográfica (Personalización):**
+- La pestaña "Personalización" ahora usa el mismo `<SectionHeader>` estándar que las otras 21 secciones de Settings (misma jerarquía: title + descripción, sticky, sin ícono).
+- Se **elimina** el ícono decorativo que diferenciaba visualmente esta sección.
+- Añadida descripción: "Nombre, emoji y color del hilo del chat."
+
+---
+
 ## [0.0.32] — 19/08/2026
 
 ### ✨ Mejoras de UI del chat + Color personalizable del hilo conductor (C9.03)

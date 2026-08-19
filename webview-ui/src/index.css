@@ -164,17 +164,69 @@
 }
 
 /* C9.03b (2026-08-19): Acento del chat — selección de color vía data attribute.
-		 Se aplica en <html> (documentElement) desde React vía useEffect. Cada regla
-		 resuelve UNA sola variable (--rencode-chatrow-accent) con el hex del tema. */
-[data-border-color="mint"]  { --rencode-chatrow-accent: #06c79c; }
-[data-border-color="cyan"]  { --rencode-chatrow-accent: #0e9894; }
-[data-border-color="coral"] { --rencode-chatrow-accent: #e8457c; }
-[data-border-color="amber"] { --rencode-chatrow-accent: #b45309; }
+	 Se aplica en <html> (documentElement) desde React vía useEffect. Cada regla
+	 resuelve UNA sola variable (--rencode-chatrow-accent) con el hex del tema. */
+/* C9.04 (2026-08-20): el mismo acento también recolorea el BOTÓN PRIMARIO.
+	 Fondo del botón = HEX LIGHT (oscuro → texto blanco legible en light y dark).
+	 Íconos/hilo usan el hex del tema (brillados en dark). Navy (default) NO tiene
+	 selector: conserva su indigo por defecto (cero regresión). */
+[data-border-color="mint"]  {
+	--rencode-chatrow-accent: #06c79c;
+	--rencode-btn-primary-bg: #06c79c;
+	--rencode-btn-primary-hover:  color-mix(in srgb, #06c79c 85%, #fff);
+	--rencode-btn-primary-active: color-mix(in srgb, #06c79c 88%, #000);
+	--rencode-btn-primary-fg: #ffffff;
+}
+[data-border-color="cyan"]  {
+	--rencode-chatrow-accent: #0e9894;
+	--rencode-btn-primary-bg: #0e9894;
+	--rencode-btn-primary-hover:  color-mix(in srgb, #0e9894 85%, #fff);
+	--rencode-btn-primary-active: color-mix(in srgb, #0e9894 88%, #000);
+	--rencode-btn-primary-fg: #ffffff;
+}
+[data-border-color="coral"] {
+	--rencode-chatrow-accent: #e8457c;
+	--rencode-btn-primary-bg: #e8457c;
+	--rencode-btn-primary-hover:  color-mix(in srgb, #e8457c 85%, #fff);
+	--rencode-btn-primary-active: color-mix(in srgb, #e8457c 88%, #000);
+	--rencode-btn-primary-fg: #ffffff;
+}
+[data-border-color="amber"] {
+	--rencode-chatrow-accent: #b45309;
+	--rencode-btn-primary-bg: #b45309;
+	--rencode-btn-primary-hover:  color-mix(in srgb, #b45309 85%, #fff);
+	--rencode-btn-primary-active: color-mix(in srgb, #b45309 88%, #000);
+	--rencode-btn-primary-fg: #ffffff;
+}
 @media (prefers-color-scheme: dark) {
-	[data-border-color="mint"]  { --rencode-chatrow-accent: #2fe0b5; }
-	[data-border-color="cyan"]  { --rencode-chatrow-accent: #1fc0b6; }
-	[data-border-color="coral"] { --rencode-chatrow-accent: #f06292; }
-	[data-border-color="amber"] { --rencode-chatrow-accent: #f59e0b; }
+	[data-border-color="mint"]  {
+		--rencode-chatrow-accent: #2fe0b5;
+		--rencode-btn-primary-bg: #06c79c;
+		--rencode-btn-primary-hover:  color-mix(in srgb, #06c79c 85%, #fff);
+		--rencode-btn-primary-active: color-mix(in srgb, #06c79c 88%, #000);
+		--rencode-btn-primary-fg: #ffffff;
+	}
+	[data-border-color="cyan"]  {
+		--rencode-chatrow-accent: #1fc0b6;
+		--rencode-btn-primary-bg: #0e9894;
+		--rencode-btn-primary-hover:  color-mix(in srgb, #0e9894 85%, #fff);
+		--rencode-btn-primary-active: color-mix(in srgb, #0e9894 88%, #000);
+		--rencode-btn-primary-fg: #ffffff;
+	}
+	[data-border-color="coral"] {
+		--rencode-chatrow-accent: #f06292;
+		--rencode-btn-primary-bg: #e8457c;
+		--rencode-btn-primary-hover:  color-mix(in srgb, #e8457c 85%, #fff);
+		--rencode-btn-primary-active: color-mix(in srgb, #e8457c 88%, #000);
+		--rencode-btn-primary-fg: #ffffff;
+	}
+	[data-border-color="amber"] {
+		--rencode-chatrow-accent: #f59e0b;
+		--rencode-btn-primary-bg: #b45309;
+		--rencode-btn-primary-hover:  color-mix(in srgb, #b45309 85%, #fff);
+		--rencode-btn-primary-active: color-mix(in srgb, #b45309 88%, #000);
+		--rencode-btn-primary-fg: #ffffff;
+	}
 }
 
 /* C8.01 (2026-08-16): Fade-in sutil para el logo — solo opacidad, sin escala (más sobrio) */

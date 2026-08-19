@@ -48,6 +48,7 @@
 	},
 	"personalization": {
 		"section": "Personalization",
+		"sectionHint": "Chat name, emoji and thread color.",
 		"nameLabel": "Assistant name",
 		"nameHint": "Shown in all chat messages and the agent's responses.",
 		"namePlaceholder": "Ren",

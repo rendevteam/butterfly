@@ -48,6 +48,7 @@
 	},
 	"personalization": {
 		"section": "Personalización",
+		"sectionHint": "Nombre, emoji y color del hilo del chat.",
 		"nameLabel": "Nombre de tu asistente",
 		"nameHint": "Se verá en todos los mensajes del chat y en las respuestas del agente.",
 		"namePlaceholder": "Ren",
