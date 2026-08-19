@@ -118,6 +118,16 @@ export const DEFAULT_AGENT_NAME = "Ren"
 export const DEFAULT_AGENT_EMOJI = "🦎"
 
 /**
+ * C9.03 (2026-08-19): Agent border color — color of the visual thread line
+ * in the chat. Limited to a curated palette that works in light + dark themes
+ * at 40% opacity. Each slug maps to light/dark variants in index.css.
+ * @default "navy"
+ */
+export const AGENT_BORDER_COLORS = ["navy", "mint", "cyan", "coral", "amber"] as const
+export type AgentBorderColor = (typeof AGENT_BORDER_COLORS)[number]
+export const DEFAULT_AGENT_COLOR: AgentBorderColor = "navy"
+
+/**
  * C7.01 (2026-08-16): Autocompletado inteligente — configuración del modelo.
  *
  * El autocompletado es un segundo consumidor de LLM desacoplado de `Task`
@@ -370,6 +380,13 @@ export const globalSettingsSchema = z.object({
 	 * @default "🦎" (via DEFAULT_AGENT_EMOJI)
 	 */
 	agentEmoji: z.string().max(8).nullish(),
+	/**
+	 * C9.03 (2026-08-19): Color of the chat visual thread line (hilo conductor).
+	 * Limited to curated palette slugs that work in light + dark VS Code themes.
+	 * When unset/null, defaults to "navy" (the brand color).
+	 * @default "navy" (via DEFAULT_AGENT_COLOR)
+	 */
+	agentColor: z.enum(AGENT_BORDER_COLORS).nullish(),
 })
 
 export type GlobalSettings = z.infer<typeof globalSettingsSchema>

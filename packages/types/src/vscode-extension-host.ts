@@ -334,6 +334,8 @@ export type ExtensionState = Pick<
 	// C9.01 (2026-08-18): Agent naming — identidad personalizada del asistente
 	| "agentName"
 	| "agentEmoji"
+	// C9.03 (2026-08-19): Color del hilo conductor
+	| "agentColor"
 	> & {
 	lockApiConfigAcrossModes?: boolean
 	version: string

@@ -512,6 +512,20 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 		}
 	}, [state.chatFontSize])
 
+	// C9.03 (2026-08-19): Apply the agent border color as a data attribute on <html>.
+	// The CSS uses [data-border-color="..."] selectors to resolve the correct
+	// light/dark variant. When unset/null, the attribute is removed so the
+	// default (navy) from :root applies.
+	useEffect(() => {
+		const root = document.documentElement
+		const color = state.agentColor
+		if (color && color !== "navy") {
+			root.setAttribute("data-border-color", color)
+		} else {
+			root.removeAttribute("data-border-color")
+		}
+	}, [state.agentColor])
+
 	const contextValue: ExtensionStateContextType = {
 		...state,
 		// `chatFontSize` is persisted as nullish (null on reset); normalize null to

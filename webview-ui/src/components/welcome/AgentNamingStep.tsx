@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react"
 import { ArrowLeft, Sparkles } from "lucide-react"
 
-import { DEFAULT_AGENT_EMOJI, DEFAULT_AGENT_NAME } from "@ren-code/types"
+import { DEFAULT_AGENT_EMOJI, DEFAULT_AGENT_NAME, AGENT_BORDER_COLORS, type AgentBorderColor } from "@ren-code/types"
 
 import { useAppTranslation } from "@src/i18n/TranslationContext"
 import { Button, Input } from "@src/components/ui"
@@ -41,21 +41,33 @@ const isValidEmoji = (value: string): boolean => {
 	return EMOJI_REGEX.test(trimmed)
 }
 
+/** C9.03b (2026-08-19): Muestra visual de cada acento (hex light, solo para el swatch). */
+const COLOR_SWATCHES: Record<AgentBorderColor, string> = {
+	navy: "#203285",
+	mint: "#06c79c",
+	cyan: "#0e9894",
+	coral: "#e8457c",
+	amber: "#b45309",
+}
+
 export interface AgentNamingStepProps {
 	initialName?: string | null
 	initialEmoji?: string | null
+	initialColor?: string | null
 	onBack: () => void
 	/** Called with the chosen identity. Empty/undefined fields mean "use defaults". */
-	onContinue: (identity: { agentName?: string; agentEmoji?: string }) => void
+	onContinue: (identity: { agentName?: string; agentEmoji?: string; agentColor?: AgentBorderColor }) => void
 }
 
-export const AgentNamingStep = ({ initialName, initialEmoji, onBack, onContinue }: AgentNamingStepProps) => {
+export const AgentNamingStep = ({ initialName, initialEmoji, initialColor, onBack, onContinue }: AgentNamingStepProps) => {
 	const { t } = useAppTranslation()
 
 	const [name, setName] = useState<string>(initialName ?? "")
 	const [emoji, setEmoji] = useState<string>(initialEmoji ?? "")
 	const [customEmoji, setCustomEmoji] = useState<string>(initialEmoji && !EMOJI_PALETTE.includes(initialEmoji) ? initialEmoji : "")
 	const [showPreview, setShowPreview] = useState(false)
+	// C9.03 (2026-08-19): Color del hilo conductor
+	const [color, setColor] = useState<AgentBorderColor>((initialColor as AgentBorderColor) ?? "navy")
 
 	// Resolve the effective values that will be persisted / previewed.
 	const effectiveName = useMemo(() => name.trim() || DEFAULT_AGENT_NAME, [name])
@@ -70,6 +82,7 @@ export const AgentNamingStep = ({ initialName, initialEmoji, onBack, onContinue 
 		onContinue({
 			agentName: name.trim() || undefined,
 			agentEmoji: effectiveEmoji || undefined,
+			agentColor: color === "navy" ? undefined : color,
 		})
 	}
 
@@ -153,6 +166,32 @@ export const AgentNamingStep = ({ initialName, initialEmoji, onBack, onContinue 
 				</button>
 			</div>
 
+			{/* C9.03 (2026-08-19): Color del hilo conductor */}
+			<div className="flex flex-col gap-1.5">
+				<label className="text-sm font-semibold">{t("welcome:agentNaming.colorLabel")}</label>
+				<p className="text-xs text-vscode-descriptionForeground m-0">{t("welcome:agentNaming.colorHint")}</p>
+				<div className="flex flex-wrap gap-2 my-1">
+					{AGENT_BORDER_COLORS.map((c) => (
+						<button
+							key={c}
+							type="button"
+							data-testid={`agent-naming-color-${c}`}
+							onClick={() => setColor(c)}
+							className={`cursor-pointer flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs transition-colors border ${
+								color === c
+									? "border-[var(--rencode-color-ren)] bg-[var(--vscode-button-background)]/20"
+									: "border-transparent hover:bg-[var(--vscode-button-background)]/20"
+							}`}>
+							<span
+								className="inline-block size-3 rounded-full border border-[var(--vscode-panel-border)]"
+								style={{ backgroundColor: COLOR_SWATCHES[c] }}
+							/>
+							<span>{t(`welcome:agentNaming.color_${c}`)}</span>
+						</button>
+					))}
+				</div>
+			</div>
+	
 			{/* Preview */}
 			<div className="flex flex-col gap-2">
 				<div className="flex items-center justify-between">

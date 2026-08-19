@@ -2,7 +2,7 @@ import { useMemo, useState } from "react"
 import { HTMLAttributes } from "react"
 import { Sparkles } from "lucide-react"
 
-import { DEFAULT_AGENT_NAME } from "@ren-code/types"
+import { DEFAULT_AGENT_NAME, AGENT_BORDER_COLORS, type AgentBorderColor } from "@ren-code/types"
 import type { ExtensionStateContextType } from "@src/context/ExtensionStateContext"
 
 import { useAppTranslation } from "@src/i18n/TranslationContext"
@@ -29,6 +29,15 @@ import { SearchableSetting } from "./SearchableSetting"
 /** Paleta curada (siempre válida). Mismos emojis que AgentNamingStep. */
 const EMOJI_PALETTE = ["🦎", "🚀", "🤖", "🧠", "🐙", "⚡", "🎯", "🛠️", "🔮", "🐉", "✨", "🌟"]
 
+/** C9.03b (2026-08-19): Muestra visual de cada acento (hex light, solo para el swatch). */
+const COLOR_SWATCHES: Record<AgentBorderColor, { swatch: string; labelKey: string }> = {
+	navy: { swatch: "#203285", labelKey: "settings:personalization.colorNavy" },
+	mint: { swatch: "#06c79c", labelKey: "settings:personalization.colorMint" },
+	cyan: { swatch: "#0e9894", labelKey: "settings:personalization.colorCyan" },
+	coral: { swatch: "#e8457c", labelKey: "settings:personalization.colorCoral" },
+	amber: { swatch: "#b45309", labelKey: "settings:personalization.colorAmber" },
+}
+
 /** Detecta al menos un emoji (Extended_Pictographic) con tope de longitud. */
 const EMOJI_REGEX = /\p{Extended_Pictographic}/u
 const isValidEmoji = (value: string): boolean => {
@@ -41,12 +50,14 @@ const isValidEmoji = (value: string): boolean => {
 type PersonalizationSettingsProps = HTMLAttributes<HTMLDivElement> & {
 	agentName?: string | null
 	agentEmoji?: string | null
+	agentColor?: string | null
 	setCachedStateField: SetCachedStateField<keyof ExtensionStateContextType>
 }
 
 export const PersonalizationSettings = ({
 	agentName,
 	agentEmoji,
+	agentColor,
 	setCachedStateField,
 	...props
 }: PersonalizationSettingsProps) => {
@@ -83,6 +94,11 @@ export const PersonalizationSettings = ({
 		setEmoji("")
 		setCustomEmoji("")
 		setCachedStateField("agentEmoji", undefined)
+	}
+
+	// C9.03 (2026-08-19): Color del hilo conductor
+	const handleColorSelect = (color: AgentBorderColor) => {
+		setCachedStateField("agentColor", color === "navy" ? undefined : color)
 	}
 
 	// Vista previa: resuelve {{agentName}} localmente para que se actualice al teclear.
@@ -155,6 +171,35 @@ export const PersonalizationSettings = ({
 								{t("settings:personalization.skipEmoji")}
 							</button>
 						</div>
+					</div>
+				</SearchableSetting>
+
+				{/* C9.03 (2026-08-19): Color del hilo conductor */}
+				<SearchableSetting settingId="agentColor" section="personalization" label={t("settings:personalization.colorLabel")}>
+					<p className="text-vscode-descriptionForeground text-sm">{t("settings:personalization.colorHint")}</p>
+					<div className="flex flex-wrap gap-2 mt-2">
+						{AGENT_BORDER_COLORS.map((color) => {
+							const swatch = COLOR_SWATCHES[color]
+							const isSelected = (agentColor ?? "navy") === color
+							return (
+								<button
+									key={color}
+									type="button"
+									data-testid={`personalization-color-${color}`}
+									onClick={() => handleColorSelect(color)}
+									className={`cursor-pointer flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs transition-colors border ${
+										isSelected
+											? "border-[var(--rencode-color-ren)] bg-[var(--vscode-button-background)]/20"
+											: "border-transparent hover:bg-[var(--vscode-button-background)]/20"
+									}`}>
+									<span
+										className="inline-block size-3 rounded-full border border-[var(--vscode-panel-border)]"
+										style={{ backgroundColor: swatch.swatch }}
+									/>
+									<span>{t(swatch.labelKey)}</span>
+								</button>
+							)
+						})}
 					</div>
 				</SearchableSetting>
 

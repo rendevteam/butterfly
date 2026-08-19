@@ -52,6 +52,7 @@ const WelcomeViewProvider = () => {
 		zooCodeIsAuthenticated,
 		agentName,
 		agentEmoji,
+		agentColor,
 	} = useExtensionState()
 	const { t } = useAppTranslation()
 	const [errorMessage, setErrorMessage] = useState<string | undefined>(undefined)
@@ -78,13 +79,16 @@ const WelcomeViewProvider = () => {
 
 	// Step 2 → 3: persist the chosen identity (if any) and go to the provider step.
 	const handleIdentityContinue = useCallback(
-		(identity: { agentName?: string; agentEmoji?: string }) => {
+		(identity: { agentName?: string; agentEmoji?: string; agentColor?: string }) => {
 			const updatedSettings: Record<string, unknown> = {}
 			if (identity.agentName !== undefined) {
 				updatedSettings.agentName = identity.agentName
 			}
 			if (identity.agentEmoji !== undefined) {
 				updatedSettings.agentEmoji = identity.agentEmoji
+			}
+			if (identity.agentColor !== undefined) {
+				updatedSettings.agentColor = identity.agentColor
 			}
 			if (Object.keys(updatedSettings).length > 0) {
 				vscode.postMessage({ type: "updateSettings", updatedSettings })
@@ -152,11 +156,12 @@ const WelcomeViewProvider = () => {
 			<Tab>
 				<TabContent className="flex flex-col gap-4 p-6">
 					<AgentNamingStep
-						initialName={agentName}
-						initialEmoji={agentEmoji}
-						onBack={() => setStep("landing")}
-						onContinue={handleIdentityContinue}
-					/>
+							initialName={agentName}
+							initialEmoji={agentEmoji}
+							initialColor={agentColor}
+							onBack={() => setStep("landing")}
+							onContinue={handleIdentityContinue}
+						/>
 				</TabContent>
 			</Tab>
 		)

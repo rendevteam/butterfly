@@ -17,7 +17,14 @@
 		"skip": "Skip — Use Ren 🦎",
 		"previewLabel": "Preview",
 		"previewToggle": "Preview",
-		"continue": "Choose your provider"
+		"continue": "Choose your provider",
+		"colorLabel": "Thread line color",
+		"colorHint": "Color of the vertical line connecting chat blocks.",
+		"color_navy": "Navy",
+		"color_mint": "Mint",
+		"color_cyan": "Cyan",
+		"color_coral": "Coral",
+		"color_amber": "Amber"
 	},
 	"providerSignup": {
 		"heading": "Choose your provider",

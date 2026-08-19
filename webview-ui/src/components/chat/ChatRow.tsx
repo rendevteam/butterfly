@@ -59,11 +59,9 @@ import { ChatTextArea } from "./ChatTextArea"
 import { MAX_IMAGES_PER_MESSAGE } from "./ChatView"
 import { useSelectedModel } from "../ui/hooks/useSelectedModel"
 import {
-	Bot,
 	BookOpen,
 	CheckCheck,
 	CircleCheck,
-	CircleCheckBig,
 	Eye,
 	FileCode2,
 	FileDiff,
@@ -214,6 +212,7 @@ export const ChatRowContent = ({
 		clineMessages,
 		currentTaskItem,
 		enableCheckpoints,
+		agentEmoji,
 	} = useExtensionState()
 	const { info: model } = useSelectedModel(apiConfiguration)
 	const [isEditing, setIsEditing] = useState(false)
@@ -315,7 +314,7 @@ export const ChatRowContent = ({
 					) : (
 						<TerminalSquare className="rencode-chatrow-icon" aria-label="Terminal icon" />
 					),
-					<span style={{ color: normalColor }}>
+					<span style={{ color: normalColor, fontSize: "var(--rencode-chatrow-title-size)", fontWeight: "var(--rencode-chatrow-title-weight)" }}>
 						{t("chat:commandExecution.running")}
 					</span>,
 				]
@@ -340,8 +339,14 @@ export const ChatRowContent = ({
 				]
 			case "completion_result":
 				return [
-					<CircleCheckBig className="rencode-chatrow-icon" />,
-						<span>{t("chat:taskCompleted")}</span>,
+					// C9.03 (2026-08-19): Emoji personalizable en lugar de CircleCheckBig
+					<span
+						className="rencode-chatrow-icon"
+						style={{ fontSize: 16, display: "flex", alignItems: "center", justifyContent: "center" }}
+						aria-label="Agent icon">
+						{agentEmoji || "🦎"}
+					</span>,
+					<span>{t("chat:taskCompleted")}</span>,
 				]
 			case "api_req_rate_limit_wait":
 				return []
@@ -382,20 +387,20 @@ export const ChatRowContent = ({
 					),
 					apiReqCancelReason !== null && apiReqCancelReason !== undefined ? (
 						apiReqCancelReason === "user_cancelled" ? (
-							<span style={{ color: normalColor }}>
+							<span style={{ color: normalColor, fontSize: "var(--rencode-chatrow-status-size)", fontWeight: "var(--rencode-chatrow-status-weight)" }}>
 								{t("chat:apiRequest.cancelled")}
 							</span>
 						) : (
-							<span style={{ color: errorColor }}>
+							<span style={{ color: errorColor, fontSize: "var(--rencode-chatrow-status-size)", fontWeight: "var(--rencode-chatrow-status-weight)" }}>
 								{t("chat:apiRequest.streamingFailed")}
 							</span>
 						)
 					) : cost !== null && cost !== undefined ? (
-						<span style={{ color: normalColor }}>{t("chat:apiRequest.title")}</span>
+						<span style={{ color: normalColor, fontSize: "var(--rencode-chatrow-status-size)", fontWeight: "var(--rencode-chatrow-status-weight)" }}>{t("chat:apiRequest.title")}</span>
 					) : apiRequestFailedMessage ? (
-						<span style={{ color: errorColor }}>{t("chat:apiRequest.failed")}</span>
+						<span style={{ color: errorColor, fontSize: "var(--rencode-chatrow-status-size)", fontWeight: "var(--rencode-chatrow-status-weight)" }}>{t("chat:apiRequest.failed")}</span>
 					) : (
-						<AnimatedEllipsis text={t("chat:apiRequest.streaming")} animate={isLast} style={{ color: normalColor }} />
+						<AnimatedEllipsis text={t("chat:apiRequest.streaming")} animate={isLast} style={{ color: normalColor, fontSize: "var(--rencode-chatrow-status-size)", fontWeight: "var(--rencode-chatrow-status-weight)" }} />
 					),
 				]
 			case "followup":
@@ -1245,7 +1250,13 @@ export const ChatRowContent = ({
 					return (
 						<div className="group">
 							<div style={headerStyle}>
-								<Bot className="rencode-chatrow-icon" aria-label="Ren icon" />
+								{/* C9.03 (2026-08-19): Emoji personalizable en lugar de ícono Bot */}
+								<span
+									className="rencode-chatrow-icon"
+									style={{ fontSize: 16, display: "flex", alignItems: "center", justifyContent: "center" }}
+									aria-label="Agent icon">
+									{agentEmoji || "🦎"}
+								</span>
 								<span>{t("chat:text.rooSaid")}</span>
 								<div style={{ flexGrow: 1 }} />
 								<OpenMarkdownPreviewButton markdown={message.text} />
@@ -1296,7 +1307,7 @@ export const ChatRowContent = ({
 								) : (
 									<div className="flex justify-between">
 										<div
-											className="flex-grow wrap-anywhere"
+											className="flex-grow wrap-anywhere whitespace-pre-wrap"
 											onClick={(e) => {
 												e.stopPropagation()
 												if (!isStreaming) {

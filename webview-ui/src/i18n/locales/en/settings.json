@@ -56,7 +56,14 @@
 		"emojiCustomPlaceholder": "Or type an emoji…",
 		"emojiCustomInvalid": "That doesn't look like an emoji. Try one like 🦎 or 🚀.",
 		"skipEmoji": "Skip emoji",
-		"previewLabel": "Preview"
+		"previewLabel": "Preview",
+		"colorLabel": "Thread line color",
+		"colorHint": "Color of the vertical line connecting chat blocks.",
+		"colorNavy": "Navy",
+		"colorMint": "Mint",
+		"colorCyan": "Cyan",
+		"colorCoral": "Coral",
+		"colorAmber": "Amber"
 	},
 	"about": {
 		"bugReport": {

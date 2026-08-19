@@ -56,7 +56,14 @@
 		"emojiCustomPlaceholder": "O escribe un emoji…",
 		"emojiCustomInvalid": "Eso no parece un emoji. Prueba con uno como 🦎 o 🚀.",
 		"skipEmoji": "Omitir emoji",
-		"previewLabel": "Vista previa"
+		"previewLabel": "Vista previa",
+		"colorLabel": "Color del hilo conductor",
+		"colorHint": "Color de la línea vertical que une los bloques del chat.",
+		"colorNavy": "Azul",
+		"colorMint": "Menta",
+		"colorCyan": "Cian",
+		"colorCoral": "Coral",
+		"colorAmber": "Ámbar"
 	},
 	"about": {
 		"bugReport": {

@@ -2348,6 +2348,8 @@ export class ClineProvider
 			// C9.01 (2026-08-18): Agent naming
 			agentName,
 			agentEmoji,
+			// C9.03 (2026-08-19): Color del hilo conductor
+			agentColor,
 			cloudUserInfo,
 			cloudIsAuthenticated,
 			sharingEnabled,
@@ -2523,6 +2525,8 @@ export class ClineProvider
 			// C9.01 (2026-08-18): Agent naming — identity chosen in onboarding.
 			agentName,
 			agentEmoji,
+			// C9.03 (2026-08-19): Color del hilo conductor
+			agentColor,
 			cloudUserInfo,
 			cloudIsAuthenticated: cloudIsAuthenticated ?? false,
 			cloudAuthSkipModel: this.context.globalState.get<boolean>("roo-auth-skip-model") ?? false,
@@ -2757,6 +2761,8 @@ export class ClineProvider
 			// C9.01 (2026-08-18): Agent naming
 			agentName: stateValues.agentName,
 			agentEmoji: stateValues.agentEmoji,
+			// C9.03 (2026-08-19): Color del hilo conductor
+			agentColor: stateValues.agentColor,
 			cloudUserInfo,
 			cloudIsAuthenticated,
 			sharingEnabled,

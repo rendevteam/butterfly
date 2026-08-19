@@ -1,5 +1,28 @@
 # CHANGELOG
 
+## [0.0.32] — 19/08/2026
+
+### ✨ Mejoras de UI del chat + Color personalizable del hilo conductor (C9.03)
+
+Mejoras menores en la interfaz del chat y una nueva opción de personalización. Todos los cambios son de presentación; no tocan el system prompt ni las tools.
+
+**Emoji personalizable en el chat:**
+- El bloque donde el agente habla ("… ha dicho") y el bloque "Tarea completada" ahora muestran el **emoji elegido por el usuario** (default 🦎) en lugar de un ícono fijo. Se reutiliza el token `.rencode-chatrow-icon` para mantener el tamaño (16px) y la alineación.
+
+**Mensajes del usuario (fix):**
+- Los mensajes del usuario ahora **preservan los saltos de línea**. Antes, un texto con varias líneas se colapsaba en una sola en el chat y en los mensajes en cola (clase `whitespace-pre-wrap`).
+
+**Jerarquía tipográfica:**
+- Los **títulos** del chat ("Tarea completada", "Has dicho", "… está usando la consola", "… ha dicho") comparten el mismo peso (12px/700).
+- Los **estados de solicitud** ("Procesando solicitud…", "Solicitud procesada exitosamente.", cancelada/falló) pasan a un nivel más discreto (12px/400) vía nuevos tokens `--rencode-chatrow-status-size/weight`.
+
+**Color personalizable del hilo conductor (nuevo):**
+- El color de la **línea vertical de indentación** que une los bloques del chat se puede elegir desde el **onboarding** y desde **Settings → Personalización**.
+- **Paleta curada de 5 colores** (Azul, Menta, Cian, Coral, Ámbar) — no es un color libre: cada uno tiene dos variantes (light + dark) para integrarse bien a **40% de opacidad** en cualquier tema de VS Code.
+- Default: **Azul** (marca RENDEV). La elección se resuelve reactivamente vía un atributo `data-border-color` en la raíz y la media query `prefers-color-scheme`, así que cambia de forma automática al alternar tema claro/oscuro.
+
+---
+
 ## [0.0.31] — 18/08/2026
 
 ### ✨ Nueva feature: Personalización del nombre y emoji del agente (Agent Naming)

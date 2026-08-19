@@ -46,7 +46,6 @@
 
 	/* --- 2. Roles semánticos (resuelven a la variante según tema) --- */
 	--rencode-color-ren: var(--rencode-rennavy);
-	--rencode-color-ren-reasoning: var(--rencode-rennavy);
 	/* "Ren ha dicho" — cian profundo */
 	--rencode-color-ren-talk: var(--rencode-rencyan);
 	/* Input del usuario — menta */
@@ -105,21 +104,31 @@
 	--rencode-radius-surface: 8px;
 
 	/* --- 7. ChatRow: tokens de diseño centralizados (C8.06, 2026-08-17) --- */
-	/* Color de íconos en headers de ChatRow (unificación cromática con marca RENDEV) */
-	--rencode-chatrow-icon: var(--rencode-color-ren);
+	/* Acento del chat (C9.03b, 2026-08-19): ÚNICA fuente de verdad para el color
+	   personalizable. Resuelve el color elegido (data-border-color) + tema (light/dark).
+	   Deriva DOS cosas: (a) todos los íconos de ChatRow y (b) la línea del hilo
+	   (border-l, a 40% de opacidad). Default: navy (marca RENDEV). */
+	--rencode-chatrow-accent: #203285;
+	/* Color de íconos en headers de ChatRow → hereda el acento (un solo color para todos) */
+	--rencode-chatrow-icon: var(--rencode-chatrow-accent);
 	/* Color de títulos en headers de ChatRow ("Tarea completada", "Ren ha dicho", etc.) */
 	--rencode-chatrow-title: var(--vscode-foreground);
 	/* Tamaño de fuente de títulos en headers de ChatRow (unificación: text-sm = 14px) */
-	--rencode-chatrow-title-size: 14px;
+	--rencode-chatrow-title-size: 12px;
 	/* Grosor de fuente de títulos en headers de ChatRow */
 	--rencode-chatrow-title-weight: 700;
 	/* Tamaño de íconos en headers de ChatRow (w-4/size-4 = 16px) */
 	--rencode-chatrow-icon-size: 16px;
 	/* Espaciado entre ícono y título en headers de ChatRow */
 	--rencode-chatrow-header-gap: 10px;
+	/* C9.03 (2026-08-19): Subtítulos de estado ("Solicitud procesada", "Procesando solicitud") */
+	--rencode-chatrow-status-size: 10px;
+	--rencode-chatrow-status-weight: 400;
 	/* Línea decorativa de indentación (hilo conductor visual, C8.04d) */
+	/* C9.03b (2026-08-19): el hilo deriva del acento (40% opacidad). Solo la
+	   opacidad es lo específico de la línea; el COLOR vive en --rencode-chatrow-accent. */
 	--rencode-chatrow-border-l-width: 2px;
-	--rencode-chatrow-border-l-color: color-mix(in srgb, var(--rencode-color-ren) 40%, transparent);
+	--rencode-chatrow-border-l-color: color-mix(in srgb, var(--rencode-chatrow-accent) 40%, transparent);
 
 	/* --- 8. Settings: tokens de diseño centralizados (C8.07, 2026-08-18) --- */
 	/* Títulos de sección principal (cards de Rules/Skills/SlashCommands) */
@@ -136,7 +145,6 @@
 @media (prefers-color-scheme: dark) {
 	:root {
 		--rencode-color-ren: var(--rencode-rennavy-dark);
-		--rencode-color-ren-reasoning: var(--rencode-rennavy-dark);
 		--rencode-color-ren-talk: var(--rencode-rencyan-dark);
 		--rencode-color-human: var(--rencode-renmint-dark);
 		/* C8.01b (2026-08-16): indigo desaturado en dark — menos agresivo que #24389c */
@@ -150,7 +158,23 @@
 		--rencode-color-success: var(--rencode-renmint-dark);
 		--rencode-color-context-safe: var(--rencode-renmint-dark);
 		--rencode-color-context-warning: #f3b0ad;
+		/* C9.03b (2026-08-19): Default navy en dark */
+		--rencode-chatrow-accent: #7d97f5;
 	}
+}
+
+/* C9.03b (2026-08-19): Acento del chat — selección de color vía data attribute.
+		 Se aplica en <html> (documentElement) desde React vía useEffect. Cada regla
+		 resuelve UNA sola variable (--rencode-chatrow-accent) con el hex del tema. */
+[data-border-color="mint"]  { --rencode-chatrow-accent: #06c79c; }
+[data-border-color="cyan"]  { --rencode-chatrow-accent: #0e9894; }
+[data-border-color="coral"] { --rencode-chatrow-accent: #e8457c; }
+[data-border-color="amber"] { --rencode-chatrow-accent: #b45309; }
+@media (prefers-color-scheme: dark) {
+	[data-border-color="mint"]  { --rencode-chatrow-accent: #2fe0b5; }
+	[data-border-color="cyan"]  { --rencode-chatrow-accent: #1fc0b6; }
+	[data-border-color="coral"] { --rencode-chatrow-accent: #f06292; }
+	[data-border-color="amber"] { --rencode-chatrow-accent: #f59e0b; }
 }
 
 /* C8.01 (2026-08-16): Fade-in sutil para el logo — solo opacidad, sin escala (más sobrio) */

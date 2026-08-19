@@ -3,7 +3,7 @@
 	"displayName": "RENCODE - Tu asistente de IA personalizable",
 	"description": "Usar modelos agénticos nunca fue tan simple!",
 	"publisher": "rendevteam",
-	"version": "0.0.31",
+	"version": "0.0.32",
 	"icon": "assets/icons/icon.png",
 	"galleryBanner": {
 		"color": "#617A91",

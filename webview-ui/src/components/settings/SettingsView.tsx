@@ -226,6 +226,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		// C9.02 (2026-08-18): Personalización — nombre/emoji del agente
 		agentName,
 		agentEmoji,
+		// C9.03 (2026-08-19): Color del hilo conductor
+		agentColor,
 		includeCurrentTime,
 		includeCurrentCost,
 		maxGitStatusFiles,
@@ -466,8 +468,10 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 					// C7.01 (2026-08-16): Autocompletado — persist config del modelo (blob)
 					autocompleteSettings,
 					// C9.02 (2026-08-18): Personalización — persist nombre/emoji del agente
-					agentName: agentName ?? null,
-					agentEmoji: agentEmoji ?? null,
+						agentName: agentName ?? null,
+						agentEmoji: agentEmoji ?? null,
+						// C9.03 (2026-08-19): Color del hilo conductor
+						agentColor: agentColor ?? null,
 					profileThresholds,
 					imageGenerationProvider,
 					openRouterImageApiKey,
@@ -958,10 +962,11 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 						{/* C9.02 (2026-08-18): Personalización Section */}
 						{renderTab === "personalization" && (
 							<PersonalizationSettings
-								agentName={agentName}
-								agentEmoji={agentEmoji}
-								setCachedStateField={setCachedStateField}
-							/>
+									agentName={agentName}
+									agentEmoji={agentEmoji}
+									agentColor={agentColor}
+									setCachedStateField={setCachedStateField}
+								/>
 						)}
 
 						{/* MCP Section */}

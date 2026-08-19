@@ -17,7 +17,14 @@
 		"skip": "Omitir — Usar Ren 🦎",
 		"previewLabel": "Vista previa",
 		"previewToggle": "Previsualizar",
-		"continue": "Elige tu proveedor"
+		"continue": "Elige tu proveedor",
+		"colorLabel": "Color del hilo conductor",
+		"colorHint": "Color de la línea vertical que une los bloques del chat.",
+		"color_navy": "Azul",
+		"color_mint": "Menta",
+		"color_cyan": "Cian",
+		"color_coral": "Coral",
+		"color_amber": "Ámbar"
 	},
 	"providerSignup": {
 		"heading": "Elige tu proveedor",
