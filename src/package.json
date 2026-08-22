@@ -3,7 +3,7 @@
 	"displayName": "RENCODE - Tu asistente de IA personalizable",
 	"description": "Usar modelos agénticos nunca fue tan simple!",
 	"publisher": "rendevteam",
-	"version": "0.0.34",
+	"version": "0.0.35",
 	"icon": "assets/icons/icon.png",
 	"galleryBanner": {
 		"color": "#617A91",
@@ -459,7 +459,6 @@
 		"@ren-code/cloud": "workspace:^",
 		"@ren-code/core": "workspace:^",
 		"@ren-code/ipc": "workspace:^",
-		"@ren-code/telemetry": "workspace:^",
 		"@ren-code/types": "workspace:^",
 		"ai-sdk-provider-poe": "2.0.18",
 		"async-mutex": "^0.5.0",

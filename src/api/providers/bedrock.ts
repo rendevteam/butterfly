@@ -32,7 +32,6 @@ import {
 	BEDROCK_SERVICE_TIER_PRICING,
 	ApiProviderError,
 } from "@ren-code/types"
-import { TelemetryService } from "@ren-code/telemetry"
 
 import { ApiStream } from "../transform/stream"
 import { BaseProvider } from "./base-provider"
@@ -746,10 +745,8 @@ export class AwsBedrockHandler extends BaseProvider implements SingleCompletionH
 			// Clear timeout on error
 			clearTimeout(timeoutId)
 
-			// Capture error in telemetry before processing
 			const errorMessage = error instanceof Error ? error.message : String(error)
 			const apiError = new ApiProviderError(errorMessage, this.providerName, modelConfig.id, "createMessage")
-			TelemetryService.instance.captureException(apiError)
 
 			// Check if this is a throttling error that should trigger retry logic
 			const errorType = this.getErrorType(error)
@@ -859,11 +856,9 @@ export class AwsBedrockHandler extends BaseProvider implements SingleCompletionH
 			}
 			return ""
 		} catch (error) {
-			// Capture error in telemetry
 			const model = this.getModel()
-			const telemetryErrorMessage = error instanceof Error ? error.message : String(error)
-			const apiError = new ApiProviderError(telemetryErrorMessage, this.providerName, model.id, "completePrompt")
-			TelemetryService.instance.captureException(apiError)
+			const rawErrorMessage = error instanceof Error ? error.message : String(error)
+			const apiError = new ApiProviderError(rawErrorMessage, this.providerName, model.id, "completePrompt")
 
 			// Use the extracted error handling method for all errors
 			const errorResult = this.handleBedrockError(error, false) // false for non-streaming context

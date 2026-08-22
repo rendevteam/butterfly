@@ -6,7 +6,6 @@ import * as path from "path"
 import * as vscode from "vscode"
 
 import type { ProviderName } from "@ren-code/types"
-import { TelemetryService } from "@ren-code/telemetry"
 
 import { importSettings, importSettingsFromFile, importSettingsWithFeedback, exportSettings } from "../importExport"
 import { ProviderSettingsManager } from "../ProviderSettingsManager"
@@ -103,9 +102,6 @@ describe("importExport", () => {
 	beforeEach(() => {
 		vi.clearAllMocks()
 
-		if (!TelemetryService.hasInstance()) {
-			TelemetryService.createInstance([])
-		}
 
 		mockProviderSettingsManager = {
 			export: vi.fn(),
@@ -1188,7 +1184,6 @@ describe("importExport", () => {
 						customInstructions: "Keep this setting",
 						autoApprovalEnabled: true,
 						requestDelaySeconds: "slow",
-						telemetrySetting: "maybe",
 					},
 				})
 

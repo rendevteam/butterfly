@@ -1,7 +1,5 @@
 import * as vscode from "vscode"
 
-import { RooCodeEventName, type HistoryItem } from "@ren-code/types"
-import { TelemetryService } from "@ren-code/telemetry"
 
 import { Task } from "../task/Task"
 import { formatResponse } from "../prompts/responses"
@@ -222,7 +220,6 @@ export class AttemptCompletionTool extends BaseTool<"attempt_completion"> {
 		// This ensures the latest stats are captured regardless of throttle timer.
 		task.emitFinalTokenUsageUpdate()
 
-		TelemetryService.instance.captureTaskCompleted(task.taskId)
 		task.emit(RooCodeEventName.TaskCompleted, task.taskId, task.getTokenUsage(), task.toolUsage)
 	}
 }

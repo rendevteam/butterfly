@@ -9,14 +9,6 @@ vi.mock("safe-stable-stringify", () => ({
 	default: (obj: any) => JSON.stringify(obj),
 }))
 
-// Mock TelemetryService
-vi.mock("@ren-code/telemetry", () => ({
-	TelemetryService: {
-		instance: {
-			captureTaskCompleted: vi.fn(),
-		},
-	},
-}))
 
 // vscode mock for Task/Provider imports
 vi.mock("vscode", () => {

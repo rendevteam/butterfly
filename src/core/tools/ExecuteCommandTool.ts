@@ -5,7 +5,6 @@ import * as vscode from "vscode"
 import delay from "delay"
 
 import { CommandExecutionStatus, DEFAULT_TERMINAL_OUTPUT_PREVIEW_SIZE, PersistedCommandOutput } from "@ren-code/types"
-import { TelemetryService } from "@ren-code/telemetry"
 
 import { Task } from "../task/Task"
 
@@ -417,7 +416,6 @@ export async function executeCommandInTerminal(
 
 	if (terminalProvider === "vscode") {
 		callbacks.onNoShellIntegration = async (details: ShellIntegrationErrorDetails) => {
-			TelemetryService.instance.captureShellIntegrationError(task.taskId)
 			shellIntegrationError = new ShellIntegrationError(details.message, details.commandSubmitted)
 		}
 	}

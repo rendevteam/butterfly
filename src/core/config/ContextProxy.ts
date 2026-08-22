@@ -18,7 +18,6 @@ import {
 	isProviderName,
 	isRetiredProvider,
 } from "@ren-code/types"
-import { TelemetryService } from "@ren-code/telemetry"
 
 import { logger } from "../../utils/logging"
 import { supportPrompt } from "../../shared/support-prompt"
@@ -438,7 +437,6 @@ export class ContextProxy {
 			return globalSettingsSchema.parse(values)
 		} catch (error) {
 			if (error instanceof ZodError) {
-				TelemetryService.instance.captureSchemaValidationError({ schemaName: "GlobalSettings", error })
 			}
 
 			return GLOBAL_SETTINGS_KEYS.reduce((acc, key) => ({ ...acc, [key]: values[key] }), {} as GlobalSettings)
@@ -455,14 +453,13 @@ export class ContextProxy {
 		// Sanitize invalid/removed apiProvider values before parsing
 		// This handles cases where a user had a provider selected that was later removed
 		// from the extension (e.g., "glama"). We sanitize here to avoid repeated
-		// schema validation errors that can cause infinite loops in telemetry.
+		// schema validation errors that can cause infinite loops.
 		const sanitizedValues = this.sanitizeProviderValues(values)
 
 		try {
 			return providerSettingsSchema.parse(sanitizedValues)
 		} catch (error) {
 			if (error instanceof ZodError) {
-				TelemetryService.instance.captureSchemaValidationError({ schemaName: "ProviderSettings", error })
 			}
 
 			return PROVIDER_SETTINGS_KEYS.reduce(
@@ -574,7 +571,6 @@ export class ContextProxy {
 			return Object.fromEntries(Object.entries(globalSettings).filter(([_, value]) => value !== undefined))
 		} catch (error) {
 			if (error instanceof ZodError) {
-				TelemetryService.instance.captureSchemaValidationError({ schemaName: "GlobalSettings", error })
 			}
 
 			return undefined

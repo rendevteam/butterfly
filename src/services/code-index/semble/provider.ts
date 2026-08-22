@@ -7,8 +7,6 @@ import { CodeIndexStateManager } from "../state-manager"
 import { SembleCLI } from "./semble-cli"
 import { downloadSemble, isSembleSupportedPlatform, SEMBLE_VERSION } from "./semble-downloader"
 import { ISembleProvider, SembleConfig, SembleContentType, SembleSearchResult, SEMBLE_DEFAULTS } from "./types"
-import { TelemetryService } from "@ren-code/telemetry"
-import { TelemetryEventName } from "@ren-code/types"
 import { t } from "../../../i18n"
 
 /**
@@ -209,11 +207,6 @@ export class SembleProvider implements ISembleProvider {
 			const errorMessage = error?.message || String(error)
 			console.error("[SembleProvider] Search failed:", errorMessage)
 
-			TelemetryService.instance.captureEvent(TelemetryEventName.CODE_INDEX_ERROR, {
-				error: errorMessage,
-				stack: error instanceof Error ? error.stack : undefined,
-				location: "SembleProvider.searchIndex",
-			})
 
 			return []
 		}

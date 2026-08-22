@@ -9,7 +9,6 @@ import {
 	MISTRAL_DEFAULT_TEMPERATURE,
 	ApiProviderError,
 } from "@ren-code/types"
-import { TelemetryService } from "@ren-code/telemetry"
 
 import { ApiHandlerOptions } from "../../shared/api"
 
@@ -107,7 +106,6 @@ export class MistralHandler extends BaseProvider implements SingleCompletionHand
 		} catch (error) {
 			const errorMessage = error instanceof Error ? error.message : String(error)
 			const apiError = new ApiProviderError(errorMessage, this.providerName, model, "createMessage")
-			TelemetryService.instance.captureException(apiError)
 			throw new Error(`Mistral completion error: ${errorMessage}`)
 		}
 
@@ -217,7 +215,6 @@ export class MistralHandler extends BaseProvider implements SingleCompletionHand
 		} catch (error) {
 			const errorMessage = error instanceof Error ? error.message : String(error)
 			const apiError = new ApiProviderError(errorMessage, this.providerName, model, "completePrompt")
-			TelemetryService.instance.captureException(apiError)
 			throw new Error(`Mistral completion error: ${errorMessage}`)
 		}
 	}

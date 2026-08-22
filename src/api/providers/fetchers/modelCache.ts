@@ -7,8 +7,7 @@ import NodeCache from "node-cache"
 import { z } from "zod"
 
 import type { ProviderName, ModelRecord } from "@ren-code/types"
-import { modelInfoSchema, TelemetryEventName } from "@ren-code/types"
-import { TelemetryService } from "@ren-code/telemetry"
+import { modelInfoSchema } from "@ren-code/types"
 
 import { safeWriteJson } from "../../../utils/safeWriteJson"
 
@@ -266,11 +265,6 @@ export const getModels = async (options: GetModelsOptions): Promise<ModelRecord>
 				console.error(`[MODEL_CACHE] Error writing ${cacheKey} models to file cache:`, err),
 			)
 		} else if (modelCount === 0) {
-			TelemetryService.instance.captureEvent(TelemetryEventName.MODEL_CACHE_EMPTY_RESPONSE, {
-				provider,
-				context: "getModels",
-				hasExistingCache: false,
-			})
 		}
 
 		return models
@@ -328,12 +322,6 @@ export const refreshModels = async (options: GetModelsOptions): Promise<ModelRec
 			const existingCount = existingCache ? Object.keys(existingCache).length : 0
 
 			if (modelCount === 0) {
-				TelemetryService.instance.captureEvent(TelemetryEventName.MODEL_CACHE_EMPTY_RESPONSE, {
-					provider,
-					context: "refreshModels",
-					hasExistingCache: existingCount > 0,
-					existingCacheSize: existingCount,
-				})
 				if (existingCount > 0) {
 					return existingCache!
 				} else {

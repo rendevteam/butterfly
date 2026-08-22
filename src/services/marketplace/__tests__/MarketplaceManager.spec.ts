@@ -4,15 +4,6 @@ import type { MarketplaceItem } from "@ren-code/types"
 
 import { MarketplaceManager } from "../MarketplaceManager"
 
-// Mock TelemetryService
-vi.mock("../../../../packages/telemetry/src/TelemetryService", () => ({
-	TelemetryService: {
-		instance: {
-			captureMarketplaceItemInstalled: vi.fn(),
-			captureMarketplaceItemRemoved: vi.fn(),
-		},
-	},
-}))
 
 // Mock vscode first
 vi.mock("vscode", () => ({

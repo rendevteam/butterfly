@@ -1,20 +1,18 @@
-// pnpm --filter @ren-code/types test src/__tests__/telemetry.test.ts
+// pnpm --filter @ren-code/types test src/__tests__/error.test.ts
 
 import {
 	getErrorStatusCode,
 	getErrorMessage,
 	extractMessageFromJsonPayload,
-	shouldReportApiErrorToTelemetry,
+	isExpectedApiError,
 	EXPECTED_API_ERROR_CODES,
 	ApiProviderError,
 	isApiProviderError,
-	extractApiProviderErrorProperties,
 	ConsecutiveMistakeError,
 	isConsecutiveMistakeError,
-	extractConsecutiveMistakeErrorProperties,
-} from "../telemetry.js"
+} from "../error.js"
 
-describe("telemetry error utilities", () => {
+describe("error utilities", () => {
 	describe("getErrorStatusCode", () => {
 		it("should return undefined for non-object errors", () => {
 			expect(getErrorStatusCode(null)).toBeUndefined()
@@ -237,48 +235,48 @@ describe("telemetry error utilities", () => {
 		})
 	})
 
-	describe("shouldReportApiErrorToTelemetry", () => {
-		it("should return false for expected error codes", () => {
+	describe("isExpectedApiError", () => {
+		it("should return true for expected error codes", () => {
 			for (const code of EXPECTED_API_ERROR_CODES) {
-				expect(shouldReportApiErrorToTelemetry(code)).toBe(false)
+				expect(isExpectedApiError(code)).toBe(true)
 			}
 		})
 
-		it("should return false for 402 billing errors", () => {
-			expect(shouldReportApiErrorToTelemetry(402)).toBe(false)
-			expect(shouldReportApiErrorToTelemetry(402, "Payment required")).toBe(false)
+		it("should return true for 402 billing errors", () => {
+			expect(isExpectedApiError(402)).toBe(true)
+			expect(isExpectedApiError(402, "Payment required")).toBe(true)
 		})
 
-		it("should return false for 429 rate limit errors", () => {
-			expect(shouldReportApiErrorToTelemetry(429)).toBe(false)
-			expect(shouldReportApiErrorToTelemetry(429, "Rate limit exceeded")).toBe(false)
+		it("should return true for 429 rate limit errors", () => {
+			expect(isExpectedApiError(429)).toBe(true)
+			expect(isExpectedApiError(429, "Rate limit exceeded")).toBe(true)
 		})
 
-		it("should return false for messages starting with 429", () => {
-			expect(shouldReportApiErrorToTelemetry(undefined, "429 Rate limit exceeded")).toBe(false)
-			expect(shouldReportApiErrorToTelemetry(undefined, "429: Too many requests")).toBe(false)
+		it("should return true for messages starting with 429", () => {
+			expect(isExpectedApiError(undefined, "429 Rate limit exceeded")).toBe(true)
+			expect(isExpectedApiError(undefined, "429: Too many requests")).toBe(true)
 		})
 
-		it("should return false for messages containing 'rate limit' (case insensitive)", () => {
-			expect(shouldReportApiErrorToTelemetry(undefined, "Rate limit exceeded")).toBe(false)
-			expect(shouldReportApiErrorToTelemetry(undefined, "RATE LIMIT error")).toBe(false)
-			expect(shouldReportApiErrorToTelemetry(undefined, "Request failed due to rate limit")).toBe(false)
+		it("should return true for messages containing 'rate limit' (case insensitive)", () => {
+			expect(isExpectedApiError(undefined, "Rate limit exceeded")).toBe(true)
+			expect(isExpectedApiError(undefined, "RATE LIMIT error")).toBe(true)
+			expect(isExpectedApiError(undefined, "Request failed due to rate limit")).toBe(true)
 		})
 
-		it("should return true for non-rate-limit errors", () => {
-			expect(shouldReportApiErrorToTelemetry(500)).toBe(true)
-			expect(shouldReportApiErrorToTelemetry(400, "Bad request")).toBe(true)
-			expect(shouldReportApiErrorToTelemetry(401, "Unauthorized")).toBe(true)
+		it("should return false for non-rate-limit errors", () => {
+			expect(isExpectedApiError(500)).toBe(false)
+			expect(isExpectedApiError(400, "Bad request")).toBe(false)
+			expect(isExpectedApiError(401, "Unauthorized")).toBe(false)
 		})
 
-		it("should return true when no error code or message is provided", () => {
-			expect(shouldReportApiErrorToTelemetry()).toBe(true)
-			expect(shouldReportApiErrorToTelemetry(undefined, undefined)).toBe(true)
+		it("should return false when no error code or message is provided", () => {
+			expect(isExpectedApiError()).toBe(false)
+			expect(isExpectedApiError(undefined, undefined)).toBe(false)
 		})
 
-		it("should return true for regular error messages without rate limit keywords", () => {
-			expect(shouldReportApiErrorToTelemetry(undefined, "Internal server error")).toBe(true)
-			expect(shouldReportApiErrorToTelemetry(undefined, "Connection timeout")).toBe(true)
+		it("should return false for regular error messages without rate limit keywords", () => {
+			expect(isExpectedApiError(undefined, "Internal server error")).toBe(false)
+			expect(isExpectedApiError(undefined, "Connection timeout")).toBe(false)
 		})
 	})
 
@@ -356,40 +354,6 @@ describe("telemetry error utilities", () => {
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			;(error as any).operation = "createMessage"
 			expect(isApiProviderError(error)).toBe(false)
-		})
-	})
-
-	describe("extractApiProviderErrorProperties", () => {
-		it("should extract all properties from ApiProviderError", () => {
-			const error = new ApiProviderError("Test error", "OpenRouter", "gpt-4", "createMessage", 500)
-			const properties = extractApiProviderErrorProperties(error)
-
-			expect(properties).toEqual({
-				provider: "OpenRouter",
-				modelId: "gpt-4",
-				operation: "createMessage",
-				errorCode: 500,
-			})
-		})
-
-		it("should not include errorCode when undefined", () => {
-			const error = new ApiProviderError("Test error", "OpenRouter", "gpt-4", "createMessage")
-			const properties = extractApiProviderErrorProperties(error)
-
-			expect(properties).toEqual({
-				provider: "OpenRouter",
-				modelId: "gpt-4",
-				operation: "createMessage",
-			})
-			expect(properties).not.toHaveProperty("errorCode")
-		})
-
-		it("should include errorCode when it is 0", () => {
-			const error = new ApiProviderError("Test error", "OpenRouter", "gpt-4", "createMessage", 0)
-			const properties = extractApiProviderErrorProperties(error)
-
-			// errorCode of 0 is falsy but !== undefined, so it should be included
-			expect(properties).toHaveProperty("errorCode", 0)
 		})
 	})
 
@@ -503,74 +467,6 @@ describe("telemetry error utilities", () => {
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			;(error as any).consecutiveMistakeLimit = 3
 			expect(isConsecutiveMistakeError(error)).toBe(false)
-		})
-	})
-
-	describe("extractConsecutiveMistakeErrorProperties", () => {
-		it("should extract all properties from ConsecutiveMistakeError", () => {
-			const error = new ConsecutiveMistakeError("Test error", "task-123", 5, 3, "no_tools_used")
-			const properties = extractConsecutiveMistakeErrorProperties(error)
-
-			expect(properties).toEqual({
-				taskId: "task-123",
-				consecutiveMistakeCount: 5,
-				consecutiveMistakeLimit: 3,
-				reason: "no_tools_used",
-			})
-		})
-
-		it("should extract all properties including provider and modelId", () => {
-			const error = new ConsecutiveMistakeError(
-				"Test error",
-				"task-123",
-				5,
-				3,
-				"no_tools_used",
-				"anthropic",
-				"claude-3-sonnet-20240229",
-			)
-			const properties = extractConsecutiveMistakeErrorProperties(error)
-
-			expect(properties).toEqual({
-				taskId: "task-123",
-				consecutiveMistakeCount: 5,
-				consecutiveMistakeLimit: 3,
-				reason: "no_tools_used",
-				provider: "anthropic",
-				modelId: "claude-3-sonnet-20240229",
-			})
-		})
-
-		it("should not include provider and modelId when undefined", () => {
-			const error = new ConsecutiveMistakeError("Test error", "task-123", 5, 3, "no_tools_used")
-			const properties = extractConsecutiveMistakeErrorProperties(error)
-
-			expect(properties).not.toHaveProperty("provider")
-			expect(properties).not.toHaveProperty("modelId")
-		})
-
-		it("should handle zero values correctly", () => {
-			const error = new ConsecutiveMistakeError("Zero test", "task-000", 0, 0)
-			const properties = extractConsecutiveMistakeErrorProperties(error)
-
-			expect(properties).toEqual({
-				taskId: "task-000",
-				consecutiveMistakeCount: 0,
-				consecutiveMistakeLimit: 0,
-				reason: "unknown",
-			})
-		})
-
-		it("should handle large numbers", () => {
-			const error = new ConsecutiveMistakeError("Large test", "task-large", 1000, 500, "tool_repetition")
-			const properties = extractConsecutiveMistakeErrorProperties(error)
-
-			expect(properties).toEqual({
-				taskId: "task-large",
-				consecutiveMistakeCount: 1000,
-				consecutiveMistakeLimit: 500,
-				reason: "tool_repetition",
-			})
 		})
 	})
 })

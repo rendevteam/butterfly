@@ -9,14 +9,6 @@ vitest.mock("openai")
 // Mock global fetch
 global.fetch = vitest.fn()
 
-// Mock TelemetryService
-vitest.mock("@ren-code/telemetry", () => ({
-	TelemetryService: {
-		instance: {
-			captureEvent: vitest.fn(),
-		},
-	},
-}))
 
 // Mock i18n
 vitest.mock("../../../../i18n", () => ({

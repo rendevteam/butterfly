@@ -2,8 +2,6 @@ import * as vscode from "vscode"
 import { Ignore } from "ignore"
 
 import type { EmbedderProvider } from "@ren-code/types"
-import { TelemetryService } from "@ren-code/telemetry"
-import { TelemetryEventName } from "@ren-code/types"
 
 import { t } from "../../i18n"
 
@@ -129,12 +127,6 @@ export class CodeIndexServiceFactory {
 		try {
 			return await embedder.validateConfiguration()
 		} catch (error) {
-			// Capture telemetry for the error
-			TelemetryService.instance.captureEvent(TelemetryEventName.CODE_INDEX_ERROR, {
-				error: error instanceof Error ? error.message : String(error),
-				stack: error instanceof Error ? error.stack : undefined,
-				location: "validateEmbedder",
-			})
 
 			// If validation throws an exception, preserve the original error message
 			return {

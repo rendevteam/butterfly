@@ -6,24 +6,6 @@ import type { ProviderSettings } from "@ren-code/types"
 import { Task } from "../Task"
 import { ClineProvider } from "../../webview/ClineProvider"
 
-vi.mock("@ren-code/telemetry", () => ({
-	TelemetryService: {
-		hasInstance: vi.fn().mockReturnValue(true),
-		createInstance: vi.fn(),
-		get instance() {
-			return {
-				captureTaskCreated: vi.fn(),
-				captureTaskRestarted: vi.fn(),
-				captureModeSwitch: vi.fn(),
-				captureConversationMessage: vi.fn(),
-				captureLlmCompletion: vi.fn(),
-				captureConsecutiveMistakeError: vi.fn(),
-				captureCodeActionUsed: vi.fn(),
-				setProvider: vi.fn(),
-			}
-		},
-	},
-}))
 
 vi.mock("vscode", () => {
 	const mockDisposable = { dispose: vi.fn() }

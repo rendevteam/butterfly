@@ -1,5 +1,49 @@
 # CHANGELOG
 
+## [0.0.35] — 22/08/2026
+
+### 🧹 Eliminación total del paquete cloud + MDM (C11.02)
+
+Se elimina el paquete `@ren-code/cloud` (auth cloud, organizaciones, marketplace
+organizational, sync) y el módulo MDM (`MdmService`) de forma total e irreversible.
+Son características multi-tenant/enterprise no usadas que añaden complejidad y
+superficie de ataque. La extensión queda 100% local: sin login, sin organizaciones
+ni allow-list MDM.
+
+**Cambios:**
+- Borrado completo de `packages/cloud/` y `src/services/mdm/`.
+- `packages/types/src/cloud.ts` → recortado a `OrganizationAllowList`/`ORGANIZATION_ALLOW_ALL` + tipos mínimos `CloudUserInfo`/`CloudOrganizationMembership` (siempre vacíos).
+- `ExtensionState`: los campos cloud pasan a opcionales (el webview usa defaults seguros).
+- `ClineProvider`: eliminados estado cloud, sync de perfiles, `checkMdmCompliance`, validación `ProfileValidator`/allow-list y logout cloud.
+- `webviewMessageHandler`: eliminados los handlers cloud (`rooCloudSignIn`, `cloudLandingPageSignIn`, `rooCloudSignOut`, `rooCloudManualUrl`, `switchOrganization`, `showMdmAuthRequiredNotification`, `clearCloudAuthSkipModel`) y el import de `@ren-code/cloud`.
+- `extension.ts` / `registerCommands.ts`: eliminada la init de `CloudService` y `MdmService`.
+- `Task.ts`: eliminado el path `CloudService.captureEvent` (dead-path).
+- Limpieza de mocks/refs cloud en ~15 archivos de test.
+- Doc: `docs/ciclo11/c11.02-eliminar-cloud-mdm.md`.
+
+---
+
+### 🧹 Eliminación total de telemetría (C11.01)
+
+Se elimina la telemetría (PostHog) de la aplicación de forma total. La telemetría es una
+característica inútil que no aporta valor al usuario ni al producto.
+
+**Cambios:**
+- Borrado completo de `packages/telemetry/` (cliente PostHog, schemas, types).
+- Eliminada la dependencia `@ren-code/telemetry` de `src/package.json` y `posthog-js` de `webview-ui/package.json`.
+- `packages/types/src/telemetry.ts` → eliminado. Infraestructura de errores → `error.ts`. Schemas de propiedades de app → `app-properties.ts`. Bloque PostHog → eliminado.
+- Eliminados `telemetrySetting`, `telemetryKey`, `machineId` de `ExtensionState`, `globalSettingsSchema` y `ClineProvider`.
+- Eliminada la implementación de `TelemetryPropertiesProvider` en `ClineProvider`.
+- Eliminados los allows de `*.posthog.com` de las cabeceras CSP del webview.
+- Borrado `webview-ui/src/utils/TelemetryClient.ts` (cliente PostHog del webview).
+- Borrado `webview-ui/src/components/common/TelemetryBanner.tsx` (banner de opt-in).
+- Eliminadas todas las llamadas a `telemetryClient.capture(...)` en la UI (ErrorBoundary, DismissibleUpsell, MarketplaceItemCard, ModeSelector, UISettings, App).
+- Eliminados los strings i18n de telemetría (welcome + settings, EN + ES).
+- Limpieza de ~90 archivos de test (mocks, fixtures, guards).
+- `packages/cloud/src/telemetry.ts` — módulo local autocontenido para el paquete cloud (eliminación en C11.02).
+
+---
+
 ## [0.0.34] — 22/08/2026
 
 ### 🧹 Eliminación del Announcement modal

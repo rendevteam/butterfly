@@ -2,7 +2,6 @@ import pWaitFor from "p-wait-for"
 import * as vscode from "vscode"
 
 import type { ClineApiReqInfo } from "@ren-code/types"
-import { TelemetryService } from "@ren-code/telemetry"
 
 import { Task } from "../task/Task"
 
@@ -216,7 +215,6 @@ export async function checkpointSave(task: Task, force = false, suppressMessage 
 		return
 	}
 
-	TelemetryService.instance.captureCheckpointCreated(task.taskId)
 
 	// Start the checkpoint process in the background.
 	return service
@@ -254,7 +252,6 @@ export async function checkpointRestore(
 
 	try {
 		await service.restoreCheckpoint(commitHash)
-		TelemetryService.instance.captureCheckpointRestored(task.taskId)
 		await provider?.postMessageToWebview({ type: "currentCheckpointUpdated", text: commitHash })
 
 		if (mode === "restore") {
@@ -321,7 +318,6 @@ export async function checkpointDiff(task: Task, { ts, previousCommitHash, commi
 		return
 	}
 
-	TelemetryService.instance.captureCheckpointDiffed(task.taskId)
 
 	let fromHash: string | undefined
 	let toHash: string | undefined

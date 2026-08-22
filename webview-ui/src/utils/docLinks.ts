@@ -1,5 +1,5 @@
 /**
- * Utility for building RenCode documentation links with UTM telemetry.
+ * Utility for building RenCode documentation links.
  *
  * GitHub is the only extension-facing support destination for now.
  */

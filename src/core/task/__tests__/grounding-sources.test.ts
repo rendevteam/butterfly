@@ -65,23 +65,6 @@ vi.mock("../../integrations/terminal/TerminalRegistry", () => ({
 	},
 }))
 
-vi.mock("@ren-code/telemetry", () => ({
-	TelemetryService: {
-		instance: {
-			captureTaskCreated: vi.fn(),
-			captureTaskRestarted: vi.fn(),
-			captureConversationMessage: vi.fn(),
-			captureLlmCompletion: vi.fn(),
-			captureConsecutiveMistakeError: vi.fn(),
-		},
-	},
-}))
-
-vi.mock("@ren-code/cloud", () => ({
-	CloudService: {
-		isEnabled: () => false,
-	},
-}))
 
 // Mock delay to prevent actual delays
 vi.mock("delay", () => ({

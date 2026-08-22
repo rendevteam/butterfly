@@ -24,14 +24,6 @@ vitest.mock("@aws-sdk/credential-providers", () => ({
 	fromIni: vitest.fn().mockReturnValue(Promise.resolve({})),
 }))
 
-// Mock TelemetryService
-vitest.mock("@ren-code/telemetry", () => ({
-	TelemetryService: {
-		instance: {
-			captureEvent: vitest.fn(),
-		},
-	},
-}))
 
 // Mock i18n
 vitest.mock("../../../../i18n", () => ({

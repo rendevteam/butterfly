@@ -60,10 +60,7 @@ vi.mock("@roo/package", () => ({
 }))
 
 describe("About", () => {
-	const defaultProps = {
-		telemetrySetting: "enabled" as const,
-		setTelemetrySetting: vi.fn(),
-	}
+	const defaultProps = {}
 
 	const renderAbout = () =>
 		render(

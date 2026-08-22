@@ -1,20 +1,10 @@
 import { Anthropic } from "@anthropic-ai/sdk"
-import { TelemetryService } from "@ren-code/telemetry"
 import {
 	validateAndFixToolResultIds,
 	ToolResultIdMismatchError,
 	MissingToolResultError,
 } from "../validateToolResultIds"
 
-// Mock TelemetryService
-vi.mock("@ren-code/telemetry", () => ({
-	TelemetryService: {
-		hasInstance: vi.fn(() => true),
-		instance: {
-			captureException: vi.fn(),
-		},
-	},
-}))
 
 describe("validateAndFixToolResultIds", () => {
 	beforeEach(() => {

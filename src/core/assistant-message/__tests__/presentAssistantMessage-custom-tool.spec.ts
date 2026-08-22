@@ -23,16 +23,7 @@ vi.mock("@ren-code/core", () => ({
 	},
 }))
 
-vi.mock("@ren-code/telemetry", () => ({
-	TelemetryService: {
-		instance: {
-			captureToolUsage: vi.fn(),
-			captureConsecutiveMistakeError: vi.fn(),
-		},
-	},
-}))
 
-import { TelemetryService } from "@ren-code/telemetry"
 import { customToolRegistry } from "@ren-code/core"
 
 describe("presentAssistantMessage - Custom Tool Recording", () => {

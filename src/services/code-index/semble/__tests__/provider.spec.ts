@@ -24,14 +24,6 @@ vi.mock("../semble-downloader", () => ({
 	SEMBLE_VERSION: "v0.4.1",
 }))
 
-// Mock TelemetryService
-vi.mock("@ren-code/telemetry", () => ({
-	TelemetryService: {
-		instance: {
-			captureEvent: vi.fn(),
-		},
-	},
-}))
 
 // Mock vscode
 vi.mock("vscode", () => ({
@@ -61,8 +53,6 @@ vi.mock("../../../../i18n", () => ({
 	},
 }))
 
-import { TelemetryService } from "@ren-code/telemetry"
-import { TelemetryEventName } from "@ren-code/types"
 import { isSembleSupportedPlatform, downloadSemble } from "../semble-downloader"
 
 describe("SembleProvider", () => {
