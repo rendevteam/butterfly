@@ -345,7 +345,9 @@ export type ExtensionState = Pick<
 	currentTaskTodos?: TodoItem[] // Initial todos for the current task
 	apiConfiguration: ProviderSettings
 	uriScheme?: string
-	shouldShowAnnouncement: boolean
+	// C9.05 (2026-08-21): Announcement feature disabled (replaced by CHANGELOG.md)
+	// shouldShowAnnouncement: boolean
+	shouldShowAnnouncement?: boolean
 
 	taskHistory: HistoryItem[]
 

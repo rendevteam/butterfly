@@ -802,10 +802,11 @@ export const webviewMessageHandler = async (
 			await provider.clearTask()
 			await provider.postStateToWebview()
 			break
-		case "didShowAnnouncement":
-			await updateGlobalState("lastShownAnnouncementId", provider.latestAnnouncementId)
-			await provider.postStateToWebview()
-			break
+		// C9.05 (2026-08-21): Announcement feature disabled (replaced by CHANGELOG.md)
+		// case "didShowAnnouncement":
+		// 	await updateGlobalState("lastShownAnnouncementId", provider.latestAnnouncementId)
+		// 	await provider.postStateToWebview()
+		// 	break
 		case "selectImages":
 			const images = await selectImages()
 			await provider.postMessageToWebview({

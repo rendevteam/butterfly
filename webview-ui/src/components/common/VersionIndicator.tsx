@@ -1,21 +1,21 @@
 import React from "react"
-import { useTranslation } from "react-i18next"
+import { useAppTranslation } from "@src/i18n/TranslationContext"
 import { Package } from "@roo/package"
 
 interface VersionIndicatorProps {
-	onClick: () => void
+	onClick?: () => void
 	className?: string
 }
 
 const VersionIndicator: React.FC<VersionIndicatorProps> = ({ onClick, className = "" }) => {
-	const { t } = useTranslation()
+	const { t } = useAppTranslation()
 
 	return (
 		<button
 			onClick={onClick}
-			className={`text-xs text-vscode-descriptionForeground rounded-full hover:text-vscode-foreground transition-colors cursor-pointer px-2 py-1 bg-[var(--rencode-surface-chip-bg)] hover:bg-[var(--rencode-surface-hover)] ${className}`}
+			className={`text-[10px] text-vscode-descriptionForeground rounded-md px-1.5 py-0.5 bg-[var(--rencode-surface-chip-bg)] ${onClick ? "cursor-pointer hover:bg-[var(--rencode-surface-hover)] transition-colors" : "cursor-default"} ${className}`}
 			aria-label={t("chat:versionIndicator.ariaLabel", { version: Package.version })}>
-			v{Package.version}
+			{t("chat:versionIndicator.label", { version: Package.version })}
 		</button>
 	)
 }

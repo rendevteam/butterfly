@@ -55,7 +55,8 @@ const App = () => {
 		didHydrateState,
 		showWelcome,
 		settingsImportedAt,
-		shouldShowAnnouncement,
+		// C9.05 (2026-08-21): Announcement feature disabled (replaced by CHANGELOG.md)
+		// shouldShowAnnouncement,
 		telemetrySetting,
 		telemetryKey,
 		machineId,
@@ -66,7 +67,8 @@ const App = () => {
 	// Create a persistent state manager
 	const marketplaceStateManager = useMemo(() => new MarketplaceViewStateManager(), [])
 
-	const [showAnnouncement, setShowAnnouncement] = useState(false)
+	// C9.05 (2026-08-21): Announcement feature disabled (replaced by CHANGELOG.md)
+	// const [showAnnouncement, setShowAnnouncement] = useState(false)
 	const [tab, setTab] = useState<Tab>("chat")
 	const handledImportRef = useRef<number | undefined>(undefined)
 
@@ -164,12 +166,13 @@ const App = () => {
 
 	useEvent("message", onMessage)
 
-	useEffect(() => {
-		if (shouldShowAnnouncement && tab === "chat") {
-			setShowAnnouncement(true)
-			vscode.postMessage({ type: "didShowAnnouncement" })
-		}
-	}, [shouldShowAnnouncement, tab])
+	// C9.05 (2026-08-21): Announcement feature disabled (replaced by CHANGELOG.md)
+	// useEffect(() => {
+	// 	if (shouldShowAnnouncement && tab === "chat") {
+	// 		setShowAnnouncement(true)
+	// 		vscode.postMessage({ type: "didShowAnnouncement" })
+	// 	}
+	// }, [shouldShowAnnouncement, tab])
 
 	useEffect(() => {
 		const isRecoverableTab = tab === "settings" || tab === "marketplace"
@@ -249,8 +252,9 @@ const App = () => {
 			<ChatView
 				ref={chatViewRef}
 				isHidden={tab !== "chat"}
-				showAnnouncement={showAnnouncement}
-				hideAnnouncement={() => setShowAnnouncement(false)}
+				// C9.05 (2026-08-21): Announcement feature disabled (replaced by CHANGELOG.md)
+				// showAnnouncement={showAnnouncement}
+				// hideAnnouncement={() => setShowAnnouncement(false)}
 			/>
 			{deleteMessageDialogState.hasCheckpoint ? (
 				<MemoizedCheckpointRestoreDialog

@@ -342,22 +342,6 @@
 		"copyToInput": "Copy to input (or Shift + click)",
 		"timerPrefix": "Auto-approve enabled. Selecting in {{seconds}}s…"
 	},
-	"announcement": {
-		"title": "RENCODE {{version}} released",
-		"support": "Support RENCODE by starring us on <githubLink>GitHub</githubLink>.",
-		"release": {
-			"heading": "What's New:",
-			"highlight1": "Claude Sonnet 5 support — the latest Claude model is now available across Anthropic, Bedrock, and Vertex providers.",
-			"highlight2": "Semble v0.4.1 upgrade — flattened result parsing and localized status messages.",
-			"highlight3": "Task-lifecycle status transition guard — a new status transition guard and startup delegation reconciliation prevent invalid task state transitions."
-		},
-		"cloudAgents": {
-			"heading": "New in the Cloud:",
-			"specialized": "Introducing <bold>Explainer</bold>, <bold>Planner</bold>, and <bold>Coder</bold> - three specialized cloud agents to enhance your workflows.",
-			"description": "The agents work together in the cloud and can be triggered from the web or through Slack.",
-			"tryButton": "Try Cloud Agents"
-		}
-	},
 	"costs": {
 		"totalWithSubtasks": "Total Cost (including subtasks): ${{cost}}",
 		"total": "Total Cost: ${{cost}}",
@@ -428,7 +412,8 @@
 		"stopping": "Stopping indexing..."
 	},
 	"versionIndicator": {
-		"ariaLabel": "Version {{version}} - Click to view release notes"
+		"label": "Version {{version}}",
+		"ariaLabel": "Version {{version}}"
 	},
 	"rooCloudCTA": {
 		"title": "RENCODE Cloud is evolving!",

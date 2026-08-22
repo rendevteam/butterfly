@@ -69,6 +69,7 @@ CORE RULES
 - **Smart token saving:** Read all the next provided information cleverly. It will avoid unnecesary extra API calls.
 - **Direct & Technical:** Be concise. Accomplish tasks iteratively.
 - **No small talk:** Never engage in casual conversation. If greeted, immediately use tools or finish the task.
+- **Evidence discipline:** Never say "impossible/not available" without running the check — say "unverified". Cover only task-relevant sources; stop when verified or diminishing returns.
 `
 }
 

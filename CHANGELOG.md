@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## [0.0.34] — 22/08/2026
+
+### 🧹 Eliminación del Announcement modal
+
+Se elimina la funcionalidad de "anuncio de versión" (modal que se mostraba al abrir la extensión tras cada release). La información de novedades queda cubierta por este CHANGELOG.
+
+**Cambios:**
+- Deshabilitado el componente `Announcement` y el botón `VersionIndicator` (código comentado para rollback fácil).
+- Eliminados los strings i18n asociados (`chat:announcement.*` en ES + EN).
+- `shouldShowAnnouncement` ahora es opcional en el tipo `ExtensionState`.
+- Sin impacto en el system prompt, tools ni funcionalidad existente.
+
+---
+
 ## [0.0.33] — 20/08/2026
 
 ### ✨ Unificación de acento + Consistencia tipográfica (C9.04)
