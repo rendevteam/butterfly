@@ -10,11 +10,27 @@
 !package.json
 !package.nls.*
 
-# Include the built extension
-!dist
+# Include the built extension (C12.01: selectivo — sin esbuild, tree-sitter mínimo)
+!dist/extension.js
+!dist/i18n/**
+!dist/assets/**
+!dist/workers/**
+!dist/tiktoken_bg.wasm
+!dist/wasm_exec.js
+!dist/wasm_exec_node.js
+!dist/tree-sitter.wasm
+!dist/tree-sitter-typescript.wasm
+!dist/tree-sitter-tsx.wasm
+!dist/tree-sitter-javascript.wasm
+!dist/tree-sitter-python.wasm
+!dist/tree-sitter-rust.wasm
+!dist/tree-sitter-go.wasm
+!dist/tree-sitter-java.wasm
+!dist/tree-sitter-html.wasm
+!dist/tree-sitter-css.wasm
+!dist/tree-sitter-json.wasm
 
 # Include the built webview
-!**/*.map
 !webview-ui/audio
 !webview-ui/build/assets/*.js
 !webview-ui/build/assets/*.ttf
@@ -28,7 +44,6 @@
 
 # Include icons and images
 !assets/codicons/**
-!assets/vscode-material-icons/**
 !assets/icons/**
 !assets/images/**
 !assets/marketplace/**

@@ -1,8 +1,7 @@
-import React, { useEffect, useMemo, useRef, useState } from "react"
-import { getIconForFilePath, getIconUrlByName, getIconForDirectoryPath } from "vscode-material-icons"
+import React, { useEffect, useMemo, useRef } from "react"
 import { Trans } from "react-i18next"
 import { t } from "i18next"
-import { Settings } from "lucide-react"
+import { Settings, File, Folder } from "lucide-react"
 
 import type { ModeConfig, Command } from "@ren-code/types"
 
@@ -44,7 +43,6 @@ const ContextMenu: React.FC<ContextMenuProps> = ({
 	dynamicSearchResults = [],
 	commands = [],
 }) => {
-	const [materialIconsBaseUri, setMaterialIconsBaseUri] = useState("")
 	const menuRef = useRef<HTMLDivElement>(null)
 
 	const filteredOptions = useMemo(() => {
@@ -66,12 +64,6 @@ const ContextMenu: React.FC<ContextMenuProps> = ({
 			}
 		}
 	}, [selectedIndex])
-
-	// get the icons base uri on mount
-	useEffect(() => {
-		const w = window as any
-		setMaterialIconsBaseUri(w.MATERIAL_ICONS_BASE_URI)
-	}, [])
 
 	const renderOptionContent = (option: ContextMenuQueryItem) => {
 		switch (option.type) {
@@ -237,15 +229,6 @@ const ContextMenu: React.FC<ContextMenuProps> = ({
 		}
 	}
 
-	const getMaterialIconForOption = (option: ContextMenuQueryItem): string => {
-		// only take the last part of the path to handle both file and folder icons
-		// since material-icons have specific folder icons, we use them if available
-		const name = option.value?.split("/").filter(Boolean).at(-1) ?? ""
-		const iconName =
-			option.type === ContextMenuOptionType.Folder ? getIconForDirectoryPath(name) : getIconForFilePath(name)
-		return getIconUrlByName(iconName, materialIconsBaseUri)
-	}
-
 	const isOptionSelectable = (option: ContextMenuQueryItem): boolean => {
 		return (
 			option.type !== ContextMenuOptionType.NoResults &&
@@ -379,16 +362,19 @@ const ContextMenu: React.FC<ContextMenuProps> = ({
 								{(option.type === ContextMenuOptionType.File ||
 									option.type === ContextMenuOptionType.Folder ||
 									option.type === ContextMenuOptionType.OpenedFile) && (
-									<img
-										src={getMaterialIconForOption(option)}
-										alt="Mode"
+									<span
 										style={{
 											marginRight: "6px",
 											flexShrink: 0,
-											width: "16px",
-											height: "16px",
-										}}
-									/>
+											display: "flex",
+											alignItems: "center",
+										}}>
+										{option.type === ContextMenuOptionType.Folder ? (
+											<Folder size={16} />
+										) : (
+											<File size={16} />
+										)}
+									</span>
 								)}
 								{option.type !== ContextMenuOptionType.Mode &&
 									option.type !== ContextMenuOptionType.Command &&

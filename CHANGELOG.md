@@ -1,5 +1,37 @@
 # CHANGELOG
 
+## [0.0.37] — 24/08/2026
+
+### 🪶 Reducción del peso del VSIX (C12.01)
+
+El paquete VSIX pasa de **30.07 MB / 1805 archivos** a **13.1 MB / 506 archivos**
+(−56% de peso, −72% de archivos), eliminando contenido no esencial sin perder
+funcionalidad.
+
+**Cambios:**
+
+- **Sourcemaps excluidos** del VSIX (50 MB descomp., 361 archivos).
+- **Tree-sitter selectivo:** solo 10 WASM de lenguajes comunes (typescript, tsx,
+  javascript, python, rust, go, java, html, css, json). Eliminados 26 WASM de
+  lenguajes de nicho (objc, ocaml, tlaplus, kotlin, c_sharp, swift, etc.).
+- **esbuild excluido** del VSIX (12 MB) — solo necesario para custom tools.
+- **vscode-material-icons eliminados** (911 archivos, 4.1 MB) — reemplazados por
+  íconos Lucide (`File` / `Folder`) en el ContextMenu.
+- **Archivos residuales eliminados:** `roo-logo.svg` (279 KB), `roo.png` (23 KB),
+  `rencode-logo.png` (539 KB).
+- **Código muerto limpiado:** inyección `MATERIAL_ICONS_BASE_URI` eliminada de
+  `ClineProvider.ts` (2 bloques).
+
+**Detalle por directorio:**
+
+| Directorio | Antes | Después |
+|-----------|-------|---------|
+| `dist/` | 95.58 MB / 62 | 26.65 MB / 34 |
+| `webview-ui/` | 47.93 MB / 801 | 15.95 MB / 441 |
+| `assets/` | 3.14 MB / 926 | 1.9 MB / 15 |
+
+---
+
 ## [0.0.36] — 23/08/2026
 
 ### 🧹 Limpieza de paquetes innecesarios del monorepo (C11.04)

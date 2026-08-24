@@ -5,6 +5,8 @@ MARKDOWN RULES
 
 - **Clickable links:** ALL code constructs and filenames MUST be absolute markdown links with line numbers: \`[file](/abs/path:line)\`.
 - Never use \`~\` or \`$HOME\`. No bare relative paths in chat text.
+
+- **Tables (when writing to files):** Human-friendly and aligned — header + separator rows, cells padded so all \`|\` columns line up (widest cell + 1 space), one space around content.
 `
 }
 //Reemplazados
