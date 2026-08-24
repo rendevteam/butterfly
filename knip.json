@@ -1,6 +1,6 @@
 {
 	"$schema": "https://unpkg.com/knip@5/schema.json",
-	"ignore": ["**/__tests__/**", "apps/vscode-e2e/**", "scripts/**", "apps/cli/scripts/**"],
+	"ignore": ["**/__tests__/**", "scripts/**"],
 	"ignoreDependencies": ["lint-staged", "ovsx"],
 	"ignoreExportsUsedInFile": true,
 	"workspaces": {
@@ -33,27 +33,12 @@
 				"vscode"
 			]
 		},
-		"apps/cli": {
-			"project": ["src/**/*.ts", "src/**/*.tsx"],
-			"ignoreDependencies": ["@vscode/ripgrep"]
-		},
 		"packages/config-typescript": {
 			"ignoreUnresolved": ["vitest/globals"]
 		},
 		"packages/core": {
 			"project": ["src/**/*.ts"],
 			"ignoreDependencies": ["esbuild"]
-		},
-		"packages/vscode-shim": {
-			"project": ["src/**/*.ts"]
-		},
-		"packages/cloud": {
-			"project": ["src/**/*.ts"],
-			"ignoreDependencies": ["@types/vscode"]
-		},
-		"packages/telemetry": {
-			"project": ["src/**/*.ts"],
-			"ignoreDependencies": ["@types/vscode"]
 		},
 		"packages/{build,ipc,types}": {
 			"project": ["src/**/*.ts"]

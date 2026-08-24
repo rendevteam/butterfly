@@ -148,10 +148,7 @@ jobs:
               with:
                   files: >-
                       src/coverage/lcov.info,
-                      webview-ui/coverage/lcov.info,
-                      packages/cloud/coverage/lcov.info,
-                      packages/telemetry/coverage/lcov.info,
-                      apps/cli/coverage/lcov.info
+                      webview-ui/coverage/lcov.info
                   disable_search: true
                   flags: ${{ matrix.codecov-flag }}
                   token: ${{ secrets.CODECOV_TOKEN }}

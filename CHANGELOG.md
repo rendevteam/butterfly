@@ -1,5 +1,31 @@
 # CHANGELOG
 
+## [0.0.36] — 23/08/2026
+
+### 🧹 Limpieza de paquetes innecesarios del monorepo (C11.04)
+
+Se eliminan cuatro paquetes/apps que no son necesarios para construir ni publicar la
+extensión VS Code, purgando todas sus referencias. El monorepo queda reducido a la
+cadena de build de la extensión (100% local): `src/` + `webview-ui/` +
+`packages/{types,core,ipc,build,config-*}`.
+
+**Paquetes eliminados:**
+- `apps/cli/` — Agente CLI (`roo`), binario público independiente.
+- `apps/vscode-nightly/` — Canal nightly alternativo (app huérfana de CI).
+- `apps/vscode-e2e/` — Test E2E de la extensión (herramienta de CI).
+- `packages/vscode-shim/` — Shim de la API `vscode` (solo lo usaba el CLI).
+
+**Cambios:**
+- Borrado de los 4 directorios (299 archivos) + workflows `cli-release.yml` y `e2e.yml`.
+- Purga de referencias: `knip.json`, `package.json` (root, scripts `*nightly`), `.changeset/config.json`, `code-qa.yml` (cobertura cli/cloud/telemetry).
+- Wiring de nightly eliminado de `webview-ui/` (`package.json`, `turbo.json`, `vite.config.ts`, `sourcemapPlugin.ts`) y `scripts/install-vsix.js`.
+- Eliminada la dependencia rota `@ren-code/cloud` de `src/package.json` (residuo de C11.02).
+- `nightly-publish.yml` (pre-release de la extensión principal) se conserva intacto.
+- Lockfile regenerado (`pnpm install`).
+- Doc: `docs/ciclo11/c11.04-limpieza-paquetes-innecesarios.md`.
+
+---
+
 ## [0.0.35] — 22/08/2026
 
 ### 🧹 Eliminación total del paquete cloud + MDM (C11.02)
