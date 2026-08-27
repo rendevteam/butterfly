@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [0.0.38] — 27/08/2026
+
+### Ajuste a configuración de importación y exportación
+
+Se estandariza función de acuerdo al naming de la aplicación.
+
+---
+
 ## [0.0.38] — 26/08/2026
 
 ### ✏️ Ajuste menor a `apply_diff` (C11.05)
