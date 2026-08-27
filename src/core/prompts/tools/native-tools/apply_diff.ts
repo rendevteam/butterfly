@@ -2,19 +2,24 @@ import type OpenAI from "openai"
 
 const APPLY_DIFF_DESCRIPTION = `Apply precise, targeted modifications to an existing file using one or more search/replace blocks. This tool is for surgical edits only; the 'SEARCH' block must exactly match the existing content, including whitespace and indentation. To make multiple targeted changes, provide multiple SEARCH/REPLACE blocks in the 'diff' parameter. Use the 'read_file' tool first if you are not confident in the exact content to search for.`
 
-const DIFF_PARAMETER_DESCRIPTION = `A string containing one or more search/replace blocks defining the changes. The ':start_line:' is strongly recommended and indicates the starting line number of the original content. You must not add a start line for the replacement content. Each block must follow this format:
+// C11.05 (2026-08-26): concrete example + mandatory-opening-marker invariant (prevents dropped `<<<<<<< SEARCH`)
+const DIFF_PARAMETER_DESCRIPTION = `A string containing one or more search/replace blocks defining the changes. Each block has these components in this exact order (markers and the separator on their own lines):
+
 <<<<<<< SEARCH
-:start_line:[line_number]
+:start_line:14
 -------
-[exact content to find]
+const maxRetries = 3
 =======
-[new content to replace with]
+const maxRetries = 5
 >>>>>>> REPLACE
 
+For multiple changes, concatenate blocks (each starts with '<<<<<<< SEARCH' and ends with '>>>>>>> REPLACE').
+
 CRITICAL:
-- The ':start_line:[line_number]' header is strongly recommended for accurate matching. When provided, it must follow the exact syntax ':start_line:[integer]' (for example: ':start_line:220'). Do not write headers with shorthand forms like ':220' or variations like ':start_line=220'.
-- Copy the exact lines from the source file for a 100% string match including all whitespace, indentation, and newlines.
-- Ensure the separator '-------' is on its own line immediately following ':start_line:[line_number]' with a newline.`
+- Every block MUST open with the exact line '<<<<<<< SEARCH' and close with the exact line '>>>>>>> REPLACE' (no extra characters). A missing OPENING '<<<<<<< SEARCH' line is a parse failure (it is not auto-repaired).
+- The ':start_line:[line_number]' header is strongly recommended; exact syntax ':start_line:[integer]'. No shorthand like ':220' or ':start_line=220'.
+- Copy the exact lines from the source file for a 100% match (whitespace, indentation, newlines).
+- The separator '-------' is on its own line immediately after the ':start_line:' header.`
 
 export const apply_diff = {
 	type: "function",
