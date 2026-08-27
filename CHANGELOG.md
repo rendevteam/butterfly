@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## [0.0.38] — 26/08/2026
+
+### ✏️ Ajuste menor a `apply_diff` (C11.05)
+
+Mejora del prompt de la tool `apply_diff` para reducir fallos de formato con modelos pequeños:
+se reemplazan los placeholders del ejemplo por un caso concreto (`const maxRetries = 3` → `5`) y se
+añade la invariante explícita de que cada bloque DEBE abrir con el marcador `SEARCH` (un opener
+ausente es un error de parse que no se repara automáticamente).
+
+**Cambios:**
+- `src/core/prompts/tools/native-tools/apply_diff.ts` — `DIFF_PARAMETER_DESCRIPTION` actualizado.
+- Sincronizado a `rencode` (producción).
+
+---
+
 ## [0.0.37] — 24/08/2026
 
 ### 🪶 Reducción del peso del VSIX (C12.01)

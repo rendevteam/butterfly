@@ -335,7 +335,7 @@
 		}
 	},
 	"skill": {
-		"wantsToLoad": "{{agentName}} quiere cargar una habilidad",
+		"wantsToLoad": "{{agentName}} está usando una skill",
 		"didLoad": "{{agentName}} cargó una habilidad"
 	},
 	"followUpSuggest": {
