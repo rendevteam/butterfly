@@ -44,7 +44,16 @@
 		"language": "Language",
 		"about": "About RENCODE",
 		"autocomplete": "Autocomplete",
-		"personalization": "Personalization"
+		"personalization": "Personalization",
+		"webSearch": "Web Search"
+	},
+	"webSearch": {
+		"section": "Web Search",
+		"sectionHint": "Search engine (SearXNG) used by the «Search the web» tool.",
+		"urlLabel": "SearXNG engine URL",
+		"urlHint": "The search tool sends queries to this SearXNG endpoint (it must serve «/search?format=json»).",
+		"urlPlaceholder": "https://searxng.rendev.cl",
+		"urlEmptyNote": "Leave empty to use the default engine."
 	},
 	"personalization": {
 		"section": "Personalization",

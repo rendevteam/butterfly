@@ -1,4 +1,5 @@
 import https from "https"
+import { DEFAULT_SEARXNG_URL } from "@ren-code/types"
 import { BaseTool, ToolCallbacks } from "./BaseTool"
 import { Task } from "../task/Task"
 import { formatResponse } from "../prompts/responses"
@@ -9,7 +10,8 @@ interface SearchWebParams {
 	limit?: number | null
 }
 
-const SEARXNG_URL = "https://searxng.rendev.cl"
+// Búsqueda Web (2026-10-10): el motor SearXNG ya es configurable vía searxngUrl.
+// DEFAULT_SEARXNG_URL es el fallback cuando el usuario no configura nada.
 
 interface SearXNGResult {
 	url: string
@@ -34,14 +36,22 @@ interface SearchResultUI {
 	url: string
 }
 
-function fetchSearXNG(query: string, engines?: string | null, limit?: number | null): Promise<SearXNGResponse> {
+function fetchSearXNG(
+	query: string,
+	engines?: string | null,
+	limit?: number | null,
+	searxngUrl?: string,
+): Promise<SearXNGResponse> {
 	return new Promise((resolve, reject) => {
 		const params = new URLSearchParams({ q: query, format: "json" })
 		if (engines) params.set("engines", engines)
 		// C4.03 fix: was incorrectly setting "categories" instead of "limit"
 		if (limit) params.set("limit", String(limit))
 
-		const url = `${SEARXNG_URL}/search?${params.toString()}`
+		// Búsqueda Web (2026-10-10): usar el endpoint configurado (o el default),
+		// normalizando la barra final para evitar "//search".
+		const base = (searxngUrl ?? "").trim().replace(/\/+$/, "") || DEFAULT_SEARXNG_URL
+		const url = `${base}/search?${params.toString()}`
 
 		https.get(url, { timeout: 10000 }, (res) => {
 			let data = ""
@@ -100,7 +110,10 @@ export class SearchWebTool extends BaseTool<"search_web"> {
 		}
 
 		try {
-			const response = await fetchSearXNG(query, engines, limit)
+			// Búsqueda Web (2026-10-10): leer el endpoint SearXNG configurable.
+			const state = await task.providerRef.deref()?.getState()
+			const searxngUrl = (state?.searxngUrl ?? "").trim() || DEFAULT_SEARXNG_URL
+			const response = await fetchSearXNG(query, engines, limit, searxngUrl)
 			const results = response.results
 
 			if (results.length === 0) {

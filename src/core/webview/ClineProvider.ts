@@ -2289,6 +2289,8 @@ export class ClineProvider
 			autoOpenFiles,
 			// C7.01 (2026-08-16): Autocompletado — config del modelo
 			autocompleteSettings,
+			// Búsqueda Web (2026-10-10): motor SearXNG configurable
+			searxngUrl,
 		} = await this.getState()
 
 		const mergedAllowedCommands = this.mergeAllowedCommands(allowedCommands)
@@ -2447,6 +2449,8 @@ export class ClineProvider
 			autoOpenFiles: autoOpenFiles ?? false,
 			// C7.01 (2026-08-16): Autocompletado — config del modelo (lección C4.01 Bug 7: en AMBAS)
 			autocompleteSettings,
+			// Búsqueda Web (2026-10-10): motor SearXNG configurable (lección C4.01 Bug 7: en AMBAS)
+			searxngUrl,
 			openAiCodexIsAuthenticated: await (async () => {
 				try {
 					const { openAiCodexOAuthManager } = await import("../../integrations/openai-codex/oauth")
@@ -2584,6 +2588,8 @@ export class ClineProvider
 			agentEmoji: stateValues.agentEmoji,
 			// C9.03 (2026-08-19): Color del hilo conductor
 			agentColor: stateValues.agentColor,
+			// Búsqueda Web (2026-10-10): motor SearXNG configurable (lección C4.01 Bug 7: en AMBAS)
+			searxngUrl: stateValues.searxngUrl,
 			customCondensingPrompt: stateValues.customCondensingPrompt,
 			codebaseIndexModels: stateValues.codebaseIndexModels ?? EMBEDDING_MODEL_PROFILES,
 			codebaseIndexConfig: {

@@ -44,7 +44,16 @@
 		"skills": "Skills",
 		"rules": "Reglas",
 		"autocomplete": "Autocompletado",
-		"personalization": "Personalización"
+		"personalization": "Personalización",
+		"webSearch": "Búsqueda Web"
+	},
+	"webSearch": {
+		"section": "Búsqueda Web",
+		"sectionHint": "Motor de búsqueda (SearXNG) usado por la herramienta «Buscar en web».",
+		"urlLabel": "URL del motor SearXNG",
+		"urlHint": "La herramienta de búsqueda envía las consultas a este endpoint SearXNG (debe servir «/search?format=json»).",
+		"urlPlaceholder": "https://searxng.rendev.cl",
+		"urlEmptyNote": "Déjalo vacío para usar el motor por defecto."
 	},
 	"personalization": {
 		"section": "Personalización",

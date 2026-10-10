@@ -331,6 +331,8 @@ export type ExtensionState = Pick<
 	| "agentEmoji"
 	// C9.03 (2026-08-19): Color del hilo conductor
 	| "agentColor"
+	// Búsqueda Web (2026-10-10): motor SearXNG configurable
+	| "searxngUrl"
 	> & {
 	lockApiConfigAcrossModes?: boolean
 	version: string
@@ -912,3 +914,4 @@ export interface ClineApiReqInfo {
 }
 
 export type ClineApiReqCancelReason = "streaming_failed" | "user_cancelled"
+

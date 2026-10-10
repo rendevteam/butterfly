@@ -1,6 +1,47 @@
 # CHANGELOG
 
-## [0.0.38] — 27/08/2026
+## [0.0.41] — 10/10/2026
+
+### 🌐 Motor de búsqueda web configurable
+
+El endpoint SearXNG de la herramienta `search_web` deja de estar hardcodeado en el núcleo y
+pasa a ser configurable desde la interfaz.
+
+- **Nueva sección Settings → "Búsqueda Web"** (icono `Globe`): un input para la URL base del
+  motor SearXNG (`/search?format=json`).
+- **Persistencia** en el estado global de la extensión (`searxngUrl`); no se pierde al guardar.
+- Campo **vacío/nulo → default** `https://searxng.rendev.cl` (comportamiento anterior).
+- **i18n** completo en español e inglés.
+
+**Cambios:**
+- `packages/types/src/global-settings.ts` — `DEFAULT_SEARXNG_URL` + field `searxngUrl`.
+- `packages/types/src/vscode-extension-host.ts` — `ExtensionState` (+`searxngUrl`).
+- `src/core/tools/SearchWebTool.ts` — lee `searxngUrl` en runtime + normaliza la URL.
+- `src/core/webview/ClineProvider.ts` — exposición en `getState()` **y** `getStateToPostToWebview()`.
+- `webview-ui/.../settings/WebSearchSettings.tsx` (nuevo) + `SettingsView.tsx` (tab + icono + render + persistencia).
+- `i18n/locales/{es,en}/settings.json` — sección `webSearch`.
+
+**Estado:** beta. Pendiente de sincronización a `rencode` (producción).
+
+---
+
+## [0.0.40] — 10/10/2026
+
+### 🦋 Rebrand de identidad de la extensión a "Butterfly"
+
+Renombre de la identidad visible de la extensión (displayName, vistas de sidebar, toolbar,
+configuración) a **Butterfly**, co-equitativa con **RenCode** (el motor). Los identificadores
+técnicos (workspace `name`, Extension ID, publisher) se mantienen.
+
+- `displayName`: `Butterfly` (producción) / `Butterfly - Beta` (beta).
+- `description`: `Tu IA agéntica, más fácil`.
+- NLS (ES + EN) actualizado.
+
+**Cambios:** `src/package.json`, `src/package.nls.json`, `src/package.nls.es.json`.
+
+---
+
+## [0.0.39] — 27/08/2026
 
 ### Ajuste a configuración de importación y exportación
 

@@ -127,6 +127,17 @@ export type AgentBorderColor = (typeof AGENT_BORDER_COLORS)[number]
 export const DEFAULT_AGENT_COLOR: AgentBorderColor = "navy"
 
 /**
+ * Búsqueda Web (2026-10-10): URL base por defecto del motor SearXNG.
+ *
+ * La herramienta `search_web` consulta un motor SearXNG (`/search?format=json`).
+ * Este valor es el endpoint predeterminado; el usuario puede sobrescribirlo desde
+ * Settings → "Búsqueda Web" (campo `searxngUrl`). Si el usuario no configura nada,
+ * se usa este valor.
+ * @default "https://searxng.rendev.cl"
+ */
+export const DEFAULT_SEARXNG_URL = "https://searxng.rendev.cl"
+
+/**
  * C7.01 (2026-08-16): Autocompletado inteligente — configuración del modelo.
  *
  * El autocompletado es un segundo consumidor de LLM desacoplado de `Task`
@@ -243,6 +254,14 @@ export const globalSettingsSchema = z.object({
 	 * @default 0
 	 */
 	maxGitStatusFiles: z.number().optional(),
+
+	/**
+	 * Búsqueda Web (2026-10-10): URL base del motor SearXNG usado por `search_web`.
+	 * Sobrescribe el valor hardcodeado (DEFAULT_SEARXNG_URL) cuando el usuario
+	 * configura un endpoint propio desde Settings. Si está vacío/nulo, se usa el default.
+	 * @default undefined (usa DEFAULT_SEARXNG_URL)
+	 */
+	searxngUrl: z.string().nullish(),
 
 	/**
 	 * Whether to include diagnostic messages (errors, warnings) in tool outputs

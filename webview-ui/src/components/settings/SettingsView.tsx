@@ -33,6 +33,7 @@ import {
 	ListChecks,
 	WandSparkles,
 	Palette,
+	Globe,
 } from "lucide-react"
 
 import {
@@ -78,6 +79,8 @@ import { ContextManagementSettings } from "./ContextManagementSettings"
 import { AutocompleteSettings } from "./AutocompleteSettings"
 import { TerminalSettings } from "./TerminalSettings"
 import { ExperimentalSettings } from "./ExperimentalSettings"
+// Búsqueda Web (2026-10-10): motor SearXNG configurable
+import { WebSearchSettings } from "./WebSearchSettings"
 import { LanguageSettings } from "./LanguageSettings"
 import { About } from "./About"
 import { Section } from "./Section"
@@ -126,6 +129,8 @@ export const sectionNames = [
 	"prompts",
 	"ui",
 	"experimental",
+	// Búsqueda Web (2026-10-10): motor SearXNG configurable
+	"webSearch",
 	"language",
 	"about",
 ] as const
@@ -226,6 +231,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		agentEmoji,
 		// C9.03 (2026-08-19): Color del hilo conductor
 		agentColor,
+		// Búsqueda Web (2026-10-10): motor SearXNG configurable
+		searxngUrl,
 		includeCurrentTime,
 		includeCurrentCost,
 		maxGitStatusFiles,
@@ -459,6 +466,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 						agentEmoji: agentEmoji ?? null,
 						// C9.03 (2026-08-19): Color del hilo conductor
 						agentColor: agentColor ?? null,
+					// Búsqueda Web (2026-10-10): persist motor SearXNG configurable ("" → default)
+					searxngUrl: searxngUrl ?? null,
 					profileThresholds,
 					imageGenerationProvider,
 					openRouterImageApiKey,
@@ -575,6 +584,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 			{ id: "worktrees", icon: GitBranch },
 			{ id: "ui", icon: Paintbrush },
 			{ id: "experimental", icon: TestTube },
+			// Búsqueda Web (2026-10-10): Globe para Búsqueda Web
+			{ id: "webSearch", icon: Globe },
 			{ id: "language", icon: Languages },
 			// Iteración 09 apéndice (2026-07-11): FileDown para Exportar Configuración
 			{ id: "about", icon: FileDown },
@@ -1005,6 +1016,14 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 								setImageGenerationProvider={setImageGenerationProvider}
 								setOpenRouterImageApiKey={setOpenRouterImageApiKey}
 								setImageGenerationSelectedModel={setImageGenerationSelectedModel}
+							/>
+						)}
+
+						{/* Búsqueda Web (2026-10-10): motor SearXNG configurable */}
+						{renderTab === "webSearch" && (
+							<WebSearchSettings
+								searxngUrl={searxngUrl}
+								setCachedStateField={setCachedStateField}
 							/>
 						)}
 
