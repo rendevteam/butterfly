@@ -1,9 +1,9 @@
 {
 	"name": "rencode",
-	"displayName": "RENCODE - Tu asistente de IA personalizable",
-	"description": "Usar modelos agénticos nunca fue tan simple!",
+	"displayName": "Butterfly",
+	"description": "Tu IA agéntica, más fácil",
 	"publisher": "rendevteam",
-	"version": "0.0.39",
+	"version": "0.0.40",
 	"icon": "assets/icons/icon.png",
 	"galleryBanner": {
 		"color": "#617A91",
