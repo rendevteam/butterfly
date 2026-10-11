@@ -1,5 +1,42 @@
 # CHANGELOG
 
+## [0.0.42] — 11/10/2026
+
+### 🔍 Code Index: auto-detección de dimensión + selector de modelo inteligente (C12.01 + C12.02)
+
+El code index (`codebase_search`) deja de exigir meter la dimensión del modelo a mano para modelos
+no registrados, y sus providers **Ollama** y **OpenAI-compatible** pasan de un input de texto libre a
+un **picker buscable** (mismo componente/lógica que el de Proveedores) que auto-lista los modelos del
+endpoint con fallback a entrada manual.
+
+**C12.01 — Auto-detección de dimensión:** `createVectorStore()` ahora resuelve la dimensión en 4
+escalones: (1) diccionario `EMBEDDING_MODEL_PROFILES` (gratis) → (2) **probe de 1 llamada** al
+embedder que mide la longitud del vector real → (3) dimensión manual del usuario → (4) error.
+`createVectorStore()`/`createServices()` pasan a ser `async`. Se registra `embeddinggemma-2` (768)
+en el diccionario Ollama. Los modelos conocidos siguen siendo instantáneos (el probe solo se dispara
+para modelos no registrados).
+
+**C12.02 — Selector de modelo inteligente:** Ollama lista `{baseUrl}/api/tags` y OpenAI-compatible
+`{baseUrl}/models`. Al elegir modelo, el campo "Dimensión" se oculta (la auto-detección la resuelve);
+solo aparece como fallback manual cuando no hay modelo elegido. `AutocompleteModelPicker` ahora es
+parametrizable (`modelsUrl`/`label`/`hintKey`) y `getAutocompleteModels` acepta un `modelsUrl`
+explícito (para endpoints de listado no estándar como Ollama).
+
+**Cambios:**
+- `src/services/code-index/service-factory.ts` — resolución de dimensión en 4 escalones + `detectVectorDimension()` + `createVectorStore()`/`createServices()` async.
+- `src/services/code-index/manager.ts` — `await createServices()`.
+- `src/shared/embeddingModels.ts` — `embeddinggemma-2` (768) en el diccionario Ollama.
+- `webview-ui/src/components/settings/AutocompleteModelPicker.tsx` — parametrizable (`modelsUrl`/`label`/`hintKey`).
+- `webview-ui/src/components/chat/CodeIndexPopover.tsx` — Ollama + OpenAI-compatible: input libre → picker inteligente + "Dimensión" se oculta al elegir.
+- `src/core/autocomplete/fetchModels.ts` — `getAutocompleteModels(baseUrl, apiKey, modelsUrl?)`.
+- `src/core/webview/webviewMessageHandler.ts` — `requestAutocompleteModels` pasa `modelsUrl`.
+- `src/services/code-index/__tests__/service-factory.spec.ts` — tests actualizados a async + nuevos casos de auto-detección.
+
+**Estado:** beta + producción. Build `pnpm build` 3/3 ✓. Nota de infraestructura: Ollama desplegado
+en local (`/opt/production/ollama/`, puerto LAN `19034`); Qdrant pendiente (ver README Sección 6.10.3).
+
+---
+
 ## [0.0.41] — 10/10/2026
 
 ### 🌐 Motor de búsqueda web configurable

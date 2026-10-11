@@ -13,13 +13,19 @@
 /** Timeout generoso para listar modelos (no es sensible al keystroke). */
 export const AUTOCOMPLETE_MODELS_TIMEOUT_MS = 5000
 
-export async function getAutocompleteModels(baseUrl?: string, apiKey?: string): Promise<string[]> {
+export async function getAutocompleteModels(
+	baseUrl?: string,
+	apiKey?: string,
+	modelsUrl?: string,
+): Promise<string[]> {
 	const normalizedBase = (baseUrl ?? "").trim().replace(/\/+$/, "")
 	if (!normalizedBase) {
 		return []
 	}
 
-	const endpoint = `${normalizedBase}/models`
+	// C12.01 (2026-10-11): permitir un endpoint de listado explícito (ej. Ollama
+	// /api/tags) cuando difiere del patrón estándar {baseUrl}/models.
+	const endpoint = (modelsUrl ?? "").trim() || `${normalizedBase}/models`
 	const controller = new AbortController()
 	const timeoutId = setTimeout(() => controller.abort(), AUTOCOMPLETE_MODELS_TIMEOUT_MS)
 

@@ -1282,9 +1282,12 @@ export const webviewMessageHandler = async (
 			// C7.01 (2026-08-16): Autocompletado — listar modelos de {baseUrl}/models
 			// (mismo base que el motor usa para {baseUrl}/chat/completions).
 			{
+				// C12.01 (2026-10-11): modelsUrl opcional para endpoints de listado
+				// no estándar (ej. Ollama /api/tags). Si no viene, usa {baseUrl}/models.
 				const autocompleteModels = await getAutocompleteModels(
 					message?.values?.baseUrl,
 					message?.values?.apiKey,
+					message?.values?.modelsUrl,
 				)
 				provider.postMessageToWebview({ type: "autocompleteModels", autocompleteModels })
 			}

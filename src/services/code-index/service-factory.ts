@@ -138,8 +138,15 @@ export class CodeIndexServiceFactory {
 
 	/**
 	 * Creates a vector store instance using the current configuration.
+	 *
+	 * Dimension resolution strategy (in priority order):
+	 * 1. Known model profiles (EMBEDDING_MODEL_PROFILES) — fast, no API call.
+	 * 2. Auto-detection via a single probe call to the embedder (C12.01) —
+	 *    measures the actual vector length returned by the model.
+	 * 3. Manual dimension from user config (modelDimension).
+	 * 4. Error if none of the above resolves a valid dimension.
 	 */
-	public createVectorStore(): IVectorStore {
+	public async createVectorStore(embedder?: IEmbedder): Promise<IVectorStore> {
 		const config = this.configManager.getConfig()
 
 		const provider = config.embedderProvider as EmbedderProvider
@@ -156,14 +163,28 @@ export class CodeIndexServiceFactory {
 
 		let vectorSize: number | undefined
 
-		// First try to get the model-specific dimension from profiles
+		// 1. Try known model profiles first (no API call needed)
 		vectorSize = getModelDimension(provider, modelId)
 
-		// Only use manual dimension if model doesn't have a built-in dimension
+		// 2. Auto-detection: probe the embedder if the model is unknown (C12.01)
+		if (!vectorSize && embedder) {
+			try {
+				vectorSize = await this.detectVectorDimension(embedder)
+			} catch (err) {
+				// Probe failed — fall through to manual dimension or error below.
+				// Log as warning so the user isn't silently confused.
+				console.warn(
+					`[CodeIndex] Auto-detection probe failed for "${modelId}": ${err instanceof Error ? err.message : String(err)}`,
+				)
+			}
+		}
+
+		// 3. Fallback to manually configured dimension
 		if (!vectorSize && config.modelDimension && config.modelDimension > 0) {
 			vectorSize = config.modelDimension
 		}
 
+		// 4. No valid dimension found
 		if (vectorSize === undefined || vectorSize <= 0) {
 			if (provider === "openai-compatible") {
 				throw new Error(
@@ -180,6 +201,27 @@ export class CodeIndexServiceFactory {
 
 		// Assuming constructor is updated: new QdrantVectorStore(workspacePath, url, vectorSize, apiKey?)
 		return new QdrantVectorStore(this.workspacePath, config.qdrantUrl, vectorSize, config.qdrantApiKey)
+	}
+
+	/**
+	 * Detects the vector dimension by sending a minimal probe text to the embedder
+	 * and measuring the length of the returned vector. (C12.01)
+	 *
+	 * This allows any model (including new ones like EmbeddingGemma 2) to work
+	 * without requiring a pre-registered entry in EMBEDDING_MODEL_PROFILES.
+	 *
+	 * @param embedder The embedder instance to probe.
+	 * @returns The detected dimension (positive integer).
+	 * @throws If the probe fails or returns an invalid vector.
+	 */
+	private async detectVectorDimension(embedder: IEmbedder): Promise<number> {
+		const probeText = "dimension probe"
+		const response = await embedder.createEmbeddings([probeText])
+		const vector = response?.embeddings?.[0]
+		if (!vector || vector.length === 0) {
+			throw new Error("Probe returned empty embedding")
+		}
+		return vector.length
 	}
 
 	/**
@@ -241,24 +283,24 @@ export class CodeIndexServiceFactory {
 	 * Creates all required service dependencies if the service is properly configured.
 	 * @throws Error if the service is not properly configured
 	 */
-	public createServices(
+	public async createServices(
 		context: vscode.ExtensionContext,
 		cacheManager: CacheManager,
 		ignoreInstance: Ignore,
 		rooIgnoreController?: RooIgnoreController,
-	): {
+	): Promise<{
 		embedder: IEmbedder
 		vectorStore: IVectorStore
 		parser: ICodeParser
 		scanner: DirectoryScanner
 		fileWatcher: IFileWatcher
-	} {
+	}> {
 		if (!this.configManager.isFeatureConfigured) {
 			throw new Error(t("embeddings:serviceFactory.codeIndexingNotConfigured"))
 		}
 
 		const embedder = this.createEmbedder()
-		const vectorStore = this.createVectorStore()
+		const vectorStore = await this.createVectorStore(embedder) // C12.01: pass embedder for auto-detection
 		const parser = codeParser
 		const scanner = this.createDirectoryScanner(embedder, vectorStore, parser, ignoreInstance)
 		const fileWatcher = this.createFileWatcher(

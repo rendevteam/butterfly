@@ -367,7 +367,7 @@ describe("CodeIndexServiceFactory", () => {
 			mockGetDefaultModelId.mockReturnValue("default-model")
 		})
 
-		it("should use config.modelId for OpenAI provider", () => {
+		it("should use config.modelId for OpenAI provider", async () => {
 			// Arrange
 			const testModelId = "text-embedding-3-large"
 			const testConfig = {
@@ -380,7 +380,7 @@ describe("CodeIndexServiceFactory", () => {
 			mockGetModelDimension.mockReturnValue(3072)
 
 			// Act
-			factory.createVectorStore()
+			await factory.createVectorStore()
 
 			// Assert
 			expect(mockGetModelDimension).toHaveBeenCalledWith("openai", testModelId)
@@ -392,7 +392,7 @@ describe("CodeIndexServiceFactory", () => {
 			)
 		})
 
-		it("should use config.modelId for Ollama provider", () => {
+		it("should use config.modelId for Ollama provider", async () => {
 			// Arrange
 			const testModelId = "nomic-embed-text:latest"
 			const testConfig = {
@@ -405,7 +405,7 @@ describe("CodeIndexServiceFactory", () => {
 			mockGetModelDimension.mockReturnValue(768)
 
 			// Act
-			factory.createVectorStore()
+			await factory.createVectorStore()
 
 			// Assert
 			expect(mockGetModelDimension).toHaveBeenCalledWith("ollama", testModelId)
@@ -417,7 +417,7 @@ describe("CodeIndexServiceFactory", () => {
 			)
 		})
 
-		it("should use config.modelId for OpenAI Compatible provider", () => {
+		it("should use config.modelId for OpenAI Compatible provider", async () => {
 			// Arrange
 			const testModelId = "text-embedding-3-large"
 			const testConfig = {
@@ -430,7 +430,7 @@ describe("CodeIndexServiceFactory", () => {
 			mockGetModelDimension.mockReturnValue(3072)
 
 			// Act
-			factory.createVectorStore()
+			await factory.createVectorStore()
 
 			// Assert
 			expect(mockGetModelDimension).toHaveBeenCalledWith("openai-compatible", testModelId)
@@ -442,7 +442,7 @@ describe("CodeIndexServiceFactory", () => {
 			)
 		})
 
-		it("should prioritize getModelDimension over manual modelDimension for OpenAI Compatible provider", () => {
+		it("should prioritize getModelDimension over manual modelDimension for OpenAI Compatible provider", async () => {
 			// Arrange
 			const testModelId = "custom-model"
 			const manualDimension = 1024
@@ -462,7 +462,7 @@ describe("CodeIndexServiceFactory", () => {
 			mockGetModelDimension.mockReturnValue(modelDimension) // This should be used
 
 			// Act
-			factory.createVectorStore()
+			await factory.createVectorStore()
 
 			// Assert
 			expect(mockGetModelDimension).toHaveBeenCalledWith("openai-compatible", testModelId)
@@ -474,7 +474,7 @@ describe("CodeIndexServiceFactory", () => {
 			)
 		})
 
-		it("should use manual modelDimension only when model has no built-in dimension", () => {
+		it("should use manual modelDimension only when model has no built-in dimension", async () => {
 			// Arrange
 			const testModelId = "unknown-model"
 			const manualDimension = 1024
@@ -493,7 +493,7 @@ describe("CodeIndexServiceFactory", () => {
 			mockGetModelDimension.mockReturnValue(undefined) // Model has no built-in dimension
 
 			// Act
-			factory.createVectorStore()
+			await factory.createVectorStore()
 
 			// Assert
 			expect(mockGetModelDimension).toHaveBeenCalledWith("openai-compatible", testModelId)
@@ -505,7 +505,7 @@ describe("CodeIndexServiceFactory", () => {
 			)
 		})
 
-		it("should fall back to getModelDimension when manual modelDimension is not set for OpenAI Compatible", () => {
+		it("should fall back to getModelDimension when manual modelDimension is not set for OpenAI Compatible", async () => {
 			// Arrange
 			const testModelId = "custom-model"
 			const testConfig = {
@@ -522,7 +522,7 @@ describe("CodeIndexServiceFactory", () => {
 			mockGetModelDimension.mockReturnValue(768)
 
 			// Act
-			factory.createVectorStore()
+			await factory.createVectorStore()
 
 			// Assert
 			expect(mockGetModelDimension).toHaveBeenCalledWith("openai-compatible", testModelId)
@@ -534,7 +534,7 @@ describe("CodeIndexServiceFactory", () => {
 			)
 		})
 
-		it("should throw error when manual modelDimension is invalid for OpenAI Compatible", () => {
+		it("should throw error when manual modelDimension is invalid for OpenAI Compatible", async () => {
 			// Arrange
 			const testModelId = "custom-model"
 			const testConfig = {
@@ -552,12 +552,12 @@ describe("CodeIndexServiceFactory", () => {
 			mockGetModelDimension.mockReturnValue(undefined)
 
 			// Act & Assert
-			expect(() => factory.createVectorStore()).toThrow(
+			await expect(factory.createVectorStore()).rejects.toThrow(
 				"serviceFactory.vectorDimensionNotDeterminedOpenAiCompatible",
 			)
 		})
 
-		it("should throw error when both manual dimension and getModelDimension fail for OpenAI Compatible", () => {
+		it("should throw error when both manual dimension and getModelDimension fail for OpenAI Compatible", async () => {
 			// Arrange
 			const testModelId = "unknown-model"
 			const testConfig = {
@@ -574,12 +574,12 @@ describe("CodeIndexServiceFactory", () => {
 			mockGetModelDimension.mockReturnValue(undefined)
 
 			// Act & Assert
-			expect(() => factory.createVectorStore()).toThrow(
+			await expect(factory.createVectorStore()).rejects.toThrow(
 				"serviceFactory.vectorDimensionNotDeterminedOpenAiCompatible",
 			)
 		})
 
-		it("should use model-specific dimension for Gemini provider", () => {
+		it("should use model-specific dimension for Gemini provider", async () => {
 			// Arrange
 			const testConfig = {
 				embedderProvider: "gemini",
@@ -591,7 +591,7 @@ describe("CodeIndexServiceFactory", () => {
 			mockGetModelDimension.mockReturnValue(3072)
 
 			// Act
-			factory.createVectorStore()
+			await factory.createVectorStore()
 
 			// Assert
 			expect(mockGetModelDimension).toHaveBeenCalledWith("gemini", "gemini-embedding-001")
@@ -603,7 +603,7 @@ describe("CodeIndexServiceFactory", () => {
 			)
 		})
 
-		it("should use default model dimension for Gemini when modelId not specified", () => {
+		it("should use default model dimension for Gemini when modelId not specified", async () => {
 			// Arrange
 			const testConfig = {
 				embedderProvider: "gemini",
@@ -615,7 +615,7 @@ describe("CodeIndexServiceFactory", () => {
 			mockGetModelDimension.mockReturnValue(3072)
 
 			// Act
-			factory.createVectorStore()
+			await factory.createVectorStore()
 
 			// Assert
 			expect(mockGetDefaultModelId).toHaveBeenCalledWith("gemini")
@@ -628,7 +628,7 @@ describe("CodeIndexServiceFactory", () => {
 			)
 		})
 
-		it("should use default model when config.modelId is undefined", () => {
+		it("should use default model when config.modelId is undefined", async () => {
 			// Arrange
 			const testConfig = {
 				embedderProvider: "openai",
@@ -640,7 +640,7 @@ describe("CodeIndexServiceFactory", () => {
 			mockGetModelDimension.mockReturnValue(1536)
 
 			// Act
-			factory.createVectorStore()
+			await factory.createVectorStore()
 
 			// Assert
 			expect(mockGetModelDimension).toHaveBeenCalledWith("openai", "default-model")
@@ -652,7 +652,7 @@ describe("CodeIndexServiceFactory", () => {
 			)
 		})
 
-		it("should throw error when vector dimension cannot be determined", () => {
+		it("should throw error when vector dimension cannot be determined", async () => {
 			// Arrange
 			const testConfig = {
 				embedderProvider: "openai",
@@ -664,10 +664,10 @@ describe("CodeIndexServiceFactory", () => {
 			mockGetModelDimension.mockReturnValue(undefined)
 
 			// Act & Assert
-			expect(() => factory.createVectorStore()).toThrow("serviceFactory.vectorDimensionNotDetermined")
+			await expect(factory.createVectorStore()).rejects.toThrow("serviceFactory.vectorDimensionNotDetermined")
 		})
 
-		it("should throw error when Qdrant URL is missing", () => {
+		it("should throw error when Qdrant URL is missing", async () => {
 			// Arrange
 			const testConfig = {
 				embedderProvider: "openai",
@@ -679,16 +679,16 @@ describe("CodeIndexServiceFactory", () => {
 			mockGetModelDimension.mockReturnValue(1536)
 
 			// Act & Assert
-			expect(() => factory.createVectorStore()).toThrow("serviceFactory.qdrantUrlMissing")
+			await expect(factory.createVectorStore()).rejects.toThrow("serviceFactory.qdrantUrlMissing")
 		})
 
-		it("should throw when provider is semble (semble handles its own vector storage)", () => {
+		it("should throw when provider is semble (semble handles its own vector storage)", async () => {
 			const testConfig = {
 				embedderProvider: "semble",
 			}
 			mockConfigManager.getConfig.mockReturnValue(testConfig as any)
 
-			expect(() => factory.createVectorStore()).toThrow(
+			await expect(factory.createVectorStore()).rejects.toThrow(
 				"Semble provider handles its own vector storage. Do not call createVectorStore() for semble",
 			)
 		})

@@ -30,6 +30,15 @@ type AutocompleteModelPickerProps = {
 	baseUrl: string
 	/** Clave API configurada. */
 	apiKey: string
+	/**
+	 * Endpoint de listado de modelos explícito. Si se omite, se consulta
+	 * `{baseUrl}/models`. (C12.01: ej. Ollama usa `{baseUrl}/api/tags`.)
+	 */
+	modelsUrl?: string
+	/** Label del campo. Default: "Model". */
+	label?: string
+	/** Key i18n del hint inferior. Default: el hint del autocompletado. */
+	hintKey?: string
 }
 
 /**
@@ -45,6 +54,9 @@ export const AutocompleteModelPicker = ({
 	onModelChange,
 	baseUrl,
 	apiKey,
+	modelsUrl,
+	label,
+	hintKey,
 }: AutocompleteModelPickerProps) => {
 	const { t } = useAppTranslation()
 
@@ -66,9 +78,9 @@ export const AutocompleteModelPicker = ({
 		setLoading(true)
 		vscode.postMessage({
 			type: "requestAutocompleteModels",
-			values: { baseUrl: trimmed, apiKey },
+			values: { baseUrl: trimmed, apiKey, modelsUrl },
 		})
-	}, [baseUrl, apiKey])
+	}, [baseUrl, apiKey, modelsUrl])
 
 	// Recibe la lista respondida por la extensión.
 	useEffect(() => {
@@ -90,7 +102,7 @@ export const AutocompleteModelPicker = ({
 		}
 	}, [open, requestModels])
 
-	// Recarga (con debounce) cuando cambia la URL o la clave.
+	// Recarga (con debounce) cuando cambia la URL, la clave o el endpoint de listado.
 	useDebounce(
 		() => {
 			if (open) {
@@ -98,7 +110,7 @@ export const AutocompleteModelPicker = ({
 			}
 		},
 		400,
-		[baseUrl, apiKey, open],
+		[baseUrl, apiKey, modelsUrl, open],
 	)
 
 	const onSelect = useCallback(
@@ -141,7 +153,7 @@ export const AutocompleteModelPicker = ({
 
 	return (
 		<div>
-			<label className="block font-medium mb-1">{t("settings:modelPicker.label")}</label>
+			<label className="block font-medium mb-1">{label ?? t("settings:modelPicker.label")}</label>
 			<Popover open={open} onOpenChange={onOpenChange}>
 				<PopoverTrigger asChild>
 					<Button
@@ -225,7 +237,8 @@ export const AutocompleteModelPicker = ({
 			</Popover>
 			<p className="text-xs text-vscode-descriptionForeground mt-1">
 				<Trans
-					i18nKey="settings:autocomplete.model.hint"
+					i18nKey={hintKey ?? "settings:autocomplete.model.hint"}
+					values={{ baseUrl }}
 					components={{ baseUrl: <VSCodeLink href={baseUrl} className="text-xs" /> }}
 				/>
 			</p>

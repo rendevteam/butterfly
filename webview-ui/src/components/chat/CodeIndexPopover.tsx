@@ -46,6 +46,7 @@ import {
 	useOpenRouterModelProviders,
 	OPENROUTER_DEFAULT_PROVIDER_NAME,
 } from "@src/components/ui/hooks/useOpenRouterModelProviders"
+import { AutocompleteModelPicker } from "@src/components/settings/AutocompleteModelPicker"
 
 // Default URLs for providers
 const DEFAULT_QDRANT_URL = "http://localhost:6333"
@@ -880,18 +881,15 @@ export const CodeIndexPopover: React.FC<CodeIndexPopoverProps> = ({
 											</div>
 
 											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.modelLabel")}
-												</label>
-												<VSCodeTextField
-													value={currentSettings.codebaseIndexEmbedderModelId || ""}
-													onInput={(e: any) =>
-														updateSetting("codebaseIndexEmbedderModelId", e.target.value)
-													}
-													placeholder={t("settings:codeIndex.modelPlaceholder")}
-													className={cn("w-full", {
-														"border-red-500": formErrors.codebaseIndexEmbedderModelId,
-													})}
+												{/* C12.01 (2026-10-11): picker inteligente (misma lógica base). Lista
+													los modelos de Ollama vía {baseUrl}/api/tags. */}
+												<AutocompleteModelPicker
+													modelId={currentSettings.codebaseIndexEmbedderModelId || ""}
+													onModelChange={(id) => updateSetting("codebaseIndexEmbedderModelId", id)}
+													baseUrl={currentSettings.codebaseIndexEmbedderBaseUrl || DEFAULT_OLLAMA_URL}
+													apiKey=""
+													modelsUrl={`${(currentSettings.codebaseIndexEmbedderBaseUrl || DEFAULT_OLLAMA_URL).replace(/\/+$/, "")}/api/tags`}
+													label={t("settings:codeIndex.modelLabel")}
 												/>
 												{formErrors.codebaseIndexEmbedderModelId && (
 													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
@@ -900,33 +898,35 @@ export const CodeIndexPopover: React.FC<CodeIndexPopoverProps> = ({
 												)}
 											</div>
 
-											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.modelDimensionLabel")}
-												</label>
-												<VSCodeTextField
-													value={
-														currentSettings.codebaseIndexEmbedderModelDimension?.toString() ||
-														""
-													}
-													onInput={(e: any) => {
-														const value = e.target.value
-															? parseInt(e.target.value, 10) || undefined
-															: undefined
-														updateSetting("codebaseIndexEmbedderModelDimension", value)
-													}}
-													placeholder={t("settings:codeIndex.modelDimensionPlaceholder")}
-													className={cn("w-full", {
-														"border-red-500":
-															formErrors.codebaseIndexEmbedderModelDimension,
-													})}
-												/>
-												{formErrors.codebaseIndexEmbedderModelDimension && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codebaseIndexEmbedderModelDimension}
-													</p>
-												)}
-											</div>
+											{/* C12.01: dimensión solo como fallback manual — se oculta al elegir
+												modelo (la auto-detección la resuelve). */}
+											{!currentSettings.codebaseIndexEmbedderModelId && (
+												<div className="space-y-2">
+													<label className="text-sm font-medium">
+														{t("settings:codeIndex.modelDimensionLabel")}
+													</label>
+													<VSCodeTextField
+														value={
+															currentSettings.codebaseIndexEmbedderModelDimension?.toString() || ""
+														}
+														onInput={(e: any) => {
+															const value = e.target.value
+																? parseInt(e.target.value, 10) || undefined
+																: undefined
+															updateSetting("codebaseIndexEmbedderModelDimension", value)
+														}}
+														placeholder={t("settings:codeIndex.modelDimensionPlaceholder")}
+														className={cn("w-full", {
+															"border-red-500": formErrors.codebaseIndexEmbedderModelDimension,
+														})}
+													/>
+													{formErrors.codebaseIndexEmbedderModelDimension && (
+														<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+															{formErrors.codebaseIndexEmbedderModelDimension}
+														</p>
+													)}
+												</div>
+											)}
 										</>
 									)}
 
@@ -988,18 +988,14 @@ export const CodeIndexPopover: React.FC<CodeIndexPopoverProps> = ({
 											</div>
 
 											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.modelLabel")}
-												</label>
-												<VSCodeTextField
-													value={currentSettings.codebaseIndexEmbedderModelId || ""}
-													onInput={(e: any) =>
-														updateSetting("codebaseIndexEmbedderModelId", e.target.value)
-													}
-													placeholder={t("settings:codeIndex.modelPlaceholder")}
-													className={cn("w-full", {
-														"border-red-500": formErrors.codebaseIndexEmbedderModelId,
-													})}
+												{/* C12.01 (2026-10-11): picker inteligente (misma lógica base). Lista
+													los modelos vía {baseUrl}/models (OpenAI-compatible). */}
+												<AutocompleteModelPicker
+													modelId={currentSettings.codebaseIndexEmbedderModelId || ""}
+													onModelChange={(id) => updateSetting("codebaseIndexEmbedderModelId", id)}
+													baseUrl={currentSettings.codebaseIndexOpenAiCompatibleBaseUrl || ""}
+													apiKey={currentSettings.codebaseIndexOpenAiCompatibleApiKey || ""}
+													label={t("settings:codeIndex.modelLabel")}
 												/>
 												{formErrors.codebaseIndexEmbedderModelId && (
 													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
@@ -1008,33 +1004,34 @@ export const CodeIndexPopover: React.FC<CodeIndexPopoverProps> = ({
 												)}
 											</div>
 
-											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.modelDimensionLabel")}
-												</label>
-												<VSCodeTextField
-													value={
-														currentSettings.codebaseIndexEmbedderModelDimension?.toString() ||
-														""
-													}
-													onInput={(e: any) => {
-														const value = e.target.value
-															? parseInt(e.target.value, 10) || undefined
-															: undefined
-														updateSetting("codebaseIndexEmbedderModelDimension", value)
-													}}
-													placeholder={t("settings:codeIndex.modelDimensionPlaceholder")}
-													className={cn("w-full", {
-														"border-red-500":
-															formErrors.codebaseIndexEmbedderModelDimension,
-													})}
-												/>
-												{formErrors.codebaseIndexEmbedderModelDimension && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codebaseIndexEmbedderModelDimension}
-													</p>
-												)}
-											</div>
+											{/* C12.01: dimensión solo como fallback manual — se oculta al elegir modelo. */}
+											{!currentSettings.codebaseIndexEmbedderModelId && (
+												<div className="space-y-2">
+													<label className="text-sm font-medium">
+														{t("settings:codeIndex.modelDimensionLabel")}
+													</label>
+													<VSCodeTextField
+														value={
+															currentSettings.codebaseIndexEmbedderModelDimension?.toString() || ""
+														}
+														onInput={(e: any) => {
+															const value = e.target.value
+																? parseInt(e.target.value, 10) || undefined
+																: undefined
+															updateSetting("codebaseIndexEmbedderModelDimension", value)
+														}}
+														placeholder={t("settings:codeIndex.modelDimensionPlaceholder")}
+														className={cn("w-full", {
+															"border-red-500": formErrors.codebaseIndexEmbedderModelDimension,
+														})}
+													/>
+													{formErrors.codebaseIndexEmbedderModelDimension && (
+														<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+															{formErrors.codebaseIndexEmbedderModelDimension}
+														</p>
+													)}
+												</div>
+											)}
 										</>
 									)}
 

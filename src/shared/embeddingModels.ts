@@ -13,6 +13,7 @@ export const EMBEDDING_MODEL_PROFILES: EmbeddingModelProfiles = {
 	},
 	ollama: {
 		"nomic-embed-text": { dimension: 768, scoreThreshold: 0.4 },
+		"embeddinggemma-2": { dimension: 768, scoreThreshold: 0.4 }, // C12.01 (2026-10-11)
 		"nomic-embed-code": {
 			dimension: 3584,
 			scoreThreshold: 0.15,
