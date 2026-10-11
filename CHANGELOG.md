@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## [0.0.42] — 11/10/2026
+## [0.0.42 – 0.0.44] — 11/10/2026
 
 ### 🔍 Code Index: auto-detección de dimensión + selector de modelo inteligente (C12.01 + C12.02)
 
