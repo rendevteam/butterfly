@@ -2256,6 +2256,7 @@ export class ClineProvider
 			maxTotalImageSize,
 			historyPreviewCollapsed,
 			reasoningBlockCollapsed,
+			groupByToolCalls,
 			chatFontSize,
 			enterBehavior,
 			// C9.01 (2026-08-18): Agent naming
@@ -2291,6 +2292,8 @@ export class ClineProvider
 			autocompleteSettings,
 			// Búsqueda Web (2026-10-10): motor SearXNG configurable
 			searxngUrl,
+			// Voz (2026-10-11): endpoint Whisper
+			whisperUrl,
 		} = await this.getState()
 
 		const mergedAllowedCommands = this.mergeAllowedCommands(allowedCommands)
@@ -2403,6 +2406,8 @@ export class ClineProvider
 			settingsImportedAt: this.settingsImportedAt,
 			historyPreviewCollapsed: historyPreviewCollapsed ?? false,
 			reasoningBlockCollapsed: reasoningBlockCollapsed ?? true,
+			// groupByToolCalls: compact display of consecutive tool calls (default ON)
+			groupByToolCalls: groupByToolCalls ?? true,
 			chatFontSize,
 			enterBehavior: enterBehavior ?? "send",
 			// C9.01 (2026-08-18): Agent naming — identity chosen in onboarding.
@@ -2451,6 +2456,8 @@ export class ClineProvider
 			autocompleteSettings,
 			// Búsqueda Web (2026-10-10): motor SearXNG configurable (lección C4.01 Bug 7: en AMBAS)
 			searxngUrl,
+			// Voz (2026-10-11): endpoint Whisper (lección C4.01 Bug 7: en AMBAS)
+			whisperUrl,
 			openAiCodexIsAuthenticated: await (async () => {
 				try {
 					const { openAiCodexOAuthManager } = await import("../../integrations/openai-codex/oauth")
@@ -2577,6 +2584,7 @@ export class ClineProvider
 			historyPreviewCollapsed: stateValues.historyPreviewCollapsed ?? false,
 			// Iteration 4 (2026-07-09): Show reasoning blocks expanded by default
 			reasoningBlockCollapsed: stateValues.reasoningBlockCollapsed ?? false,
+			groupByToolCalls: stateValues.groupByToolCalls ?? true,
 			// Iteration 17 (2026-07-10): Auto-open files in editor tabs — disabled by default
 			autoOpenFiles: stateValues.autoOpenFiles ?? false,
 			// C7.01 (2026-08-16): Autocompletado — config del modelo (persistida en "Guardar")
@@ -2590,6 +2598,8 @@ export class ClineProvider
 			agentColor: stateValues.agentColor,
 			// Búsqueda Web (2026-10-10): motor SearXNG configurable (lección C4.01 Bug 7: en AMBAS)
 			searxngUrl: stateValues.searxngUrl,
+			// Voz (2026-10-11): endpoint Whisper (lección C4.01 Bug 7: en AMBAS)
+			whisperUrl: stateValues.whisperUrl,
 			customCondensingPrompt: stateValues.customCondensingPrompt,
 			codebaseIndexModels: stateValues.codebaseIndexModels ?? EMBEDDING_MODEL_PROFILES,
 			codebaseIndexConfig: {

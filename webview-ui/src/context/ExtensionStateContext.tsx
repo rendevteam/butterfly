@@ -243,6 +243,7 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 		terminalProfile: undefined, // Default VS Code terminal profile (use VS Code default)
 		historyPreviewCollapsed: false, // Initialize the new state (default to expanded)
 		reasoningBlockCollapsed: true, // Default to collapsed
+		groupByToolCalls: true, // Default: compact tool grouping enabled
 		enterBehavior: "send", // Default: Enter sends, Shift+Enter creates newline
 		cloudUserInfo: null,
 		cloudIsAuthenticated: false,
@@ -529,6 +530,7 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 		// undefined so it matches the context type and means "use VS Code default".
 		chatFontSize: state.chatFontSize ?? undefined,
 		reasoningBlockCollapsed: state.reasoningBlockCollapsed ?? true,
+		groupByToolCalls: state.groupByToolCalls ?? true,
 		didHydrateState,
 		showWelcome,
 		theme,

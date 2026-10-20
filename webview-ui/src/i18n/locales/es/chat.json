@@ -495,5 +495,18 @@
 	"fetchUrl": {
 		"inProgress": "{{agentName}} está obteniendo el contenido de «{{url}}»...",
 		"didComplete": "{{agentName}} obtuvo el contenido de «{{url}}»"
+	},
+	"voice": {
+		"micTooltip": "Hablar",
+		"recording": "Grabando...",
+		"cancel": "Cancelar grabación",
+		"stop": "Detener grabación",
+		"send": "Enviar audio",
+		"transcribing": "Transcribiendo...",
+		"noAudio": "Sin audio detectado",
+		"noEndpoint": "Configura el endpoint de Whisper en Ajustes → Voz",
+		"error": "Error al transcribir el audio",
+		"micPermission": "Permiso de micrófono denegado. Revísalo en Ajustes de tu navegador o de VS Code.",
+		"micError": "No se pudo acceder al micrófono."
 	}
 }

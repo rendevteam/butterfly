@@ -33,6 +33,7 @@ import VersionIndicator from "../common/VersionIndicator"
 import HistoryPreview from "../history/HistoryPreview"
 // import Announcement from "./Announcement"
 import ChatRow from "./ChatRow"
+import CompactToolRow from "./CompactToolRow" // groupByToolCalls (2026-10-19)
 import WarningRow from "./WarningRow"
 import { ChatTextArea } from "./ChatTextArea"
 import TaskHeader from "./TaskHeader"
@@ -91,6 +92,8 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		soundVolume,
 		messageQueue = [],
 		showWorktreesInHomeScreen,
+		// groupByToolCalls (2026-10-19): Compact display of consecutive tool calls
+		groupByToolCalls,
 	} = useExtensionState()
 
 	// Show a WarningRow when the user sends a message with a retired provider.
@@ -1468,6 +1471,23 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		(index: number, messageOrGroup: ClineMessage) => {
 			const hasCheckpoint = modifiedMessages.some((message) => message.say === "checkpoint_saved")
 
+			// groupByToolCalls (2026-10-19): Render compact single-line for tool messages
+			if (
+				groupByToolCalls &&
+				messageOrGroup.type === "ask" &&
+				messageOrGroup.ask === "tool" &&
+				!expandedRows[messageOrGroup.ts]
+			) {
+				return (
+					<CompactToolRow
+						key={messageOrGroup.ts}
+						message={messageOrGroup}
+						isLast={index === groupedMessages.length - 1}
+						onToggleExpand={toggleRowExpansion}
+					/>
+				)
+			}
+
 			// regular message
 			// Iteración 25 (2026-07-15): Rollback completo de animación ren-animate-chat-row-enter
 			// El wrapper <div> con transform: translateY interfería con los cálculos
@@ -1509,6 +1529,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 			)
 		},
 		[
+			groupByToolCalls,
 			expandedRows,
 			toggleRowExpansion,
 			modifiedMessages,

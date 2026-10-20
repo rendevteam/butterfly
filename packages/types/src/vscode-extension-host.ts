@@ -333,6 +333,10 @@ export type ExtensionState = Pick<
 	| "agentColor"
 	// Búsqueda Web (2026-10-10): motor SearXNG configurable
 	| "searxngUrl"
+	// Voz (2026-10-11): endpoint Whisper para entrada por voz
+	| "whisperUrl"
+	// groupByToolCalls (2026-10-19): Agrupar tool calls en el chat
+	| "groupByToolCalls"
 	> & {
 	lockApiConfigAcrossModes?: boolean
 	version: string

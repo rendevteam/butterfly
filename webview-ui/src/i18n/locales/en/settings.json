@@ -45,7 +45,8 @@
 		"about": "About RENCODE",
 		"autocomplete": "Autocomplete",
 		"personalization": "Personalization",
-		"webSearch": "Web Search"
+		"webSearch": "Web Search",
+		"voice": "Voice"
 	},
 	"webSearch": {
 		"section": "Web Search",
@@ -54,6 +55,14 @@
 		"urlHint": "The search tool sends queries to this SearXNG endpoint (it must serve «/search?format=json»).",
 		"urlPlaceholder": "https://searxng.rendev.cl",
 		"urlEmptyNote": "Leave empty to use the default engine."
+	},
+	"voice": {
+		"section": "Voice",
+		"sectionHint": "Whisper endpoint for audio transcription. Enables voice input in the chat.",
+		"urlLabel": "Whisper endpoint URL",
+		"urlHint": "Server compatible with the OpenAI audio transcription API (multipart form-data with «file» field).",
+		"urlPlaceholder": "http://localhost:8080/v1/audio/transcriptions",
+		"urlEmptyNote": "Leave empty to disable voice input."
 	},
 	"personalization": {
 		"section": "Personalization",
@@ -277,6 +286,10 @@
 		"autoOpenFiles": {
 			"label": "Auto-open files in tabs",
 			"description": "When enabled, files that the agent reads or modifies will be automatically opened as tabs in the editor, allowing you to monitor the agent's work in real time."
+		},
+		"groupByToolCalls": {
+			"label": "Group tool calls",
+			"description": "When enabled, consecutive tool calls are shown in a compact one-line format with a summary header. Click to expand details."
 		}
 	},
 	"prompts": {

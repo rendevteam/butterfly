@@ -264,6 +264,14 @@ export const globalSettingsSchema = z.object({
 	searxngUrl: z.string().nullish(),
 
 	/**
+	 * Voz (2026-10-11): Endpoint de Whisper para transcripción de audio.
+	 * El usuario configura la URL de un servidor Whisper compatible (formato OpenAI).
+	 * Si está vacío/nulo, la entrada por voz está deshabilitada.
+	 * @default undefined (deshabilitado)
+	 */
+	whisperUrl: z.string().nullish(),
+	
+	/**
 	 * Whether to include diagnostic messages (errors, warnings) in tool outputs
 	 * @default true
 	 */
@@ -330,6 +338,13 @@ export const globalSettingsSchema = z.object({
 	includeTaskHistoryInEnhance: z.boolean().optional(),
 	historyPreviewCollapsed: z.boolean().optional(),
 	reasoningBlockCollapsed: z.boolean().optional(),
+	/**
+	 * When enabled, consecutive tool call messages are grouped into a compact
+	 * display (one line per tool with status icon) with a summary header
+	 * ("N herramientas") when ≥3 are consecutive. Click to expand detail.
+	 * @default false
+	 */
+	groupByToolCalls: z.boolean().optional(),
 	/**
 	 * When enabled, files read or manipulated by the agent are automatically
 	 * opened as tabs in the VS Code editor for visibility.

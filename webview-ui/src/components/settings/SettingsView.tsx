@@ -34,6 +34,7 @@ import {
 	WandSparkles,
 	Palette,
 	Globe,
+	Mic,
 } from "lucide-react"
 
 import {
@@ -81,6 +82,8 @@ import { TerminalSettings } from "./TerminalSettings"
 import { ExperimentalSettings } from "./ExperimentalSettings"
 // Búsqueda Web (2026-10-10): motor SearXNG configurable
 import { WebSearchSettings } from "./WebSearchSettings"
+// Voz (2026-10-11): entrada por voz vía Whisper
+import { VoiceSettings } from "./VoiceSettings"
 import { LanguageSettings } from "./LanguageSettings"
 import { About } from "./About"
 import { Section } from "./Section"
@@ -119,6 +122,8 @@ export const sectionNames = [
 	"rules",
 	"checkpoints",
 	"notifications",
+	// Voz (2026-10-11): entrada por voz vía Whisper
+	"voice",
 	"contextManagement",
 	"terminal",
 	"modes",
@@ -224,6 +229,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		openRouterImageApiKey,
 		openRouterImageGenerationSelectedModel,
 		reasoningBlockCollapsed,
+		groupByToolCalls,
 		chatFontSize,
 		enterBehavior,
 		// C9.02 (2026-08-18): Personalización — nombre/emoji del agente
@@ -233,6 +239,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		agentColor,
 		// Búsqueda Web (2026-10-10): motor SearXNG configurable
 		searxngUrl,
+		// Voz (2026-10-11): endpoint Whisper
+		whisperUrl,
 		includeCurrentTime,
 		includeCurrentCost,
 		maxGitStatusFiles,
@@ -448,6 +456,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 					followupAutoApproveTimeoutMs,
 					includeTaskHistoryInEnhance: includeTaskHistoryInEnhance ?? true,
 					reasoningBlockCollapsed: reasoningBlockCollapsed ?? false,
+					// groupByToolCalls (2026-10-19): persist compact tool grouping (default ON)
+					groupByToolCalls: groupByToolCalls ?? true,
 					chatFontSize: chatFontSize ?? null,
 					enterBehavior: enterBehavior ?? "send",
 					includeCurrentTime: includeCurrentTime ?? false,
@@ -468,6 +478,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 						agentColor: agentColor ?? null,
 					// Búsqueda Web (2026-10-10): persist motor SearXNG configurable ("" → default)
 					searxngUrl: searxngUrl ?? null,
+					// Voz (2026-10-11): persist endpoint Whisper ("" → deshabilitado)
+					whisperUrl: whisperUrl ?? null,
 					profileThresholds,
 					imageGenerationProvider,
 					openRouterImageApiKey,
@@ -577,6 +589,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 			{ id: "mcp", icon: Network },
 			{ id: "checkpoints", icon: GitCommitVertical },
 			{ id: "notifications", icon: Bell },
+			// Voz (2026-10-11): Mic para entrada por voz
+			{ id: "voice", icon: Mic },
 			{ id: "contextManagement", icon: Brain },
 			{ id: "terminal", icon: TerminalIcon },
 			// Iteration 18 (2026-07-10): Ocultamiento de elementos UI - Tab "Indicaciones"
@@ -908,7 +922,15 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 								setCachedStateField={setCachedStateField}
 							/>
 						)}
-
+	
+						{/* Voz (2026-10-11): entrada por voz vía Whisper */}
+						{renderTab === "voice" && (
+							<VoiceSettings
+								whisperUrl={whisperUrl}
+								setCachedStateField={setCachedStateField}
+							/>
+						)}
+	
 						{/* Context Management Section */}
 						{renderTab === "contextManagement" && (
 							<ContextManagementSettings
@@ -997,6 +1019,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 								autoCloseZooOpenedNewFiles={autoCloseZooOpenedNewFiles}
 								// Iteration 17 (2026-07-10): Auto-open files in editor tabs
 								autoOpenFiles={autoOpenFiles ?? false}
+								// groupByToolCalls (2026-10-19): Compact display of consecutive tool calls
+								groupByToolCalls={groupByToolCalls ?? false}
 								setCachedStateField={setCachedStateField}
 							/>
 						)}

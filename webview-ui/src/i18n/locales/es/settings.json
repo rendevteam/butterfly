@@ -45,7 +45,8 @@
 		"rules": "Reglas",
 		"autocomplete": "Autocompletado",
 		"personalization": "Personalización",
-		"webSearch": "Búsqueda Web"
+		"webSearch": "Búsqueda Web",
+		"voice": "Voz"
 	},
 	"webSearch": {
 		"section": "Búsqueda Web",
@@ -54,6 +55,14 @@
 		"urlHint": "La herramienta de búsqueda envía las consultas a este endpoint SearXNG (debe servir «/search?format=json»).",
 		"urlPlaceholder": "https://searxng.rendev.cl",
 		"urlEmptyNote": "Déjalo vacío para usar el motor por defecto."
+	},
+	"voice": {
+		"section": "Voz",
+		"sectionHint": "Endpoint Whisper para transcripción de audio. Activa la entrada por voz en el chat.",
+		"urlLabel": "URL del endpoint Whisper",
+		"urlHint": "Servidor compatible con la API de transcripción de audio de OpenAI (multipart form-data con campo «file»).",
+		"urlPlaceholder": "http://localhost:8080/v1/audio/transcriptions",
+		"urlEmptyNote": "Déjalo vacío para deshabilitar la entrada por voz."
 	},
 	"personalization": {
 		"section": "Personalización",
@@ -1111,6 +1120,10 @@
 		"autoOpenFiles": {
 			"label": "Abrir archivos automaticamente en pestanas",
 			"description": "Cuando esta opcion esta activada, los archivos que el agente lee o modifica se abriran automaticamente como pestanas en el editor, permitiendote monitorear el trabajo del agente en tiempo real."
+		},
+		"groupByToolCalls": {
+			"label": "Agrupar llamadas a herramientas",
+			"description": "Cuando esta opcion esta activada, las secuencias de herramientas consecutivas se muestran en formato compacto (una linea por herramienta) con un resumen. Haz clic para expandir el detalle."
 		}
 	},
 	"skills": {

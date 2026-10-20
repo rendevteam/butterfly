@@ -1,6 +1,50 @@
 # CHANGELOG
 
-## [0.0.42 – 0.0.44] — 11/10/2026
+## [0.0.45] — 19/10/2026
+
+### 🎙️ Entrada por voz vía Whisper (C13.01)
+
+El usuario puede hablar en vez de escribir en el chat. Nuevo tab **Settings → "Voz"** con
+input para configurar el endpoint Whisper compatible (formato OpenAI).
+
+- **Botón de micrófono** en el textarea (visible solo si `whisperUrl` está configurado).
+- **VoiceInputBar:** barra con waveform animada (Web Audio API AnalyserNode), timer MM:SS,
+  cancel/stop/send.
+- **Transcripción:** POST multipart form-data al endpoint → texto insertado en el textarea.
+- **Persistencia:** `whisperUrl` (GlobalSettings). Vacío/nulo = entrada por voz deshabilitada.
+
+### 📋 Agrupar tool calls en el chat — activo por defecto
+
+Nueva opción en **Settings → UI**: "Agrupar llamadas a herramientas". **Activa por defecto.**
+Los mensajes de tools consecutivas se muestran en formato compacto (una línea por herramienta
+con ícono, nombre y contexto). Haz clic en cualquier línea para expandir el detalle completo.
+
+- **Renderizado:** cada tool message se muestra como una fila compacta (~16px): ícono +
+  `tool_name` + contexto breve + ✓. Click expande al `ChatRow` estándar.
+- **Íconos por tool:** read_file (libro), search_files (lupa), execute_command (terminal),
+  write_to_file (diff), search_web (globe), fetch_url (link), etc.
+- **Streaming:** la última tool en streaming muestra animación pulse.
+
+**Cambios:**
+- `packages/types/src/global-settings.ts` — `whisperUrl` + `groupByToolCalls`.
+- `packages/types/src/vscode-extension-host.ts` — `ExtensionState` (+`whisperUrl`, +`groupByToolCalls`).
+- `src/core/webview/ClineProvider.ts` — exposición en `getState()` + `getStateToPostToWebview()`.
+- `webview-ui/src/context/ExtensionStateContext.tsx` — init + normalization.
+- `webview-ui/src/components/settings/UISettings.tsx` — checkbox "Agrupar llamadas a herramientas".
+- `webview-ui/src/components/settings/VoiceSettings.tsx` (**nuevo**) — tab "Voz".
+- `webview-ui/src/components/settings/SettingsView.tsx` — destructure + handleSubmit + props.
+- `webview-ui/src/components/chat/CompactToolRow.tsx` (**nuevo**) — fila compacta de tool.
+- `webview-ui/src/components/chat/VoiceInputBar.tsx` (**nuevo**) — barra de grabación.
+- `webview-ui/src/components/chat/ChatView.tsx` — integración de CompactToolRow.
+- `webview-ui/src/components/chat/ChatTextArea.tsx` — botón mic + `isVoiceMode`.
+- `i18n/locales/{es,en}/settings.json` — `ui.groupByToolCalls` + `voice`.
+- `i18n/locales/{es,en}/chat.json` — strings de voz.
+
+**Estado:** beta + producción.
+
+---
+
+## [0.0.42] — 11/10/2026
 
 ### 🔍 Code Index: auto-detección de dimensión + selector de modelo inteligente (C12.01 + C12.02)
 

@@ -27,6 +27,8 @@ interface UISettingsProps extends HTMLAttributes<HTMLDivElement> {
 	autoCloseZooOpenedNewFiles?: boolean
 	// Iteration 17 (2026-07-10): Auto-open files in editor tabs
 	autoOpenFiles?: boolean
+	// groupByToolCalls (2026-10-19): Compact display of consecutive tool calls
+	groupByToolCalls?: boolean
 	setCachedStateField: SetCachedStateField<keyof ExtensionStateContextType>
 }
 
@@ -38,6 +40,7 @@ export const UISettings = ({
 	autoCloseZooOpenedFilesAfterUserEdited,
 	autoCloseZooOpenedNewFiles,
 	autoOpenFiles,
+	groupByToolCalls,
 	setCachedStateField,
 	...props
 }: UISettingsProps) => {
@@ -208,22 +211,40 @@ export const UISettings = ({
 					</SearchableSetting>
 
 					{/* Iteration 17 (2026-07-10): Auto-open files in editor tabs */}
-					<SearchableSetting
-						settingId="ui-auto-open-files"
-						section="ui"
-						label={t("settings:ui.autoOpenFiles.label")}>
-						<div className="flex flex-col gap-1">
-							<VSCodeCheckbox
-								checked={autoOpenFiles ?? false}
-								onChange={(e: any) => setCachedStateField("autoOpenFiles", e.target.checked)}
-								data-testid="auto-open-files-checkbox">
-								<span className="font-medium">{t("settings:ui.autoOpenFiles.label")}</span>
-							</VSCodeCheckbox>
-							<div className="text-vscode-descriptionForeground text-sm ml-5 mt-1">
-								{t("settings:ui.autoOpenFiles.description")}
+						<SearchableSetting
+							settingId="ui-auto-open-files"
+							section="ui"
+							label={t("settings:ui.autoOpenFiles.label")}>
+							<div className="flex flex-col gap-1">
+								<VSCodeCheckbox
+									checked={autoOpenFiles ?? false}
+									onChange={(e: any) => setCachedStateField("autoOpenFiles", e.target.checked)}
+									data-testid="auto-open-files-checkbox">
+									<span className="font-medium">{t("settings:ui.autoOpenFiles.label")}</span>
+								</VSCodeCheckbox>
+								<div className="text-vscode-descriptionForeground text-sm ml-5 mt-1">
+									{t("settings:ui.autoOpenFiles.description")}
+								</div>
 							</div>
-						</div>
-					</SearchableSetting>
+						</SearchableSetting>
+	
+						{/* groupByToolCalls (2026-10-19): Compact display of consecutive tool calls */}
+						<SearchableSetting
+							settingId="ui-group-by-tool-calls"
+							section="ui"
+							label={t("settings:ui.groupByToolCalls.label")}>
+							<div className="flex flex-col gap-1">
+								<VSCodeCheckbox
+									checked={groupByToolCalls ?? true}
+									onChange={(e: any) => setCachedStateField("groupByToolCalls", e.target.checked)}
+									data-testid="group-by-tool-calls-checkbox">
+									<span className="font-medium">{t("settings:ui.groupByToolCalls.label")}</span>
+								</VSCodeCheckbox>
+								<div className="text-vscode-descriptionForeground text-sm ml-5 mt-1">
+									{t("settings:ui.groupByToolCalls.description")}
+								</div>
+							</div>
+						</SearchableSetting>
 				</div>
 			</Section>
 		</div>

@@ -3,7 +3,7 @@ import { useEvent } from "react-use"
 import DynamicTextArea from "react-textarea-autosize"
 // Iteration 10 (2026-07-10): Replaced Square with CirclePause for stop button
 // Iteration C3.03 (2026-08-08): Replaced SendHorizontal with CircleChevronRight for send button
-import { VolumeX, Image, WandSparkles, CircleChevronRight, X, ListEnd, CirclePause } from "lucide-react"
+import { VolumeX, Image, WandSparkles, CircleChevronRight, X, ListEnd, CirclePause, Mic } from "lucide-react"
 
 import type { ExtensionMessage } from "@ren-code/types"
 
@@ -33,6 +33,7 @@ import { AutoApproveDropdown } from "./AutoApproveDropdown"
 import { MAX_IMAGES_PER_MESSAGE } from "./ChatView"
 import ContextMenu from "./ContextMenu"
 import { IndexingStatusBadge } from "./IndexingStatusBadge"
+import { VoiceInputBar } from "./VoiceInputBar"
 import { ZooCodeAuthBadge } from "./ZooCodeAuthBadge"
 import { usePromptHistory } from "./hooks/usePromptHistory"
 
@@ -100,6 +101,8 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 			commands,
 			enterBehavior,
 			lockApiConfigAcrossModes,
+			// Voz (2026-10-11): endpoint Whisper
+			whisperUrl,
 		} = useExtensionState()
 
 		// Find the ID and display text for the currently selected API configuration.
@@ -116,6 +119,9 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 		const [fileSearchResults, setFileSearchResults] = useState<SearchResult[]>([])
 		const [searchLoading, setSearchLoading] = useState(false)
 		const [searchRequestId, setSearchRequestId] = useState<string>("")
+
+		// Voz (2026-10-11): estado de la entrada por voz
+		const [isVoiceMode, setIsVoiceMode] = useState(false)
 
 		// Close dropdown when clicking outside.
 		useEffect(() => {
@@ -1011,6 +1017,19 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 							</div>
 						)}
 
+						{/* Voz (2026-10-11): barra de grabación de voz (reemplaza al textarea) */}
+						{isVoiceMode && whisperUrl ? (
+							<div className="relative flex-1 flex items-center min-h-[94px]">
+								<VoiceInputBar
+									whisperUrl={whisperUrl}
+									onComplete={(text) => {
+										setInputValue(text)
+										setIsVoiceMode(false)
+									}}
+									onCancel={() => setIsVoiceMode(false)}
+								/>
+							</div>
+						) : (
 						<div
 							className={cn(
 								"relative",
@@ -1129,6 +1148,28 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 							/>
 
 							<div className="absolute bottom-2 right-1 z-30 flex flex-col items-center gap-0">
+								{/* Voz (2026-10-11): botón de micrófono para entrada por voz */}
+								{whisperUrl && !isEditMode && (
+									<StandardTooltip content={t("chat:voice.micTooltip")}>
+										<button
+											aria-label={t("chat:voice.micTooltip")}
+											onClick={() => setIsVoiceMode(true)}
+											className={cn(
+												"relative inline-flex items-center justify-center",
+												"bg-transparent border-none p-1.5",
+												"rounded-md min-w-[28px] min-h-[28px]",
+												"text-vscode-descriptionForeground hover:text-vscode-foreground",
+												"transition-all duration-150",
+												"opacity-60 hover:opacity-100",
+												"hover:bg-[rgba(255,255,255,0.03)] hover:border-[rgba(255,255,255,0.15)]",
+												"focus:outline-none focus-visible:ring-1 focus-visible:ring-vscode-focusBorder",
+												"active:bg-[rgba(255,255,255,0.1)]",
+												"cursor-pointer",
+											)}>
+											<Mic className="w-4 h-4" />
+										</button>
+									</StandardTooltip>
+								)}
 								{/* Iteration 10 appendix (2026-07-10): Hidden "Add Images" button — not very useful */}
 								{/*
 								<StandardTooltip content={t("chat:addImages")}>
@@ -1297,9 +1338,10 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 								</div>
 							)}
 						</div>
+						)}
 					</div>
 				</div>
-
+	
 				{selectedImages.length > 0 && (
 					<Thumbnails
 						images={selectedImages}

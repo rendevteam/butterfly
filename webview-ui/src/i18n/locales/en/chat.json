@@ -495,5 +495,18 @@
 	"fetchUrl": {
 		"inProgress": "{{agentName}} is fetching content from «{{url}}»...",
 		"didComplete": "{{agentName}} fetched content from «{{url}}»"
+	},
+	"voice": {
+		"micTooltip": "Speak",
+		"recording": "Recording...",
+		"cancel": "Cancel recording",
+		"stop": "Stop recording",
+		"send": "Send audio",
+		"transcribing": "Transcribing...",
+		"noAudio": "No audio detected",
+		"noEndpoint": "Configure the Whisper endpoint in Settings → Voice",
+		"error": "Error transcribing audio",
+		"micPermission": "Microphone permission denied. Check your browser or VS Code settings.",
+		"micError": "Could not access the microphone."
 	}
 }
