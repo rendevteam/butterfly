@@ -508,5 +508,25 @@
 		"error": "Error transcribing audio",
 		"micPermission": "Microphone permission denied. Check your browser or VS Code settings.",
 		"micError": "Could not access the microphone."
+	},
+	"contextBreakdown": {
+		"title": "Context",
+		"loading": "Calculating breakdown…",
+		"freeSpace": "Free space",
+		"systemPrompt": "System Prompt",
+		"userMessages": "User",
+		"assistantMessages": "Assistant",
+		"toolResults": "Tool Results",
+		"other": "Other",
+		"estimateNote": "The total matches the context bar. Categories are an estimate (*charCount/4); \"Other\" groups tool definitions and the difference vs. the real token count.",
+		"empty": "No context yet.",
+		"condenseHint": "Condense context (~75%)",
+		"condensing": "Condensing...",
+		"alreadyOptimized": "Context is already optimized"
+	},
+	"contextWarning": {
+		"message": "Context is at {{percent}}%. Consider condensing to maintain quality.",
+		"condenseNow": "Condense",
+		"dismiss": "Dismiss"
 	}
 }

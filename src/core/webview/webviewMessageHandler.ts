@@ -820,6 +820,16 @@ export const webviewMessageHandler = async (
 		case "condenseTaskContextRequest":
 			provider.condenseTaskContext(message.text!)
 			break
+		// C15.01 (2026-10-22): Context Breakdown — on-demand request from the popover
+		case "getContextBreakdown": {
+			const task = provider.getCurrentTask()
+			const breakdown = task?.getContextBreakdown()
+			provider.postMessageToWebview({
+				type: "contextBreakdownResponse",
+				contextBreakdown: breakdown,
+			})
+			break
+		}
 		case "toggleFavorite":
 			provider.toggleFavorite(message.text!)
 			break

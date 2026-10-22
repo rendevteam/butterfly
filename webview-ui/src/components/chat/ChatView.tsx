@@ -38,6 +38,8 @@ import WarningRow from "./WarningRow"
 import { ChatTextArea } from "./ChatTextArea"
 import TaskHeader from "./TaskHeader"
 import ProfileViolationWarning from "./ProfileViolationWarning"
+// C15.03 (2026-10-22): proactive context warning banner
+import { ContextWarningBanner } from "./ContextWarningBanner"
 import { CheckpointWarning } from "./CheckpointWarning"
 import { QueuedMessages } from "./QueuedMessages"
 import { WorktreeSelector } from "./WorktreeSelector"
@@ -878,6 +880,19 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 
 	const { info: model } = useSelectedModel(apiConfiguration)
 
+	// C15.03 (2026-10-22): dismiss state for the context warning banner (resets on crossing)
+	const [contextWarningDismissed, setContextWarningDismissed] = useState(false)
+	const prevAboveThreshold = useRef(false)
+	const contextWindow = model?.contextWindow || 0
+	const contextAboveThreshold = contextWindow > 0 && apiMetrics.contextTokens / contextWindow > 0.80
+	useEffect(() => {
+		// Reset dismiss when context drops below 80% (post-condense)
+		if (prevAboveThreshold.current && !contextAboveThreshold) {
+			setContextWarningDismissed(false)
+		}
+		prevAboveThreshold.current = contextAboveThreshold
+	}, [contextAboveThreshold])
+
 	const selectImages = useCallback(() => vscode.postMessage({ type: "selectImages" }), [])
 
 	const shouldDisableImages = !model?.supportsImages || selectedImages.length >= MAX_IMAGES_PER_MESSAGE
@@ -1679,6 +1694,8 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 						buttonsDisabled={sendingDisabled}
 						handleCondenseContext={handleCondenseContext}
 						todos={latestTodos}
+						// C15.02 (2026-10-22): pass isCondensing so the popover can show loading + auto-close
+						isCondensing={isCondensing}
 					/>
 
 					{checkpointWarning && (
@@ -1838,6 +1855,16 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 						onAction={() => vscode.postMessage({ type: "switchTab", tab: "settings" })}
 					/>
 				</div>
+			)}
+			{/* C15.03 (2026-10-22): Context warning banner — appears above ChatTextArea when >80% */}
+			{task && !contextWarningDismissed && (
+				<ContextWarningBanner
+					contextTokens={apiMetrics.contextTokens || 0}
+					contextWindow={contextWindow}
+					onCondense={() => currentTaskItem && handleCondenseContext(currentTaskItem.id)}
+					isCondensing={isCondensing}
+					onDismiss={() => setContextWarningDismissed(true)}
+				/>
 			)}
 			<ChatTextArea
 				ref={textAreaRef}

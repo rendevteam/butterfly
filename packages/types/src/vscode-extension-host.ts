@@ -17,6 +17,7 @@ import type { OpenAiCodexRateLimitInfo } from "./providers/openai-codex-rate-lim
 import type { SkillMetadata } from "./skills.js"
 import type { RuleMetadata } from "./rules.js"
 import type { WorktreeIncludeStatus } from "./worktree.js"
+import type { ContextBreakdown } from "./context-management.js"
 
 /**
  * ExtensionMessage
@@ -70,6 +71,8 @@ export interface ExtensionMessage {
 		| "authenticatedUser"
 		| "condenseTaskContextStarted"
 		| "condenseTaskContextResponse"
+		// C15.01 (2026-10-22): Context Breakdown — response al request del popover
+		| "contextBreakdownResponse"
 		| "singleRouterModelFetchResponse"
 		| "indexingStatusUpdate"
 		| "indexCleared"
@@ -139,6 +142,8 @@ export interface ExtensionMessage {
 	openAiModels?: string[]
 	// C7.01 (2026-08-16): Autocompletado — modelos disponibles en el endpoint configurado
 	autocompleteModels?: string[]
+	// C15.01 (2026-10-22): Context Breakdown — desglose del contexto por categoría
+	contextBreakdown?: ContextBreakdown
 	ollamaModels?: ModelRecord
 	lmStudioModels?: ModelRecord
 	vsCodeLmModels?: { vendor?: string; family?: string; version?: string; id?: string }[]
@@ -551,6 +556,8 @@ export interface WebviewMessage {
 		| "zooCodeSignOut"
 		| "switchOrganization"
 		| "condenseTaskContextRequest"
+		// C15.01 (2026-10-22): Context Breakdown — request desde el popover
+		| "getContextBreakdown"
 		| "requestIndexingStatus"
 		| "startIndexing"
 		| "stopIndexing"

@@ -1,6 +1,7 @@
 import { memo, useCallback, useRef, useState, useMemo } from "react"
 import { useTranslation } from "react-i18next"
-import { ChevronUp, ChevronDown, HardDriveDownload, HardDriveUpload, FoldVertical, ArrowLeft, Pencil, Check, X } from "lucide-react"
+// C15.01 (2026-10-22): BarChart3 — trigger for the context breakdown popover
+import { ChevronUp, ChevronDown, HardDriveDownload, HardDriveUpload, FoldVertical, ArrowLeft, Pencil, Check, X, BarChart3 } from "lucide-react"
 import prettyBytes from "pretty-bytes"
 
 import type { ClineMessage } from "@ren-code/types"
@@ -18,6 +19,8 @@ import Thumbnails from "../common/Thumbnails"
 
 import { TaskActions } from "./TaskActions"
 import { ContextWindowProgress } from "./ContextWindowProgress"
+// C15.01 (2026-10-22): Context breakdown popover
+import { ContextBreakdownPopover } from "./ContextBreakdownPopover"
 import { Mention } from "./Mention"
 import { TodoListDisplay } from "./TodoListDisplay"
 import { LucideIconButton } from "./LucideIconButton"
@@ -37,6 +40,8 @@ export interface TaskHeaderProps {
 	buttonsDisabled: boolean
 	handleCondenseContext: (taskId: string) => void
 	todos?: any[]
+	// C15.02 (2026-10-22): loading state for the condense button in the popover
+	isCondensing?: boolean
 }
 
 const TaskHeader = ({
@@ -54,11 +59,15 @@ const TaskHeader = ({
 	buttonsDisabled,
 	handleCondenseContext,
 	todos,
+	// C15.02 (2026-10-22)
+	isCondensing,
 }: TaskHeaderProps) => {
 	const { t } = useTranslation()
 	const { apiConfiguration, currentTaskItem } = useExtensionState()
 	const { id: modelId, info: model } = useSelectedModel(apiConfiguration)
 	const [isTaskExpanded, setIsTaskExpanded] = useState(false)
+	// C15.01 (2026-10-22): popover open state
+	const [showBreakdown, setShowBreakdown] = useState(false)
 
 	// Iteration 02b (06/08/2026): Title editing state
 	const [isEditingTitle, setIsEditingTitle] = useState(false)
@@ -110,6 +119,19 @@ const TaskHeader = ({
 			icon={FoldVertical}
 			disabled={buttonsDisabled}
 			onClick={() => currentTaskItem && handleCondenseContext(currentTaskItem.id)}
+		/>
+	)
+
+	// C15.01 (2026-10-22): Context breakdown popover trigger (sits next to condenseButton)
+	const breakdownButton = (
+		<ContextBreakdownPopover
+			open={showBreakdown}
+			onOpenChange={setShowBreakdown}
+			contextWindow={contextWindow}
+			contextTokens={contextTokens || 0}
+			onCondense={() => currentTaskItem && handleCondenseContext(currentTaskItem.id)}
+			isCondensing={isCondensing}
+			buttonsDisabled={buttonsDisabled}
 		/>
 	)
 
@@ -373,6 +395,8 @@ const TaskHeader = ({
 														maxTokens={maxTokens || undefined}
 													/>
 													{condenseButton}
+													{/* C15.01 (2026-10-22): context breakdown popover */}
+													{breakdownButton}
 												</div>
 											</td>
 										</tr>

@@ -508,5 +508,25 @@
 		"error": "Error al transcribir el audio",
 		"micPermission": "Permiso de micrófono denegado. Revísalo en Ajustes de tu navegador o de VS Code.",
 		"micError": "No se pudo acceder al micrófono."
+	},
+	"contextBreakdown": {
+		"title": "Contexto",
+		"loading": "Calculando desglose…",
+		"freeSpace": "Espacio libre",
+		"systemPrompt": "System Prompt",
+		"userMessages": "Usuario",
+		"assistantMessages": "Asistente",
+		"toolResults": "Tool Results",
+		"other": "Otros",
+		"estimateNote": "El total coincide con la barra de contexto. Las categorías son una estimación (*charCount/4); «Otros» agrupa las definiciones de tools y la diferencia con el conteo real.",
+		"empty": "Sin contexto aún.",
+		"condenseHint": "Condensar contexto (~75%)",
+		"condensing": "Condensando...",
+		"alreadyOptimized": "El contexto ya está optimizado"
+	},
+	"contextWarning": {
+		"message": "El contexto está al {{percent}}%. Considera condensar para mantener la calidad.",
+		"condenseNow": "Condensar",
+		"dismiss": "Descartar aviso"
 	}
 }

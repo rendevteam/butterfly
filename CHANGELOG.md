@@ -1,5 +1,32 @@
 # CHANGELOG
 
+## [0.0.46] — 22/10/2026
+
+### 📊 Context Breakdown: desglose del consumo de contexto (C15.01 + C15.02)
+
+Nuevo popover **Contexto** en el TaskHeader (ícono de gráfico de barras junto a la barra de
+progreso) que muestra, en tiempo real, qué está consumiendo la ventana de contexto del modelo.
+Categorías: **System Prompt**, **Usuario**, **Asistente**, **Tool Results** y **Otros** (definiciones
+de tools + diferencia con el conteo real). Cada categoría muestra tokens estimados (charCount/4),
+porcentaje y número de mensajes.
+
+- **Condensar contextual:** botón dentro del popover para condensar el contexto (~75%) con
+  estado de carga y mensaje "ya optimizado" cuando no hay margen.
+- **Aviso de contexto alto:** cuando el consumo supera un umbral, se muestra un banner con
+  porcentaje y acción "Condensar".
+
+**Cambios:**
+- `packages/types/src/context-management.ts` — tipos `ContextCategory`, `ContextBreakdownItem`, `ContextBreakdown`.
+- `packages/types/src/vscode-extension-host.ts` — mensajes `getContextBreakdown` / `contextBreakdownResponse`.
+- `src/core/task/Task.ts` — `getContextBreakdown()` + `cachedSystemPrompt` + `estimateTokens()`.
+- `src/core/webview/webviewMessageHandler.ts` — handler del request.
+- `webview-ui/src/components/chat/ContextBreakdownPopover.tsx` (**nuevo**) — popover con tabla de categorías.
+- `webview-ui/src/components/chat/TaskHeader.tsx` — botón trigger + prop `isCondensing`.
+- `webview-ui/src/components/chat/ChatView.tsx` — pasa `isCondensing` al TaskHeader.
+- `webview-ui/src/i18n/locales/{es,en}/chat.json` — strings `contextBreakdown.*` + `contextWarning.*`.
+
+---
+
 ## [0.0.45] — 19/10/2026
 
 ### 🎙️ Entrada por voz vía Whisper (C13.01)

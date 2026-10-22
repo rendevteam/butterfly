@@ -53,6 +53,9 @@ import {
 	ConsecutiveMistakeError,
 	MAX_MCP_TOOLS_THRESHOLD,
 	countEnabledMcpTools,
+	type ContextBreakdown,
+	type ContextBreakdownItem,
+	type ContextCategory,
 } from "@ren-code/types"
 
 // api
@@ -136,6 +139,26 @@ const MAX_EXPONENTIAL_BACKOFF_SECONDS = 600 // 10 minutes
 const DEFAULT_USAGE_COLLECTION_TIMEOUT_MS = 5000 // 5 seconds
 const FORCED_CONTEXT_REDUCTION_PERCENT = 75 // Keep 75% of context (remove 25%) on context window errors
 const MAX_CONTEXT_WINDOW_RETRIES = 3 // Maximum retries for context window errors
+
+/**
+ * C15.01 (2026-10-22): Estimate tokens from an Anthropic content param.
+ * Heuristic: charCount / 4. Used by Task.getContextBreakdown() for the popover.
+ */
+function estimateTokens(content: Anthropic.MessageParam["content"] | undefined): number {
+	if (!content) return 0
+	if (typeof content === "string") return Math.ceil(content.length / 4)
+	if (Array.isArray(content)) {
+		const text = content
+			.map((block) => {
+				if (typeof block === "string") return block
+				if ("text" in block) return (block as Anthropic.TextBlockParam).text ?? ""
+				return ""
+			})
+			.join("")
+		return Math.ceil(text.length / 4)
+	}
+	return 0
+}
 
 export interface TaskOptions extends CreateTaskOptions {
 	provider: ClineProvider
@@ -338,6 +361,10 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 	presentAssistantMessageHasPendingUpdates = false
 	userMessageContent: (Anthropic.TextBlockParam | Anthropic.ImageBlockParam | Anthropic.ToolResultBlockParam)[] = []
 	userMessageContentReady = false
+
+	// C15.01 (2026-10-22): Cache the system prompt string so getContextBreakdown can
+	// estimate its token cost without re-invoking the async getSystemPrompt().
+	private cachedSystemPrompt?: string
 
 	/**
 	 * Flag indicating whether the assistant message for the current streaming session
@@ -3695,7 +3722,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 			agentName,
 		} = state ?? {}
 
-		return await (async () => {
+		const result = await (async () => {
 			const provider = this.providerRef.deref()
 
 			if (!provider) {
@@ -3734,6 +3761,98 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 				provider.getSkillsManager(),
 			)
 		})()
+		// C15.01 (2026-10-22): cache the built prompt for token estimation in getContextBreakdown
+		this.cachedSystemPrompt = result
+		return result
+	}
+
+	/**
+		* C15.01 (2026-10-22): Returns a breakdown of what is consuming the context window.
+		*
+		* Categories:
+		* - system_prompt: the full system prompt (cached, built once per task)
+		* - user_messages: user text/image blocks (role: "user", non-tool_result)
+		* - assistant_messages: assistant messages (role: "assistant")
+		* - tool_results: tool_result blocks embedded in user messages
+		*
+		* Uses `getEffectiveApiHistory` (the "fresh start" filter) so only messages
+		* actually sent to the API are counted.
+		*
+		* Token estimation: charCount / 4 heuristic (synchronous, no API call).
+		* The breakdown is orientative — the exact total is already shown in contextTokens.
+		*/
+	public getContextBreakdown(): ContextBreakdown {
+		// 1. System prompt (cached; 0 if not yet built)
+		const systemPromptTokens = this.cachedSystemPrompt ? Math.ceil(this.cachedSystemPrompt.length / 4) : 0
+
+		// 2. Effective API history (fresh-start filter)
+		const effectiveMessages = getEffectiveApiHistory(this.apiConversationHistory)
+
+		// 3. Categorize
+		const cats: Record<ContextCategory, { tokens: number; count: number }> = {
+			system_prompt: { tokens: systemPromptTokens, count: systemPromptTokens > 0 ? 1 : 0 },
+			user_messages: { tokens: 0, count: 0 },
+			assistant_messages: { tokens: 0, count: 0 },
+			tool_results: { tokens: 0, count: 0 },
+		}
+
+		for (const msg of effectiveMessages) {
+			if (msg.role === "assistant") {
+				const t = estimateTokens(msg.content)
+				cats.assistant_messages.tokens += t
+				cats.assistant_messages.count += 1
+			} else if (msg.role === "user") {
+				// User message may contain both text blocks and tool_result blocks
+				const content = msg.content
+				if (typeof content === "string") {
+					cats.user_messages.tokens += Math.ceil(content.length / 4)
+					cats.user_messages.count += 1
+				} else if (Array.isArray(content)) {
+					for (const block of content as Anthropic.ContentBlockParam[]) {
+						if ((block as Anthropic.ToolResultBlockParam).type === "tool_result") {
+							// tool_result content can be string or array of blocks
+							const trContent = (block as Anthropic.ToolResultBlockParam).content
+							const trStr =
+								typeof trContent === "string"
+									? trContent
+									: Array.isArray(trContent)
+										? trContent
+												.map((b: any) => (typeof b === "string" ? b : (b as any).text ?? ""))
+												.join("")
+										: ""
+							cats.tool_results.tokens += Math.ceil(trStr.length / 4)
+							cats.tool_results.count += 1
+						} else if ("text" in (block as any)) {
+							const txt = (block as any).text ?? ""
+							cats.user_messages.tokens += Math.ceil(txt.length / 4)
+							cats.user_messages.count += 1
+						}
+					}
+				}
+			}
+		}
+
+		// 4. Total (sum of all categories; system_prompt already counted)
+		const totalTokens =
+			cats.system_prompt.tokens + cats.user_messages.tokens + cats.assistant_messages.tokens + cats.tool_results.tokens
+
+		// 5. Context window from model info
+		const modelInfo = this.api.getModel().info
+		const contextWindow = modelInfo.contextWindow ?? 0
+
+		// 6. Build items sorted by tokens descending
+		const items: ContextBreakdownItem[] = (
+			["system_prompt", "user_messages", "assistant_messages", "tool_results"] as ContextCategory[]
+		)
+			.map((category) => ({
+				category,
+				tokens: cats[category].tokens,
+				percent: totalTokens > 0 ? Math.round((cats[category].tokens / totalTokens) * 1000) / 10 : 0,
+				messageCount: cats[category].count,
+			}))
+			.sort((a, b) => b.tokens - a.tokens)
+
+		return { totalTokens, contextWindow, items, ts: Date.now() }
 	}
 
 	private getCurrentProfileId(state: any): string {
