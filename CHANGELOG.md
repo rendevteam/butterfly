@@ -1,5 +1,55 @@
 # CHANGELOG
 
+## [0.0.48] — 24/10/2026
+
+### 🎨 Consistencia visual del indicador de contexto con la paleta del usuario
+
+El indicador de uso de contexto (barra de progreso + círculo del TaskHeader) ahora es
+coherente con el acento personalizable del usuario en vez de usar colores fijos que
+desentonaban con la interfaz.
+
+- **Barra y círculo:** su estado normal ("safe") hereda el acento personalizable
+  (`--rencode-chatrow-accent`), por lo que sigue la paleta elegida (navy/mint/cyan/coral/amber)
+  en light y dark.
+- **Tramo crítico (≥70%):** conserva el rojo semántico en barra y círculo (no adopta el acento).
+- **Texto del TaskHeader:** pasa a escala de grises neutra (`--vscode-foreground`); el estado
+  se comunica por el color del círculo, no por el texto.
+
+**Cambios:**
+- `webview-ui/src/index.css` — `--rencode-color-context-safe` apunta a `--rencode-chatrow-accent` (light + dark).
+- `webview-ui/src/components/chat/TaskHeader.tsx` — el texto del indicador pasa a color neutro.
+
+---
+
+## [0.0.47] — 24/10/2026
+
+### 🧮 Context Budget Awareness: conciencia de presupuesto para el modelo (C16.01)
+
+El modelo ahora recibe notificaciones de presupuesto de contexto inyectadas en su
+conversación en umbrales clave, para auto-regular su comportamiento de forma gradual.
+
+- **3 niveles:** `init` (tras el primer intercambio, informativo) · `mid` (50%) ·
+  `high` (75%). En "high" el modelo prioriza la finalización y sugiere condensar (sin ejecutarlo).
+- **Triggers one-shot por nivel** (Set); `mid`/`high` re-armables tras una condensación que baje
+  el contexto por debajo del umbral; `init` one-shot estricto.
+- **Glosa `<sysmsg type="context_budget">`:** identifica al modelo que la alerta es sistémica,
+  no del usuario. Nueva sección "SYSTEM MESSAGES" en el system prompt (estática, condicional al
+  toggle `enabled`).
+- **Configurable:** `contextBudget` en GlobalSettings (master + 3 niveles + 3 templates
+  personalizables). UI en Settings → Contexto.
+- **Feedback visual:** fila sutil en el chat (ícone `Gauge`, `context_status`, 0 tokens al modelo).
+
+**Cambios:**
+- `packages/types/src/context-budget.ts` (**nuevo**) — tipos + `DEFAULT_CONTEXT_BUDGET` + umbrales.
+- `packages/types/src/global-settings.ts`, `vscode-extension-host.ts`, `message.ts` — schema + Pick + clineSay.
+- `src/core/task/Task.ts` — `checkContextBudget()` + `injectContextStatus()` + llamada en el loop.
+- `src/core/prompts/sections/context-budget.ts` (**nuevo**) — sección "SYSTEM MESSAGES".
+- `webview-ui/src/components/chat/ChatRow.tsx` — case `context_status`.
+- `webview-ui/src/components/settings/ContextManagementSettings.tsx` — sección de configuración.
+- `webview-ui/src/i18n/locales/{es,en}/{chat,settings}.json`.
+
+---
+
 ## [0.0.46] — 22/10/2026
 
 ### 📊 Context Breakdown: desglose del consumo de contexto (C15.01 + C15.02)

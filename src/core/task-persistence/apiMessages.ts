@@ -35,6 +35,8 @@ export type ApiMessage = Anthropic.MessageParam & {
 	truncationParent?: string
 	// Identifies a message as a truncation boundary marker
 	isTruncationMarker?: boolean
+	// C16.01 (2026-10-24): Identifies a message as a system context-budget injection (not user input)
+	isContextStatus?: boolean
 }
 
 export async function readApiMessages({

@@ -3,7 +3,7 @@ import React from "react"
 import { useAppTranslation } from "@/i18n/TranslationContext"
 import { VSCodeCheckbox, VSCodeTextArea } from "@vscode/webview-ui-toolkit/react"
 import { FoldVertical } from "lucide-react"
-import { DEFAULT_DIFF_FUZZY_THRESHOLD } from "@ren-code/types"
+import { DEFAULT_DIFF_FUZZY_THRESHOLD, DEFAULT_CONTEXT_BUDGET } from "@ren-code/types"
 
 import { supportPrompt } from "@roo/support-prompt"
 
@@ -46,6 +46,16 @@ type ContextManagementSettingsProps = HTMLAttributes<HTMLDivElement> & {
 	maxGitStatusFiles?: number
 	customSupportPrompts: Record<string, string | undefined>
 	setCustomSupportPrompts: (prompts: Record<string, string | undefined>) => void
+	// C16.01 (2026-10-24): Context Budget Awareness
+	contextBudget?: {
+		enabled?: boolean
+		init?: boolean
+		mid?: boolean
+		high?: boolean
+		initMessage?: string
+		midMessage?: string
+		highMessage?: string
+	}
 	setCachedStateField: SetCachedStateField<
 		| "autoCondenseContext"
 		| "autoCondenseContextPercent"
@@ -63,6 +73,7 @@ type ContextManagementSettingsProps = HTMLAttributes<HTMLDivElement> & {
 		| "includeCurrentTime"
 		| "includeCurrentCost"
 		| "maxGitStatusFiles"
+		| "contextBudget"
 	>
 }
 
@@ -87,11 +98,30 @@ export const ContextManagementSettings = ({
 	maxGitStatusFiles,
 	customSupportPrompts,
 	setCustomSupportPrompts,
+	contextBudget,
 	className,
 	...props
 }: ContextManagementSettingsProps) => {
 	const { t } = useAppTranslation()
 	const [selectedThresholdProfile, setSelectedThresholdProfile] = React.useState<string>("default")
+
+	// C16.01 (2026-10-24): Helper type-safe para actualizar contextBudget.
+	// Siempre construye un ContextBudgetConfig completo (enabled/init/mid/high como
+	// boolean concreto) para satisfacer el tipo de setCachedStateField.
+	const updateContextBudget = (partial: Partial<NonNullable<typeof contextBudget>> = {}) => {
+		const current = contextBudget ?? {}
+		setCachedStateField("contextBudget", {
+			enabled: partial.enabled ?? current.enabled ?? DEFAULT_CONTEXT_BUDGET.enabled,
+			init: partial.init ?? current.init ?? DEFAULT_CONTEXT_BUDGET.init,
+			mid: partial.mid ?? current.mid ?? DEFAULT_CONTEXT_BUDGET.mid,
+			high: partial.high ?? current.high ?? DEFAULT_CONTEXT_BUDGET.high,
+			initMessage:
+				partial.initMessage !== undefined ? partial.initMessage : current.initMessage ?? undefined,
+			midMessage: partial.midMessage !== undefined ? partial.midMessage : current.midMessage ?? undefined,
+			highMessage:
+				partial.highMessage !== undefined ? partial.highMessage : current.highMessage ?? undefined,
+		})
+	}
 
 	// Helper function to get the CONDENSE prompt value
 	const getCondensePromptValue = (): string => {
@@ -582,6 +612,119 @@ export const ContextManagementSettings = ({
 											threshold: autoCondenseContextPercent,
 										})
 									: t("settings:contextManagement.condensingThreshold.profileDescription")}
+							</div>
+						</div>
+					</div>
+				)}
+			</Section>
+
+			{/* C16.01 (2026-10-24): Context Budget Awareness */}
+			<Section>
+				<SectionHeader
+					description={t("settings:contextBudget.sectionHint")}
+				>
+					{t("settings:contextBudget.sectionTitle")}
+				</SectionHeader>
+
+				{/* Master toggle */}
+				<SearchableSetting
+					settingId="context-budget-enabled"
+					section="contextManagement"
+					label={t("settings:contextBudget.enabled")}>
+					<VSCodeCheckbox
+						checked={contextBudget?.enabled ?? true}
+						onChange={(e) => updateContextBudget({ enabled: (e as any).target.checked })}>
+						<span>{t("settings:contextBudget.enabled")}</span>
+					</VSCodeCheckbox>
+				</SearchableSetting>
+
+				{contextBudget?.enabled !== false && (
+					<div className="flex flex-col gap-4 mt-2">
+						{/* Level toggles */}
+						<div>
+							<p className="text-vscode-descriptionForeground text-sm mb-2">
+								{t("settings:contextBudget.levels")}
+							</p>
+							<div className="flex flex-col gap-1 ml-2">
+								<VSCodeCheckbox
+									checked={contextBudget?.init ?? true}
+									onChange={(e) => updateContextBudget({ init: (e as any).target.checked })}>
+									<span className="text-sm">{t("settings:contextBudget.initLevel")}</span>
+								</VSCodeCheckbox>
+								<VSCodeCheckbox
+									checked={contextBudget?.mid ?? true}
+									onChange={(e) => updateContextBudget({ mid: (e as any).target.checked })}>
+									<span className="text-sm">{t("settings:contextBudget.midLevel")}</span>
+								</VSCodeCheckbox>
+								<VSCodeCheckbox
+									checked={contextBudget?.high ?? true}
+									onChange={(e) => updateContextBudget({ high: (e as any).target.checked })}>
+									<span className="text-sm">{t("settings:contextBudget.highLevel")}</span>
+								</VSCodeCheckbox>
+							</div>
+						</div>
+
+						{/* Templates */}
+						<div>
+							<p className="text-vscode-descriptionForeground text-sm mb-1">
+								{t("settings:contextBudget.templates")}
+							</p>
+							<p className="text-vscode-descriptionForeground text-xs mb-3 opacity-70">
+								{t("settings:contextBudget.variablesHint")}
+							</p>
+
+							<div className="flex flex-col gap-3">
+								<div>
+									<label className="text-sm mb-1 block">
+										{t("settings:contextBudget.initLabel")}
+									</label>
+									<VSCodeTextArea
+										value={contextBudget?.initMessage ?? DEFAULT_CONTEXT_BUDGET.initMessage}
+										onInput={(e: any) => updateContextBudget({ initMessage: e.target.value })}
+										rows={2}
+										style={{ width: "100%" }}
+									/>
+								</div>
+
+								<div>
+									<label className="text-sm mb-1 block">
+										{t("settings:contextBudget.midLabel")}
+									</label>
+									<VSCodeTextArea
+										value={contextBudget?.midMessage ?? DEFAULT_CONTEXT_BUDGET.midMessage}
+										onInput={(e: any) => updateContextBudget({ midMessage: e.target.value })}
+										rows={2}
+										style={{ width: "100%" }}
+									/>
+								</div>
+
+								<div>
+									<label className="text-sm mb-1 block">
+										{t("settings:contextBudget.highLabel")}
+									</label>
+									<VSCodeTextArea
+										value={contextBudget?.highMessage ?? DEFAULT_CONTEXT_BUDGET.highMessage}
+										onInput={(e: any) => updateContextBudget({ highMessage: e.target.value })}
+										rows={3}
+										style={{ width: "100%" }}
+									/>
+								</div>
+							</div>
+
+							{/* Reset button */}
+							<div className="mt-2">
+								<Button
+									variant="outline"
+									size="sm"
+									onClick={() =>
+										updateContextBudget({
+											initMessage: DEFAULT_CONTEXT_BUDGET.initMessage,
+											midMessage: DEFAULT_CONTEXT_BUDGET.midMessage,
+											highMessage: DEFAULT_CONTEXT_BUDGET.highMessage,
+										})
+									}>
+									{t("settings:contextBudget.resetDefaults")}
+								</Button>
 							</div>
 						</div>
 					</div>

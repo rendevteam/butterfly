@@ -302,13 +302,14 @@ const TaskHeader = ({
 												? Math.round(((contextTokens || 0) / availableInputSpace) * 100)
 												: 0
 										// Iteration 15 (2026-07-10): Dynamic color based on 70% threshold
-										const contextColor = percentage >= 70
+										const contextColor = percentage >= 75
 											? "var(--rencode-color-context-warning)"
 											: "var(--rencode-color-context-safe)"
 										return (
 											<>
 												<CircularProgress percentage={percentage} strokeColor={contextColor} />
-												<span style={{ color: contextColor, fontWeight: 600 }}>Ventana de contexto utilizada: {percentage}%</span>
+												{/* (2026-10-24): el texto queda neutro (escala de grises); solo el círculo lleva el color (acento/rojo) */}
+												<span style={{ color: "var(--vscode-foreground)", fontWeight: 600 }}>Ventana de contexto utilizada: {percentage}%</span>
 											</>
 										)
 									})()}

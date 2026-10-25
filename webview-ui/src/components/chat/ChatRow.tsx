@@ -89,6 +89,7 @@ import {
 	ArrowRight,
 	Check,
 	WandSparkles,
+	Gauge,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { PathTooltip } from "../ui/PathTooltip"
@@ -1492,6 +1493,32 @@ export const ChatRowContent = ({
 									</span>
 								</div>
 								<SearchResultsPanel results={searchParsed.results} totalResults={searchParsed.results.length} />
+							</div>
+						)
+					}
+					// C16.01 (2026-10-24): Context budget notification — subtle info row
+					case "context_status": {
+						let budgetData: { level: string; percent: number; tokens: number; window: number } | null = null
+						try {
+							if (message.text) budgetData = JSON.parse(message.text)
+						} catch {
+							// ignore
+						}
+						const level = budgetData?.level ?? ""
+						const text =
+							level === "init"
+								? t("chat:contextStatus.init", { window: (budgetData?.window ?? 0).toLocaleString() })
+								: level === "mid"
+									? t("chat:contextStatus.mid", { percent: budgetData?.percent, tokens: (budgetData?.tokens ?? 0).toLocaleString(), window: (budgetData?.window ?? 0).toLocaleString() })
+									: level === "high"
+										? t("chat:contextStatus.high", { percent: budgetData?.percent })
+										: ""
+						return (
+							<div style={{ opacity: 0.6, padding: "4px 0" }}>
+								<div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+									<Gauge size={14} style={{ color: "var(--rencode-color-ren)", flexShrink: 0 }} />
+									<span style={{ fontSize: "12px", color: "var(--vscode-foreground)" }}>{text}</span>
+								</div>
 							</div>
 						)
 					}

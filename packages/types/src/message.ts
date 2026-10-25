@@ -173,6 +173,8 @@ export const clineSays = [
 	"tool",
 	// C4.03 (2026-08-12): Visual search results panel (UI only, not sent to model)
 	"search_web_result",
+	// C16.01 (2026-10-24): Context budget notification (UI only, not sent to model)
+	"context_status",
 ] as const
 
 export const clineSaySchema = z.enum(clineSays)

@@ -230,6 +230,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		openRouterImageGenerationSelectedModel,
 		reasoningBlockCollapsed,
 		groupByToolCalls,
+		// C16.01 (2026-10-24): Context Budget Awareness
+		contextBudget,
 		chatFontSize,
 		enterBehavior,
 		// C9.02 (2026-08-18): Personalización — nombre/emoji del agente
@@ -458,6 +460,9 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 					reasoningBlockCollapsed: reasoningBlockCollapsed ?? false,
 					// groupByToolCalls (2026-10-19): persist compact tool grouping (default ON)
 					groupByToolCalls: groupByToolCalls ?? true,
+					// C16.01 (2026-10-24): persist Context Budget Awareness config
+					// (.optional() → tipo | undefined, no | null; undefined se descarta en JSON)
+					contextBudget: contextBudget ?? undefined,
 					chatFontSize: chatFontSize ?? null,
 					enterBehavior: enterBehavior ?? "send",
 					includeCurrentTime: includeCurrentTime ?? false,
@@ -953,6 +958,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 								maxGitStatusFiles={maxGitStatusFiles}
 								customSupportPrompts={customSupportPrompts || {}}
 								setCustomSupportPrompts={setCustomSupportPromptsField}
+								contextBudget={contextBudget}
 								setCachedStateField={setCachedStateField}
 							/>
 						)}

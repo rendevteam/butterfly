@@ -15,4 +15,9 @@ export interface SystemPromptSettings {
 	 * ("Ren") when unset. See ciclo9/c9.02-personalization.md.
 	 */
 	agentName?: string
+	/**
+	 * C16.01 (2026-10-24): When true, the system prompt includes the "SYSTEM MESSAGES"
+	 * section that declares the policy for <sysmsg> context-budget tags.
+	 */
+	contextBudgetEnabled?: boolean
 }

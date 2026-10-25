@@ -492,6 +492,11 @@
 		"hide": "Hide",
 		"source": "Source"
 	},
+	"contextStatus": {
+		"init": "Budget: {{window}} tokens available",
+		"mid": "Context at {{percent}}% ({{tokens}} / {{window}})",
+		"high": "Context at {{percent}}% — consider condensing"
+	},
 	"fetchUrl": {
 		"inProgress": "{{agentName}} is fetching content from «{{url}}»...",
 		"didComplete": "{{agentName}} fetched content from «{{url}}»"

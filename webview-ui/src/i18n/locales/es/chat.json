@@ -195,10 +195,10 @@
 	},
 	"fileOperations": {
 		"wantsToRead": "{{agentName}} está leyendo un archivo...",
-		"wantsToReadOutsideWorkspace": "{{agentName}} quiere leer este archivo fuera del espacio de trabajo",
+		"wantsToReadOutsideWorkspace": "{{agentName}} está leyendo archivos fuera del espacio de trabajo",
 		"didRead": "{{agentName}} leyó este archivo",
 		"wantsToEdit": "{{agentName}} está editando un archivo. En proceso...",
-		"wantsToEditOutsideWorkspace": "{{agentName}} quiere editar este archivo fuera del espacio de trabajo",
+		"wantsToEditOutsideWorkspace": "{{agentName}} está leyendo archivos fuera del espacio de trabajo",
 		"wantsToEditProtected": "{{agentName}} quiere editar un archivo de configuración protegido",
 		"wantsToCreate": "{{agentName}} quiere crear un nuevo archivo",
 		"wantsToSearchReplace": "{{agentName}} quiere realizar búsqueda y reemplazo en este archivo",
@@ -491,6 +491,11 @@
 		"showMore": "Ver {{count}} resultados más",
 		"hide": "Ocultar",
 		"source": "Fuente"
+	},
+	"contextStatus": {
+		"init": "Presupuesto: {{window}} tokens disponibles",
+		"mid": "Contexto al {{percent}}% ({{tokens}} / {{window}})",
+		"high": "Contexto al {{percent}}% — considerá condensar"
 	},
 	"fetchUrl": {
 		"inProgress": "{{agentName}} está obteniendo el contenido de «{{url}}»...",

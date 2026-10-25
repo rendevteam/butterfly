@@ -342,6 +342,8 @@ export type ExtensionState = Pick<
 	| "whisperUrl"
 	// groupByToolCalls (2026-10-19): Agrupar tool calls en el chat
 	| "groupByToolCalls"
+	// C16.01 (2026-10-24): Context Budget Awareness
+	| "contextBudget"
 	> & {
 	lockApiConfigAcrossModes?: boolean
 	version: string

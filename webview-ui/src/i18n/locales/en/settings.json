@@ -896,6 +896,21 @@
 			"description": "Recursively discover and load .rencode/rules and AGENTS.md files from subdirectories. Useful for monorepos with per-package rules."
 		}
 	},
+	"contextBudget": {
+		"sectionTitle": "Budget Awareness",
+		"sectionHint": "Context budget notifications injected to the agent at key thresholds. The agent adapts its behavior according to the level reached.",
+		"enabled": "Enable budget awareness",
+		"levels": "Notification levels:",
+		"initLevel": "Initial budget (after first message)",
+		"midLevel": "Medium usage (50%)",
+		"highLevel": "Critical usage (75%)",
+		"templates": "System messages (templates):",
+		"variablesHint": "Available variables: {tokens} {window} {percent} {remaining}",
+		"initLabel": "Initial budget:",
+		"midLabel": "Medium usage (50%):",
+		"highLabel": "Critical usage (75%):",
+		"resetDefaults": "Restore defaults"
+	},
 	"terminal": {
 		"basic": {
 			"label": "Terminal Settings: Basic",

@@ -244,6 +244,8 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 		historyPreviewCollapsed: false, // Initialize the new state (default to expanded)
 		reasoningBlockCollapsed: true, // Default to collapsed
 		groupByToolCalls: true, // Default: compact tool grouping enabled
+		// C16.01 (2026-10-24): Context Budget Awareness — default enabled
+		contextBudget: undefined,
 		enterBehavior: "send", // Default: Enter sends, Shift+Enter creates newline
 		cloudUserInfo: null,
 		cloudIsAuthenticated: false,

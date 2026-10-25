@@ -90,8 +90,10 @@
 	--rencode-color-success: var(--rencode-renmint);
 
 	/* Iteration 15 (2026-07-10): Context window progress — umbral 70% */
-	/* C8.01b (2026-08-16): light usa teal oscuro (legible); dark usa menta (vía media query) */
-	--rencode-color-context-safe: var(--rencode-teal-dark);
+	/* (2026-10-24): la barra "safe" hereda el acento personalizable del usuario
+	   (--rencode-chatrow-accent) para que sea consistente con su paleta. El estado
+	   warning (>=70%) conserva su rojo semántico (alerta que NO debe adoptar el acento). */
+	--rencode-color-context-safe: var(--rencode-chatrow-accent);
 	--rencode-color-context-warning: #f5a3a0;
 	--rencode-color-context-bg: color-mix(in srgb, var(--vscode-foreground) 22%, transparent);
 
@@ -156,7 +158,8 @@
 		--rencode-color-settings-tab-active: var(--rencode-renmint-dark);
 		--rencode-color-settings-icon: var(--rencode-rencyan-dark);
 		--rencode-color-success: var(--rencode-renmint-dark);
-		--rencode-color-context-safe: var(--rencode-renmint-dark);
+		/* (2026-10-24): safe hereda el acento del usuario (dark); warning mantiene rojo */
+		--rencode-color-context-safe: var(--rencode-chatrow-accent);
 		--rencode-color-context-warning: #f3b0ad;
 		/* C9.03b (2026-08-19): Default navy en dark */
 		--rencode-chatrow-accent: #7d97f5;

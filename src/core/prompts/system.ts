@@ -29,6 +29,7 @@ import {
 	addCustomInstructions,
 	markdownFormattingSection,
 	getSkillsSection,
+	getContextBudgetSection,
 } from "./sections"
 
 // Helper function to get prompt component, filtering out empty objects
@@ -109,6 +110,10 @@ async function generatePrompt(
 	// Iteration C3.02 (2026-08-08): Reorder system prompt — behavior before identity.
 	// CORE RULES first (agent behavior), then formatting, capabilities, tool guidelines,
 	// system info, objective, skills, modes. Role definition is secondary (near end).
+	// C16.01 (2026-10-24): Context Budget Awareness — include the SYSTEM MESSAGES policy
+	// section only when the user has enabled context budget notifications.
+	const contextBudgetSection = settings?.contextBudgetEnabled ? `\n${getContextBudgetSection()}\n` : ""
+
 	const basePrompt = `${getRulesSection(cwd, settings)}
 
 ${markdownFormattingSection()}
@@ -122,7 +127,7 @@ ${
 	getCapabilitiesSection(cwd, hasMcpGroup ? mcpHub : undefined, allowedMcpServers)
 }
 ${getToolUseGuidelinesSection()}
-
+${contextBudgetSection}
 ${getSystemInfoSection(cwd)}
 
 ${getObjectiveSection()}

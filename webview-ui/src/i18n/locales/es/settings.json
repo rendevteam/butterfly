@@ -808,6 +808,21 @@
 			"description": "Descubrir y cargar recursivamente archivos .rencode/rules y AGENTS.md desde subdirectorios. Útil para monorepos con reglas por paquete."
 		}
 	},
+	"contextBudget": {
+		"sectionTitle": "Conciencia de Presupuesto",
+		"sectionHint": "Notificaciones de presupuesto de contexto inyectadas al agente en umbrales clave. El agente se adapta a su comportamiento según el nivel alcanzado.",
+		"enabled": "Habilitar conciencia de presupuesto",
+		"levels": "Niveles de notificación:",
+		"initLevel": "Presupuesto inicial (tras 1er mensaje)",
+		"midLevel": "Uso medio (50%)",
+		"highLevel": "Uso crítico (75%)",
+		"templates": "Mensajes del sistema (templates):",
+		"variablesHint": "Variables disponibles: {tokens} {window} {percent} {remaining}",
+		"initLabel": "Presupuesto inicial:",
+		"midLabel": "Uso medio (50%):",
+		"highLabel": "Uso crítico (75%):",
+		"resetDefaults": "Restaurar defaults"
+	},
 	"terminal": {
 		"basic": {
 			"label": "Configuración del terminal: Básica",

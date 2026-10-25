@@ -56,6 +56,9 @@ import {
 	type ContextBreakdown,
 	type ContextBreakdownItem,
 	type ContextCategory,
+	type ContextBudgetLevel,
+	DEFAULT_CONTEXT_BUDGET,
+	CONTEXT_BUDGET_THRESHOLDS,
 } from "@ren-code/types"
 
 // api
@@ -365,6 +368,10 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 	// C15.01 (2026-10-22): Cache the system prompt string so getContextBreakdown can
 	// estimate its token cost without re-invoking the async getSystemPrompt().
 	private cachedSystemPrompt?: string
+
+	// C16.01 (2026-10-24): Context Budget Awareness — tracks which budget levels have
+	// been triggered in this task instance. "mid" and "high" are re-armable after condense.
+	private contextBudgetTriggered: Set<ContextBudgetLevel> = new Set()
 
 	/**
 	 * Flag indicating whether the assistant message for the current streaming session
@@ -1558,6 +1565,95 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 			console.error(`[Task#${context}] Failed to get files read by Roo:`, error)
 			return undefined
 		}
+	}
+
+	// C16.01 (2026-10-24): Context Budget Awareness.
+	// Checks whether any context-budget threshold has been crossed and, if so,
+	// injects a system message into the conversation history so the model becomes
+	// aware of its remaining token budget. "mid"/"high" re-arm after a condense
+	// drops usage below the threshold; "init" is a strict one-shot per task.
+	private checkContextBudget(state?: { contextBudget?: Partial<typeof DEFAULT_CONTEXT_BUDGET> }): void {
+		const config = { ...DEFAULT_CONTEXT_BUDGET, ...(state?.contextBudget ?? {}) }
+		if (!config.enabled) return
+
+		const { contextTokens } = this.getTokenUsage()
+		const contextWindow = this.api.getModel().info.contextWindow
+		if (!contextWindow || contextWindow <= 0) return
+
+		const percent = contextTokens / contextWindow
+
+		// Reset re-armable triggers when usage has dropped below their threshold
+		// (e.g. after a context condense). This lets the alerts re-fire on the
+		// next rise while preserving "init" as a strict one-shot.
+		if (this.contextBudgetTriggered.has("mid") && percent < CONTEXT_BUDGET_THRESHOLDS.mid) {
+			this.contextBudgetTriggered.delete("mid")
+		}
+		if (this.contextBudgetTriggered.has("high") && percent < CONTEXT_BUDGET_THRESHOLDS.high) {
+			this.contextBudgetTriggered.delete("high")
+		}
+
+		// init: one-shot, informational, after the first exchange
+		if (config.init && !this.contextBudgetTriggered.has("init")) {
+			if (this.clineMessages.length >= 3) {
+				this.injectContextStatus("init", contextTokens, contextWindow, config)
+				this.contextBudgetTriggered.add("init")
+			}
+		}
+
+		// mid: 50%
+		if (config.mid && !this.contextBudgetTriggered.has("mid")) {
+			if (percent >= CONTEXT_BUDGET_THRESHOLDS.mid) {
+				this.injectContextStatus("mid", contextTokens, contextWindow, config)
+				this.contextBudgetTriggered.add("mid")
+			}
+		}
+
+		// high: 75%
+		if (config.high && !this.contextBudgetTriggered.has("high")) {
+			if (percent >= CONTEXT_BUDGET_THRESHOLDS.high) {
+				this.injectContextStatus("high", contextTokens, contextWindow, config)
+				this.contextBudgetTriggered.add("high")
+			}
+		}
+	}
+
+	private injectContextStatus(
+		level: ContextBudgetLevel,
+		tokens: number,
+		window: number,
+		config: { initMessage?: string; midMessage?: string; highMessage?: string },
+	): void {
+		const percent = Math.round((tokens / window) * 100)
+		const remaining = window - tokens
+
+		const defaults = DEFAULT_CONTEXT_BUDGET
+		const template =
+			level === "init"
+				? (config.initMessage || defaults.initMessage || "")
+				: level === "mid"
+					? (config.midMessage || defaults.midMessage || "")
+					: (config.highMessage || defaults.highMessage || "")
+
+		// Interpolate the user-configurable template with runtime values.
+		const content = template
+			.replace(/\{tokens\}/g, tokens.toLocaleString())
+			.replace(/\{window\}/g, window.toLocaleString())
+			.replace(/\{percent\}/g, String(percent))
+			.replace(/\{remaining\}/g, remaining.toLocaleString())
+
+		// The <sysmsg> tag tells the model this is a system notification, not user input.
+		// (See the "SYSTEM MESSAGES" section of the system prompt.)
+		const sysMessage = `<sysmsg type="context_budget" level="${level}">\n${content}\n</sysmsg>`
+
+		this.apiConversationHistory.push({
+			role: "user",
+			content: sysMessage,
+			ts: Date.now(),
+			isContextStatus: true,
+		})
+
+		// UI-only feedback (0 tokens to the model).
+		void this.say("context_status", JSON.stringify({ level, percent, tokens, window }))
 	}
 
 	public async condenseContext(): Promise<void> {
@@ -3720,6 +3816,8 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 			enableSubfolderRules,
 			// C9.02 (2026-08-18): Agent naming — identity injected into the role definition
 			agentName,
+			// C16.01 (2026-10-24): Context Budget Awareness — enable SYSTEM MESSAGES section
+			contextBudget,
 		} = state ?? {}
 
 		const result = await (async () => {
@@ -3755,6 +3853,8 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 					isStealthModel: modelInfo?.isStealthModel,
 					// C9.02 (2026-08-18): personalized agent name for the role definition
 					agentName,
+					// C16.01 (2026-10-24): include SYSTEM MESSAGES section when enabled
+					contextBudgetEnabled: contextBudget?.enabled ?? true,
 				},
 				undefined, // todoList
 				this.api.getModel().id,
@@ -4244,6 +4344,11 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 				}
 			}
 		}
+
+		// C16.01 (2026-10-24): Context Budget Awareness — inject a system message when a
+		// budget threshold is crossed. Runs AFTER manageContext (so token count is post-condense)
+		// and BEFORE getEffectiveApiHistory (so the injected message is included in the API request).
+		this.checkContextBudget(state)
 
 		// Get the effective API history by filtering out condensed messages
 		// This allows non-destructive condensing where messages are tagged but not deleted,

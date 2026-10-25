@@ -2257,6 +2257,8 @@ export class ClineProvider
 			historyPreviewCollapsed,
 			reasoningBlockCollapsed,
 			groupByToolCalls,
+			// C16.01 (2026-10-24): Context Budget Awareness
+			contextBudget,
 			chatFontSize,
 			enterBehavior,
 			// C9.01 (2026-08-18): Agent naming
@@ -2408,6 +2410,8 @@ export class ClineProvider
 			reasoningBlockCollapsed: reasoningBlockCollapsed ?? true,
 			// groupByToolCalls: compact display of consecutive tool calls (default ON)
 			groupByToolCalls: groupByToolCalls ?? true,
+			// C16.01 (2026-10-24): Context Budget Awareness config
+			contextBudget,
 			chatFontSize,
 			enterBehavior: enterBehavior ?? "send",
 			// C9.01 (2026-08-18): Agent naming — identity chosen in onboarding.
@@ -2585,6 +2589,8 @@ export class ClineProvider
 			// Iteration 4 (2026-07-09): Show reasoning blocks expanded by default
 			reasoningBlockCollapsed: stateValues.reasoningBlockCollapsed ?? false,
 			groupByToolCalls: stateValues.groupByToolCalls ?? true,
+			// C16.01 (2026-10-24): Context Budget Awareness
+			contextBudget: stateValues.contextBudget,
 			// Iteration 17 (2026-07-10): Auto-open files in editor tabs — disabled by default
 			autoOpenFiles: stateValues.autoOpenFiles ?? false,
 			// C7.01 (2026-08-16): Autocompletado — config del modelo (persistida en "Guardar")

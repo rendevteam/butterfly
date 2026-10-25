@@ -239,6 +239,23 @@ export const globalSettingsSchema = z.object({
 	autoCondenseContextPercent: z.number().optional(),
 
 	/**
+	 * C16.01 (2026-10-24): Context Budget Awareness — configuración de notificaciones
+	 * de presupuesto de contexto inyectadas al modelo en umbrales (init, 50%, 75%).
+	 * Default: todo activado con templates en inglés.
+	 */
+	contextBudget: z
+		.object({
+			enabled: z.boolean().default(true),
+			init: z.boolean().default(true),
+			mid: z.boolean().default(true),
+			high: z.boolean().default(true),
+			initMessage: z.string().optional(),
+			midMessage: z.string().optional(),
+			highMessage: z.string().optional(),
+		})
+		.optional(),
+
+	/**
 	 * Whether to include current time in the environment details
 	 * @default false
 	 */
