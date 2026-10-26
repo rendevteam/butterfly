@@ -2268,8 +2268,9 @@ export class ClineProvider
 			chatFontSize,
 			enterBehavior,
 			// C9.01 (2026-08-18): Agent naming
+			// C19.02 (2026-10-26): agentEmoji → agentIcon
 			agentName,
-			agentEmoji,
+			agentIcon,
 			// C9.03 (2026-08-19): Color del hilo conductor
 			agentColor,
 			customCondensingPrompt,
@@ -2424,7 +2425,7 @@ export class ClineProvider
 			enterBehavior: enterBehavior ?? "send",
 			// C9.01 (2026-08-18): Agent naming — identity chosen in onboarding.
 			agentName,
-			agentEmoji,
+			agentIcon,
 			// C9.03 (2026-08-19): Color del hilo conductor
 			agentColor,
 			customCondensingPrompt,
@@ -2609,7 +2610,7 @@ export class ClineProvider
 			enterBehavior: stateValues.enterBehavior ?? "send",
 			// C9.01 (2026-08-18): Agent naming
 			agentName: stateValues.agentName,
-			agentEmoji: stateValues.agentEmoji,
+			agentIcon: stateValues.agentIcon,
 			// C9.03 (2026-08-19): Color del hilo conductor
 			agentColor: stateValues.agentColor,
 			// Búsqueda Web (2026-10-10): motor SearXNG configurable (lección C4.01 Bug 7: en AMBAS)

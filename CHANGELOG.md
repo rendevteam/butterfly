@@ -1,5 +1,50 @@
 # CHANGELOG
 
+## [0.0.51] — 26/10/2026
+
+### 🎨 Estandarización visual del chat: iconos Lucide + migración del emoji del agente a icono + nuevos colores (C19.01–02)
+
+Esta versión unifica la identidad visual del chat bajo un sistema de **iconos Lucide** profesional,
+elimina los emojis y codicons residuales, y expande la paleta de personalización del agente.
+
+**Estandarización de iconos en el chat (C19.01):**
+- **Emojis → Lucide** en `ChatRow`: los casos `assistance_request` (🤝 → `<Handshake/>`) y
+  `assistance_result` (✅/✖️ → `<CircleCheck/>`/`<CircleX/>`) ahora usan iconos Lucide consistentes
+  con el resto del chat.
+- **Codicons → Lucide** en todo el chat: `ChatRow` (server, error, arrow-swap, lock ×3,
+  chevron-up/down ×2, terminal-cmd), `CommandExecutionError`, `AutoApprovedRequestLimitWarning`,
+  `ProfileViolationWarning` (warning), `ErrorRow` (check/copy/chevron), `UpdateTodoListToolBlock`
+  (feedback/checklist) y los botones de scroll de `ChatView` (chevron/history). Se eliminó la
+  función residual `toolIcon()` y las clases `codicon` mezcladas en componentes Lucide.
+- El `ChatRow` queda **libre de emojis** en el render (el emoji del agente se migró a icono).
+
+**Migración del emoji del agente a icono Lucide (C19.02):**
+- **`agentEmoji` → `agentIcon`**: el campo de personalización ahora guarda el slug de un icono
+  Lucide (ej. `"bot"`, `"cpu"`, `"zap"`) en lugar de un emoji. Nuevo componente `AgentIcon` que
+  resuelve el slug a su componente (fallback `Bot`).
+- **Paleta de iconos (12):** Bot, Cpu, Zap, Brain, Rocket, Target, Wrench, Sparkles, Star,
+  Code, Globe, Terminal. Disponible en onboarding (`AgentNamingStep`) y en
+  Settings → Personalización.
+- Migración limpia: el emoji guardado anteriormente se descarta; el default es ahora `Bot`.
+
+**Nuevos colores del hilo conductor (C19.02):**
+- Se añaden 4 acentos a la paleta, coherentes con la estética de la interfaz (light + dark):
+  - **Neutral** (grises) — modo neutro: `#6b7280` / `#9ca3af`
+  - **Steel** (azul acero) — `#4a6fa5` / `#7ba3d4`
+  - **Plum** (violeta ciruela) — `#7c3aed` / `#a78bfa`
+  - **Slate** (pizarra) — `#475569` / `#94a3b8`
+
+### Archivos
+- **Nuevo:** `webview-ui/src/components/chat/AgentIcon.tsx`
+- **Backend/types:** `packages/types/src/global-settings.ts`, `packages/types/src/vscode-extension-host.ts`,
+  `src/core/webview/ClineProvider.ts` (getState + getStateToPostToWebview)
+- **UI:** `ChatRow.tsx`, `ChatView.tsx`, `CommandExecutionError.tsx`, `AutoApprovedRequestLimitWarning.tsx`,
+  `ProfileViolationWarning.tsx`, `ErrorRow.tsx`, `UpdateTodoListToolBlock.tsx`,
+  `PersonalizationSettings.tsx`, `SettingsView.tsx`, `AgentNamingStep.tsx`, `WelcomeViewProvider.tsx`
+- **CSS/i18n:** `index.css`, `TranslationContext.tsx`, `locales/{es,en}/{settings,welcome}.json`
+
+---
+
 ## [0.0.50] — 26/10/2026
 
 ### 🎛️ Asistencia en paralelo: UI en vivo + control world-class del modelo secundario (C17.04–06, C18.01–09)
