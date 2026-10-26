@@ -43,6 +43,10 @@ import {
 } from "@ren-code/types"
 import { RateLimitClock, createRateLimitClock } from "../task/RateLimitClock"
 import { aggregateTaskCostsRecursive, type AggregatedCosts } from "./aggregateTaskCosts"
+// C17.02 (2026-10-25): Parallel assistance — headless ghost task + action summary
+import { GhostTask, type GhostApprovalRequest } from "../assistance/GhostTask"
+import { buildActionSummary } from "../assistance/buildActionSummary"
+import { assistanceManager, type AssistanceJob } from "../assistance/AssistanceManager"
 // C7.01 (2026-08-16): Autocompletado — servicio + status bar
 import {
 	AutocompleteService,
@@ -2259,6 +2263,8 @@ export class ClineProvider
 			groupByToolCalls,
 			// C16.01 (2026-10-24): Context Budget Awareness
 			contextBudget,
+			// C17.01 (2026-10-25): Parallel assistance
+			assistance,
 			chatFontSize,
 			enterBehavior,
 			// C9.01 (2026-08-18): Agent naming
@@ -2412,6 +2418,8 @@ export class ClineProvider
 			groupByToolCalls: groupByToolCalls ?? true,
 			// C16.01 (2026-10-24): Context Budget Awareness config
 			contextBudget,
+			// C17.01 (2026-10-25): Parallel assistance config
+			assistance,
 			chatFontSize,
 			enterBehavior: enterBehavior ?? "send",
 			// C9.01 (2026-08-18): Agent naming — identity chosen in onboarding.
@@ -2591,6 +2599,8 @@ export class ClineProvider
 			groupByToolCalls: stateValues.groupByToolCalls ?? true,
 			// C16.01 (2026-10-24): Context Budget Awareness
 			contextBudget: stateValues.contextBudget,
+			// C17.01 (2026-10-25): Parallel assistance
+			assistance: stateValues.assistance,
 			// Iteration 17 (2026-07-10): Auto-open files in editor tabs — disabled by default
 			autoOpenFiles: stateValues.autoOpenFiles ?? false,
 			// C7.01 (2026-08-16): Autocompletado — config del modelo (persistida en "Guardar")
@@ -3069,6 +3079,376 @@ export class ClineProvider
 		)
 
 		return task
+	}
+
+	// C17.02 (2026-10-25): Parallel assistance — headless ghost tasks.
+	// In-flight approval waiters, keyed by job id, so a ghost can surface a write/exec
+	// approval to the primary's chat and await the user's decision.
+	private ghostApprovalWaiters = new Map<string, (r: { response: "yesButtonClicked" | "noButtonClicked"; text?: string; images?: string[] }) => void>()
+	/** Map jobId -> the ghost Task (for abort-on-primary-abort). */
+	private ghostTasks = new Map<string, GhostTask>()
+	// C17.05 (2026-10-25): jobIds whose ghost was stopped by the watchdog timeout, so
+	// finalizeGhostJob can settle the card with "timeout" (not a generic "error").
+	private ghostTimedOutJobs = new Set<string>()
+
+	/**
+		* C17.02: Spawn a headless, ephemeral GhostTask that runs a delegated side-quest in
+		* parallel with the primary task. It is NOT pushed onto clineStack (so the primary
+		* stays the current/visible task) and it does not persist a HistoryItem. On completion
+		* (attempt_completion → TaskCompleted), the one-line action summary is built from the
+		* ghost's apiConversationHistory and the job is completed in the AssistanceManager.
+		*
+		* Fire-and-forget: this returns the job synchronously after registering it; the ghost
+		* runs in the background. The primary model keeps working.
+		*/
+	public async createGhostAssistanceTask(opts: {
+		jobId: string
+		profile: string
+		model?: string
+		task: string
+		context?: string
+		autoApproveAll: boolean
+		allowWrites?: boolean
+		allowCommands?: boolean
+		maxActions?: number
+		timeoutMs?: number
+		primaryTask: import("../task/Task").Task
+	}): Promise<AssistanceJob | undefined> {
+		const { jobId, profile, model, task, context, autoApproveAll, allowWrites, allowCommands, maxActions, timeoutMs, primaryTask } = opts
+
+		// 1) Resolve the secondary profile's provider settings (the model config).
+		let profileSettings: import("@ren-code/types").ProviderSettings
+		try {
+			const prof = await this.providerSettingsManager.getProfile({ name: profile })
+			profileSettings = { ...prof }
+			if (model) {
+				// Honor an explicit model override on the resolved profile.
+				;(profileSettings as any).apiModelId = model
+			}
+		} catch (error) {
+			const job = assistanceManager.getJob(jobId)
+			if (job && job.status === "pending") {
+				job.status = "error"
+				job.error = (error as Error)?.message ?? "Failed to resolve assistance profile."
+				job.completedAt = Date.now()
+			}
+			return job
+		}
+
+		// C18.07 (2026-10-25): effort calibration — the ghost is a secondary model that
+		// runs in the background. It must be efficient: minimum tool calls, no over-research.
+		// This instruction is prepended to the user prompt (not the system prompt) so it
+		// applies only to this delegation without touching the global system prompt.
+		const effortInstruction = [
+			"You are a background assistance model working in parallel with the main model.",
+			"EFFICIENCY RULES:",
+			"- Use the MINIMUM number of tool calls needed to complete the task.",
+			"- If one search is enough, do ONE search. Do not over-research.",
+			"- Only fetch a URL if the search snippet is clearly insufficient.",
+			"- Aim to complete within 3-5 tool calls for a typical task.",
+			"- When you have enough information, call attempt_completion immediately.",
+			"- Do NOT pad or elaborate beyond what the task asks for.",
+			"",
+		].join("\n")
+
+		const userPrompt = context
+			? `${effortInstruction}Complete the following task.\n\nContext:\n${context}\n\nTask:\n${task}`
+			: `${effortInstruction}Task:\n${task}`
+
+		// 2) Approval handler: route a write/exec action to the primary's chat and await
+		//    the user's decision (or fail-safe deny if the channel times out / is lost).
+		const approvalHandler = async (req: GhostApprovalRequest) => {
+			// Surface the request in the primary's chat.
+			try {
+				// C18.02 (2026-10-25): include profile + task snippet so the user knows
+				// which ghost is asking when multiple jobs are in flight.
+				const taskSnippet = task.slice(0, 60)
+				this.postMessageToWebview({
+					type: "assistanceApproval",
+					payload: { jobId, askType: req.askType, description: req.description, profile, taskSnippet },
+				})
+			} catch {
+				// Non-fatal: if the post fails, fall through to the await which will timeout.
+			}
+
+			// Await the user's decision (resolveAssistanceApproval sets this).
+			return await new Promise<{ response: "yesButtonClicked" | "noButtonClicked"; text?: string; images?: string[] }>((resolve) => {
+				this.ghostApprovalWaiters.set(jobId, resolve)
+				// Safety timeout: if the user never responds, deny after the job timeout
+				// (default 5 min) so the ghost never hangs indefinitely.
+				const waitMs = Math.max(timeoutMs ?? 300_000, 60_000)
+				setTimeout(() => {
+					if (this.ghostApprovalWaiters.has(jobId)) {
+						this.ghostApprovalWaiters.delete(jobId)
+						this.postMessageToWebview({ type: "assistanceApprovalResolved", payload: { jobId, response: "noButtonClicked", timedOut: true } }).catch(() => {})
+						resolve({ response: "noButtonClicked" })
+					}
+				}, waitMs)
+			})
+		}
+
+		// 3) Create the ghost (parent-less → no delegation flow; startTask:false → we
+		//    start it only after wiring completion listeners).
+		// C17.04 (2026-10-25): progressHandler posts live per-action updates to the
+		// webview so the primary's chat shows real-time activity of the secondary model.
+		// C18.03 (2026-10-25): postProgress now carries token totals for live cost display.
+		const postProgress = (action?: string, actionsCount?: number, actions?: string[], tokensIn?: number, tokensOut?: number) => {
+			this.postMessageToWebview({
+				type: "assistanceProgress",
+				payload: {
+					jobId,
+					status: "working",
+					action,
+					actionsCount: actionsCount ?? 0,
+					actions: actions ?? [],
+					task,
+					profile,
+					tokensIn,
+					tokensOut,
+					ts: Date.now(),
+				},
+			}).catch(() => {})
+		}
+
+		const ghost = new GhostTask(
+			{
+				provider: this,
+				apiConfiguration: profileSettings,
+				task: userPrompt,
+				startTask: false,
+				workspacePath: primaryTask.workspacePath,
+				consecutiveMistakeLimit: 5,
+				autoApproveAll,
+				allowWrites,
+				allowCommands,
+				maxActions,
+				approvalHandler,
+				progressHandler: (info) => postProgress(info.action, info.actionsCount, info.actions, info.tokensIn, info.tokensOut),
+			} as ConstructorParameters<typeof GhostTask>[0],
+		)
+		this.ghostTasks.set(jobId, ghost)
+
+		// C17.04 (2026-10-25): watchdog — abort the ghost if it is still pending after the
+		// configured timeout. Previously `timeoutMs` only bounded approval waits, so a hung
+		// secondary API request left the job "running" forever. This makes the setting do
+		// what its UI promises ("Máximo tiempo que espera al modelo secundario antes de
+		// reportar un error").
+		const watchdogMs = Math.max(timeoutMs ?? 120_000, 30_000)
+		const watchdog = setTimeout(() => {
+			if (this.ghostTasks.has(jobId)) {
+				const job = assistanceManager.getJob(jobId)
+				if (job && job.status === "pending") {
+					this.ghostTimedOutJobs.add(jobId)
+					this.postMessageToWebview({
+						type: "assistanceProgress",
+						payload: { jobId, status: "timeout", actionsCount: ghost.actionsCount, actions: ghost.actionLog, task, profile, ts: Date.now() },
+					}).catch(() => {})
+					void ghost.abortTask(true).catch(() => {})
+				}
+			}
+		}, watchdogMs)
+
+		// 4) Wire completion: when the ghost calls attempt_completion → TaskCompleted,
+		//    build the action summary and complete the job.
+		ghost.on(RooCodeEventName.TaskCompleted, () => {
+			clearTimeout(watchdog)
+			this.finalizeGhostJob(jobId, ghost)
+		})
+		// If the ghost aborts (timeout / primary abort), complete the job as an error.
+		ghost.on(RooCodeEventName.TaskAborted, () => {
+			clearTimeout(watchdog)
+			this.finalizeGhostJob(jobId, ghost)
+		})
+
+		// 5) Abort propagation: if the primary aborts, abort the ghost.
+		primaryTask.on(RooCodeEventName.TaskAborted, () => {
+			try {
+				void ghost.abortTask(true)
+			} catch {
+				// Non-fatal
+			}
+		})
+
+		// 6) Start the ghost loop in the background.
+		ghost.start()
+		this.log(`[createGhostAssistanceTask] ghost ${ghost.taskId}.${ghost.instanceId} started for job ${jobId} (profile "${profile}")`)
+
+		// C17.04 (2026-10-25): surface the live card immediately so the user sees the
+		// secondary model has started working (before its first tool action arrives).
+		postProgress(undefined, 0, [])
+
+		return assistanceManager.getJob(jobId)
+	}
+
+	/**
+		* C17.02: Build the one-line action summary from the ghost's in-memory API history and
+		* complete the job in the AssistanceManager (so the primary's drainAssistance injects
+		* the <sysmsg>). Runs on both completion and abort.
+		*/
+	private finalizeGhostJob(jobId: string, ghost: GhostTask): void {
+		const job = assistanceManager.getJob(jobId)
+		if (!job || job.status !== "pending") {
+			this.ghostTasks.delete(jobId)
+			return
+		}
+
+		const aborted = ghost.abort || ghost.abandoned
+		// C17.05 (2026-10-25): "Stop & Capture" vs hard abort. A Stop & Capture also goes
+		// through abortTask() (which fires TaskAborted → here), so we must detect it via the
+		// stopRequested flag BEFORE the generic abort branch. It delivers whatever the ghost
+		// has so far, as-is, as a marked partial (status stays "completed" so it drains to the
+		// primary); a hard abort/timeout is an error.
+		const captured = ghost.stopRequested
+		// Card-only status to distinguish a partial capture from a real completion.
+		let cardStatus: "completed" | "captured" | "error" | "timeout" = "completed"
+		try {
+			const summary = buildActionSummary(ghost.apiConversationHistory)
+			if (captured) {
+				job.status = "completed"
+				job.result = `Parcial — detenido por el usuario.\n${summary}`
+				cardStatus = "captured"
+			} else if (aborted) {
+				job.status = "error"
+				job.error = `Assistance interrupted before completion.\n${summary}`
+				cardStatus = this.ghostTimedOutJobs.has(jobId) ? "timeout" : "error"
+			} else {
+				job.status = "completed"
+				job.result = summary
+			}
+			job.completedAt = Date.now()
+		} catch (error) {
+			job.status = "error"
+			job.error = `Failed to summarize assistance: ${(error as Error)?.message ?? String(error)}`
+			job.completedAt = Date.now()
+			if (cardStatus === "completed") cardStatus = "error"
+		}
+
+		// Clean up: drop the ghost and any pending approval waiters. Abort the ghost
+		// (not just dispose) so its loop stops making further API requests — the summary
+		// and status are already captured above, and the TaskAborted re-entry is a no-op.
+		this.ghostTasks.delete(jobId)
+		const waiter = this.ghostApprovalWaiters.get(jobId)
+		if (waiter) {
+			this.ghostApprovalWaiters.delete(jobId)
+			waiter({ response: "noButtonClicked" })
+		}
+		void ghost.abortTask(true).catch(() => {})
+
+		// UI feedback on the primary (0 tokens): the result pill will show completed/error.
+		const primary = this.ghostPrimaryForJob(jobId)
+		void primary
+			?.say("assistance_result", JSON.stringify({ job_id: jobId, status: job.status, summary: (job.result ?? job.error ?? "").slice(0, 200) }))
+			.catch(() => {})
+
+		// C18.03 (2026-10-25): capture final token totals for the terminal card payload.
+		let tokensIn: number | undefined
+		let tokensOut: number | undefined
+		try {
+			const usage = ghost.getTokenUsage()
+			tokensIn = usage.totalTokensIn
+			tokensOut = usage.totalTokensOut
+		} catch {
+			// Best-effort.
+		}
+
+		// C18.04 (2026-10-25): extract unique file paths touched by write/edit tools.
+		const WRITE_TOOL_PREFIXES = ["writeToFile", "applyDiff", "editFile"]
+		const filesSet = new Set<string>()
+		for (const action of ghost.actionLog) {
+			for (const prefix of WRITE_TOOL_PREFIXES) {
+				if (action.startsWith(prefix)) {
+					const path = action.slice(prefix.length).trim()
+					if (path) filesSet.add(path)
+					break
+				}
+			}
+		}
+		const filesTouched = [...filesSet]
+
+		// C17.05/C18.03/C18.04 (2026-10-25): settle the live "Asistente en paralelo" card
+		// with terminal status + full action timeline + summary + token totals + files touched.
+		this.postMessageToWebview({
+			type: "assistanceProgress",
+			payload: {
+				jobId,
+				status: cardStatus,
+				actionsCount: ghost.actionsCount,
+				actions: ghost.actionLog,
+				task: job.task,
+				profile: job.profile,
+				summary: (job.result ?? job.error ?? ""),
+				tokensIn,
+				tokensOut,
+				filesTouched,
+				ts: Date.now(),
+			},
+		}).catch(() => {})
+		this.ghostTimedOutJobs.delete(jobId)
+	}
+
+	/** Best-effort lookup of the primary task that owns a job (for UI feedback). */
+	private ghostPrimaryForJob(jobId: string): import("../task/Task").Task | undefined {
+		const job = assistanceManager.getJob(jobId)
+		if (!job) return undefined
+		for (const ghost of this.ghostTasks.values()) {
+			// Not tracked per job; fall back to current task (the visible one).
+			void ghost
+			break
+		}
+		return this.getCurrentTask()
+	}
+
+	/**
+	 * C17.02: Resolve a pending ghost approval from the webview (user clicked approve/deny).
+	 */
+	public async resolveAssistanceApproval(jobId: string, response: "yesButtonClicked" | "noButtonClicked", text?: string): Promise<void> {
+		const waiter = this.ghostApprovalWaiters.get(jobId)
+		if (waiter) {
+			this.ghostApprovalWaiters.delete(jobId)
+			this.postMessageToWebview({ type: "assistanceApprovalResolved", payload: { jobId, response } }).catch(() => {})
+			waiter({ response, text })
+		}
+	}
+
+	/**
+	 * C17.05 (2026-10-25): Stop & Capture — halt a background (ghost) task and capture
+	 * whatever it has done so far (as-is, marked partial). Delivered to the primary as a
+	 * completed (partial) result. Idempotent: a second call on a finished job is a no-op.
+	 */
+	public stopGhostJob(jobId: string): void {
+		const ghost = this.ghostTasks.get(jobId)
+		const job = assistanceManager.getJob(jobId)
+		if (!ghost || !job || job.status !== "pending") {
+			return
+		}
+		ghost.stopRequested = true
+		// Interrupt any pending approval so the ghost doesn't block on a card.
+		const waiter = this.ghostApprovalWaiters.get(jobId)
+		if (waiter) {
+			this.ghostApprovalWaiters.delete(jobId)
+			this.postMessageToWebview({ type: "assistanceApprovalResolved", payload: { jobId, response: "noButtonClicked" } }).catch(() => {})
+			waiter({ response: "noButtonClicked" })
+		}
+		void ghost.abortTask(true).catch(() => {})
+	}
+
+	/**
+	 * C17.05 (2026-10-25): Abort — aggressively kill a background (ghost) task without
+	 * capturing a partial result (the job is finalized as an error).
+	 */
+	public abortGhostJob(jobId: string): void {
+		const ghost = this.ghostTasks.get(jobId)
+		const job = assistanceManager.getJob(jobId)
+		if (!ghost || !job || job.status !== "pending") {
+			return
+		}
+		const waiter = this.ghostApprovalWaiters.get(jobId)
+		if (waiter) {
+			this.ghostApprovalWaiters.delete(jobId)
+			this.postMessageToWebview({ type: "assistanceApprovalResolved", payload: { jobId, response: "noButtonClicked" } }).catch(() => {})
+			waiter({ response: "noButtonClicked" })
+		}
+		void ghost.abortTask(true).catch(() => {})
 	}
 
 	public async cancelTask(): Promise<void> {

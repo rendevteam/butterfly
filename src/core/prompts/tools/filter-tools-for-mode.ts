@@ -291,6 +291,14 @@ export function filterNativeToolsForMode(
 		allowedToolNames.delete("fetch_url")
 	}
 
+	// C17.01 (2026-10-25): Conditionally exclude assistance tools if not enabled in settings.
+	// `assistanceEnabled` is undefined by default (feature off) — the tools are only exposed
+	// when the user has turned the feature on AND configured a profile.
+	if (settings?.assistanceEnabled !== true) {
+		allowedToolNames.delete("ask_for_assistance")
+		allowedToolNames.delete("check_assistance")
+	}
+
 	// Conditionally exclude generate_image if experiment is not enabled
 	if (!experiments?.imageGeneration) {
 		allowedToolNames.delete("generate_image")

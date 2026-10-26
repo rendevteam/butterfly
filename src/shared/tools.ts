@@ -58,6 +58,10 @@ export const toolParamNames = [
 	"todos",
 	"prompt",
 	"image",
+	// C17.01 (2026-10-25): ask_for_assistance parameters
+	"context",
+	"profile",
+	"model",
 	// read_file parameters (native protocol)
 	"operations", // search_and_replace parameter for multiple operations
 	"patch", // apply_patch parameter
@@ -119,6 +123,14 @@ export type NativeToolArgs = {
 	update_todo_list: { todos: string }
 	use_mcp_tool: { server_name: string; tool_name: string; arguments?: Record<string, unknown> }
 	write_to_file: { path: string; content: string }
+	// C17.01 (2026-10-25): ask_for_assistance / check_assistance
+	ask_for_assistance: {
+		task: string
+		context?: string | null
+		profile?: string | null
+		model?: string | null
+	}
+	check_assistance: { task_id: string }
 	// Add more tools as they are migrated to native protocol
 }
 
@@ -294,13 +306,26 @@ export const TOOL_DISPLAY_NAMES: Record<ToolName, string> = {
 	search_web: "search the web",
 	// C6.01 (2026-08-15): fetch_url native tool
 	fetch_url: "fetch a URL",
+	// C17.01 (2026-10-25): parallel assistance
+	ask_for_assistance: "request parallel assistance",
+	check_assistance: "check assistance status",
 	custom_tool: "use custom tools",
 } as const
 
 // Define available tool groups.
 export const TOOL_GROUPS: Record<ToolGroup, ToolGroupConfig> = {
 	read: {
-		tools: ["read_file", "search_files", "list_files", "codebase_search", "search_web", "fetch_url"],
+		tools: [
+			"read_file",
+			"search_files",
+			"list_files",
+			"codebase_search",
+			"search_web",
+			"fetch_url",
+			// C17.01 (2026-10-25): read-only (no workspace mutation) — delegation + polling
+			"ask_for_assistance",
+			"check_assistance",
+		],
 	},
 	edit: {
 		tools: ["apply_diff", "write_to_file", "generate_image"],

@@ -47,6 +47,9 @@ export const toolNames = [
 	"generate_image",
 	"search_web",
 	"fetch_url",
+	// C17.01 (2026-10-25): Parallel assistance — delegate side-quests to a secondary OpenAI-compatible model
+	"ask_for_assistance",
+	"check_assistance",
 	"custom_tool",
 ] as const
 

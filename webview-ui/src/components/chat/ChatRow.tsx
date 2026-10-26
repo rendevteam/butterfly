@@ -1686,6 +1686,52 @@ export const ChatRowContent = ({
 						/>
 					)
 				}
+				case "assistance_request": {
+					// C17.05 (2026-10-25): render a clean delegation record, never the raw JSON.
+					// The live "Asistente en paralelo" card shows the dynamic progress; this row is
+					// the permanent chat-history record of the delegation.
+					const req = safeJsonParse<{ job_id?: string; task?: string; profile?: string }>(message.text, {})
+					const taskText = req?.task ?? ""
+					const profileText = req?.profile ?? ""
+					return (
+						<div style={{ marginTop: 10 }} className="flex items-start gap-2">
+							<span style={{ fontSize: 16 }} aria-hidden>
+								🤝
+							</span>
+							<div className="min-w-0">
+								<div className="text-xs font-medium" style={{ color: "var(--rencode-chatrow-icon)" }}>
+									{t("chat:assistanceRequest.title")}
+									{profileText ? (
+										<span className="ml-1" style={{ color: "var(--vscode-descriptionForeground)" }}>
+											· {profileText}
+										</span>
+									) : null}
+								</div>
+								{taskText ? (
+									<div className="mt-0.5 break-words text-xs" style={{ color: "var(--vscode-descriptionForeground)" }}>
+										{taskText}
+									</div>
+								) : null}
+							</div>
+						</div>
+					)
+				}
+				case "assistance_result": {
+					// Terminal record: the result is delivered to the primary model, not the user —
+					// keep this quiet and never show the raw JSON payload.
+					const res = safeJsonParse<{ job_id?: string; status?: string; summary?: string }>(message.text, {})
+					const isError = res?.status === "error"
+					return (
+						<div style={{ marginTop: 10 }} className="flex items-start gap-2">
+							<span style={{ fontSize: 16 }} aria-hidden>
+								{isError ? "✖️" : "✅"}
+							</span>
+							<div className="text-xs" style={{ color: "var(--vscode-descriptionForeground)" }}>
+								{t(isError ? "chat:assistanceRequest.resolvedError" : "chat:assistanceRequest.resolved")}
+							</div>
+						</div>
+					)
+				}
 				default:
 					return (
 						<>

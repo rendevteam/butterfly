@@ -3,6 +3,9 @@ import accessMcpResource from "./access_mcp_resource"
 import { apply_diff } from "./apply_diff"
 import applyPatch from "./apply_patch"
 import askFollowupQuestion from "./ask_followup_question"
+import { createAskForAssistanceTool, type AskForAssistanceToolOptions } from "./ask_for_assistance"
+// C17.01 (2026-10-25): check_assistance (poll a parallel assistance task)
+import checkAssistance from "./check_assistance"
 import attemptCompletion from "./attempt_completion"
 import codebaseSearch from "./codebase_search"
 import editTool from "./edit"
@@ -34,6 +37,9 @@ export type { ReadFileToolOptions } from "./read_file"
 export interface NativeToolsOptions {
 	/** Whether the model supports image processing (default: false) */
 	supportsImages?: boolean
+	// C17.03 (2026-10-25): assistance profile context injected into the ask_for_assistance
+	// `profile` parameter description, so the model never has to guess a profile name.
+	assistance?: AskForAssistanceToolOptions
 }
 
 /**
@@ -43,17 +49,24 @@ export interface NativeToolsOptions {
  * @returns Array of native tool definitions
  */
 export function getNativeTools(options: NativeToolsOptions = {}): OpenAI.Chat.ChatCompletionTool[] {
-	const { supportsImages = false } = options
+	const { supportsImages = false, assistance } = options
 
 	const readFileOptions: ReadFileToolOptions = {
 		supportsImages,
 	}
+
+	// C17.03 (2026-10-25): build ask_for_assistance with the current assistance config so
+	// the `profile` parameter description names the configured default profile.
+	const askForAssistance = createAskForAssistanceTool(assistance)
 
 	return [
 		accessMcpResource,
 		apply_diff,
 		applyPatch,
 		askFollowupQuestion,
+		// C17.01 (2026-10-25): parallel assistance (delegate side-quests to a secondary model)
+		askForAssistance,
+		checkAssistance,
 		attemptCompletion,
 		codebaseSearch,
 		searchWeb,

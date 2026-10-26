@@ -99,11 +99,34 @@ export async function buildNativeToolsArrayWithRestrictions(options: BuildToolsO
 	const { CodeIndexManager } = await import("../../services/code-index/manager")
 	const codeIndexManager = CodeIndexManager.getInstance(provider.context, cwd)
 
+	// C17.01 (2026-10-25): Parallel assistance availability — read from global settings.
+	// The feature is opt-in: tools are only exposed when `assistance.enabled` is true AND a
+	// default profile is configured (so a bare toggle without a profile doesn't expose a
+	// tool that would always error).
+	const assistanceSettings = provider.getValues()?.assistance
+	const assistanceEnabled = Boolean(assistanceSettings?.enabled && assistanceSettings?.defaultProfile)
+
+	// C17.03 (2026-10-25): Resolve the list of available provider profile names so the
+	// ask_for_assistance `profile` parameter can name the configured default and the
+	// overrides. Best-effort: on any listing error we degrade gracefully (empty list) —
+	// the default profile still works.
+	let assistanceAvailableProfiles: string[] = []
+	if (assistanceEnabled) {
+		try {
+			const configs = await provider.providerSettingsManager.listConfig()
+			assistanceAvailableProfiles = configs.map((c) => c.name)
+		} catch {
+			assistanceAvailableProfiles = []
+		}
+	}
+
 	// Build settings object for tool filtering.
 	const filterSettings = {
 		todoListEnabled: apiConfiguration?.todoListEnabled ?? true,
 		// C6.01 (2026-08-15): Web tools availability (search_web + fetch_url)
 		webSearchEnabled: apiConfiguration?.webSearchEnabled ?? true,
+		// C17.01 (2026-10-25): Assistance tools availability (ask_for_assistance + check_assistance)
+		assistanceEnabled,
 		disabledTools,
 		modelInfo,
 	}
@@ -111,9 +134,14 @@ export async function buildNativeToolsArrayWithRestrictions(options: BuildToolsO
 	// Check if the model supports images for read_file tool description.
 	const supportsImages = modelInfo?.supportsImages ?? false
 
-	// Build native tools with dynamic read_file tool based on settings.
+	// Build native tools with dynamic read_file + ask_for_assistance tools based on settings.
 	const nativeTools = getNativeTools({
 		supportsImages,
+		// C17.03 (2026-10-25): inject the assistance profile context into the tool description.
+		assistance: {
+			defaultProfile: assistanceSettings?.defaultProfile,
+			availableProfiles: assistanceAvailableProfiles,
+		},
 	})
 
 	// Resolve mode config to get allowedMcpServers for MCP server filtering.

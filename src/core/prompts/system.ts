@@ -29,7 +29,7 @@ import {
 	addCustomInstructions,
 	markdownFormattingSection,
 	getSkillsSection,
-	getContextBudgetSection,
+	getSystemMessagesSection,
 } from "./sections"
 
 // Helper function to get prompt component, filtering out empty objects
@@ -112,7 +112,13 @@ async function generatePrompt(
 	// system info, objective, skills, modes. Role definition is secondary (near end).
 	// C16.01 (2026-10-24): Context Budget Awareness — include the SYSTEM MESSAGES policy
 	// section only when the user has enabled context budget notifications.
-	const contextBudgetSection = settings?.contextBudgetEnabled ? `\n${getContextBudgetSection()}\n` : ""
+	// C16.01/C17.01: The SYSTEM MESSAGES section is shown when either context-budget
+	// or parallel-assistance notifications are enabled.
+	const systemMessagesSection = getSystemMessagesSection({
+		contextBudget: settings?.contextBudgetEnabled ?? false,
+		assistance: settings?.assistanceEnabled ?? false,
+	})
+	const contextBudgetSection = systemMessagesSection ? `\n${systemMessagesSection}\n` : ""
 
 	const basePrompt = `${getRulesSection(cwd, settings)}
 

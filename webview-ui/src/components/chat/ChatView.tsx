@@ -41,6 +41,9 @@ import ProfileViolationWarning from "./ProfileViolationWarning"
 // C15.03 (2026-10-22): proactive context warning banner
 import { ContextWarningBanner } from "./ContextWarningBanner"
 import { CheckpointWarning } from "./CheckpointWarning"
+// C17.02 (2026-10-25): Parallel assistance — approval prompts for background (ghost) tasks
+import { AssistanceApprovalCard, type AssistanceApprovalData } from "./AssistanceApprovalCard"
+import { AssistanceProgressCard, type AssistanceProgressData } from "./AssistanceProgressCard"
 import { QueuedMessages } from "./QueuedMessages"
 import { WorktreeSelector } from "./WorktreeSelector"
 import FileChangesPanel from "./FileChangesPanel"
@@ -183,6 +186,11 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		{ type: "WAIT_TIMEOUT" | "INIT_TIMEOUT"; timeout: number } | undefined
 	>(undefined)
 	const [isCondensing, setIsCondensing] = useState<boolean>(false)
+	// C17.02 (2026-10-25): Pending assistance approvals (background/ghost task write/exec).
+	const [assistanceApprovals, setAssistanceApprovals] = useState<AssistanceApprovalData[]>([])
+	// C17.04 (2026-10-25): Live progress of background (ghost) assistance tasks — one entry
+	// per in-flight/finished job, ordered by arrival, rendered as live cards.
+	const [assistanceProgresses, setAssistanceProgresses] = useState<AssistanceProgressData[]>([])
 	// C9.05 (2026-08-21): Announcement feature disabled (replaced by CHANGELOG.md)
 	// const [showAnnouncementModal, setShowAnnouncementModal] = useState(false)
 	const everVisibleMessagesTsRef = useRef<LRUCache<number, boolean>>(
@@ -608,6 +616,9 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		setSelectedImages([])
 		setClineAsk(undefined)
 		setEnableButtons(false)
+		// C17.06 (2026-10-25): clear live assistance progress/approvals on new chat
+		setAssistanceProgresses([])
+		setAssistanceApprovals([])
 		// Do not reset mode here as it should persist.
 		// setPrimaryButtonText(undefined)
 		// setSecondaryButtonText(undefined)
@@ -969,6 +980,45 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 				case "interactionRequired":
 					playSound("notification")
 					break
+				case "assistanceApproval": {
+					// C17.02/C18.02 (2026-10-25): a background (ghost) task wants approval for a
+					// write/exec action. Surface it in a card. De-duped by jobId.
+					// C18.02: also carries profile + taskSnippet for multi-job identification.
+					const p = message.payload as { jobId: string; askType: string; description: string; profile?: string; taskSnippet?: string } | undefined
+					if (p?.jobId) {
+						setAssistanceApprovals((prev) =>
+							prev.some((a) => a.jobId === p.jobId)
+								? prev
+								: [...prev, { jobId: p.jobId, askType: p.askType, description: p.description, profile: p.profile, taskSnippet: p.taskSnippet }],
+						)
+						playSound("notification")
+					}
+					break
+				}
+				case "assistanceApprovalResolved": {
+					// C17.02: remove the card once resolved (user acted, or it timed out).
+					const p = message.payload as { jobId: string } | undefined
+					if (p?.jobId) {
+						setAssistanceApprovals((prev) => prev.filter((a) => a.jobId !== p.jobId))
+					}
+					break
+				}
+				case "assistanceProgress": {
+					// C17.04 (2026-10-25): live progress of a background (ghost) task.
+					// Each message carries a full snapshot; upsert by jobId so the card
+					// updates in place (working → new action → completed/error/timeout).
+					const p = message.payload as AssistanceProgressData | undefined
+					if (p?.jobId) {
+						setAssistanceProgresses((prev) => {
+							const idx = prev.findIndex((x) => x.jobId === p.jobId)
+							if (idx === -1) return [...prev, p]
+							const next = [...prev]
+							next[idx] = p
+							return next
+						})
+					}
+					break
+				}
 				case "taskWithAggregatedCosts":
 					if (message.text && message.aggregatedCosts) {
 						setAggregatedCostsMap((prev) => {
@@ -1865,6 +1915,43 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 					isCondensing={isCondensing}
 					onDismiss={() => setContextWarningDismissed(true)}
 				/>
+			)}
+			{/* C17.04 (2026-10-25): Parallel assistance — live progress cards for background (ghost) tasks */}
+			{assistanceProgresses.length > 0 && (
+				<div className="flex flex-col">
+					{assistanceProgresses.map((progress) => (
+						<AssistanceProgressCard
+							key={progress.jobId}
+							progress={progress}
+							onControl={(jobId, mode) =>
+								vscode.postMessage({
+									type: "assistanceControl",
+									text: jobId,
+									payload: { mode },
+								})
+							}
+							// C17.06 (2026-10-25): dismiss removes card from the list
+							onDismiss={(jobId) => setAssistanceProgresses((prev) => prev.filter((x) => x.jobId !== jobId))}
+						/>
+					))}
+				</div>
+			)}
+			{/* C17.02 (2026-10-25): Parallel assistance — approval cards for background (ghost) task actions */}
+			{assistanceApprovals.length > 0 && (
+				<div className="flex flex-col">
+					{assistanceApprovals.map((approval) => (
+						<AssistanceApprovalCard
+							key={approval.jobId}
+							approval={approval}
+							onApprove={(jobId) =>
+								vscode.postMessage({ type: "assistanceApprovalResponse", text: jobId, askResponse: "yesButtonClicked" })
+							}
+							onDeny={(jobId) =>
+								vscode.postMessage({ type: "assistanceApprovalResponse", text: jobId, askResponse: "noButtonClicked" })
+							}
+						/>
+					))}
+				</div>
 			)}
 			<ChatTextArea
 				ref={textAreaRef}

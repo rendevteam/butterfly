@@ -131,6 +131,8 @@ import {
 } from "../checkpoints"
 import { processUserContentMentions } from "../mentions/processUserContentMentions"
 import { getMessagesSinceLastSummary, summarizeConversation, getEffectiveApiHistory } from "../condense"
+// C17.01 (2026-10-25): parallel assistance — drain completed jobs and inject as <sysmsg>
+import { assistanceManager } from "../assistance/AssistanceManager"
 import { MessageQueueService } from "../message-queue/MessageQueueService"
 import { AutoApprovalHandler, checkAutoApproval } from "../auto-approval"
 import { MessageManager } from "../message-manager"
@@ -1024,7 +1026,9 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 		return saved
 	}
 
-	private async saveApiConversationHistory(): Promise<boolean> {
+	// C17.02 (2026-10-25): protected (was private) so GhostTask can no-op persistence
+	// (fully ephemeral — no orphan api_conversation_history.json files on disk).
+	protected async saveApiConversationHistory(): Promise<boolean> {
 		try {
 			await saveApiMessages({
 				messages: structuredClone(this.apiConversationHistory),
@@ -1090,7 +1094,9 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 		this.emit(RooCodeEventName.Message, { action: "updated", message })
 	}
 
-	private async saveClineMessages(): Promise<boolean> {
+	// C17.02 (2026-10-25): protected (was private) so GhostTask can no-op persistence
+	// and keep the ghost ephemeral (no HistoryItem, no disk writes).
+	protected async saveClineMessages(): Promise<boolean> {
 		try {
 			await saveTaskMessages({
 				messages: structuredClone(this.clineMessages),
@@ -1654,6 +1660,31 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 
 		// UI-only feedback (0 tokens to the model).
 		void this.say("context_status", JSON.stringify({ level, percent, tokens, window }))
+	}
+
+	// C17.01 (2026-10-25): Parallel assistance — drain any completed assistance jobs and
+	// inject them into the API history as <sysmsg type="assistance_result"> so the primary
+	// model sees the result on its next turn. Runs BEFORE getEffectiveApiHistory so the
+	// injected message is included in the outgoing API request. Mirrors the C16
+	// context-budget injection pattern (isContextStatus → isAssistance).
+	private drainAssistance(): void {
+		const completed = assistanceManager.drainCompleted(this.taskId)
+		if (completed.length === 0) return
+
+		for (const job of completed) {
+			const sysMessage = `<sysmsg type="assistance_result" task_id="${job.jobId}" status="completed">\n${job.result}\n</sysmsg>`
+			this.apiConversationHistory.push({
+				role: "user",
+				content: sysMessage,
+				ts: Date.now(),
+				isAssistance: true,
+			})
+			// UI-only feedback (0 tokens to the model): updates the assistance pill to "done".
+			void this.say(
+				"assistance_result",
+				JSON.stringify({ job_id: job.jobId, status: "completed", result: job.result?.slice(0, 200) }),
+			)
+		}
 	}
 
 	public async condenseContext(): Promise<void> {
@@ -3818,6 +3849,8 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 			agentName,
 			// C16.01 (2026-10-24): Context Budget Awareness — enable SYSTEM MESSAGES section
 			contextBudget,
+			// C17.01 (2026-10-25): Parallel assistance — enable SYSTEM MESSAGES section
+			assistance,
 		} = state ?? {}
 
 		const result = await (async () => {
@@ -3855,6 +3888,8 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 					agentName,
 					// C16.01 (2026-10-24): include SYSTEM MESSAGES section when enabled
 					contextBudgetEnabled: contextBudget?.enabled ?? true,
+					// C17.01 (2026-10-25): include the assistance sysmsg policy when the feature is on
+					assistanceEnabled: assistance?.enabled === true,
 				},
 				undefined, // todoList
 				this.api.getModel().id,
@@ -4349,6 +4384,10 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 		// budget threshold is crossed. Runs AFTER manageContext (so token count is post-condense)
 		// and BEFORE getEffectiveApiHistory (so the injected message is included in the API request).
 		this.checkContextBudget(state)
+
+		// C17.01 (2026-10-25): Parallel assistance — inject completed results as <sysmsg>
+		// before building the effective history (so they are included in this request).
+		this.drainAssistance()
 
 		// Get the effective API history by filtering out condensed messages
 		// This allows non-destructive condensing where messages are tagged but not deleted,

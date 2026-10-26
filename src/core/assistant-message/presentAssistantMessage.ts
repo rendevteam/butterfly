@@ -39,6 +39,9 @@ import { codebaseSearchTool } from "../tools/CodebaseSearchTool"
 import { searchWebTool } from "../tools/SearchWebTool"
 // C6.01 (2026-08-15): fetch_url native tool
 import { fetchUrlTool } from "../tools/FetchUrlTool"
+// C17.01 (2026-10-25): parallel assistance (delegation to a secondary model)
+import { askForAssistanceTool } from "../tools/AskForAssistanceTool"
+import { checkAssistanceTool } from "../tools/CheckAssistanceTool"
 
 import { formatResponse } from "../prompts/responses"
 import { sanitizeToolUseId } from "../../utils/tool-id"
@@ -748,6 +751,21 @@ export async function presentAssistantMessage(cline: Task) {
 				// C6.01 (2026-08-15): fetch_url native tool
 				case "fetch_url":
 					await fetchUrlTool.handle(cline, block as ToolUse<"fetch_url">, {
+						askApproval,
+						handleError,
+						pushToolResult,
+					})
+					break
+				// C17.01 (2026-10-25): parallel assistance
+				case "ask_for_assistance":
+					await askForAssistanceTool.handle(cline, block as ToolUse<"ask_for_assistance">, {
+						askApproval,
+						handleError,
+						pushToolResult,
+					})
+					break
+				case "check_assistance":
+					await checkAssistanceTool.handle(cline, block as ToolUse<"check_assistance">, {
 						askApproval,
 						handleError,
 						pushToolResult,

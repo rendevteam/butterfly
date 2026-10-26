@@ -1,5 +1,103 @@
 # CHANGELOG
 
+## [0.0.50] — 26/10/2026
+
+### 🎛️ Asistencia en paralelo: UI en vivo + control world-class del modelo secundario (C17.04–06, C18.01–09)
+
+Sobre el núcleo de C17.02 (el ghost ya ejecutaba tools), esta versión da al usuario
+**control de clase mundial** sobre el modelo secundario: qué puede hacer, cuánto esfuerzo
+gasta, cuánto cuesta, qué archivos toca — con una UI en vivo y consistente con el chat.
+
+**Visibilidad y control en vivo:**
+- **Acordeón / "sub-chat" en vivo** — `AssistanceProgressCard` (collapsable): estado + última
+  acción + contador + tiempo + tokens. Desplegado: timeline completo numerado de cada acción
+  del ghost + tarea + perfil + archivos + resumen final. Auto-despliega al arrancar.
+- **Detener y capturar / Abortar** — mientras el ghost está `working`: capturar lo hecho hasta
+  ese momento (marcado parcial, lo entrega el primario) o abortar agresivamente. Ambos idempotentes.
+- **Coste en vivo** — `tokensIn`/`tokensOut` en cada update; el card muestra la suma compacta
+  (ej. "4.2K tokens") en el header.
+- **Archivos modificados** — `filesTouched` extraído del timeline (write/apply_diff) como chips.
+- **Dismiss (X)** — visible solo en estados terminales; limpia el card sin afectar al job.
+- **Scroller en acordeón** — el cuerpo expandido (`max-h-64 overflow-y-auto`) con header fijo.
+- **Identificación multi-job** — el card de aprobación muestra `[perfil]` + fragmento de tarea.
+- **Estilo consistente** — `--rencode-surface` + stripe de acento a la izquierda (filosofía
+  "Background Opacity First", C8.03), sin borde perimetral prominente.
+
+**Control de alcance y esfuerzo (el problema de los 32K tokens):**
+- **Scope control** — `assistance.allowWrites` / `assistance.allowCommands` en Settings →
+  Asistencia. Si un flag es `false`, esa clase de acción se auto-niega sin aprobación (el ghost
+  hace forward progress sin tocar archivos/comandos).
+- **Máximo de acciones** — `assistance.maxActions` (límite duro de tool calls; default sin
+  límite). Al alcanzarlo, el ghost se detiene y captura su resultado parcial.
+- **Calibración de esfuerzo** — instrucción de eficiencia inyectada al prompt del ghost
+  ("mínimo de tool calls, 3–5 típicas, no over-research"), sin tocar el system prompt del primario.
+- **Primario no stuck** — tras delegar, el tool result instruye al primario a llamar
+  `attempt_completion` de inmediato (antes se quedaba en "Procesando..." esperando).
+
+**Cambios:**
+- `packages/types/src/global-settings.ts` — `assistance.allowWrites` / `allowCommands` / `maxActions`.
+- `packages/types/src/vscode-extension-host.ts` — payload de `assistanceProgress` (tokens, filesTouched) y `assistanceApproval` (profile, taskSnippet).
+- `src/core/assistance/GhostTask.ts` — scope gate, `maxActions` gate, tokens en `emitProgress`.
+- `src/core/tools/AskForAssistanceTool.ts` — plumb de scope/maxActions + tool result accionable.
+- `src/core/prompts/tools/native-tools/ask_for_assistance.ts` — descripción: no esperar, llamar `attempt_completion`.
+- `src/core/webview/ClineProvider.ts` — `effortInstruction`, `postProgress` con tokens, `finalizeGhostJob` con filesTouched, approval payload.
+- `webview-ui/.../chat/AssistanceProgressCard.tsx` (**nuevo**) — card en vivo (tokens, files, dismiss, scroller, restyling).
+- `webview-ui/.../chat/AssistanceApprovalCard.tsx` — perfil + tarea.
+- `webview-ui/.../chat/ChatView.tsx` — upsert por jobId, dismiss, limpieza en reset.
+- `webview-ui/.../settings/AssistanceSettings.tsx` — checkboxes de scope + input `maxActions`.
+- i18n `chat.json` / `settings.json` (ES+EN).
+
+> Nota: beta `0.0.50`. El secundario usa el **mismo modelo** que el primario (intencional); el
+> control de esfuerzo se logra con instrucción + `maxActions` + `timeoutMs`. Pendiente validación
+> en vivo antes de homologar a producción.
+
+---
+
+## [0.0.49] — 25/10/2026
+
+### 🤝 Asistencia en paralelo con tools: el modelo secundario ejecuta sus propias herramientas (C17.02)
+
+El modelo secundario de `ask_for_assistance` ahora es un **Task "ghost" headless y efímero**
+que corre **en paralelo** al modelo principal usando el **mismo motor de tools** (read, search,
+write, ejecutar comandos). El principal no se bloquea: sigue trabajando y recibe el resultado
+más tarde como `<sysmsg type="assistance_result">` con un **resumen de una línea por acción**
+construido mecánicamente (sin depender de la calidad del LLM secundario), incluidas las acciones
+realizadas, los errores y un breve resultado. El modelo principal decide qué (si algo) hacer
+a continuación.
+
+- **Task ghost:** instanciación completa de `Task` con el perfil secundario, **sin** apilar en el
+  stack del provider (el principal sigue siendo la tarea visible — sin clobber de la UI) y
+  **efímero** (no persiste HistoryItem ni archivos en disco).
+- **Resumen de acciones (1 línea por tool_use):** `buildActionSummary()` parsea el historial API
+  del ghost → `Actions performed: ...`, `Errors encountered: ...` y `Result: ...`. Los errores se
+  explicitan para que el principal pueda rehacer o evitar el trabajo fallido.
+- **Aprobaciones:** read-only + `ask_followup_question` siempre auto-aprobados. Las acciones de
+  **escritura/ejecución** dependen de la nueva opción `assistance.autoApproveAll`:
+  - `false` (por defecto): el ghost **pausa** y muestra una mini-sección de aprobación en el chat
+    del principal (botones Aprobar/Denegar, canal dedicado `assistanceApproval`).
+  - `true`: auto-aprobación total (con **advertencia de riesgo** en Settings).
+- **Config:** toggle `autoApproveAll` + warning en Settings → Asistencia.
+- **Sistema de prompts:** el tool `ask_for_assistance` y la sección `SYSTEM MESSAGES` describen
+  el nuevo formato de resultado (resumen de acciones) y que el secundario corre con sus propias tools.
+
+**Cambios:**
+- `src/core/assistance/GhostTask.ts` (**nuevo**) — subclase `Task` con override de `ask()` (política de aprobación) + sin persistencia.
+- `src/core/assistance/buildActionSummary.ts` (**nuevo**) — extractor mecánico del resumen de acciones.
+- `src/core/assistance/AssistanceManager.ts` — `registerGhostJob()` (job sin single-completion).
+- `src/core/task/Task.ts` — `saveClineMessages`/`saveApiConversationHistory` → `protected` (para que el ghost sea efímero).
+- `src/core/tools/AskForAssistanceTool.ts` — ahora spawnea el ghost en vez de una single-completion.
+- `src/core/webview/ClineProvider.ts` — `createGhostAssistanceTask()`, `finalizeGhostJob()`, canal de aprobación (`ghostApprovalWaiters`) + `resolveAssistanceApproval()`.
+- `src/core/webview/webviewMessageHandler.ts` — case `assistanceApprovalResponse`.
+- `packages/types/src/{global-settings,vscode-extension-host,message}.ts` — `autoApproveAll`, types de mensaje, `assistance_approval` clineSay.
+- `webview-ui/.../chat/AssistanceApprovalCard.tsx` (**nuevo**) — tarjeta de aprobación.
+- `webview-ui/.../chat/ChatView.tsx` — estado + handlers + render de las tarjetas.
+- `webview-ui/.../settings/AssistanceSettings.tsx` + i18n `settings.json`/`chat.json` (ES+EN).
+- `src/core/prompts/sections/context-budget.ts` + `native-tools/ask_for_assistance.ts` — texto actualizado.
+
+> Nota: beta `0.0.49`. Pendiente validación en vivo con un perfil real antes de homologar a producción.
+
+---
+
 ## [0.0.48] — 24/10/2026
 
 ### 🎨 Consistencia visual del indicador de contexto con la paleta del usuario

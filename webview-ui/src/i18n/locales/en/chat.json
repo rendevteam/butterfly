@@ -533,5 +533,42 @@
 		"message": "Context is at {{percent}}%. Consider condensing to maintain quality.",
 		"condenseNow": "Condense",
 		"dismiss": "Dismiss"
+	},
+	"assistanceApproval": {
+		"title": "Assistance task needs approval",
+		"approve": "Approve",
+		"deny": "Deny",
+		"taskLabel": "Task"
+	},
+	"assistanceProgress": {
+		"working": "Parallel assistant",
+		"started": "Working…",
+		"actionsCount_one": "{{count}} action",
+		"actionsCount_other": "{{count}} actions",
+		"completed": "Parallel assistant finished",
+		"captured": "Parallel assistant stopped (partial)",
+		"timeout": "Parallel assistant timed out",
+		"error": "Parallel assistant failed",
+		"task": "Task",
+		"profile": "Profile",
+		"actions": "Actions",
+		"stop": {
+			"title": "Stop & Capture",
+			"tooltip": "Stop the assistant and keep what it has done so far, as-is."
+		},
+		"abort": {
+			"title": "Abort",
+			"tooltip": "Kill the assistant immediately, discarding partial work."
+		},
+		"dismiss": {
+			"tooltip": "Dismiss this card (visual only; does not affect the main task)"
+		},
+		"tokens": "{{label}} tokens",
+		"filesTouched": "Files modified"
+	},
+	"assistanceRequest": {
+		"title": "Delegated to parallel assistant",
+		"resolved": "Parallel assistance resolved",
+		"resolvedError": "Parallel assistance ended with an error"
 	}
 }

@@ -35,6 +35,8 @@ import {
 	Palette,
 	Globe,
 	Mic,
+	// C17.01 (2026-10-25): Asistencia en paralelo
+	UsersRound,
 } from "lucide-react"
 
 import {
@@ -82,6 +84,8 @@ import { TerminalSettings } from "./TerminalSettings"
 import { ExperimentalSettings } from "./ExperimentalSettings"
 // Búsqueda Web (2026-10-10): motor SearXNG configurable
 import { WebSearchSettings } from "./WebSearchSettings"
+// C17.01 (2026-10-25): Asistencia en paralelo (delegación a modelo secundario)
+import { AssistanceSettings } from "./AssistanceSettings"
 // Voz (2026-10-11): entrada por voz vía Whisper
 import { VoiceSettings } from "./VoiceSettings"
 import { LanguageSettings } from "./LanguageSettings"
@@ -136,6 +140,8 @@ export const sectionNames = [
 	"experimental",
 	// Búsqueda Web (2026-10-10): motor SearXNG configurable
 	"webSearch",
+	// C17.01 (2026-10-25): Asistencia en paralelo
+	"assistance",
 	"language",
 	"about",
 ] as const
@@ -241,6 +247,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		agentColor,
 		// Búsqueda Web (2026-10-10): motor SearXNG configurable
 		searxngUrl,
+		// C17.01 (2026-10-25): Asistencia en paralelo
+		assistance,
 		// Voz (2026-10-11): endpoint Whisper
 		whisperUrl,
 		includeCurrentTime,
@@ -463,6 +471,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 					// C16.01 (2026-10-24): persist Context Budget Awareness config
 					// (.optional() → tipo | undefined, no | null; undefined se descarta en JSON)
 					contextBudget: contextBudget ?? undefined,
+					// C17.01 (2026-10-25): persist Asistencia en paralelo (blob)
+					assistance: assistance ?? undefined,
 					chatFontSize: chatFontSize ?? null,
 					enterBehavior: enterBehavior ?? "send",
 					includeCurrentTime: includeCurrentTime ?? false,
@@ -603,9 +613,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 			{ id: "worktrees", icon: GitBranch },
 			{ id: "ui", icon: Paintbrush },
 			{ id: "experimental", icon: TestTube },
-			// Búsqueda Web (2026-10-10): Globe para Búsqueda Web
-			{ id: "webSearch", icon: Globe },
-			{ id: "language", icon: Languages },
+			// C17.01 (2026-10-25): UsersRound para Asistencia en paralelo
+			{ id: "assistance", icon: UsersRound },
 			// Iteración 09 apéndice (2026-07-11): FileDown para Exportar Configuración
 			{ id: "about", icon: FileDown },
 		],
@@ -1053,6 +1062,15 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 						{renderTab === "webSearch" && (
 							<WebSearchSettings
 								searxngUrl={searxngUrl}
+								setCachedStateField={setCachedStateField}
+							/>
+						)}
+
+						{/* C17.01 (2026-10-25): Asistencia en paralelo */}
+						{renderTab === "assistance" && (
+							<AssistanceSettings
+								assistance={assistance}
+								listApiConfigMeta={listApiConfigMeta ?? []}
 								setCachedStateField={setCachedStateField}
 							/>
 						)}

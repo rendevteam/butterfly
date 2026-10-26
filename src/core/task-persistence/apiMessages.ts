@@ -37,6 +37,8 @@ export type ApiMessage = Anthropic.MessageParam & {
 	isTruncationMarker?: boolean
 	// C16.01 (2026-10-24): Identifies a message as a system context-budget injection (not user input)
 	isContextStatus?: boolean
+	// C17.01 (2026-10-25): Identifies a message as a parallel-assistance result injection (not user input)
+	isAssistance?: boolean
 }
 
 export async function readApiMessages({

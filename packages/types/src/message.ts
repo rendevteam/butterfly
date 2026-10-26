@@ -175,6 +175,11 @@ export const clineSays = [
 	"search_web_result",
 	// C16.01 (2026-10-24): Context budget notification (UI only, not sent to model)
 	"context_status",
+	// C17.01 (2026-10-25): Parallel assistance (UI only, not sent to model)
+	"assistance_request",
+	"assistance_result",
+	// C17.02 (2026-10-25): Parallel assistance — approval prompt for a ghost's write/exec action
+	"assistance_approval",
 ] as const
 
 export const clineSaySchema = z.enum(clineSays)

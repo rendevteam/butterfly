@@ -90,6 +90,15 @@ export interface ExtensionMessage {
 		| "dismissedUpsells"
 		| "organizationSwitchResult"
 		| "interactionRequired"
+		// C17.02 (2026-10-25): Parallel assistance — ghost requests approval for a
+		// write/exec action (payload: { jobId, askType, description }); and its resolution.
+		| "assistanceApproval"
+		| "assistanceApprovalResolved"
+		// C17.04 (2026-10-25): Parallel assistance — live progress of a background (ghost)
+		// task (payload: { jobId, status, task?, profile?, action?, actionsCount?, summary?,
+		// actions? }). Drives the live "Asistente en paralelo" card so the user sees every
+		// action in real time. `actions` is the full running timeline of performed actions.
+		| "assistanceProgress"
 		| "customToolsResult"
 		| "modes"
 		| "taskWithAggregatedCosts"
@@ -344,6 +353,8 @@ export type ExtensionState = Pick<
 	| "groupByToolCalls"
 	// C16.01 (2026-10-24): Context Budget Awareness
 	| "contextBudget"
+	// C17.01 (2026-10-25): Asistencia en paralelo (delegación a modelo secundario)
+	| "assistance"
 	> & {
 	lockApiConfigAcrossModes?: boolean
 	version: string
@@ -472,6 +483,13 @@ export interface WebviewMessage {
 		| "webviewDidLaunch"
 		| "newTask"
 		| "askResponse"
+		// C17.02 (2026-10-25): Parallel assistance — user resolves a ghost's write/exec
+		// approval (payload: { jobId, response, text? }).
+		| "assistanceApprovalResponse"
+		// C17.05 (2026-10-25): Parallel assistance — control a background (ghost) task:
+		// "stop" (Stop & Capture: stop and return whatever it has so far, as-is) or
+		// "abort" (aggressively kill, no partial capture). `text` carries the jobId.
+		| "assistanceControl"
 		| "terminalOperation"
 		| "clearTask"
 		| "didShowAnnouncement"
@@ -790,6 +808,9 @@ export type WebViewMessagePayload =
 	| UpdateTodoListPayload
 	| EditQueuedMessagePayload
 	| { item: MarketplaceItem; parameters?: Record<string, string> }
+	// C17.05 (2026-10-25): control a background (ghost) assistance task. `jobId` is carried
+	// in the message `text` field (consistent with assistanceApprovalResponse).
+	| { mode: "stop" | "abort" }
 
 export interface IndexingStatus {
 	systemStatus: string

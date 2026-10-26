@@ -10,7 +10,7 @@
 		"cache": "Caché",
 		"apiCost": "Costo de API",
 		"size": "Tamaño",
-		"contextWindow": "Ventana de Contexto",
+		"contextWindow": "Contexto usado",
 		"closeAndStart": "Cerrar tarea e iniciar una nueva",
 		"export": "Exportar historial de tareas",
 		"delete": "Eliminar tarea (Shift + Clic para omitir confirmación)",
@@ -533,5 +533,42 @@
 		"message": "El contexto está al {{percent}}%. Considera condensar para mantener la calidad.",
 		"condenseNow": "Condensar",
 		"dismiss": "Descartar aviso"
+	},
+	"assistanceApproval": {
+		"title": "La tarea de asistencia requiere aprobación",
+		"approve": "Aprobar",
+		"deny": "Denegar",
+		"taskLabel": "Tarea"
+	},
+	"assistanceProgress": {
+		"working": "Asistente en paralelo",
+		"started": "Trabajando…",
+		"actionsCount_one": "{{count}} acción",
+		"actionsCount_other": "{{count}} acciones",
+		"completed": "Asistente en paralelo finalizado",
+		"captured": "Asistente en paralelo detenido (parcial)",
+		"timeout": "Asistente en paralelo agotó el tiempo",
+		"error": "Asistente en paralelo falló",
+		"task": "Tarea",
+		"profile": "Perfil",
+		"actions": "Acciones",
+		"stop": {
+			"title": "Detener y capturar",
+			"tooltip": "Detén al asistente y conserva lo que haya hecho hasta ahora, tal cual."
+		},
+		"abort": {
+			"title": "Abortar",
+			"tooltip": "Mata al asistente inmediatamente, descartando el trabajo parcial."
+		},
+		"dismiss": {
+			"tooltip": "Cerrar esta tarjeta (solo visual; no afecta la tarea principal)"
+		},
+		"tokens": "{{label}} tokens",
+		"filesTouched": "Archivos modificados"
+	},
+	"assistanceRequest": {
+		"title": "Delegado a asistente en paralelo",
+		"resolved": "Asistencia en paralelo resuelta",
+		"resolvedError": "La asistencia en paralelo terminó con un error"
 	}
 }

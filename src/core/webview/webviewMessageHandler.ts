@@ -658,6 +658,34 @@ export const webviewMessageHandler = async (
 			}
 			break
 
+		// C17.02 (2026-10-25): Parallel assistance — user resolved a background (ghost)
+		// task's write/exec approval. `text` carries the jobId; askResponse the decision.
+		case "assistanceApprovalResponse":
+			{
+				const jobId = message.text
+				const resp = message.askResponse
+				if (jobId && (resp === "yesButtonClicked" || resp === "noButtonClicked")) {
+					await provider.resolveAssistanceApproval(jobId, resp, undefined)
+				}
+			}
+			break
+
+		// C17.05 (2026-10-25): Parallel assistance — user controls a background (ghost)
+		// task from the live card: "stop" = Stop & Capture (as-is partial), "abort" = kill.
+		case "assistanceControl":
+			{
+				const jobId = message.text
+				const mode = message.payload as { mode?: "stop" | "abort" } | undefined
+				if (jobId) {
+					if (mode?.mode === "abort") {
+						provider.abortGhostJob(jobId)
+					} else {
+						provider.stopGhostJob(jobId)
+					}
+				}
+			}
+			break
+
 		case "updateSettings":
 			if (message.updatedSettings) {
 				for (const [key, value] of Object.entries(message.updatedSettings)) {

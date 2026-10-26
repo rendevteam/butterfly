@@ -520,6 +520,26 @@ export class NativeToolCallParser {
 					}
 				}
 				break
+	
+			// C17.01 (2026-10-25): ask_for_assistance / check_assistance
+			case "ask_for_assistance":
+				if (partialArgs.task !== undefined) {
+					nativeArgs = {
+						task: partialArgs.task,
+						context: partialArgs.context,
+						profile: partialArgs.profile,
+						model: partialArgs.model,
+					}
+				}
+				break
+	
+			case "check_assistance":
+				if (partialArgs.task_id !== undefined) {
+					nativeArgs = {
+						task_id: partialArgs.task_id,
+					}
+				}
+				break
 
 			case "generate_image":
 				if (partialArgs.prompt !== undefined || partialArgs.path !== undefined) {
@@ -880,6 +900,26 @@ export class NativeToolCallParser {
 							url: args.url,
 							format: args.format,
 							maxChars: args.maxChars,
+						} as NativeArgsFor<TName>
+					}
+					break
+	
+				// C17.01 (2026-10-25): ask_for_assistance / check_assistance
+				case "ask_for_assistance":
+					if (args.task !== undefined) {
+						nativeArgs = {
+							task: args.task,
+							context: args.context,
+							profile: args.profile,
+							model: args.model,
+						} as NativeArgsFor<TName>
+					}
+					break
+	
+				case "check_assistance":
+					if (args.task_id !== undefined) {
+						nativeArgs = {
+							task_id: args.task_id,
 						} as NativeArgsFor<TName>
 					}
 					break

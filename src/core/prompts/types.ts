@@ -20,4 +20,9 @@ export interface SystemPromptSettings {
 	 * section that declares the policy for <sysmsg> context-budget tags.
 	 */
 	contextBudgetEnabled?: boolean
+	/**
+	 * C17.01 (2026-10-25): When true, the system prompt's "SYSTEM MESSAGES" section
+	 * also declares the policy for <sysmsg type="assistance_result"> tags.
+	 */
+	assistanceEnabled?: boolean
 }

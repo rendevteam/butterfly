@@ -256,6 +256,36 @@ export const globalSettingsSchema = z.object({
 		.optional(),
 
 	/**
+	 * C17.01 (2026-10-25): Asistencia en paralelo — delegar side-quests a un modelo
+	 * secundario OpenAI-compatible que corre en paralelo al modelo principal.
+	 * `defaultProfile` es el nombre de un perfil de provider (mismo abanico que el principal).
+	 * Default: deshabilitado.
+	 *
+	 * C17.02 (2026-10-25): `autoApproveAll` — cuando true, el modelo secundario (ghost)
+	 * auto-aprueba sus acciones de escritura/ejecución sin supervisión del usuario.
+	 * Read-only tools y `ask_followup_question` siEMPRE se auto-aproban (independiente
+	 * de este flag). Default: false (las acciones de escritura/ejecución del ghost se
+	 * presentan al usuario en una mini-sección de aprobación en el chat del principal).
+	 */
+	assistance: z
+		.object({
+			enabled: z.boolean().default(false),
+			defaultProfile: z.string().optional(),
+			timeoutMs: z.number().optional(),
+			maxConcurrent: z.number().optional(),
+			autoApproveAll: z.boolean().default(false),
+			// C18.01 (2026-10-25): scope control — when false, the action is auto-denied
+			// (no approval card shown, ghost just makes forward progress).
+			allowWrites: z.boolean().default(true),
+			allowCommands: z.boolean().default(true),
+			// C18.06 (2026-10-25): hard cap on tool calls the ghost can perform. When reached,
+			// the ghost is stopped and its partial result is captured (same as Stop & Capture).
+			// undefined = no limit (current behavior). Default: undefined.
+			maxActions: z.number().int().min(1).optional(),
+		})
+		.optional(),
+
+	/**
 	 * Whether to include current time in the environment details
 	 * @default false
 	 */

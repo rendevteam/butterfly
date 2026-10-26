@@ -14,6 +14,7 @@ Tu IA agéntica, más fácil. Extensión de VS Code que genera código, refactor
 - **Búsqueda web nativa.** `search_web` y `fetch_url` corren localmente sin depender del provider de IA. Endpoint SearXNG configurable.
 - **Code index con auto-detección.** Indexado semántico (Tree-sitter, 28+ lenguajes) que resuelve la dimensión del embedding automáticamente.
 - **Detalle de contexto.** Aviso proactivo cuando el contexto se agota + desglose visual del uso.
+- **Asistencia en paralelo.** El agente delega tareas a un modelo secundario que corre en paralelo con sus propias herramientas. Control world-class: alcance (leer/escribir/ejecutar), límite de acciones, coste en vivo y detener/abortar.
 
 ---
 
