@@ -130,7 +130,7 @@ export const RulesSettings: React.FC = () => {
 	return (
 		<div className="flex flex-col h-full overflow-hidden">
 			<div className="flex-shrink-0">
-				<SectionHeader>{t("settings:sections.rules")}</SectionHeader>
+				<SectionHeader section="rules">{t("settings:sections.rules")}</SectionHeader>
 				<div className="flex flex-col gap-2 px-5 py-2">
 					<p className="text-vscode-descriptionForeground text-sm m-0">{t("settings:rules.description")}</p>
 					<Button variant="secondary" className="py-1" onClick={() => setCreateDialogOpen(true)}>

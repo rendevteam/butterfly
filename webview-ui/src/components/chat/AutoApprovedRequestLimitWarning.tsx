@@ -1,5 +1,6 @@
 import React, { memo, useState } from "react"
 import { Trans } from "react-i18next"
+import { TriangleAlert } from "lucide-react"
 
 import type { ClineMessage } from "@ren-code/types"
 
@@ -32,7 +33,7 @@ export const AutoApprovedRequestLimitWarning = memo(({ message }: AutoApprovedRe
 	return (
 		<>
 			<div style={{ display: "flex", alignItems: "center", gap: "8px", color: "var(--vscode-foreground)" }}>
-				<span className="codicon codicon-warning" />
+				<TriangleAlert className="size-4" style={{ color: "var(--vscode-editorWarning-foreground)" }} />
 				<span style={{ fontWeight: "bold" }}>
 					<Trans i18nKey={titleKey} ns="chat" />
 				</span>

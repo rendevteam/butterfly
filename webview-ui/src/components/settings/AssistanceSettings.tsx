@@ -75,7 +75,7 @@ export const AssistanceSettings = ({ assistance, listApiConfigMeta, setCachedSta
 
 	return (
 		<div className={className} {...props}>
-			<SectionHeader description={t("settings:assistance.sectionHint")}>
+			<SectionHeader section="assistance" description={t("settings:assistance.sectionHint")}>
 				{t("settings:assistance.section")}
 			</SectionHeader>
 

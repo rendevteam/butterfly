@@ -49,6 +49,30 @@
 		"voice": "Voice",
 		"assistance": "Assistance"
 	},
+	"sectionDescriptions": {
+		"providers": "Configure the API providers, models, and credentials your assistant uses.",
+		"autocomplete": "Code autocomplete in the editor, powered by your assistant model.",
+		"autoApprove": "Define which operations your assistant can run without asking for approval.",
+		"slashCommands": "Create and manage slash commands for your workflows.",
+		"skills": "Manage your skills to run complex workflows with a single command.",
+		"rules": "Configure project and global rules that guide your assistant's behavior.",
+		"checkpoints": "Control the automatic backup of your work state.",
+		"notifications": "Adjust the sounds, notifications, and voice for tasks.",
+		"voice": "Audio transcription for voice input in the chat.",
+		"contextManagement": "Control how your assistant manages and condenses context.",
+		"terminal": "Configure terminal integration and output behavior.",
+		"modes": "Manage your assistant's operating modes.",
+		"personalization": "Customize your assistant's visual identity in the chat.",
+		"mcp": "Connect and manage your MCP servers.",
+		"worktrees": "Manage Git worktrees to work in parallel.",
+		"prompts": "Configure support prompts for quick actions.",
+		"ui": "Customize the appearance and behavior of the interface.",
+		"experimental": "Try experimental features at your own risk.",
+		"webSearch": "Configure the search engine used by the web search tool.",
+		"assistance": "Delegate tasks to a secondary model that works in parallel.",
+		"language": "Choose the interface language.",
+		"about": "Extension info, settings export, and community."
+	},
 	"assistance": {
 		"section": "Parallel assistance",
 		"sectionHint": "Delegate side-quests to a secondary model that works in parallel using its own tools while your main model continues the task. The secondary's actions are reported back as a one-line summary.",
@@ -97,11 +121,8 @@
 		"nameLabel": "Assistant name",
 		"nameHint": "Shown in all chat messages and the agent's responses.",
 		"namePlaceholder": "Ren",
-		"emojiLabel": "Representative emoji",
-		"emojiHint": "Pick one from the palette or type your own. You can also skip it.",
-		"emojiCustomPlaceholder": "Or type an emoji…",
-		"emojiCustomInvalid": "That doesn't look like an emoji. Try one like 🦎 or 🚀.",
-		"skipEmoji": "Skip emoji",
+		"iconLabel": "Representative icon",
+		"iconHint": "Pick one from the palette.",
 		"previewLabel": "Preview",
 		"colorLabel": "Thread line color",
 		"colorHint": "Color of the vertical line connecting chat blocks.",
@@ -109,7 +130,11 @@
 		"colorMint": "Mint",
 		"colorCyan": "Cyan",
 		"colorCoral": "Coral",
-		"colorAmber": "Amber"
+		"colorAmber": "Amber",
+		"colorNeutral": "Neutral",
+		"colorSteel": "Steel",
+		"colorPlum": "Plum",
+		"colorSlate": "Slate"
 	},
 	"about": {
 		"bugReport": {

@@ -111,7 +111,7 @@ export const AutoApproveSettings = ({
 
 	return (
 		<div {...props}>
-			<SectionHeader>{t("settings:sections.autoApprove")}</SectionHeader>
+			<SectionHeader section="autoApprove">{t("settings:sections.autoApprove")}</SectionHeader>
 
 			<Section>
 				<div className="space-y-4">

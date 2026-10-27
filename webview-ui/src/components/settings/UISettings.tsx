@@ -71,7 +71,7 @@ export const UISettings = ({
 
 	return (
 		<div {...props}>
-			<SectionHeader>{t("settings:sections.ui")}</SectionHeader>
+			<SectionHeader section="ui">{t("settings:sections.ui")}</SectionHeader>
 
 			<Section>
 				<div className="space-y-6">

@@ -101,8 +101,9 @@ const FileChangesPanel = memo(({ clineMessages, className }: FileChangesPanelPro
 
 	const fileCount = byPath.size
 
+	// C18.12 (2026-10-26): px-3→px-2 para alinear el chevron con la línea decorativa (ml-2=8px) y con CompactToolRow (px-2)
 	return (
-		<Collapsible open={panelExpanded} onOpenChange={setPanelExpanded} className={cn("px-3", className)}>
+		<Collapsible open={panelExpanded} onOpenChange={setPanelExpanded} className={cn("px-2", className)}>
 			<CollapsibleTrigger
 				className={cn(
 					"flex items-center gap-2 w-full py-2 rounded-md text-left text-vscode-foreground",

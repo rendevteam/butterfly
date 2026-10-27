@@ -59,14 +59,20 @@ import { ChatTextArea } from "./ChatTextArea"
 import { MAX_IMAGES_PER_MESSAGE } from "./ChatView"
 import { useSelectedModel } from "../ui/hooks/useSelectedModel"
 import {
+	ArrowLeftRight,
 	BookOpen,
 	CheckCheck,
+	ChevronDown,
+	ChevronUp,
+	CircleAlert,
 	CircleCheck,
+	CircleX,
 	Eye,
 	FileCode2,
 	FileDiff,
 	FolderTree,
 	Globe,
+	Lock,
 	GlobeCheck,
 	Link,
 	Image,
@@ -78,6 +84,7 @@ import {
 	Play,
 	Plus,
 	Search,
+	Server,
 	Split,
 	SquareArrowOutUpRight,
 	TerminalSquare,
@@ -90,11 +97,13 @@ import {
 	Check,
 	WandSparkles,
 	Gauge,
+	Handshake,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { PathTooltip } from "../ui/PathTooltip"
 import { OpenMarkdownPreviewButton } from "./OpenMarkdownPreviewButton"
 import { SeeNewChangesButtons } from "./SeeNewChangesButtons"
+import { AgentIcon } from "./AgentIcon"
 
 // Helper function to get previous todos before a specific message
 function getPreviousTodos(messages: ClineMessage[], currentMessageTs: number): any[] {
@@ -213,7 +222,7 @@ export const ChatRowContent = ({
 		clineMessages,
 		currentTaskItem,
 		enableCheckpoints,
-		agentEmoji,
+		agentIcon,
 	} = useExtensionState()
 	const { info: model } = useSelectedModel(apiConfiguration)
 	const [isEditing, setIsEditing] = useState(false)
@@ -328,9 +337,7 @@ export const ChatRowContent = ({
 					isMcpServerResponding ? (
 						<ProgressIndicator />
 					) : (
-						<span
-							className="codicon codicon-server"
-							style={{ color: "var(--rencode-chatrow-icon)", marginBottom: "-1.5px" }}></span>
+						<Server className="rencode-chatrow-icon" aria-label="MCP server icon" />
 					),
 					<span style={{ color: normalColor }}>
 						{mcpServerUse.type === "use_mcp_tool"
@@ -340,13 +347,8 @@ export const ChatRowContent = ({
 				]
 			case "completion_result":
 				return [
-					// C9.03 (2026-08-19): Emoji personalizable en lugar de CircleCheckBig
-					<span
-						className="rencode-chatrow-icon"
-						style={{ fontSize: 16, display: "flex", alignItems: "center", justifyContent: "center" }}
-						aria-label="Agent icon">
-						{agentEmoji || "🦎"}
-					</span>,
+					// C19.02 (2026-10-26): Lucide icon personalizable del agente
+					<AgentIcon name={agentIcon} className="rencode-chatrow-icon" aria-label="Agent icon" />,
 					<span>{t("chat:taskCompleted")}</span>,
 				]
 			case "api_req_rate_limit_wait":
@@ -354,37 +356,22 @@ export const ChatRowContent = ({
 			case "api_req_retry_delayed":
 				return []
 			case "api_req_started":
-				const getIconSpan = (iconName: string, color: string) => (
-					<div
-						style={{
-							width: 16,
-							height: 16,
-							display: "flex",
-							alignItems: "center",
-							justifyContent: "center",
-						}}>
-						<span
-							className={`codicon codicon-${iconName}`}
-							style={{ color, fontSize: 16, marginBottom: "-1.5px" }}
-						/>
-					</div>
-				)
 				return [
 					apiReqCancelReason !== null && apiReqCancelReason !== undefined ? (
 						apiReqCancelReason === "user_cancelled" ? (
-							getIconSpan("error", cancelledColor)
+							<CircleAlert className="rencode-chatrow-icon" style={{ color: cancelledColor }} />
 						) : (
-							getIconSpan("error", errorColor)
+							<CircleAlert className="rencode-chatrow-icon" style={{ color: errorColor }} />
 						)
 					) : cost !== null && cost !== undefined ? (
 						// Iteración 09 apéndice (2026-07-11): CircleCheck para API exitosa
 						<CircleCheck className="rencode-chatrow-icon" />
 					) : apiRequestFailedMessage ? (
-						getIconSpan("error", errorColor)
+						<CircleAlert className="rencode-chatrow-icon" style={{ color: errorColor }} />
 					) : isLast ? (
 						<ProgressIndicator />
 					) : (
-						getIconSpan("arrow-swap", "var(--rencode-chatrow-icon)")
+						<ArrowLeftRight className="rencode-chatrow-icon" />
 					),
 					apiReqCancelReason !== null && apiReqCancelReason !== undefined ? (
 						apiReqCancelReason === "user_cancelled" ? (
@@ -465,12 +452,6 @@ export const ChatRowContent = ({
 	}, [message.type, message.ask, message.partial, message.text])
 
 	if (tool) {
-		const toolIcon = (name: string) => (
-			<span
-				className={`codicon codicon-${name}`}
-				style={{ color: "var(--vscode-foreground)", marginBottom: "-1.5px" }}></span>
-		)
-
 		switch (tool.tool as string) {
 			case "editedExistingFile":
 			case "appliedDiff":
@@ -502,10 +483,7 @@ export const ChatRowContent = ({
 					<>
 						<div style={headerStyle}>
 							{tool.isProtected ? (
-								<span
-									className="codicon codicon-lock"
-									style={{ color: "var(--vscode-editorWarning-foreground)", marginBottom: "-1.5px" }}
-								/>
+								<Lock className="rencode-chatrow-icon" style={{ color: "var(--vscode-editorWarning-foreground)" }} />
 							) : (
 								<WandSparkles className="rencode-chatrow-icon" />
 							)}
@@ -515,7 +493,7 @@ export const ChatRowContent = ({
 									? t("chat:fileOperations.wantsToEditOutsideWorkspace")
 									: t("chat:fileOperations.wantsToEdit")} animate={isLast} />
 						</div>
-						<div className="pl-6">
+						<div className="rencode-border-l ml-2 pl-4">
 							<CodeAccordion
 								path={tool.path}
 								code={unifiedDiff ?? tool.content ?? tool.diff ?? ""}
@@ -535,10 +513,7 @@ export const ChatRowContent = ({
 					<>
 						<div style={headerStyle}>
 							{tool.isProtected ? (
-								<span
-									className="codicon codicon-lock"
-									style={{ color: "var(--vscode-editorWarning-foreground)", marginBottom: "-1.5px" }}
-								/>
+								<Lock className="rencode-chatrow-icon" style={{ color: "var(--vscode-editorWarning-foreground)" }} />
 							) : (
 								<Plus className="rencode-chatrow-icon" />
 							)}
@@ -554,7 +529,7 @@ export const ChatRowContent = ({
 												})}
 							</span>
 						</div>
-						<div className="pl-6">
+						<div className="rencode-border-l ml-2 pl-4">
 							<CodeAccordion
 								path={tool.path}
 								code={unifiedDiff ?? tool.diff}
@@ -637,7 +612,7 @@ export const ChatRowContent = ({
 								animate={isLast}
 							/>
 						</div>
-						<div className="pl-6">
+						<div className="rencode-border-l ml-2 pl-4">
 							<ToolUseBlock>
 								<ToolUseBlockHeader
 									className="group"
@@ -656,7 +631,7 @@ export const ChatRowContent = ({
 									</PathTooltip>
 									<div style={{ flexGrow: 1 }}></div>
 									<SquareArrowOutUpRight
-										className="w-4 shrink-0 codicon codicon-link-external opacity-0 group-hover:opacity-100 transition-opacity"
+										className="w-4 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
 										style={{ fontSize: 13.5, margin: "1px 0" }}
 									/>
 								</ToolUseBlockHeader>
@@ -701,8 +676,11 @@ export const ChatRowContent = ({
 										</VSCodeBadge>
 									)}
 								</div>
-								<span
-									className={`codicon codicon-chevron-${isExpanded ? "up" : "down"} opacity-0 group-hover:opacity-100 transition-opacity duration-200`}></span>
+								{isExpanded ? (
+									<ChevronUp className="size-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+								) : (
+									<ChevronDown className="size-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+								)}
 							</ToolUseBlockHeader>
 							{isExpanded && (skillInfo.args || skillInfo.description) && (
 								<div
@@ -748,7 +726,7 @@ export const ChatRowContent = ({
 								animate={isLast}
 							/>
 						</div>
-						<div className="pl-6">
+						<div className="rencode-border-l ml-2 pl-4">
 							<CodeAccordion
 								path={tool.path}
 								code={tool.content}
@@ -774,7 +752,7 @@ export const ChatRowContent = ({
 										: t("chat:directoryOperations.didViewRecursive")}
 							</span>
 						</div>
-						<div className="pl-6">
+						<div className="rencode-border-l ml-2 pl-4">
 							<CodeAccordion
 								path={tool.path}
 								code={tool.content}
@@ -814,7 +792,7 @@ export const ChatRowContent = ({
 								)}
 							</span>
 						</div>
-						<div className="pl-6">
+						<div className="rencode-border-l ml-2 pl-4">
 							<CodeAccordion
 								path={tool.path! + (tool.filePattern ? `/(${tool.filePattern})` : "")}
 								code={tool.content}
@@ -929,7 +907,7 @@ export const ChatRowContent = ({
 							<CheckCheck className="rencode-chatrow-icon" />
 							<span>{t("chat:subtasks.wantsToFinish")}</span>
 						</div>
-						<div className="text-muted-foreground pl-6">
+						<div className="text-muted-foreground rencode-border-l ml-2 pl-4">
 							<MarkdownBlock markdown={t("chat:subtasks.completionInstructions")} />
 						</div>
 					</>
@@ -973,8 +951,11 @@ export const ChatRowContent = ({
 										</VSCodeBadge>
 									)}
 								</div>
-								<span
-									className={`codicon codicon-chevron-${isExpanded ? "up" : "down"} opacity-0 group-hover:opacity-100 transition-opacity duration-200`}></span>
+								{isExpanded ? (
+									<ChevronUp className="size-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+								) : (
+									<ChevronDown className="size-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+								)}
 							</ToolUseBlockHeader>
 							{isExpanded && (slashCommandInfo.args || slashCommandInfo.description) && (
 								<div
@@ -1009,10 +990,7 @@ export const ChatRowContent = ({
 					<>
 						<div style={headerStyle}>
 							{tool.isProtected ? (
-								<span
-									className="codicon codicon-lock"
-									style={{ color: "var(--vscode-editorWarning-foreground)", marginBottom: "-1.5px" }}
-								/>
+								<Lock className="rencode-chatrow-icon" style={{ color: "var(--vscode-editorWarning-foreground)" }} />
 							) : (
 								<Image className="rencode-chatrow-icon" />
 							)}
@@ -1027,7 +1005,7 @@ export const ChatRowContent = ({
 							</span>
 						</div>
 						{message.type === "ask" && (
-							<div className="pl-6">
+							<div className="rencode-border-l ml-2 pl-4">
 								<ToolUseBlock>
 									<div className="p-2">
 										<div className="mb-2 break-words">{tool.content}</div>
@@ -1251,18 +1229,13 @@ export const ChatRowContent = ({
 					return (
 						<div className="group">
 							<div style={headerStyle}>
-								{/* C9.03 (2026-08-19): Emoji personalizable en lugar de ícono Bot */}
-								<span
-									className="rencode-chatrow-icon"
-									style={{ fontSize: 16, display: "flex", alignItems: "center", justifyContent: "center" }}
-									aria-label="Agent icon">
-									{agentEmoji || "🦎"}
-								</span>
+								{/* C19.02 (2026-10-26): Lucide icon personalizable del agente */}
+								<AgentIcon name={agentIcon} className="rencode-chatrow-icon" aria-label="Agent icon" />
 								<span>{t("chat:text.rooSaid")}</span>
 								<div style={{ flexGrow: 1 }} />
 								<OpenMarkdownPreviewButton markdown={message.text} />
 							</div>
-							<div className="pl-6">
+							<div className="rencode-border-l ml-2 pl-4">
 								<Markdown markdown={message.text} partial={message.partial} />
 								{message.images && message.images.length > 0 && (
 									<div style={{ marginTop: "10px" }}>
@@ -1283,8 +1256,8 @@ export const ChatRowContent = ({
 								{/* Iteration 16 (2026-07-10): Text uses --vscode-foreground to reduce oversaturation; icon retains semantic color */}
 								<span>{t("chat:feedback.youSaid")}</span>
 							</div>
-							{/* C8.01c (2026-08-17): mismo estilo que mensaje del agente (pl-6, sin caja) */}
-							<div className="pl-6">
+							{/* (2026-10-26): mismo estilo que los demás bloques (línea decorativa + indentación unificada) */}
+							<div className="rencode-border-l ml-2 pl-4">
 								{isEditing ? (
 									<div className="flex flex-col gap-2">
 										<ChatTextArea
@@ -1513,11 +1486,12 @@ export const ChatRowContent = ({
 									: level === "high"
 										? t("chat:contextStatus.high", { percent: budgetData?.percent })
 										: ""
+						// C18.10 (2026-10-26): Estilizar fila context_status igual a la fila de estado estándar (sin opacidad atenuada ni color de ícono custom)
 						return (
-							<div style={{ opacity: 0.6, padding: "4px 0" }}>
-								<div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-									<Gauge size={14} style={{ color: "var(--rencode-color-ren)", flexShrink: 0 }} />
-									<span style={{ fontSize: "12px", color: "var(--vscode-foreground)" }}>{text}</span>
+							<div style={{ padding: "4px 0" }}>
+								<div style={{ display: "flex", alignItems: "center", gap: "var(--rencode-chatrow-header-gap)" }}>
+									<Gauge className="rencode-chatrow-icon" />
+									<span style={{ color: normalColor, fontSize: "var(--rencode-chatrow-status-size)", fontWeight: "var(--rencode-chatrow-status-weight)" }}>{text}</span>
 								</div>
 							</div>
 						)
@@ -1535,15 +1509,10 @@ export const ChatRowContent = ({
 							return (
 								<>
 									<div style={headerStyle}>
-										<span
-											className="codicon codicon-terminal-cmd"
-											style={{
-												color: "var(--vscode-foreground)",
-												marginBottom: "-1.5px",
-											}}></span>
+										<Play className="rencode-chatrow-icon" aria-label="Slash command icon" />
 										<span>{t("chat:slashCommand.didRun")}</span>
 									</div>
-									<div className="pl-6">
+									<div className="rencode-border-l ml-2 pl-4">
 										<ToolUseBlock>
 											<ToolUseBlockHeader
 												style={{
@@ -1688,16 +1657,13 @@ export const ChatRowContent = ({
 				}
 				case "assistance_request": {
 					// C17.05 (2026-10-25): render a clean delegation record, never the raw JSON.
-					// The live "Asistente en paralelo" card shows the dynamic progress; this row is
-					// the permanent chat-history record of the delegation.
+					// C19.01 (2026-10-26): Handshake Lucide icon replacing 🤝 emoji.
 					const req = safeJsonParse<{ job_id?: string; task?: string; profile?: string }>(message.text, {})
 					const taskText = req?.task ?? ""
 					const profileText = req?.profile ?? ""
 					return (
 						<div style={{ marginTop: 10 }} className="flex items-start gap-2">
-							<span style={{ fontSize: 16 }} aria-hidden>
-								🤝
-							</span>
+							<Handshake className="rencode-chatrow-icon" aria-hidden />
 							<div className="min-w-0">
 								<div className="text-xs font-medium" style={{ color: "var(--rencode-chatrow-icon)" }}>
 									{t("chat:assistanceRequest.title")}
@@ -1717,15 +1683,16 @@ export const ChatRowContent = ({
 					)
 				}
 				case "assistance_result": {
-					// Terminal record: the result is delivered to the primary model, not the user —
-					// keep this quiet and never show the raw JSON payload.
+					// C19.01 (2026-10-26): Lucide icons replacing ✖️/✅ emojis.
 					const res = safeJsonParse<{ job_id?: string; status?: string; summary?: string }>(message.text, {})
 					const isError = res?.status === "error"
 					return (
 						<div style={{ marginTop: 10 }} className="flex items-start gap-2">
-							<span style={{ fontSize: 16 }} aria-hidden>
-								{isError ? "✖️" : "✅"}
-							</span>
+							{isError ? (
+								<CircleX className="rencode-chatrow-icon" aria-hidden />
+							) : (
+								<CircleCheck className="rencode-chatrow-icon" aria-hidden />
+							)}
 							<div className="text-xs" style={{ color: "var(--vscode-descriptionForeground)" }}>
 								{t(isError ? "chat:assistanceRequest.resolvedError" : "chat:assistanceRequest.resolved")}
 							</div>
@@ -1849,7 +1816,8 @@ export const ChatRowContent = ({
 									{title}
 								</div>
 							)}
-							<div className="flex flex-col gap-2 ml-6">
+							{/* C18.11 (2026-10-26): Homologar línea decorativa del body con el resto de filas (rencode-border-l) */}
+							<div className="flex flex-col gap-2 ml-2 pl-4 rencode-border-l">
 								<Markdown
 									markdown={message.partial === true ? message?.text : followUpData?.question}
 								/>

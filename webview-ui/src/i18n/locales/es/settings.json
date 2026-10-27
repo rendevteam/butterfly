@@ -49,6 +49,30 @@
 		"voice": "Voz",
 		"assistance": "Asistencia"
 	},
+	"sectionDescriptions": {
+		"providers": "Configura los proveedores de API, los modelos y las credenciales que usa tu asistente.",
+		"autocomplete": "Autocompletado de código en el editor, impulsado por tu modelo de asistente.",
+		"autoApprove": "Define qué operaciones tu asistente puede ejecutar sin pedirte aprobación.",
+		"slashCommands": "Crea y gestiona comandos de barra para tus flujos de trabajo.",
+		"skills": "Gestiona tus skills para ejecutar flujos complejos con una sola orden.",
+		"rules": "Configura reglas de proyecto y globales que guían el comportamiento del asistente.",
+		"checkpoints": "Controla el resguardo automático del estado de tu trabajo.",
+		"notifications": "Ajusta los sonidos, las notificaciones y la voz de las tareas.",
+		"voice": "Transcripción de audio para entrada por voz en el chat.",
+		"contextManagement": "Controla cómo tu asistente gestiona y condensa el contexto.",
+		"terminal": "Configura la integración con la terminal y el comportamiento de la salida.",
+		"modes": "Gestiona los modos de operación de tu asistente.",
+		"personalization": "Personaliza la identidad visual de tu asistente en el chat.",
+		"mcp": "Conecta y gestiona tus servidores MCP.",
+		"worktrees": "Gestiona worktrees de Git para trabajar en paralelo.",
+		"prompts": "Configura indicaciones de soporte para acciones rápidas.",
+		"ui": "Personaliza la apariencia y el comportamiento de la interfaz.",
+		"experimental": "Prueba funcionalidades experimentales bajo tu propio riesgo.",
+		"webSearch": "Configura el motor de búsqueda usado por la herramienta de búsqueda web.",
+		"assistance": "Delega tareas a un modelo secundario que trabaja en paralelo.",
+		"language": "Elige el idioma de la interfaz.",
+		"about": "Información de la extensión, exportación de configuración y comunidad."
+	},
 	"assistance": {
 		"section": "Asistencia en paralelo",
 		"sectionHint": "Delega side-quests a un modelo secundario que trabaja en paralelo usando sus propias herramientas mientras tu modelo principal sigue con la tarea. Las acciones del secundario se reportan como un resumen de una línea.",
@@ -97,11 +121,8 @@
 		"nameLabel": "Nombre de tu asistente",
 		"nameHint": "Se verá en todos los mensajes del chat y en las respuestas del agente.",
 		"namePlaceholder": "Ren",
-		"emojiLabel": "Emoji representativo",
-		"emojiHint": "Elige uno de la paleta o escribe el tuyo. También puedes omitirlo.",
-		"emojiCustomPlaceholder": "O escribe un emoji…",
-		"emojiCustomInvalid": "Eso no parece un emoji. Prueba con uno como 🦎 o 🚀.",
-		"skipEmoji": "Omitir emoji",
+		"iconLabel": "Icono representativo",
+		"iconHint": "Elige uno de la paleta.",
 		"previewLabel": "Vista previa",
 		"colorLabel": "Color del hilo conductor",
 		"colorHint": "Color de la línea vertical que une los bloques del chat.",
@@ -109,7 +130,11 @@
 		"colorMint": "Menta",
 		"colorCyan": "Cian",
 		"colorCoral": "Coral",
-		"colorAmber": "Ámbar"
+		"colorAmber": "Ámbar",
+		"colorNeutral": "Neutral",
+		"colorSteel": "Acero",
+		"colorPlum": "Ciruela",
+		"colorSlate": "Pizarra"
 	},
 	"about": {
 		"bugReport": {

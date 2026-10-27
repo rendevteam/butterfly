@@ -1,7 +1,7 @@
 import React, { useState, useCallback, memo, useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import { VSCodeButton } from "@vscode/webview-ui-toolkit/react"
-import { BookOpenText, MessageCircleWarning, Copy, Check, Microscope, Info } from "lucide-react"
+import { BookOpenText, MessageCircleWarning, Copy, Check, ChevronDown, ChevronUp, Microscope, Info } from "lucide-react"
 
 import { useCopyToClipboard } from "@src/utils/clipboard"
 import { vscode } from "@src/utils/vscode"
@@ -214,10 +214,10 @@ export const ErrorRow = memo(
 									appearance="icon"
 									className="p-0.75 h-6 mr-1 text-vscode-editor-foreground flex items-center justify-center bg-transparent"
 									onClick={handleCopy}>
-									<span className={`codicon codicon-${showCopySuccess ? "check" : "copy"}`} />
+									{showCopySuccess ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
 								</VSCodeButton>
 							)}
-							<span className={`codicon codicon-chevron-${isExpanded ? "up" : "down"}`} />
+							{isExpanded ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />}
 						</div>
 					</div>
 					{isExpanded && (

@@ -1,99 +1,67 @@
 import { useMemo, useState } from "react"
 import { ArrowLeft, Sparkles } from "lucide-react"
 
-import { DEFAULT_AGENT_EMOJI, DEFAULT_AGENT_NAME, AGENT_BORDER_COLORS, type AgentBorderColor } from "@ren-code/types"
+import { DEFAULT_AGENT_NAME, AGENT_BORDER_COLORS, type AgentBorderColor } from "@ren-code/types"
+import { AGENT_ICON_PALETTE, AgentIcon, type AgentIconName } from "../chat/AgentIcon"
 
 import { useAppTranslation } from "@src/i18n/TranslationContext"
 import { Button, Input } from "@src/components/ui"
 
 /**
  * C9.01 (2026-08-18): Agent naming — onboarding step.
+ * C19.02 (2026-10-26): Migrated from emoji palette to Lucide icon palette.
  *
  * Lets the user give their assistant a display name and a representative
- * emoji. Both are optional: empty/invalid values fall back to the defaults
- * ("Ren" / "🦎"). This is a purely presentational concern — the internal
- * agent identity remains "Ren" (see ciclo9/agent-naming.md).
- *
- * In v1 the emoji is captured (for future iterations) but is NOT injected
- * into the chat status messages (decision D1). Only the name is injected
- * via i18next `defaultVariables` (see TranslationContext.tsx).
+ * Lucide icon. Both are optional: empty/invalid values fall back to the
+ * defaults ("Ren" / "bot").
  */
 
-/** A small curated palette. Always valid. */
-const EMOJI_PALETTE = ["🦎", "🚀", "🤖", "🧠", "🐙", "⚡", "🎯", "🛠️", "🔮", "🐉", "✨", "🌟"]
-
-/**
- * Matches at least one Extended_Pictographic code point (the standard way to
- * detect emoji in JS). We then cap the length so a whole word cannot sneak in.
- */
-const EMOJI_REGEX = /\p{Extended_Pictographic}/u
-
-const isValidEmoji = (value: string): boolean => {
-	const trimmed = value.trim()
-	if (!trimmed) {
-		return false
-	}
-	// Cap at 4 code points to allow ZWJ/flag/Variation-Selector sequences
-	// while rejecting normal words.
-	if (Array.from(trimmed).length > 4) {
-		return false
-	}
-	return EMOJI_REGEX.test(trimmed)
-}
-
-/** C9.03b (2026-08-19): Muestra visual de cada acento (hex light, solo para el swatch). */
+/** C9.03b (2026-08-19) + C19.02 (2026-10-26): Swatches for the expanded palette. */
 const COLOR_SWATCHES: Record<AgentBorderColor, string> = {
 	navy: "#203285",
 	mint: "#06c79c",
 	cyan: "#0e9894",
 	coral: "#e8457c",
 	amber: "#b45309",
+	neutral: "#6b7280",
+	steel: "#4a6fa5",
+	plum: "#7c3aed",
+	slate: "#475569",
 }
 
 export interface AgentNamingStepProps {
 	initialName?: string | null
-	initialEmoji?: string | null
+	initialIcon?: string | null
 	initialColor?: string | null
 	onBack: () => void
 	/** Called with the chosen identity. Empty/undefined fields mean "use defaults". */
-	onContinue: (identity: { agentName?: string; agentEmoji?: string; agentColor?: AgentBorderColor }) => void
+	onContinue: (identity: { agentName?: string; agentIcon?: string; agentColor?: AgentBorderColor }) => void
 }
 
-export const AgentNamingStep = ({ initialName, initialEmoji, initialColor, onBack, onContinue }: AgentNamingStepProps) => {
+export const AgentNamingStep = ({ initialName, initialIcon, initialColor, onBack, onContinue }: AgentNamingStepProps) => {
 	const { t } = useAppTranslation()
 
 	const [name, setName] = useState<string>(initialName ?? "")
-	const [emoji, setEmoji] = useState<string>(initialEmoji ?? "")
-	const [customEmoji, setCustomEmoji] = useState<string>(initialEmoji && !EMOJI_PALETTE.includes(initialEmoji) ? initialEmoji : "")
+	const [icon, setIcon] = useState<AgentIconName | "">((initialIcon as AgentIconName) ?? "")
 	const [showPreview, setShowPreview] = useState(false)
 	// C9.03 (2026-08-19): Color del hilo conductor
 	const [color, setColor] = useState<AgentBorderColor>((initialColor as AgentBorderColor) ?? "navy")
 
-	// Resolve the effective values that will be persisted / previewed.
 	const effectiveName = useMemo(() => name.trim() || DEFAULT_AGENT_NAME, [name])
-	const selectedEmoji = emoji || customEmoji
-	const effectiveEmoji = useMemo(
-		() => (selectedEmoji && isValidEmoji(selectedEmoji) ? selectedEmoji.trim() : ""),
-		[selectedEmoji],
-	)
-	const customInvalid = customEmoji.trim().length > 0 && !isValidEmoji(customEmoji)
+	const effectiveIcon = icon || "bot"
 
 	const handleContinue = () => {
 		onContinue({
 			agentName: name.trim() || undefined,
-			agentEmoji: effectiveEmoji || undefined,
+			agentIcon: effectiveIcon === "bot" ? undefined : effectiveIcon,
 			agentColor: color === "navy" ? undefined : color,
 		})
 	}
 
 	const handleSkip = () => {
-		// Reset local state to defaults and continue.
 		onContinue({})
 	}
 
-	// The live preview resolves {{agentName}} explicitly so it updates as the
-	// user types (independent of the global defaultVariables, which only
-	// change once the identity is persisted).
 	const preview = (key: string) => t(key, { agentName: effectiveName })
 
 	return (
@@ -120,42 +88,27 @@ export const AgentNamingStep = ({ initialName, initialEmoji, initialColor, onBac
 				<p className="text-xs text-vscode-descriptionForeground m-0">{t("welcome:agentNaming.nameHint")}</p>
 			</div>
 
-			{/* Emoji */}
+			{/* C19.02: Icon (was Emoji) */}
 			<div className="flex flex-col gap-1.5">
-				<label className="text-sm font-semibold">{t("welcome:agentNaming.emojiLabel")}</label>
-				<p className="text-xs text-vscode-descriptionForeground m-0">{t("welcome:agentNaming.emojiHint")}</p>
+				<label className="text-sm font-semibold">{t("welcome:agentNaming.iconLabel")}</label>
+				<p className="text-xs text-vscode-descriptionForeground m-0">{t("welcome:agentNaming.iconHint")}</p>
 
 				<div className="flex flex-wrap gap-1.5 my-1">
-					{EMOJI_PALETTE.map((e) => (
+					{AGENT_ICON_PALETTE.map((iconName) => (
 						<button
-							key={e}
+							key={iconName}
 							type="button"
-							data-testid={`agent-naming-emoji-${e}`}
-							onClick={() => {
-								setEmoji(e)
-								setCustomEmoji("")
-							}}
-							className={`cursor-pointer text-xl leading-none rounded-md p-2 transition-colors border ${
-								emoji === e && !customEmoji
+							data-testid={`agent-naming-icon-${iconName}`}
+							onClick={() => setIcon(iconName)}
+							className={`cursor-pointer rounded-md p-2 transition-colors border ${
+								icon === iconName
 									? "border-[var(--rencode-color-ren)] bg-[var(--vscode-button-background)]/20"
 									: "border-transparent hover:bg-[var(--vscode-button-background)]/20"
 							}`}>
-							{e}
+							<AgentIcon name={iconName} className="size-5" />
 						</button>
 					))}
 				</div>
-
-				<Input
-					data-testid="agent-naming-emoji-custom"
-					value={customEmoji}
-					placeholder={t("welcome:agentNaming.emojiCustomPlaceholder")}
-					maxLength={4}
-					onChange={(e) => {
-						setCustomEmoji(e.target.value)
-						setEmoji("")
-					}}
-				/>
-				{customInvalid && <p className="text-xs text-[var(--vscode-errorForeground)] m-0">{t("welcome:agentNaming.emojiCustomInvalid")}</p>}
 
 				<button
 					type="button"
@@ -191,7 +144,7 @@ export const AgentNamingStep = ({ initialName, initialEmoji, initialColor, onBac
 					))}
 				</div>
 			</div>
-	
+
 			{/* Preview */}
 			<div className="flex flex-col gap-2">
 				<div className="flex items-center justify-between">
@@ -208,11 +161,8 @@ export const AgentNamingStep = ({ initialName, initialEmoji, initialColor, onBac
 				{showPreview && (
 					<div className="flex flex-col gap-2 rounded-lg border border-[var(--vscode-panel-border)] bg-[var(--vscode-textCodeBlock-background)] p-3">
 						<div className="flex items-center gap-2">
-							<span className="rencode-chatrow-icon" aria-hidden>
-								<Sparkles strokeWidth={1.5} />
-							</span>
+							<AgentIcon name={effectiveIcon} className="size-4" style={{ color: COLOR_SWATCHES[color] }} aria-hidden />
 							<span className="font-bold">{effectiveName}</span>
-							{effectiveEmoji && <span aria-hidden>{effectiveEmoji}</span>}
 						</div>
 						<p className="text-sm m-0 text-vscode-foreground">{preview("chat:fileOperations.wantsToRead")}</p>
 						<p className="text-sm m-0 text-vscode-foreground">{preview("chat:fileOperations.wantsToEdit")}</p>
@@ -227,7 +177,7 @@ export const AgentNamingStep = ({ initialName, initialEmoji, initialColor, onBac
 					{t("welcome:providerSignup.goBack")}
 				</Button>
 				<Button onClick={handleContinue} variant="primary" data-testid="agent-naming-continue">
-					{t("welcome:agentNaming.continue")} →
+					{t("welcome:agentNaming.continue")}
 				</Button>
 			</div>
 		</div>

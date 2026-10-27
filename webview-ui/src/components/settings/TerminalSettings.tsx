@@ -105,7 +105,7 @@ export const TerminalSettings = ({
 
 	return (
 		<div className={cn("flex flex-col", className)} {...props}>
-			<SectionHeader>{t("settings:sections.terminal")}</SectionHeader>
+			<SectionHeader section="terminal">{t("settings:sections.terminal")}</SectionHeader>
 
 			<Section>
 				{/* Basic Settings */}

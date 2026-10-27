@@ -23,7 +23,7 @@ export const LanguageSettings = ({ language, setCachedStateField, className, ...
 
 	return (
 		<div className={cn("flex flex-col gap-2", className)} {...props}>
-			<SectionHeader>{t("settings:sections.language")}</SectionHeader>
+			<SectionHeader section="language">{t("settings:sections.language")}</SectionHeader>
 
 			<Section>
 				<SearchableSetting

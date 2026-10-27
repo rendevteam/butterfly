@@ -55,7 +55,7 @@ export const AutocompleteSettings = ({ value, onChange }: AutocompleteSettingsPr
 
 	return (
 		<div>
-			<SectionHeader>{t("settings:sections.autocomplete")}</SectionHeader>
+			<SectionHeader section="autocomplete">{t("settings:sections.autocomplete")}</SectionHeader>
 
 			<Section>
 				<SearchableSetting

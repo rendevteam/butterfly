@@ -10,11 +10,9 @@
 		"nameLabel": "Nombre de tu asistente",
 		"nameHint": "Se verá tal cual lo ingreses. Lo puedes modificar más adelante si deseas.",
 		"namePlaceholder": "Ren",
-		"emojiLabel": "Emoji representativo",
-		"emojiHint": "Elige uno de la paleta o escribe el tuyo. También puedes omitirlo.",
-		"emojiCustomPlaceholder": "O escribe un emoji…",
-		"emojiCustomInvalid": "Eso no parece un emoji. Prueba con uno como 🦎 o 🚀.",
-		"skip": "Omitir — Usar Ren 🦎",
+		"iconLabel": "Icono representativo",
+		"iconHint": "Elige uno de la paleta. También puedes omitirlo.",
+		"skip": "Omitir — Usar defaults",
 		"previewLabel": "Vista previa",
 		"previewToggle": "Previsualizar",
 		"continue": "Elige tu proveedor",
@@ -24,7 +22,11 @@
 		"color_mint": "Menta",
 		"color_cyan": "Cian",
 		"color_coral": "Coral",
-		"color_amber": "Ámbar"
+		"color_amber": "Ámbar",
+		"color_neutral": "Neutral",
+		"color_steel": "Acero",
+		"color_plum": "Ciruela",
+		"color_slate": "Pizarra"
 	},
 	"providerSignup": {
 		"heading": "Elige tu proveedor",

@@ -174,7 +174,7 @@ export const ContextManagementSettings = ({
 	}
 	return (
 		<div className={cn("flex flex-col gap-2", className)} {...props}>
-			<SectionHeader description={t("settings:contextManagement.description")}>
+			<SectionHeader section="contextManagement" description={t("settings:contextManagement.description")}>
 				{t("settings:sections.contextManagement")}
 			</SectionHeader>
 

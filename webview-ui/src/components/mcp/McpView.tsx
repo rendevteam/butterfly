@@ -36,7 +36,7 @@ const McpView = () => {
 
 	return (
 		<div>
-			<SectionHeader>{t("mcp:title")}</SectionHeader>
+			<SectionHeader section="mcp">{t("mcp:title")}</SectionHeader>
 
 			<Section>
 				<div

@@ -30,7 +30,7 @@ export const CheckpointSettings = ({
 	const { t } = useAppTranslation()
 	return (
 		<div {...props}>
-			<SectionHeader>{t("settings:sections.checkpoints")}</SectionHeader>
+			<SectionHeader section="checkpoints">{t("settings:sections.checkpoints")}</SectionHeader>
 
 			<Section>
 				<SearchableSetting

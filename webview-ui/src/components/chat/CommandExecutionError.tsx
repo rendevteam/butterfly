@@ -1,6 +1,7 @@
 import { useCallback } from "react"
 import { useTranslation, Trans } from "react-i18next"
 import { VSCodeLink } from "@vscode/webview-ui-toolkit/react"
+import { TriangleAlert } from "lucide-react"
 import { buildDocLink } from "../../utils/docLinks"
 
 export const CommandExecutionError = () => {
@@ -15,7 +16,7 @@ export const CommandExecutionError = () => {
 		<div className="text-sm bg-[color-mix(in_srgb,var(--vscode-editor-background)_92%,var(--vscode-editorWarning-foreground))] rounded-lg p-3 ml-6">
 			<div className="flex flex-col gap-2">
 				<div className="flex items-center">
-					<i className="codicon codicon-warning mr-1 text-vscode-editorWarning-foreground" />
+					<TriangleAlert className="mr-1 size-4 text-vscode-editorWarning-foreground" />
 					<span className="text-vscode-editorWarning-foreground font-semibold">
 						{t("chat:shellIntegration.title")}
 					</span>

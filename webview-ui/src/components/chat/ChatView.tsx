@@ -4,6 +4,7 @@ import { Virtuoso, type VirtuosoHandle } from "react-virtuoso"
 import removeMd from "remove-markdown"
 import useSound from "use-sound"
 import { LRUCache } from "lru-cache"
+import { ChevronDown, History } from "lucide-react"
 
 import { useDebounceEffect } from "@src/utils/useDebounceEffect"
 import { appendImages } from "@src/utils/imageUtils"
@@ -1802,7 +1803,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 											variant="secondary"
 											className={hasLatestCheckpoint ? "flex-1 mr-[6px]" : "flex-[2]"}
 											onClick={handleScrollToBottomAndResetCheckpointCursor}>
-											<span className="codicon codicon-chevron-down"></span>
+											<ChevronDown className="size-4" />
 										</Button>
 									</StandardTooltip>
 									{hasLatestCheckpoint && (
@@ -1812,7 +1813,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 												className="flex-1 ml-[6px]"
 												onClick={handleScrollToLatestCheckpoint}
 												aria-label={t("chat:scrollToLatestCheckpoint")}>
-												<span className="codicon codicon-history"></span>
+												<History className="size-4" />
 											</Button>
 										</StandardTooltip>
 									)}

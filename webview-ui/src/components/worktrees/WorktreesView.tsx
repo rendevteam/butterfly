@@ -8,6 +8,7 @@ import { useAppTranslation } from "@/i18n/TranslationContext"
 import { vscode } from "@/utils/vscode"
 
 import { SectionHeader } from "../settings/SectionHeader"
+import { sectionIcons } from "../settings/sectionIcons"
 
 import { CreateWorktreeModal } from "./CreateWorktreeModal"
 import { DeleteWorktreeModal } from "./DeleteWorktreeModal"
@@ -136,7 +137,7 @@ export const WorktreesView = () => {
 	if (!isGitRepo) {
 		return (
 			<div>
-				<SectionHeader>{t("worktrees:title")}</SectionHeader>
+				<SectionHeader icon={sectionIcons.worktrees}>{t("worktrees:title")}</SectionHeader>
 				<div className="px-5 text-sm">
 					<p className="text-vscode-descriptionForeground">{t("worktrees:description")}</p>
 					<p>{t("worktrees:notGitRepo")}</p>
@@ -148,7 +149,7 @@ export const WorktreesView = () => {
 	if (isMultiRoot) {
 		return (
 			<div>
-				<SectionHeader>{t("worktrees:title")}</SectionHeader>
+				<SectionHeader icon={sectionIcons.worktrees}>{t("worktrees:title")}</SectionHeader>
 				<div className="px-5 text-sm">
 					<p className="text-vscode-descriptionForeground">{t("worktrees:description")}</p>
 					<p>{t("worktrees:multiRootNotSupported")}</p>
@@ -160,7 +161,7 @@ export const WorktreesView = () => {
 	if (isSubfolder) {
 		return (
 			<div>
-				<SectionHeader>{t("worktrees:title")}</SectionHeader>
+				<SectionHeader icon={sectionIcons.worktrees}>{t("worktrees:title")}</SectionHeader>
 				<div className="px-5 text-sm">
 					<p className="text-vscode-descriptionForeground">{t("worktrees:description")}</p>
 					<p>{t("worktrees:subfolderNotSupported")}</p>
@@ -177,7 +178,7 @@ export const WorktreesView = () => {
 		<div className="flex flex-col h-full overflow-hidden">
 			{/* Fixed Header */}
 			<div className="flex-shrink-0">
-				<SectionHeader>{t("worktrees:title")}</SectionHeader>
+				<SectionHeader icon={sectionIcons.worktrees}>{t("worktrees:title")}</SectionHeader>
 				<div className="flex flex-col gap-2 px-5 py-2">
 					<p className="text-vscode-descriptionForeground text-sm m-0">{t("worktrees:description")}</p>
 

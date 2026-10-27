@@ -40,7 +40,7 @@ export const WebSearchSettings = ({ searxngUrl, setCachedStateField, className, 
 
 	return (
 		<div className={className} {...props}>
-			<SectionHeader description={t("settings:webSearch.sectionHint")}>
+			<SectionHeader section="webSearch" description={t("settings:webSearch.sectionHint")}>
 				{t("settings:webSearch.section")}
 			</SectionHeader>
 

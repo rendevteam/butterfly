@@ -38,7 +38,7 @@ export const VoiceSettings = ({ whisperUrl, setCachedStateField, className, ...p
 
 	return (
 		<div className={className} {...props}>
-			<SectionHeader description={t("settings:voice.sectionHint")}>
+			<SectionHeader section="voice" description={t("settings:voice.sectionHint")}>
 				{t("settings:voice.section")}
 			</SectionHeader>
 

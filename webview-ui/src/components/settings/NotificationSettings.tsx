@@ -27,7 +27,7 @@ export const NotificationSettings = ({
 	const { t } = useAppTranslation()
 	return (
 		<div {...props}>
-			<SectionHeader>{t("settings:sections.notifications")}</SectionHeader>
+			<SectionHeader section="notifications">{t("settings:sections.notifications")}</SectionHeader>
 
 			<Section>
 				<SearchableSetting

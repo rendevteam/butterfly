@@ -144,7 +144,7 @@ export const SlashCommandsSettings: React.FC = () => {
 		<div className="flex flex-col h-full overflow-hidden">
 			{/* Fixed Header */}
 			<div className="flex-shrink-0">
-				<SectionHeader>{t("settings:sections.slashCommands")}</SectionHeader>
+				<SectionHeader section="slashCommands">{t("settings:sections.slashCommands")}</SectionHeader>
 				<div className="flex flex-col gap-2 px-5 py-2">
 					<p className="text-vscode-descriptionForeground text-sm m-0">
 						<Trans

@@ -93,7 +93,7 @@ export const About = ({ debug, setDebug, className, ...props }: AboutProps) => {
 
 	return (
 		<div className={cn("flex flex-col gap-2", className)} {...props}>
-			<SectionHeader>{t("settings:sections.about")}</SectionHeader>
+			<SectionHeader section="about">{t("settings:sections.about")}</SectionHeader>
 
 
 			{/* Iteration 18 (2026-07-10): Ocultamiento de elementos UI - Bloque Contacto y Comunidad */}

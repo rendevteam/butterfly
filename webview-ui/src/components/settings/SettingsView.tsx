@@ -9,35 +9,9 @@ import React, {
 	useRef,
 	useState,
 } from "react"
-// Iteration 11 (2026-07-10): Modernized Lucide icons for settings sidebar
-import {
-	CheckCheck,
-	GitBranch,
-	Bell,
-	Brain,
-	TestTube,
-	AlertTriangle,
-	Languages,
-	FileDown,
-	MessageSquare,
-	LucideIcon,
-	Terminal as TerminalIcon,
-	SquareSlash,
-	Paintbrush,
-	Server,
-	Network,
-	UserCog,
-	ArrowLeft,
-	GitCommitVertical,
-	DraftingCompass,
-	ListChecks,
-	WandSparkles,
-	Palette,
-	Globe,
-	Mic,
-	// C17.01 (2026-10-25): Asistencia en paralelo
-	UsersRound,
-} from "lucide-react"
+import { AlertTriangle, ArrowLeft, LucideIcon } from "lucide-react"
+// (2026-10-26): los iconos de las secciones viven en sectionIcons.ts (fuente
+// compartida entre el sidebar y los títulos de pestaña).
 
 import {
 	type ProviderSettings,
@@ -73,6 +47,7 @@ import {
 import { Tab, TabContent, TabHeader, TabList, TabTrigger } from "../common/Tab"
 import { SetCachedStateField, SetExperimentEnabled } from "./types"
 import { SectionHeader } from "./SectionHeader"
+import { sectionIcons } from "./sectionIcons"
 import ApiConfigManager from "./ApiConfigManager"
 import ApiOptions from "./ApiOptions"
 import { AutoApproveSettings } from "./AutoApproveSettings"
@@ -240,9 +215,10 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		contextBudget,
 		chatFontSize,
 		enterBehavior,
-		// C9.02 (2026-08-18): Personalización — nombre/emoji del agente
+		// C9.02 (2026-08-18): Personalización — nombre/icono del agente
+		// C19.02 (2026-10-26): agentEmoji → agentIcon
 		agentName,
-		agentEmoji,
+		agentIcon,
 		// C9.03 (2026-08-19): Color del hilo conductor
 		agentColor,
 		// Búsqueda Web (2026-10-10): motor SearXNG configurable
@@ -486,9 +462,9 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 					autoOpenFiles: autoOpenFiles ?? false,
 					// C7.01 (2026-08-16): Autocompletado — persist config del modelo (blob)
 					autocompleteSettings,
-					// C9.02 (2026-08-18): Personalización — persist nombre/emoji del agente
+					// C9.02 (2026-08-18): Personalización — persist nombre/icono del agente
 						agentName: agentName ?? null,
-						agentEmoji: agentEmoji ?? null,
+						agentIcon: agentIcon ?? null,
 						// C9.03 (2026-08-19): Color del hilo conductor
 						agentColor: agentColor ?? null,
 					// Búsqueda Web (2026-10-10): persist motor SearXNG configurable ("" → default)
@@ -585,40 +561,32 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 	}, [])
 
 	// Iteration 11 (2026-07-10): Modernized Lucide icons for settings sidebar
+	// (2026-10-26): iconos derivados del mapa compartido sectionIcons (sidebar + títulos).
+	const sectionOrder: SectionName[] = [
+		"providers",
+		"autocomplete",
+		"modes",
+		"personalization",
+		"skills",
+		"slashCommands",
+		"rules",
+		"autoApprove",
+		"mcp",
+		"checkpoints",
+		"notifications",
+		"voice",
+		"contextManagement",
+		"terminal",
+		"prompts",
+		"worktrees",
+		"ui",
+		"experimental",
+		"assistance",
+		"about",
+	]
 	const sections: { id: SectionName; icon: LucideIcon }[] = useMemo(
-		() => [
-			// Iteración 09 apéndice (2026-07-11): Server para Providers
-			{ id: "providers", icon: Server },
-			// C7.01 (2026-08-16): WandSparkles para Autocompletado
-			{ id: "autocomplete", icon: WandSparkles },
-			// Iteración 09 apéndice (2026-07-11): UserCog para Modos
-			{ id: "modes", icon: UserCog },
-			// C9.02 (2026-08-18): Palette para Personalización
-			{ id: "personalization", icon: Palette },
-			// Iteración 09 apéndice (2026-07-11): DraftingCompass para Skills
-			{ id: "skills", icon: DraftingCompass },
-			// Iteración 09 apéndice (2026-07-11): SquareSlash para Comandos de Barra
-			{ id: "slashCommands", icon: SquareSlash },
-			{ id: "rules", icon: ListChecks },
-			{ id: "autoApprove", icon: CheckCheck },
-			{ id: "mcp", icon: Network },
-			{ id: "checkpoints", icon: GitCommitVertical },
-			{ id: "notifications", icon: Bell },
-			// Voz (2026-10-11): Mic para entrada por voz
-			{ id: "voice", icon: Mic },
-			{ id: "contextManagement", icon: Brain },
-			{ id: "terminal", icon: TerminalIcon },
-			// Iteration 18 (2026-07-10): Ocultamiento de elementos UI - Tab "Indicaciones"
-			{ id: "prompts", icon: MessageSquare },
-			{ id: "worktrees", icon: GitBranch },
-			{ id: "ui", icon: Paintbrush },
-			{ id: "experimental", icon: TestTube },
-			// C17.01 (2026-10-25): UsersRound para Asistencia en paralelo
-			{ id: "assistance", icon: UsersRound },
-			// Iteración 09 apéndice (2026-07-11): FileDown para Exportar Configuración
-			{ id: "about", icon: FileDown },
-		],
-		[], // No dependencies needed now
+		() => sectionOrder.map((id) => ({ id, icon: sectionIcons[id] })),
+		[], // sectionOrder + sectionIcons son constantes de módulo (estables)
 	)
 
 	// Update target section logic to set active tab
@@ -835,7 +803,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 						{/* Providers Section */}
 						{renderTab === "providers" && (
 							<div>
-								<SectionHeader>{t("settings:sections.providers")}</SectionHeader>
+								<SectionHeader section="providers">{t("settings:sections.providers")}</SectionHeader>
 
 								<Section>
 									<ApiConfigManager
@@ -997,7 +965,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 						{renderTab === "personalization" && (
 							<PersonalizationSettings
 									agentName={agentName}
-									agentEmoji={agentEmoji}
+									agentIcon={agentIcon}
 									agentColor={agentColor}
 									setCachedStateField={setCachedStateField}
 								/>

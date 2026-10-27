@@ -109,12 +109,12 @@ export const DEFAULT_CHECKPOINT_TIMEOUT_SECONDS = 15
 export const DEFAULT_AGENT_NAME = "Ren"
 
 /**
- * C9.01 (2026-08-18): Default representative emoji for the agent.
- * Used in onboarding/preview. In v1 it is NOT injected into chat status
- * messages (see ciclo9/agent-naming.md, decision D1).
- * @default "🦎"
+ * C19.02 (2026-10-26): Default Lucide icon name for the agent.
+ * Replaces the former emoji system. The value is a lowercase Lucide icon
+ * name (e.g. "bot", "cpu", "zap"). The UI resolves it via a lookup map.
+ * @default "bot"
  */
-export const DEFAULT_AGENT_EMOJI = "🦎"
+export const DEFAULT_AGENT_ICON = "bot"
 
 /**
  * C9.03 (2026-08-19): Agent border color — color of the visual thread line
@@ -122,7 +122,7 @@ export const DEFAULT_AGENT_EMOJI = "🦎"
  * at 40% opacity. Each slug maps to light/dark variants in index.css.
  * @default "navy"
  */
-export const AGENT_BORDER_COLORS = ["navy", "mint", "cyan", "coral", "amber"] as const
+export const AGENT_BORDER_COLORS = ["navy", "mint", "cyan", "coral", "amber", "neutral", "steel", "plum", "slate"] as const
 export type AgentBorderColor = (typeof AGENT_BORDER_COLORS)[number]
 export const DEFAULT_AGENT_COLOR: AgentBorderColor = "navy"
 
@@ -451,13 +451,13 @@ export const globalSettingsSchema = z.object({
 	 */
 	agentName: z.string().max(24).nullish(),
 	/**
-	 * C9.01 (2026-08-18): A representative emoji chosen by the user. In v1 it
-	 * is used only in onboarding/preview and the Personalización settings tab
-	 * (not injected into status messages). When unset/null, the UI falls back
-	 * to `DEFAULT_AGENT_EMOJI` ("🦎").
-	 * @default "🦎" (via DEFAULT_AGENT_EMOJI)
+	 * C19.02 (2026-10-26): Lucide icon name chosen by the user.
+	 * Replaces the former `agentEmoji` field. The value is a lowercase
+	 * Lucide icon slug (e.g. "bot", "cpu", "zap"). When unset/null, the UI
+	 * falls back to `DEFAULT_AGENT_ICON` ("bot").
+	 * @default "bot" (via DEFAULT_AGENT_ICON)
 	 */
-	agentEmoji: z.string().max(8).nullish(),
+	agentIcon: z.string().max(32).nullish(),
 	/**
 	 * C9.03 (2026-08-19): Color of the chat visual thread line (hilo conductor).
 	 * Limited to curated palette slugs that work in light + dark VS Code themes.

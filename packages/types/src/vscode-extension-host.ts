@@ -341,8 +341,9 @@ export type ExtensionState = Pick<
 	// C7.01 (2026-08-16): Autocompletado inteligente — configuración del modelo
 	| "autocompleteSettings"
 	// C9.01 (2026-08-18): Agent naming — identidad personalizada del asistente
+	// C19.02 (2026-10-26): agentEmoji → agentIcon (Lucide)
 	| "agentName"
-	| "agentEmoji"
+	| "agentIcon"
 	// C9.03 (2026-08-19): Color del hilo conductor
 	| "agentColor"
 	// Búsqueda Web (2026-10-10): motor SearXNG configurable

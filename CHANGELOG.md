@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## [0.0.52] — 26/10/2026
+
+### 🎨 Consistencia visual del chat: alineación con la línea decorativa (C18.10–12)
+
+Homologa el estilo visual de tres elementos del chat para que queden alineados con la línea
+decorativa (`rencode-border-l`, hilo conductor C8.06) y entre sí.
+
+- **C18.10** — Fila `context_status` (notificaciones de Context Budget Awareness): elimina la
+  `opacity: 0.6` del envoltorio y el color explícito del ícono `Gauge`; ahora hereda el color por
+  defecto del chatrow y usa `normalColor`/`fontSize`/`fontWeight` idénticos a la fila de estado
+  estándar (`apiRequest.title`).
+- **C18.11** — Fila `followup` (preguntas del agente + sugerencias): el cuerpo pasa de `ml-6` a
+  `ml-2 pl-4 rencode-border-l`, mostrando la misma línea decorativa de indentación que todas las
+  filas de tools.
+- **C18.12** — `FileChangesPanel` ("Se han modificado N archivos"): cambia de `px-3` (12px) a
+  `px-2` (8px) para que su chevron e ícono queden alineados con la línea decorativa (`ml-2 = 8px`)
+  y con `CompactToolRow` (ya `px-2`).
+
 ## [0.0.51] — 26/10/2026
 
 ### 🎨 Estandarización visual del chat: iconos Lucide + migración del emoji del agente a icono + nuevos colores (C19.01–02)

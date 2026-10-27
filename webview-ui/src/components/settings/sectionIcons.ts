@@ -1,0 +1,61 @@
+import {
+	Brain,
+	CheckCheck,
+	Globe,
+	Languages,
+	DraftingCompass,
+	FileDown,
+	GitBranch,
+	GitCommitVertical,
+	Network,
+	Paintbrush,
+	Palette,
+	Server,
+	SquareSlash,
+	Terminal,
+	TestTube,
+	UsersRound,
+	UserCog,
+	Bell,
+	Mic,
+	MessageSquare,
+	WandSparkles,
+	ListChecks,
+} from "lucide-react"
+import type { LucideIcon } from "lucide-react"
+
+import type { SectionName } from "./SettingsView"
+
+/**
+ * (2026-10-26): Mapa único de iconos por sección de settings.
+ *
+ * Fuente de verdad compartida: lo usa el sidebar (SettingsView) Y el título de
+ * cada pestaña (SectionHeader), de modo que el ícono del acento del header es
+ * siempre el mismo que el del sidebar — sin duplicar el conocimiento.
+ */
+export const sectionIcons: Record<SectionName, LucideIcon> = {
+	providers: Server,
+	autocomplete: WandSparkles,
+	modes: UserCog,
+	personalization: Palette,
+	skills: DraftingCompass,
+	slashCommands: SquareSlash,
+	rules: ListChecks,
+	autoApprove: CheckCheck,
+	mcp: Network,
+	checkpoints: GitCommitVertical,
+	notifications: Bell,
+	voice: Mic,
+	contextManagement: Brain,
+	terminal: Terminal,
+	prompts: MessageSquare,
+	worktrees: GitBranch,
+	ui: Paintbrush,
+	experimental: TestTube,
+	assistance: UsersRound,
+	about: FileDown,
+	webSearch: Globe,
+	language: Languages,
+}
+
+export default sectionIcons

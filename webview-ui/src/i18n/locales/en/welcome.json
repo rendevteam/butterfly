@@ -10,11 +10,9 @@
 		"nameLabel": "Assistant name",
 		"nameHint": "It will appear exactly as you type it. You can change it later if you wish.",
 		"namePlaceholder": "Ren",
-		"emojiLabel": "Representative emoji",
-		"emojiHint": "Pick one from the palette or type your own. You can also skip it.",
-		"emojiCustomPlaceholder": "Or type an emoji…",
-		"emojiCustomInvalid": "That doesn't look like an emoji. Try one like 🦎 or 🚀.",
-		"skip": "Skip — Use Ren 🦎",
+		"iconLabel": "Representative icon",
+		"iconHint": "Pick one from the palette. You can also skip it.",
+		"skip": "Skip — Use defaults",
 		"previewLabel": "Preview",
 		"previewToggle": "Preview",
 		"continue": "Choose your provider",
@@ -24,7 +22,11 @@
 		"color_mint": "Mint",
 		"color_cyan": "Cyan",
 		"color_coral": "Coral",
-		"color_amber": "Amber"
+		"color_amber": "Amber",
+		"color_neutral": "Neutral",
+		"color_steel": "Steel",
+		"color_plum": "Plum",
+		"color_slate": "Slate"
 	},
 	"providerSignup": {
 		"heading": "Choose your provider",

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react"
+import { ListChecks, Pencil } from "lucide-react"
 import { ToolUseBlock, ToolUseBlockHeader } from "../common/ToolUseBlock"
 import MarkdownBlock from "../common/MarkdownBlock"
 
@@ -149,10 +150,7 @@ const UpdateTodoListToolBlock: React.FC<UpdateTodoListToolBlockProps> = ({
 			<ToolUseBlock>
 				<ToolUseBlockHeader>
 					<div className="flex items-center w-full" style={{ width: "100%" }}>
-						<span
-							className="codicon codicon-feedback mr-1.5"
-							style={{ color: "var(--vscode-charts-yellow)" }}
-						/>
+						<Pencil className="mr-1.5 size-4" style={{ color: "var(--vscode-charts-yellow)" }} />
 						<span className="font-bold mr-2" style={{ fontWeight: "bold" }}>
 							User Edit
 						</span>
@@ -171,10 +169,7 @@ const UpdateTodoListToolBlock: React.FC<UpdateTodoListToolBlockProps> = ({
 			<ToolUseBlock>
 				<ToolUseBlockHeader>
 					<div className="flex items-center w-full" style={{ width: "100%" }}>
-						<span
-							className="codicon codicon-checklist mr-1.5"
-							style={{ color: "var(--vscode-foreground)" }}
-						/>
+						<ListChecks className="mr-1.5 size-4" style={{ color: "var(--vscode-foreground)" }} />
 						<span className="font-bold mr-2" style={{ fontWeight: "bold" }}>
 							Todo List Updated
 						</span>

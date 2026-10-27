@@ -201,6 +201,35 @@
 	--rencode-btn-primary-active: color-mix(in srgb, #b45309 88%, #000);
 	--rencode-btn-primary-fg: #ffffff;
 }
+/* C19.02 (2026-10-26): Nuevos colores — neutral, steel, plum, slate */
+[data-border-color="neutral"] {
+	--rencode-chatrow-accent: #6b7280;
+	--rencode-btn-primary-bg: #6b7280;
+	--rencode-btn-primary-hover:  color-mix(in srgb, #6b7280 85%, #fff);
+	--rencode-btn-primary-active: color-mix(in srgb, #6b7280 88%, #000);
+	--rencode-btn-primary-fg: #ffffff;
+}
+[data-border-color="steel"] {
+	--rencode-chatrow-accent: #4a6fa5;
+	--rencode-btn-primary-bg: #4a6fa5;
+	--rencode-btn-primary-hover:  color-mix(in srgb, #4a6fa5 85%, #fff);
+	--rencode-btn-primary-active: color-mix(in srgb, #4a6fa5 88%, #000);
+	--rencode-btn-primary-fg: #ffffff;
+}
+[data-border-color="plum"] {
+	--rencode-chatrow-accent: #7c3aed;
+	--rencode-btn-primary-bg: #7c3aed;
+	--rencode-btn-primary-hover:  color-mix(in srgb, #7c3aed 85%, #fff);
+	--rencode-btn-primary-active: color-mix(in srgb, #7c3aed 88%, #000);
+	--rencode-btn-primary-fg: #ffffff;
+}
+[data-border-color="slate"] {
+	--rencode-chatrow-accent: #475569;
+	--rencode-btn-primary-bg: #475569;
+	--rencode-btn-primary-hover:  color-mix(in srgb, #475569 85%, #fff);
+	--rencode-btn-primary-active: color-mix(in srgb, #475569 88%, #000);
+	--rencode-btn-primary-fg: #ffffff;
+}
 @media (prefers-color-scheme: dark) {
 	[data-border-color="mint"]  {
 		--rencode-chatrow-accent: #2fe0b5;
@@ -228,6 +257,35 @@
 		--rencode-btn-primary-bg: #b45309;
 		--rencode-btn-primary-hover:  color-mix(in srgb, #b45309 85%, #fff);
 		--rencode-btn-primary-active: color-mix(in srgb, #b45309 88%, #000);
+		--rencode-btn-primary-fg: #ffffff;
+	}
+	/* C19.02 (2026-10-26): Nuevos colores dark */
+	[data-border-color="neutral"] {
+		--rencode-chatrow-accent: #9ca3af;
+		--rencode-btn-primary-bg: #6b7280;
+		--rencode-btn-primary-hover:  color-mix(in srgb, #6b7280 85%, #fff);
+		--rencode-btn-primary-active: color-mix(in srgb, #6b7280 88%, #000);
+		--rencode-btn-primary-fg: #ffffff;
+	}
+	[data-border-color="steel"] {
+		--rencode-chatrow-accent: #7ba3d4;
+		--rencode-btn-primary-bg: #4a6fa5;
+		--rencode-btn-primary-hover:  color-mix(in srgb, #4a6fa5 85%, #fff);
+		--rencode-btn-primary-active: color-mix(in srgb, #4a6fa5 88%, #000);
+		--rencode-btn-primary-fg: #ffffff;
+	}
+	[data-border-color="plum"] {
+		--rencode-chatrow-accent: #a78bfa;
+		--rencode-btn-primary-bg: #7c3aed;
+		--rencode-btn-primary-hover:  color-mix(in srgb, #7c3aed 85%, #fff);
+		--rencode-btn-primary-active: color-mix(in srgb, #7c3aed 88%, #000);
+		--rencode-btn-primary-fg: #ffffff;
+	}
+	[data-border-color="slate"] {
+		--rencode-chatrow-accent: #94a3b8;
+		--rencode-btn-primary-bg: #475569;
+		--rencode-btn-primary-hover:  color-mix(in srgb, #475569 85%, #fff);
+		--rencode-btn-primary-active: color-mix(in srgb, #475569 88%, #000);
 		--rencode-btn-primary-fg: #ffffff;
 	}
 }
