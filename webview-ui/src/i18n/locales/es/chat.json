@@ -493,9 +493,9 @@
 		"source": "Fuente"
 	},
 	"contextStatus": {
-		"init": "Contexto: {{window}} tokens disponibles informados al agente",
-		"mid": "Contexto al {{percent}}% ({{tokens}} / {{window}})",
-		"high": "Contexto al {{percent}}% — considera condensar"
+		"init": "Se ha informado la ventana de contexto total al agente.",
+		"mid": "Se ha utilizado la mitad de la ventana de contexto disponible.",
+		"high": "Ventana de contexto utilizada: {{percent}}%"
 	},
 	"fetchUrl": {
 		"inProgress": "{{agentName}} está obteniendo el contenido de «{{url}}»...",
