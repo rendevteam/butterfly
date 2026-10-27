@@ -133,13 +133,21 @@
 	--rencode-chatrow-border-l-color: color-mix(in srgb, var(--rencode-chatrow-accent) 40%, transparent);
 
 	/* --- 8. Settings: tokens de diseño centralizados (C8.07, 2026-08-18) --- */
-	/* Títulos de sección principal (cards de Rules/Skills/SlashCommands) */
-	--rencode-settings-section-title-size: 18px;
-	--rencode-settings-section-title-weight: 500;
+	/* Homologación jerárquica (2026-10-27): las sub-secciones (workspace/globales
+	   y encabezados internos) deben subordinarse al titular de pestaña
+	   (SectionHeader = 12px/700). Antes usaban 18px/500 y 14px/700 → gritaban más
+	   que el titular (jerarquía invertida). Ahora mismo size (12px) y peso menor
+	   (600): la sub-sección NUNCA excede al titular; la jerarquía se refuerza por
+	   el ícono de acento + sticky + padding superior del SectionHeader.
+	   Punto único de verdad: corrige los 6 componentes de golpe (Skills,
+	   SlashCommands, Rules, AutoApprove, Terminal, ContextManagement). */
+	/* Sub-secciones principales (workspace/globales en Rules/Skills/SlashCommands) */
+	--rencode-settings-section-title-size: 12px;
+	--rencode-settings-section-title-weight: 600;
 	--rencode-settings-section-gap: 8px;
-	/* Títulos de sub-settings (encabezados dentro de rencode-border-l) */
-	--rencode-settings-subtitle-size: 14px;
-	--rencode-settings-subtitle-weight: 700;
+	/* Sub-títulos internos (encabezados dentro de rencode-border-l) */
+	--rencode-settings-subtitle-size: 12px;
+	--rencode-settings-subtitle-weight: 600;
 	--rencode-settings-subtitle-gap: 8px;
 }
 
