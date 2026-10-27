@@ -1,5 +1,43 @@
 # CHANGELOG
 
+## [0.0.53] — 27/10/2026
+
+### 🗂️ Reordenamiento del panel de configuración: orden lógico + divisores + mini títulos por categoría (C19.01)
+
+El sidebar de Configuración se reorganiza en 4 categorías con una estructura coherente
+y se añaden ayudas visuales (divisores entre grupos y mini títulos de categoría). La
+sección "Idioma" (antes oculta) se hace visible dentro de "Apariencia".
+
+**Nuevo orden (categorías separadas por divisores):**
+
+- **Agente** — Proveedores · Contexto · Autoaprobación · Comandos de barra · Skills ·
+  Reglas · Modos · Asistencia
+- **Integraciones** — Servidores MCP · Puntos de control · Worktrees · Autocompletado ·
+  Voz · Terminal
+- **Apariencia** — UI · Notificaciones · Idioma · Personalización
+- **Otro** — Experimental · Exportar Configuración
+
+**Cambios:**
+- **Divisores visuales:** una línea (`h-px`) con `--rencode-surface-border` se inserta
+  automáticamente entre cada categoría (compatible dark/light, sin colores hardcodeados).
+- **Mini títulos de categoría:** etiqueta discreta (10px, uppercase, atenuada) al inicio
+  de cada grupo; se oculta en modo compacto. Etiqueta i18n
+  `settings:categories.{agent|integrations|appearance|other}`.
+- **"Idioma" visible:** la sección `language` ahora aparece en la sidebar (antes oculta),
+  dentro de Apariencia.
+- **Implementación:** la lista lineal `sectionOrder` se reemplaza por
+  `sectionGroups: { label; sections: SectionName[] }[]` (un grupo = una categoría con
+  etiqueta). El sidebar itera por grupo empujando divisor + título + items. `"prompts"`
+  sigue oculto pero se conserva al final de `sectionOrder` para el índice de búsqueda.
+
+**Archivos:**
+- `webview-ui/src/components/settings/SettingsView.tsx` (`sectionGroups`, render del sidebar con divisores + mini títulos).
+- `webview-ui/src/i18n/locales/{es,en}/settings.json` (sección `categories`).
+
+**Estado:** 100% frontend. No toca backend, tipos ni persistencia.
+
+---
+
 ## [0.0.52] — 26/10/2026
 
 ### 🎨 Consistencia visual del chat: alineación con la línea decorativa (C18.10–12)
@@ -282,7 +320,20 @@ con ícono, nombre y contexto). Haz clic en cualquier línea para expandir el de
 
 ---
 
-## [0.0.42] — 11/10/2026
+## [0.0.44] — 11/10/2026
+
+### 🖼️ Actualización de icono
+
+Se actualiza el ícono principal de la extensión (`icon.png`) con la nueva identidad visual.
+Sin cambios de funcionalidad (ajuste menor de imagen + README).
+
+**Cambios:**
+- `src/assets/icons/icon.png` — nuevo icono.
+- `README.md` — actualización menor.
+
+---
+
+## [0.0.43] — 11/10/2026
 
 ### 🔍 Code Index: auto-detección de dimensión + selector de modelo inteligente (C12.01 + C12.02)
 

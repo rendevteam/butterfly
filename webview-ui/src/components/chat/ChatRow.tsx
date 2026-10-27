@@ -1248,6 +1248,8 @@ export const ChatRowContent = ({
 						</div>
 					)
 				case "user_feedback":
+					// C18.13 (2026-10-27): Chip sutil para distinguir un comando de barra (/...) de la prosa
+					const isSlashCommand = (message.text ?? "").trimStart().startsWith("/")
 					return (
 						<div className="group">
 							<div style={headerStyle}>
@@ -1289,7 +1291,14 @@ export const ChatRowContent = ({
 												}
 											}}
 											title={t("chat:queuedMessages.clickToEdit")}>
-											<Mention text={message.text} withShadow />
+											{/* C18.13 (2026-10-27): comando de barra → chip sutil (monoespaciado + fondo/borde derivados del tema) */}
+											{isSlashCommand ? (
+												<span className="rencode-slash-chip">
+													<Mention text={message.text} withShadow />
+												</span>
+											) : (
+												<Mention text={message.text} withShadow />
+											)}
 										</div>
 										<div className="flex gap-2 pr-1">
 											<div
@@ -1486,9 +1495,9 @@ export const ChatRowContent = ({
 									: level === "high"
 										? t("chat:contextStatus.high", { percent: budgetData?.percent })
 										: ""
-						// C18.10 (2026-10-26): Estilizar fila context_status igual a la fila de estado estándar (sin opacidad atenuada ni color de ícono custom)
+						// C18.13 (2026-10-27): Fila de contexto como metadata informacional — atenuada (0.7) para distinguirla de la prosa del chat
 						return (
-							<div style={{ padding: "4px 0" }}>
+							<div className="rencode-context-status" style={{ padding: "4px 0" }}>
 								<div style={{ display: "flex", alignItems: "center", gap: "var(--rencode-chatrow-header-gap)" }}>
 									<Gauge className="rencode-chatrow-icon" />
 									<span style={{ color: normalColor, fontSize: "var(--rencode-chatrow-status-size)", fontWeight: "var(--rencode-chatrow-status-weight)" }}>{text}</span>

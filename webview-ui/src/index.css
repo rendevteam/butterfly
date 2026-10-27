@@ -545,6 +545,25 @@
 		color: var(--rencode-chatrow-icon-color, var(--rencode-chatrow-icon));
 	}
 
+	/* C18.13 (2026-10-27): Chip sutil para mensajes que SON un comando de barra (/...).
+	   Distingue el comando de la prosa de usuario sin sobreponderarlo: monoespaciado,
+	   fondo y borde derivados del tema (funciona en dark y light). */
+	.rencode-slash-chip {
+		display: inline-block;
+		font-family: var(--vscode-editor-font-family, monospace);
+		font-size: 0.95em;
+		padding: 1px 6px;
+		border-radius: var(--rencode-radius-input);
+		background: var(--rencode-surface-chip-bg);
+		border: 1px solid var(--rencode-surface-border);
+	}
+
+	/* C18.13 (2026-10-27): Fila de contexto (context_status) como metadata informacional —
+	   atenuada para distinguirla de la prosa del chat sin gritar (Background Opacity First). */
+	.rencode-context-status {
+		opacity: 0.7;
+	}
+
 	/* C8.07 (2026-08-18): Títulos de sección principal en Settings (cards de Rules/Skills/SlashCommands) */
 	.rencode-settings-section-title {
 		font-size: var(--rencode-settings-section-title-size);

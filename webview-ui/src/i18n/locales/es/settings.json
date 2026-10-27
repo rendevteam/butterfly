@@ -25,6 +25,12 @@
 		"cancelButton": "Cancelar",
 		"discardButton": "Descartar cambios"
 	},
+	"categories": {
+		"agent": "Agente",
+		"integrations": "Integraciones",
+		"appearance": "Apariencia",
+		"other": "Otro"
+	},
 	"sections": {
 		"providers": "Proveedores",
 		"modes": "Modos",

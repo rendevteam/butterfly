@@ -562,31 +562,22 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 
 	// Iteration 11 (2026-07-10): Modernized Lucide icons for settings sidebar
 	// (2026-10-26): iconos derivados del mapa compartido sectionIcons (sidebar + títulos).
-	const sectionOrder: SectionName[] = [
-		"providers",
-		"autocomplete",
-		"modes",
-		"personalization",
-		"skills",
-		"slashCommands",
-		"rules",
-		"autoApprove",
-		"mcp",
-		"checkpoints",
-		"notifications",
-		"voice",
-		"contextManagement",
-		"terminal",
-		"prompts",
-		"worktrees",
-		"ui",
-		"experimental",
-		"assistance",
-		"about",
+	// C19.03 (2026-10-27): Orden lógico de secciones con divisores visuales + mini títulos por categoría.
+	// Cada grupo tiene una etiqueta i18n que se renderiza como título en el sidebar.
+	const sectionGroups: { label: string; sections: SectionName[] }[] = [
+		{ label: "settings:categories.agent", sections: ["providers", "contextManagement", "autoApprove", "slashCommands", "skills", "rules", "modes", "assistance"] },
+		{ label: "settings:categories.integrations", sections: ["mcp", "checkpoints", "worktrees", "autocomplete", "voice", "terminal"] },
+		{ label: "settings:categories.appearance", sections: ["ui", "notifications", "language", "personalization"] },
+		{ label: "settings:categories.other", sections: ["experimental", "about"] },
 	]
+	// "prompts" sigue oculto (Iteration 18); se incluye al final para que el indexing lo cubra
+	const sectionOrder: SectionName[] = useMemo(
+		() => [...sectionGroups.flatMap((g) => g.sections), "prompts" as SectionName],
+		[],
+	)
 	const sections: { id: SectionName; icon: LucideIcon }[] = useMemo(
 		() => sectionOrder.map((id) => ({ id, icon: sectionIcons[id] })),
-		[], // sectionOrder + sectionIcons son constantes de módulo (estables)
+		[sectionOrder],
 	)
 
 	// Update target section logic to set active tab
@@ -739,59 +730,76 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 					className={cn(settingsTabList)}
 					data-compact={isCompactMode}
 					data-testid="settings-tab-list">
-					{sections
-						// Iteration 18 (2026-07-10): Ocultamiento de elementos UI - Tab "Indicaciones"
-						.filter(({ id }) => id !== "prompts")
-						.map(({ id, icon: Icon }) => {
-						const isSelected = id === activeTab
-						const onSelect = () => handleTabChange(id)
+					{sectionGroups.map((group, groupIdx) => {
+								const groupElements: React.ReactNode[] = []
+								// C19.03 (2026-10-27): Divisor visual + mini título de categoría
+								if (groupIdx > 0) {
+									groupElements.push(
+										<div
+											key={`divider-${groupIdx}`}
+											className="mx-3 my-1 h-px shrink-0"
+											style={{ backgroundColor: "var(--rencode-surface-border)" }}
+											data-testid="section-divider"
+										/>,
+									)
+								}
+								// Mini título de categoría (oculto en modo compacto)
+								groupElements.push(
+									<div
+										key={`cat-title-${groupIdx}`}
+										className={cn(
+											"px-4 pt-2 pb-0.5 text-[10px] font-semibold uppercase tracking-wider opacity-50 select-none",
+											isCompactMode && "hidden",
+										)}
+										data-testid={`category-${groupIdx}`}>
+										{t(group.label)}
+									</div>,
+								)
+								group.sections.forEach((id) => {
+									const Icon = sectionIcons[id]
+									const isSelected = id === activeTab
+									const onSelect = () => handleTabChange(id)
 
-						// Base TabTrigger component definition
-						// We pass isSelected manually for styling, but onSelect is handled conditionally
-						const triggerComponent = (
-							<TabTrigger
-								ref={(element) => (tabRefs.current[id] = element)}
-								value={id}
-								isSelected={isSelected} // Pass manually for styling state
-								className={cn(
-									isSelected // Use manual isSelected for styling
-										? `${settingsTabTrigger} ${settingsTabTriggerActive}`
-										: settingsTabTrigger,
-									"cursor-pointer focus:ring-0", // Remove the focus ring styling
-								)}
-								// Iteration 11 (2026-07-10): Apply RENCODE tab-active border color via inline style
-								style={isSelected ? { borderLeftColor: "var(--rencode-color-settings-tab-active)" } : undefined}
-								data-testid={`tab-${id}`}
-								data-compact={isCompactMode}>
-								<div className={cn("flex items-center gap-2", isCompactMode && "justify-center")}>
-									{/* Iteration 11 (2026-07-10): Settings icons use RENCODE settings-icon color variable */}
-									<Icon className="w-4 h-4" style={{ color: "var(--rencode-color-settings-icon)" }} />
-									<span className="tab-label">{t(`settings:sections.${id}`)}</span>
-								</div>
-							</TabTrigger>
-						)
+									const triggerComponent = (
+										<TabTrigger
+											ref={(element) => (tabRefs.current[id] = element)}
+											value={id}
+											isSelected={isSelected}
+											className={cn(
+												isSelected
+													? `${settingsTabTrigger} ${settingsTabTriggerActive}`
+													: settingsTabTrigger,
+												"cursor-pointer focus:ring-0",
+											)}
+											style={isSelected ? { borderLeftColor: "var(--rencode-color-settings-tab-active)" } : undefined}
+											data-testid={`tab-${id}`}
+											data-compact={isCompactMode}>
+											<div className={cn("flex items-center gap-2", isCompactMode && "justify-center")}>
+												<Icon className="w-4 h-4" style={{ color: "var(--rencode-color-settings-icon)" }} />
+												<span className="tab-label">{t(`settings:sections.${id}`)}</span>
+											</div>
+										</TabTrigger>
+									)
 
-						if (isCompactMode) {
-							// Wrap in Tooltip and manually add onClick to the trigger
-							return (
-								<TooltipProvider key={id} delayDuration={300}>
-									<Tooltip>
-										<TooltipTrigger asChild onClick={onSelect}>
-											{/* Clone to avoid ref issues if triggerComponent itself had a key */}
-											{React.cloneElement(triggerComponent)}
-										</TooltipTrigger>
-										<TooltipContent side="right" className="text-base">
-											<p className="m-0">{t(`settings:sections.${id}`)}</p>
-										</TooltipContent>
-									</Tooltip>
-								</TooltipProvider>
-							)
-						} else {
-							// Render trigger directly; TabList will inject onSelect via cloning
-							// Ensure the element passed to TabList has the key
-							return React.cloneElement(triggerComponent, { key: id })
-						}
-					})}
+									if (isCompactMode) {
+										groupElements.push(
+											<TooltipProvider key={id} delayDuration={300}>
+												<Tooltip>
+													<TooltipTrigger asChild onClick={onSelect}>
+														{React.cloneElement(triggerComponent)}
+													</TooltipTrigger>
+													<TooltipContent side="right" className="text-base">
+														<p className="m-0">{t(`settings:sections.${id}`)}</p>
+													</TooltipContent>
+												</Tooltip>
+											</TooltipProvider>,
+										)
+									} else {
+										groupElements.push(React.cloneElement(triggerComponent, { key: id }))
+									}
+								})
+								return groupElements
+							})}
 				</TabList>
 
 				{/* Content area - renders only the active tab (or indexing tab during initial indexing) */}
