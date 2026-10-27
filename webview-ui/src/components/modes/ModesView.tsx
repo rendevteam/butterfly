@@ -29,6 +29,8 @@ import { buildDocLink } from "@src/utils/docLinks"
 import { useAppTranslation } from "@src/i18n/TranslationContext"
 import { useExtensionState } from "@src/context/ExtensionStateContext"
 import { Section } from "@src/components/settings/Section"
+// Homologación (2026-10-27): titular de pestaña estándar (ícono + título + descripción)
+import { SectionHeader } from "@src/components/settings/SectionHeader"
 import {
 	Button,
 	Select,
@@ -615,14 +617,12 @@ const ModesView = () => {
 
 	return (
 		<div>
+			<SectionHeader section="modes">{t("settings:sections.modes")}</SectionHeader>
 			<Section>
 				<div>
-					<div onClick={(e) => e.stopPropagation()} className="flex justify-between items-center mb-3">
-						<h3 className="text-[1.25em] font-semibold text-vscode-foreground mt-4 mb-2">
-							{t("prompts:modes.title")}
-						</h3>
-						<div className="flex gap-2">
-							<div className="relative inline-block">
+					{/* Barra de acciones (homologación 2026-10-27): separada del titular */}
+					<div onClick={(e) => e.stopPropagation()} className="flex justify-end gap-2 mb-3">
+						<div className="relative inline-block">
 								<StandardTooltip content={t("prompts:modes.editModesConfig")}>
 									<Button
 										variant="ghost"
@@ -706,7 +706,6 @@ const ModesView = () => {
 									<Download className="h-4 w-4" />
 								</Button>
 							</StandardTooltip>
-						</div>
 					</div>
 
 					<div className="text-sm text-vscode-descriptionForeground mb-3">
