@@ -3851,6 +3851,8 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 			contextBudget,
 			// C17.01 (2026-10-25): Parallel assistance — enable SYSTEM MESSAGES section
 			assistance,
+			// C20.01 (2026-10-27): Dynamic Summary — enable the RESUMEN DINAMICO section
+			buildSummary,
 		} = state ?? {}
 
 		const result = await (async () => {
@@ -3890,6 +3892,8 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 					contextBudgetEnabled: contextBudget?.enabled ?? true,
 					// C17.01 (2026-10-25): include the assistance sysmsg policy when the feature is on
 					assistanceEnabled: assistance?.enabled === true,
+					// C20.01 (2026-10-27): include the RESUMEN DINAMICO section when the feature is on
+					buildSummaryEnabled: buildSummary?.enabled === true,
 				},
 				undefined, // todoList
 				this.api.getModel().id,

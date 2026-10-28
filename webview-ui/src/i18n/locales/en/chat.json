@@ -13,6 +13,7 @@
 		"contextWindow": "Context Window",
 		"closeAndStart": "Close task and start a new one",
 		"export": "Export task history",
+		"openSummary": "Open dynamic summary",
 		"delete": "Delete Task (Shift + Click to skip confirmation)",
 		"condenseContext": "Condense context",
 		"openApiHistory": "Open API History",

@@ -175,7 +175,7 @@ describe("zoo-code-auth", () => {
 			const originalEnv = process.env.ZOO_CODE_BASE_URL
 			delete process.env.ZOO_CODE_BASE_URL
 
-			expect(getZooCodeBaseUrl()).toBe("https://www.zoocode.dev")
+			expect(getZooCodeBaseUrl()).toBe("https://butterfly.rendev.cl")
 
 			if (originalEnv) {
 				process.env.ZOO_CODE_BASE_URL = originalEnv
@@ -184,9 +184,9 @@ describe("zoo-code-auth", () => {
 
 		it("respects ZOO_CODE_BASE_URL", () => {
 			const originalEnv = process.env.ZOO_CODE_BASE_URL
-			process.env.ZOO_CODE_BASE_URL = "https://staging.zoocode.dev"
+			process.env.ZOO_CODE_BASE_URL = "https://staging.butterfly.rendev.cl"
 
-			expect(getZooCodeBaseUrl()).toBe("https://staging.zoocode.dev")
+			expect(getZooCodeBaseUrl()).toBe("https://staging.butterfly.rendev.cl")
 
 			if (originalEnv) {
 				process.env.ZOO_CODE_BASE_URL = originalEnv

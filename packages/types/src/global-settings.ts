@@ -286,9 +286,24 @@ export const globalSettingsSchema = z.object({
 		.optional(),
 
 	/**
-	 * Whether to include current time in the environment details
-	 * @default false
-	 */
+		* C20.01 (2026-10-27): Dynamic Summary — progressive markdown artifact for session continuity.
+		* When enabled, the model can call `build_summary` to incrementally write session notes
+		* to a local .md file. Default: disabled (opt-in).
+		*/
+	buildSummary: z
+		.object({
+			enabled: z.boolean().default(false),
+			/** Base directory for summary artifacts. Default: ~/.rencode/summaries/ */
+			baseDir: z.string().nullish(),
+			/** Level of detail: concise (one phrase per event) or detailed (includes reasoning). */
+			detail: z.enum(["concise", "detailed"]).optional(),
+		})
+		.optional(),
+
+	/**
+		* Whether to include current time in the environment details
+		* @default false
+		*/
 	includeCurrentTime: z.boolean().optional(),
 	/**
 	 * Whether to include current cost in the environment details

@@ -259,7 +259,7 @@
 	},
 	"docsLink": {
 		"label": "Docs",
-		"url": "https://docs.rencode.dev"
+		"url": "https://butterfly.rendev.cl"
 	},
 	"zooAuth": {
 		"errors": {
@@ -267,10 +267,10 @@
 			"token_verification_failed": "RenCode: Error al verificar el token.",
 			"invalid_token": "RenCode: Token inválido.",
 			"could_not_verify_token": "RenCode: No se pudo verificar el token.",
-			"session_expired": "Sesión de RenCode caducada. Inicia sesión de nuevo para seguir usando Ren Gateway.",
-			"out_of_credits": "Ren Gateway: créditos insuficientes. Añade créditos para continuar.",
-			"account_unavailable": "Ren Gateway: tu cuenta no está disponible. Contacta con soporte.",
-			"budget_exceeded": "Ren Gateway: presupuesto de uso alcanzado. Espera al restablecimiento o recarga."
+			"session_expired": "Sesión de RenCode caducada. Inicia sesión de nuevo para seguir usando RenCode Gateway.",
+			"out_of_credits": "RenCode Gateway: créditos insuficientes. Añade créditos para continuar.",
+			"account_unavailable": "RenCode Gateway: tu cuenta no está disponible. Contacta con soporte.",
+			"budget_exceeded": "RenCode Gateway: presupuesto de uso alcanzado. Espera al restablecimiento o recarga."
 		},
 		"info": {
 			"connected": "RenCode: ¡Conectado correctamente! Ahora puedes usar RenCode como proveedor de IA.",

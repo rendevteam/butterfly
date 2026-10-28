@@ -98,6 +98,7 @@ import {
 	WandSparkles,
 	Gauge,
 	Handshake,
+	FileText,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { PathTooltip } from "../ui/PathTooltip"
@@ -1163,7 +1164,7 @@ export const ChatRowContent = ({
 								// Non-HTTP-status-code error message - store full text as errorDetails
 								body = t("chat:apiRequest.errorMessage.unknown")
 								docsURL =
-									"mailto:support@zoocode.dev?subject=Unknown API Error&body=[Please include full error details]"
+									"mailto:soporte@butterfly.rendev.cl?subject=Unknown API Error&body=[Please include full error details]"
 							}
 						}
 
@@ -1502,6 +1503,40 @@ export const ChatRowContent = ({
 									<Gauge className="rencode-chatrow-icon" />
 									<span style={{ color: normalColor, fontSize: "var(--rencode-chatrow-status-size)", fontWeight: "var(--rencode-chatrow-status-weight)" }}>{text}</span>
 								</div>
+							</div>
+						)
+					}
+					// C20.01 (2026-10-27): Dynamic summary chip — click to open artifact in editor
+					case "build_summary": {
+						let data: { path?: string; count?: number; created?: boolean; taskId?: string } | null = null
+						try {
+							if (message.text) data = JSON.parse(message.text)
+						} catch {}
+						const fileName = data?.path ? data.path.split("/").pop() : ""
+						const count = data?.count ?? 0
+						const taskId = data?.taskId ?? ""
+						const label = `${fileName} +${count}`
+						return (
+							<div style={{ padding: "4px 0" }}>
+								<button
+									onClick={() => vscode.postMessage({ type: "openSummary", text: taskId })}
+									style={{
+										display: "flex",
+										alignItems: "center",
+										gap: "var(--rencode-chatrow-header-gap)",
+										background: "var(--rencode-surface-chip-bg)",
+										border: "1px solid var(--rencode-surface-border)",
+										borderRadius: "4px",
+										padding: "2px 8px",
+										cursor: "pointer",
+										fontSize: "var(--rencode-chatrow-status-size)",
+										color: normalColor,
+									}}
+									title={data?.path}
+								>
+									<FileText className="rencode-chatrow-icon" style={{ width: 14, height: 14 }} />
+									<span style={{ fontSize: "var(--rencode-chatrow-status-size)" }}>{label}</span>
+								</button>
 							</div>
 						)
 					}

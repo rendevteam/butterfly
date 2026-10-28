@@ -299,6 +299,12 @@ export function filterNativeToolsForMode(
 		allowedToolNames.delete("check_assistance")
 	}
 
+	// C20.01 (2026-10-27): dynamic summary — opt-in. The tool is exposed only when the
+	// user has turned `buildSummary.enabled` on (undefined/off by default).
+	if (settings?.buildSummaryEnabled !== true) {
+		allowedToolNames.delete("build_summary")
+	}
+
 	// Conditionally exclude generate_image if experiment is not enabled
 	if (!experiments?.imageGeneration) {
 		allowedToolNames.delete("generate_image")
@@ -403,6 +409,10 @@ export function isToolAllowedInMode(
 		}
 		if (toolName === "update_todo_list") {
 			return settings?.todoListEnabled !== false
+		}
+		if (toolName === "build_summary") {
+			// C20.01 (2026-10-27): dynamic summary — opt-in
+			return settings?.buildSummaryEnabled === true
 		}
 		if (toolName === "generate_image") {
 			return experiments?.imageGeneration === true

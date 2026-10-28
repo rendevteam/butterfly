@@ -246,6 +246,8 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 		groupByToolCalls: true, // Default: compact tool grouping enabled
 		// C16.01 (2026-10-24): Context Budget Awareness — default enabled
 		contextBudget: undefined,
+		// C20.01 (2026-10-27): Dynamic Summary (Resumen Dinámico) — default off
+		buildSummary: undefined,
 		enterBehavior: "send", // Default: Enter sends, Shift+Enter creates newline
 		cloudUserInfo: null,
 		cloudIsAuthenticated: false,

@@ -76,7 +76,7 @@ const mockSessionCleared = vitest.hoisted(() => ({ value: false }))
 
 vitest.mock("../../../services/rencode-auth", () => ({
 	getZooCodeBaseUrl: vitest.fn(function () {
-		return "https://www.zoocode.dev"
+		return "https://butterfly.rendev.cl"
 	}),
 	getCachedZooCodeToken: () => mockGetCachedZooCodeToken() ?? "",
 	resolveZooGatewaySessionToken: (profileToken?: string) => {
@@ -176,12 +176,12 @@ describe("ZooGatewayHandler", () => {
 		it("initializes OpenAI with Zoo enrichment headers and session token", () => {
 			const handler = new ZooGatewayHandler({
 				...mockOptions,
-				zooGatewayBaseUrl: "https://staging.zoocode.dev/api/gateway/v1",
+				zooGatewayBaseUrl: "https://staging.butterfly.rendev.cl/api/gateway/v1",
 			})
 
 			expect(handler).toBeInstanceOf(ZooGatewayHandler)
 			expect(OpenAI).toHaveBeenCalledWith({
-				baseURL: "https://staging.zoocode.dev/api/gateway/v1",
+				baseURL: "https://staging.butterfly.rendev.cl/api/gateway/v1",
 				apiKey: mockOptions.zooSessionToken,
 				defaultHeaders: expect.objectContaining({
 					"HTTP-Referer": "https://github.com/rendevteam/rencode",
@@ -198,7 +198,7 @@ describe("ZooGatewayHandler", () => {
 
 			expect(OpenAI).toHaveBeenCalledWith(
 				expect.objectContaining({
-					baseURL: "https://www.zoocode.dev/api/gateway/v1",
+					baseURL: "https://butterfly.rendev.cl/api/gateway/v1",
 				}),
 			)
 		})

@@ -921,6 +921,10 @@ export const webviewMessageHandler = async (
 		case "exportTaskWithId":
 			provider.exportTaskWithId(message.text!)
 			break
+		// C20.01 (2026-10-27): open the dynamic summary artifact for a task
+		case "openSummary":
+			provider.openSummary(message.text!)
+			break
 		case "getTaskWithAggregatedCosts": {
 			try {
 				const taskId = message.text

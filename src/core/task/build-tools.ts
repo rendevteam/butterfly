@@ -120,6 +120,10 @@ export async function buildNativeToolsArrayWithRestrictions(options: BuildToolsO
 		}
 	}
 
+	// C20.01 (2026-10-27): Dynamic Summary availability + detail level (global settings, opt-in).
+	const buildSummarySettings = provider.getValues()?.buildSummary
+	const buildSummaryEnabled = buildSummarySettings?.enabled === true
+
 	// Build settings object for tool filtering.
 	const filterSettings = {
 		todoListEnabled: apiConfiguration?.todoListEnabled ?? true,
@@ -127,6 +131,8 @@ export async function buildNativeToolsArrayWithRestrictions(options: BuildToolsO
 		webSearchEnabled: apiConfiguration?.webSearchEnabled ?? true,
 		// C17.01 (2026-10-25): Assistance tools availability (ask_for_assistance + check_assistance)
 		assistanceEnabled,
+		// C20.01 (2026-10-27): dynamic summary availability (build_summary)
+		buildSummaryEnabled,
 		disabledTools,
 		modelInfo,
 	}
@@ -141,6 +147,10 @@ export async function buildNativeToolsArrayWithRestrictions(options: BuildToolsO
 		assistance: {
 			defaultProfile: assistanceSettings?.defaultProfile,
 			availableProfiles: assistanceAvailableProfiles,
+		},
+		// C20.01 (2026-10-27): inject the configured detail level into the build_summary description.
+		buildSummary: {
+			detail: buildSummarySettings?.detail ?? "concise",
 		},
 	})
 

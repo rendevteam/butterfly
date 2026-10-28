@@ -85,6 +85,9 @@ export const toolParamNames = [
 	// read_file legacy format parameter (backward compatibility)
 	"files",
 	"line_ranges",
+	// C20.01 (2026-10-27): build_summary parameters
+	"entries",
+	"name",
 ] as const
 
 export type ToolParamName = (typeof toolParamNames)[number]
@@ -131,6 +134,8 @@ export type NativeToolArgs = {
 		model?: string | null
 	}
 	check_assistance: { task_id: string }
+	// C20.01 (2026-10-27): dynamic summary
+	build_summary: { entries: string[]; name?: string | null }
 	// Add more tools as they are migrated to native protocol
 }
 
@@ -309,6 +314,8 @@ export const TOOL_DISPLAY_NAMES: Record<ToolName, string> = {
 	// C17.01 (2026-10-25): parallel assistance
 	ask_for_assistance: "request parallel assistance",
 	check_assistance: "check assistance status",
+	// C20.01 (2026-10-27): dynamic summary
+	build_summary: "build summary",
 	custom_tool: "use custom tools",
 } as const
 
@@ -325,6 +332,8 @@ export const TOOL_GROUPS: Record<ToolGroup, ToolGroupConfig> = {
 			// C17.01 (2026-10-25): read-only (no workspace mutation) — delegation + polling
 			"ask_for_assistance",
 			"check_assistance",
+			// C20.01 (2026-10-27): dynamic summary — append-only meta write to agent summaries dir
+			"build_summary",
 		],
 	},
 	edit: {
@@ -352,6 +361,8 @@ export const ALWAYS_AVAILABLE_TOOLS: ToolName[] = [
 	"update_todo_list",
 	"run_slash_command",
 	"skill",
+	// C20.01 (2026-10-27): dynamic summary (always available when enabled)
+	"build_summary",
 ] as const
 
 /**

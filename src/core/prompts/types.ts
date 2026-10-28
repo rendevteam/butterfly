@@ -25,4 +25,9 @@ export interface SystemPromptSettings {
 	 * also declares the policy for <sysmsg type="assistance_result"> tags.
 	 */
 	assistanceEnabled?: boolean
+	/**
+	 * C20.01 (2026-10-27): When true, the system prompt includes the "RESUMEN DINAMICO"
+	 * section that declares the build_summary capability and write/no-write policy.
+	 */
+	buildSummaryEnabled?: boolean
 }

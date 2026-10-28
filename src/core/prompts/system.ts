@@ -30,6 +30,7 @@ import {
 	markdownFormattingSection,
 	getSkillsSection,
 	getSystemMessagesSection,
+	getBuildSummarySection,
 } from "./sections"
 
 // Helper function to get prompt component, filtering out empty objects
@@ -119,6 +120,10 @@ async function generatePrompt(
 		assistance: settings?.assistanceEnabled ?? false,
 	})
 	const contextBudgetSection = systemMessagesSection ? `\n${systemMessagesSection}\n` : ""
+	// C20.01 (2026-10-27): Dynamic Summary — declare the build_summary capability when enabled.
+	const buildSummarySection = settings?.buildSummaryEnabled
+		? `\n${getBuildSummarySection()}\n`
+		: ""
 
 	const basePrompt = `${getRulesSection(cwd, settings)}
 
@@ -134,6 +139,7 @@ ${
 }
 ${getToolUseGuidelinesSection()}
 ${contextBudgetSection}
+${buildSummarySection}
 ${getSystemInfoSection(cwd)}
 
 ${getObjectiveSection()}

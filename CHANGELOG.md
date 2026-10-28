@@ -1,5 +1,48 @@
 # CHANGELOG
 
+## [0.0.54] — 27/10/2026
+
+### 📝 Resumen Dinámico: artefacto de continuidad progresivo (C20.01)
+
+Nueva tool **`build_summary`** que, en lugar de depender de la condensación (lenta y costosa,
+y que pierde estructura), permite al agente **registrar progresivamente** los eventos relevantes
+de la sesión en un **artefacto markdown** en disco. En la siguiente sesión agéntica, basta con que
+el modelo lea ese artefacto para retomar el contexto: la continuidad deja de costar un LLM call
+y pasa a ser un append pequeño por turno.
+
+**Características:**
+- **Progressivo y append-only:** el agente llama `build_summary` cuando ocurre algo relevante
+  (decisiones y sus razones, reglas que impone el usuario, bugs/fixes, valores concretos, cambios
+  de alcance). Cada llamada añade líneas `[HH:MM:SS] — …` al artefacto; nunca se reescribe. Las
+  correcciones se añaden como línea nueva, no se corrige la anterior.
+- **Cero tokens de lectura:** el modelo **no lee** el artefacto en sesión; solo lo escribe.
+- **Ruta fija por sesión:** `~/.rencode/summaries/{slug}.md` (misma raíz que los slash commands).
+  El slug se deriva del título de la sesión (o del parámetro opcional `name`); base dir configurable.
+- **Heurística write/no-write:** la descripción de la tool (concreta, no verbosa) le dice al agente
+  qué incorporar y qué descartar (saludos, confirmaciones vacías y pasos mecánicos NO entran).
+- **Nivel de detalle (`detail`):** `concise` (una frase por evento) o `detailed` (con razones y
+  contexto no obvio). Se inyecta en la descripción de la tool según la configuración.
+- **Un clic:** chip en el chat (ruta + `+N`) y botón en las acciones de la tarea abren el `.md`
+  en el editor para revisarlo o editarlo a mano.
+- **Opt-in:** deshabilitado por defecto. Actívalo en **Configuración → Resumen dinámico**
+  (toggle + directorio + nivel de detalle).
+
+**Arquitectura:** tool nativa completa (7+2 capas: schema, `BaseTool`, parser 2-fases, dispatcher,
+flag de disponibilidad por settings) + sección condicional del system prompt (estática, no invalida
+el cache) + persistencia vía settings + UI (chip ChatRow, botón TaskActions, sección en Settings).
+
+**Archivos (principales):**
+- `src/core/prompts/tools/native-tools/build_summary.ts` (schema + heurística, factory por `detail`).
+- `src/core/tools/BuildSummaryTool.ts` (implementación append-only + slug + ruta por sesión).
+- `src/core/prompts/sections/build-summary.ts` (sección del system prompt condicional).
+- `src/core/webview/ClineProvider.ts` (`openSummary` + `buildSummary` en `getState`/`getStateToPostToWebview`).
+- `webview-ui/src/components/settings/DynamicSummarySettings.tsx` (config).
+- `webview-ui/src/components/chat/{ChatRow,TaskActions}.tsx` (chip + botón un clic).
+
+**Estado:** beta. Pendiente validación en vivo + sync a producción.
+
+---
+
 ## [0.0.53] — 27/10/2026
 
 ### 🗂️ Reordenamiento del panel de configuración: orden lógico + divisores + mini títulos por categoría (C19.01)

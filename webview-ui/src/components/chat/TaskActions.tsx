@@ -7,7 +7,7 @@ import { vscode } from "@/utils/vscode"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 
 import { DeleteTaskDialog } from "../history/DeleteTaskDialog"
-import { DownloadIcon, Trash2Icon, FileJsonIcon, MessageSquareCodeIcon, Heart, FileType } from "lucide-react"
+import { DownloadIcon, Trash2Icon, FileJsonIcon, MessageSquareCodeIcon, Heart, FileType, FileText } from "lucide-react"
 import { LucideIconButton } from "./LucideIconButton"
 import { StandardTooltip } from "../ui/standard-tooltip"
 
@@ -21,7 +21,7 @@ interface TaskActionsProps {
 export const TaskActions = ({ item, buttonsDisabled, onEditTitle }: TaskActionsProps) => {
 	const [deleteTaskId, setDeleteTaskId] = useState<string | null>(null)
 	const { t } = useTranslation()
-	const { debug } = useExtensionState()
+	const { debug, buildSummary } = useExtensionState()
 
 	return (
 		<div className="flex flex-row items-center -ml-0.5 mt-1 gap-1">
@@ -46,6 +46,18 @@ export const TaskActions = ({ item, buttonsDisabled, onEditTitle }: TaskActionsP
 							className="ren-animate-button-press"
 							onClick={() => vscode.postMessage({ type: "exportCurrentTask" })}
 						/>
+						{/* C20.01 (2026-10-27): Open dynamic summary artifact (one click) */}
+						{buildSummary?.enabled === true && item?.id && (
+							<LucideIconButton
+								icon={FileText}
+								title={t("chat:task.openSummary")}
+								className="ren-animate-button-press"
+								onClick={(e) => {
+									e.stopPropagation()
+									vscode.postMessage({ type: "openSummary", text: item.id })
+								}}
+							/>
+						)}
 						{/* Delete */}
 						<LucideIconButton
 							icon={Trash2Icon}

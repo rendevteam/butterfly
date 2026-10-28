@@ -3,7 +3,7 @@
 	"displayName": "Butterfly",
 	"description": "Tu IA agéntica, más fácil",
 	"publisher": "rendevteam",
-	"version": "0.0.53",
+	"version": "0.0.54",
 	"icon": "assets/icons/icon.png",
 	"galleryBanner": {
 		"color": "#617A91",
@@ -20,7 +20,7 @@
 		"type": "git",
 		"url": "https://github.com/rendevteam/rencode"
 	},
-	"homepage": "https://rencode.dev",
+	"homepage": "https://butterfly.rendev.cl",
 	"categories": [
 		"AI",
 		"Chat",

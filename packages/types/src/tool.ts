@@ -50,6 +50,8 @@ export const toolNames = [
 	// C17.01 (2026-10-25): Parallel assistance — delegate side-quests to a secondary OpenAI-compatible model
 	"ask_for_assistance",
 	"check_assistance",
+	// C20.01 (2026-10-27): Dynamic summary — progressive markdown artifact for session continuity
+	"build_summary",
 	"custom_tool",
 ] as const
 

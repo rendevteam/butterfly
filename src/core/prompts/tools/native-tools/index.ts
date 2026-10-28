@@ -6,6 +6,8 @@ import askFollowupQuestion from "./ask_followup_question"
 import { createAskForAssistanceTool, type AskForAssistanceToolOptions } from "./ask_for_assistance"
 // C17.01 (2026-10-25): check_assistance (poll a parallel assistance task)
 import checkAssistance from "./check_assistance"
+// C20.01 (2026-10-27): build_summary (Resumen Dinámico — progressive continuity artifact)
+import { createBuildSummaryTool, type BuildSummaryToolOptions } from "./build_summary"
 import attemptCompletion from "./attempt_completion"
 import codebaseSearch from "./codebase_search"
 import editTool from "./edit"
@@ -40,6 +42,8 @@ export interface NativeToolsOptions {
 	// C17.03 (2026-10-25): assistance profile context injected into the ask_for_assistance
 	// `profile` parameter description, so the model never has to guess a profile name.
 	assistance?: AskForAssistanceToolOptions
+	// C20.01 (2026-10-27): build_summary detail level injected into the tool description.
+	buildSummary?: BuildSummaryToolOptions
 }
 
 /**
@@ -49,7 +53,7 @@ export interface NativeToolsOptions {
  * @returns Array of native tool definitions
  */
 export function getNativeTools(options: NativeToolsOptions = {}): OpenAI.Chat.ChatCompletionTool[] {
-	const { supportsImages = false, assistance } = options
+	const { supportsImages = false, assistance, buildSummary } = options
 
 	const readFileOptions: ReadFileToolOptions = {
 		supportsImages,
@@ -58,6 +62,8 @@ export function getNativeTools(options: NativeToolsOptions = {}): OpenAI.Chat.Ch
 	// C17.03 (2026-10-25): build ask_for_assistance with the current assistance config so
 	// the `profile` parameter description names the configured default profile.
 	const askForAssistance = createAskForAssistanceTool(assistance)
+	// C20.01 (2026-10-27): build build_summary with the configured detail level.
+	const buildSummaryTool = createBuildSummaryTool(buildSummary)
 
 	return [
 		accessMcpResource,
@@ -67,6 +73,8 @@ export function getNativeTools(options: NativeToolsOptions = {}): OpenAI.Chat.Ch
 		// C17.01 (2026-10-25): parallel assistance (delegate side-quests to a secondary model)
 		askForAssistance,
 		checkAssistance,
+		// C20.01 (2026-10-27): dynamic summary (progressive continuity artifact)
+		buildSummaryTool,
 		attemptCompletion,
 		codebaseSearch,
 		searchWeb,

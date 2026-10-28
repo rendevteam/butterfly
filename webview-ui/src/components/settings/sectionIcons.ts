@@ -1,6 +1,7 @@
 import {
 	Brain,
 	CheckCheck,
+	FileText,
 	Globe,
 	Languages,
 	DraftingCompass,
@@ -47,6 +48,7 @@ export const sectionIcons: Record<SectionName, LucideIcon> = {
 	notifications: Bell,
 	voice: Mic,
 	contextManagement: Brain,
+	buildSummary: FileText,
 	terminal: Terminal,
 	prompts: MessageSquare,
 	worktrees: GitBranch,

@@ -595,6 +595,16 @@ export class NativeToolCallParser {
 					}
 				}
 				break
+	
+			// C20.01 (2026-10-27): dynamic summary (entries is an array; may stream)
+			case "build_summary":
+				if (partialArgs.entries !== undefined) {
+					nativeArgs = {
+						entries: Array.isArray(partialArgs.entries) ? (partialArgs.entries as string[]) : [String(partialArgs.entries)],
+						name: (partialArgs.name as string | null | undefined) ?? null,
+					}
+				}
+				break
 
 			case "use_mcp_tool":
 				if (partialArgs.server_name !== undefined || partialArgs.tool_name !== undefined) {
@@ -974,6 +984,16 @@ export class NativeToolCallParser {
 					if (args.todos !== undefined) {
 						nativeArgs = {
 							todos: args.todos,
+						} as NativeArgsFor<TName>
+					}
+					break
+	
+				// C20.01 (2026-10-27): dynamic summary
+				case "build_summary":
+					if (args.entries !== undefined) {
+						nativeArgs = {
+							entries: Array.isArray(args.entries) ? (args.entries as string[]) : [String(args.entries)],
+							name: (args.name as string | null | undefined) ?? null,
 						} as NativeArgsFor<TName>
 					}
 					break

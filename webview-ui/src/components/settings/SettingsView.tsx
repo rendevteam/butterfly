@@ -54,6 +54,7 @@ import { AutoApproveSettings } from "./AutoApproveSettings"
 import { CheckpointSettings } from "./CheckpointSettings"
 import { NotificationSettings } from "./NotificationSettings"
 import { ContextManagementSettings } from "./ContextManagementSettings"
+import { DynamicSummarySettings } from "./DynamicSummarySettings"
 import { AutocompleteSettings } from "./AutocompleteSettings"
 import { TerminalSettings } from "./TerminalSettings"
 import { ExperimentalSettings } from "./ExperimentalSettings"
@@ -104,6 +105,8 @@ export const sectionNames = [
 	// Voz (2026-10-11): entrada por voz vía Whisper
 	"voice",
 	"contextManagement",
+	// C20.01 (2026-10-27): Resumen Dinámico (build_summary)
+	"buildSummary",
 	"terminal",
 	"modes",
 	// C9.02 (2026-08-18): Personalización — tras "Modos" (decisión del usuario)
@@ -213,6 +216,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		groupByToolCalls,
 		// C16.01 (2026-10-24): Context Budget Awareness
 		contextBudget,
+		// C20.01 (2026-10-27): Dynamic Summary
+		buildSummary,
 		chatFontSize,
 		enterBehavior,
 		// C9.02 (2026-08-18): Personalización — nombre/icono del agente
@@ -447,6 +452,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 					// C16.01 (2026-10-24): persist Context Budget Awareness config
 					// (.optional() → tipo | undefined, no | null; undefined se descarta en JSON)
 					contextBudget: contextBudget ?? undefined,
+					// C20.01 (2026-10-27): persist Dynamic Summary config
+					buildSummary: buildSummary ?? undefined,
 					// C17.01 (2026-10-25): persist Asistencia en paralelo (blob)
 					assistance: assistance ?? undefined,
 					chatFontSize: chatFontSize ?? null,
@@ -565,7 +572,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 	// C19.03 (2026-10-27): Orden lógico de secciones con divisores visuales + mini títulos por categoría.
 	// Cada grupo tiene una etiqueta i18n que se renderiza como título en el sidebar.
 	const sectionGroups: { label: string; sections: SectionName[] }[] = [
-		{ label: "settings:categories.agent", sections: ["providers", "contextManagement", "autoApprove", "slashCommands", "skills", "rules", "modes", "assistance"] },
+		{ label: "settings:categories.agent", sections: ["providers", "contextManagement", "buildSummary", "autoApprove", "slashCommands", "skills", "rules", "modes", "assistance"] },
 		{ label: "settings:categories.integrations", sections: ["mcp", "checkpoints", "worktrees", "autocomplete", "voice", "terminal"] },
 		{ label: "settings:categories.appearance", sections: ["ui", "notifications", "language", "personalization"] },
 		{ label: "settings:categories.other", sections: ["experimental", "about"] },
@@ -944,6 +951,14 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 								customSupportPrompts={customSupportPrompts || {}}
 								setCustomSupportPrompts={setCustomSupportPromptsField}
 								contextBudget={contextBudget}
+								setCachedStateField={setCachedStateField}
+							/>
+						)}
+
+						{/* C20.01 (2026-10-27): Dynamic Summary (Resumen Dinámico) */}
+						{renderTab === "buildSummary" && (
+							<DynamicSummarySettings
+								buildSummary={buildSummary}
 								setCachedStateField={setCachedStateField}
 							/>
 						)}

@@ -360,8 +360,14 @@ const ApiOptions = ({
 		// First filter by organization allow list
 		const allowedProviders = filterProviders(PROVIDERS, organizationAllowList)
 
+		// C21.01: providers ocultos (sin backend) — solo se muestran si ya están seleccionados
+		const hiddenProviderIds = new Set<ProviderName>(["zoo-gateway"])
+		const visibleProviders = allowedProviders.filter(
+			({ value }) => !hiddenProviderIds.has(value as ProviderName) || value === apiConfiguration.apiProvider,
+		)
+
 		// Then filter out static providers that have no models (unless currently selected)
-		const providersWithModels = allowedProviders.filter(({ value }) => {
+		const providersWithModels = visibleProviders.filter(({ value }) => {
 			// Always show the currently selected provider to avoid breaking existing configurations
 			// Use apiConfiguration.apiProvider directly since that's what's actually selected
 			if (value === apiConfiguration.apiProvider) {

@@ -180,6 +180,8 @@ export const clineSays = [
 	"assistance_result",
 	// C17.02 (2026-10-25): Parallel assistance — approval prompt for a ghost's write/exec action
 	"assistance_approval",
+	// C20.01 (2026-10-27): Dynamic summary — chip showing the artifact path + entries added
+	"build_summary",
 ] as const
 
 export const clineSaySchema = z.enum(clineSays)

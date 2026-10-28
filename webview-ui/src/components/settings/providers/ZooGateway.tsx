@@ -61,7 +61,7 @@ export const ZooGateway = ({
 		useExtensionState()
 
 	const authUrl = getZooCodeAuthUrl(uriScheme, zooCodeBaseUrl, deviceName)
-	const resolvedDashboardBase = zooCodeBaseUrl?.replace(/\/$/, "") || "https://www.zoocode.dev"
+	const resolvedDashboardBase = zooCodeBaseUrl?.replace(/\/$/, "") || "https://butterfly.rendev.cl"
 
 	const zooModels = useMemo(() => routerModels?.["zoo-gateway"] ?? {}, [routerModels])
 	const modelIds = useMemo(() => Object.keys(zooModels), [zooModels])
@@ -117,7 +117,7 @@ export const ZooGateway = ({
 				defaultModelId={resolvedDefaultModelId}
 				models={zooModels}
 				modelIdKey="zooGatewayModelId"
-				serviceName="Zoo Gateway"
+				serviceName="RenCode Gateway"
 				serviceUrl={`${resolvedDashboardBase}/dashboard/models`}
 				organizationAllowList={organizationAllowList}
 				errorMessage={modelValidationError}

@@ -356,6 +356,8 @@ export type ExtensionState = Pick<
 	| "contextBudget"
 	// C17.01 (2026-10-25): Asistencia en paralelo (delegación a modelo secundario)
 	| "assistance"
+	// C20.01 (2026-10-27): Dynamic Summary (resumen dinámico progresivo)
+	| "buildSummary"
 	> & {
 	lockApiConfigAcrossModes?: boolean
 	version: string
@@ -502,6 +504,8 @@ export interface WebviewMessage {
 		| "setTaskTitle"
 		| "deleteTaskWithId"
 		| "exportTaskWithId"
+		// C20.01 (2026-10-27): Open the dynamic summary artifact for a task in the editor
+		| "openSummary"
 		| "importSettings"
 		| "exportSettings"
 		| "resetState"

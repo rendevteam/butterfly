@@ -41,6 +41,7 @@
 		"checkpoints": "Checkpoints",
 		"notifications": "Notifications",
 		"contextManagement": "Context",
+		"buildSummary": "Dynamic Summary",
 		"terminal": "Terminal",
 		"slashCommands": "Slash Commands",
 		"rules": "Rules",
@@ -66,6 +67,7 @@
 		"notifications": "Adjust the sounds, notifications, and voice for tasks.",
 		"voice": "Audio transcription for voice input in the chat.",
 		"contextManagement": "Control how your assistant manages and condenses context.",
+		"buildSummary": "Continuity artifact: the agent progressively records what matters from the session to a .md file.",
 		"terminal": "Configure terminal integration and output behavior.",
 		"modes": "Manage your assistant's operating modes.",
 		"personalization": "Customize your assistant's visual identity in the chat.",
@@ -178,7 +180,7 @@
 			"detailTasksImported_one": "Imported {{count}} of {{total}} task history.",
 			"detailTasksImported_other": "Imported {{count}} of {{total}} task histories.",
 			"detailPreparing": "Preparing RenCode history import.",
-			"progressAriaLabel": "Roo history import progress"
+			"progressAriaLabel": "RenCode history import progress"
 		}
 	},
 	"slashCommands": {
@@ -851,6 +853,17 @@
 			"description": "When enabled, Ren will read aloud its responses using text-to-speech.",
 			"speedLabel": "Speed"
 		}
+	},
+	"buildSummary": {
+		"description": "The agent progressively records relevant session events into a .md artifact for cross-session continuity. It does not replace condensing: it is a curated, append-only memory.",
+		"enabled": "Enable dynamic summary",
+		"enabledHint": "Exposes the build_summary tool so the agent records decisions, rules, bugs and scope changes.",
+		"baseDir": "Artifact directory",
+		"baseDirHint": "Default: ~/.rencode/summaries. One file per agentic session.",
+		"detail": "Detail level",
+		"detailHint": "How much information the agent records per entry.",
+		"detailConcise": "Concise (one phrase)",
+		"detailDetailed": "Detailed (with reasoning)"
 	},
 	"contextManagement": {
 		"description": "Control what information is included in the AI's context window, affecting token usage and response quality",

@@ -42,6 +42,8 @@ import { fetchUrlTool } from "../tools/FetchUrlTool"
 // C17.01 (2026-10-25): parallel assistance (delegation to a secondary model)
 import { askForAssistanceTool } from "../tools/AskForAssistanceTool"
 import { checkAssistanceTool } from "../tools/CheckAssistanceTool"
+// C20.01 (2026-10-27): dynamic summary (progressive continuity artifact)
+import { buildSummaryTool } from "../tools/BuildSummaryTool"
 
 import { formatResponse } from "../prompts/responses"
 import { sanitizeToolUseId } from "../../utils/tool-id"
@@ -766,6 +768,14 @@ export async function presentAssistantMessage(cline: Task) {
 					break
 				case "check_assistance":
 					await checkAssistanceTool.handle(cline, block as ToolUse<"check_assistance">, {
+						askApproval,
+						handleError,
+						pushToolResult,
+					})
+					break
+				// C20.01 (2026-10-27): dynamic summary
+				case "build_summary":
+					await buildSummaryTool.handle(cline, block as ToolUse<"build_summary">, {
 						askApproval,
 						handleError,
 						pushToolResult,

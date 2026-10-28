@@ -40,6 +40,7 @@
 		"checkpoints": "Puntos de control",
 		"notifications": "Notificaciones",
 		"contextManagement": "Contexto",
+		"buildSummary": "Resumen dinámico",
 		"terminal": "Terminal",
 		"slashCommands": "Comandos de Barra",
 		"prompts": "Indicaciones",
@@ -66,6 +67,7 @@
 		"notifications": "Ajusta los sonidos, las notificaciones y la voz de las tareas.",
 		"voice": "Transcripción de audio para entrada por voz en el chat.",
 		"contextManagement": "Controla cómo tu asistente gestiona y condensa el contexto.",
+		"buildSummary": "Artefacto de continuidad: el agente registra progresivamente lo relevante de la sesión en un archivo .md.",
 		"terminal": "Configura la integración con la terminal y el comportamiento de la salida.",
 		"modes": "Gestiona los modos de operación de tu asistente.",
 		"personalization": "Personaliza la identidad visual de tu asistente en el chat.",
@@ -381,7 +383,7 @@
 	},
 	"autoApprove": {
 		"toggleShortcut": "Puedes configurar un atajo global para esta configuración <SettingsLink>en las preferencias de tu IDE</SettingsLink>.",
-		"description": "Permitir que Roo realice operaciones automáticamente sin requerir aprobación. Habilite esta configuración solo si confía plenamente en la IA y comprende los riesgos de seguridad asociados.",
+		"description": "Permitir que Ren realice operaciones automáticamente sin requerir aprobación. Habilite esta configuración solo si confía plenamente en la IA y comprende los riesgos de seguridad asociados.",
 		"enabled": "Auto-aprobación habilitada",
 		"toggleAriaLabel": "Alternar aprobación automática",
 		"disabledAriaLabel": "Aprobación automática desactivada: seleccione primero las opciones",
@@ -763,6 +765,17 @@
 			"description": "Cuando está habilitado, Ren leerá en voz alta sus respuestas usando texto a voz.",
 			"speedLabel": "Velocidad"
 		}
+	},
+	"buildSummary": {
+		"description": "El agente registra progresivamente los eventos relevantes de la sesión en un artefacto .md para dar continuidad entre sesiones. No reemplaza la condensación: es una memoria curada y append-only.",
+		"enabled": "Activar resumen dinámico",
+		"enabledHint": "Muestra la herramienta build_summary al agente para que registre decisiones, reglas, bugs y cambios de alcance.",
+		"baseDir": "Directorio de artefactos",
+		"baseDirHint": "Por defecto: ~/.rencode/summaries. Un archivo por sesión agéntica.",
+		"detail": "Nivel de detalle",
+		"detailHint": "Cuánta información registra el agente en cada entrada.",
+		"detailConcise": "Conciso (1 frase)",
+		"detailDetailed": "Detallado (con razones)"
 	},
 	"contextManagement": {
 		"description": "Controle qué información se incluye en la ventana de contexto de la IA, afectando el uso de token y la calidad de respuesta",

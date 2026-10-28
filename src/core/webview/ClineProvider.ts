@@ -47,6 +47,8 @@ import { aggregateTaskCostsRecursive, type AggregatedCosts } from "./aggregateTa
 import { GhostTask, type GhostApprovalRequest } from "../assistance/GhostTask"
 import { buildActionSummary } from "../assistance/buildActionSummary"
 import { assistanceManager, type AssistanceJob } from "../assistance/AssistanceManager"
+// C20.01 (2026-10-27): Dynamic Summary — open the per-session artifact in the editor
+import { getCachedSummaryPath } from "../tools/BuildSummaryTool"
 // C7.01 (2026-08-16): Autocompletado — servicio + status bar
 import {
 	AutocompleteService,
@@ -1926,6 +1928,27 @@ export class ClineProvider
 		}
 	}
 
+	/**
+		* C20.01 (2026-10-27): Opens the dynamic summary artifact for a task in the
+		* editor. Uses the path resolved during this host session; if none has been
+		* built yet, informs the user.
+		*/
+	async openSummary(taskId: string) {
+		const summaryPath = getCachedSummaryPath(taskId)
+		if (!summaryPath) {
+			vscode.window.showInformationMessage("No dynamic summary built for this session yet.")
+			return
+		}
+		try {
+			await fs.access(summaryPath)
+		} catch {
+			vscode.window.showWarningMessage(`Summary file not found: ${summaryPath}`)
+			return
+		}
+		const doc = await vscode.workspace.openTextDocument(vscode.Uri.file(summaryPath))
+		await vscode.window.showTextDocument(doc, { preview: true })
+	}
+
 	/* Condenses a task's message history to use fewer tokens. */
 	async condenseTaskContext(taskId: string) {
 		let task: Task | undefined
@@ -2303,6 +2326,8 @@ export class ClineProvider
 			searxngUrl,
 			// Voz (2026-10-11): endpoint Whisper
 			whisperUrl,
+			// C20.01 (2026-10-27): Dynamic Summary (lección C4.01 Bug 7: en AMBAS)
+			buildSummary,
 		} = await this.getState()
 
 		const mergedAllowedCommands = this.mergeAllowedCommands(allowedCommands)
@@ -2321,7 +2346,7 @@ export class ClineProvider
 			zooCodeUserName: undefined,
 			zooCodeUserEmail: undefined,
 			zooCodeUserImage: undefined,
-			zooCodeBaseUrl: "https://www.zoocode.dev",
+			zooCodeBaseUrl: "https://butterfly.rendev.cl",
 			deviceName: os.hostname(),
 		}
 
@@ -2471,6 +2496,8 @@ export class ClineProvider
 			searxngUrl,
 			// Voz (2026-10-11): endpoint Whisper (lección C4.01 Bug 7: en AMBAS)
 			whisperUrl,
+			// C20.01 (2026-10-27): Dynamic Summary (lección C4.01 Bug 7: en AMBAS)
+			buildSummary,
 			openAiCodexIsAuthenticated: await (async () => {
 				try {
 					const { openAiCodexOAuthManager } = await import("../../integrations/openai-codex/oauth")
@@ -2617,6 +2644,8 @@ export class ClineProvider
 			searxngUrl: stateValues.searxngUrl,
 			// Voz (2026-10-11): endpoint Whisper (lección C4.01 Bug 7: en AMBAS)
 			whisperUrl: stateValues.whisperUrl,
+			// C20.01 (2026-10-27): Dynamic Summary (lección C4.01 Bug 7: en AMBAS)
+			buildSummary: stateValues.buildSummary,
 			customCondensingPrompt: stateValues.customCondensingPrompt,
 			codebaseIndexModels: stateValues.codebaseIndexModels ?? EMBEDDING_MODEL_PROFILES,
 			codebaseIndexConfig: {
@@ -2929,7 +2958,7 @@ export class ClineProvider
 				`  messageCount: ${task.clineMessages.length}\n` +
 				`  stackDepth:   ${this.clineStack.length}\n` +
 				`  timestamp:    ${new Date().toISOString()}\n` +
-				`If the panel appears gray after this, share this log with support@zoocode.dev`,
+				`If the panel appears gray after this, share this log with soporte@butterfly.rendev.cl`,
 		)
 	}
 
