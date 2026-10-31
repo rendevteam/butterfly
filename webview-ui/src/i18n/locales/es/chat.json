@@ -412,6 +412,21 @@
 		"status": "Estado del índice",
 		"stopping": "Deteniendo la indexación..."
 	},
+	"prefill": {
+		"tooltip": "Procesando contexto: {{percent}}% · {{tokens}} tokens · {{tps}} tokens/s",
+		"tooltipPercentOnly": "Procesando contexto: {{percent}}%",
+		"finishing": "Prefill completado: {{percent}}%",
+		"idle": "LLM Server en reposo",
+		"label": "Prefill",
+		"tpsUnknown": "—",
+		"tpsUnit": " t/s",
+		"prefillTpsLabel": "Velocidad de prefill",
+		"prefillTpsTooltip": "Prefill (prompt): {{value}} t/s",
+		"inferenceTpsLabel": "Velocidad de inferencia",
+		"inferenceTpsTooltip": "Inferencia (sampling): {{value}} t/s",
+		"tpsBothTooltip": "Prefill: {{prefill}} {{unit}} · Inferencia: {{inference}} {{unit}}",
+		"tpsUnknownTooltip": "Velocidad del servidor LLM"
+	},
 	"versionIndicator": {
 		"label": "Versión {{version}}",
 		"ariaLabel": "Versión {{version}}"

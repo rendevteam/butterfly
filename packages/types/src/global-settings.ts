@@ -332,7 +332,28 @@ export const globalSettingsSchema = z.object({
 	 * @default undefined (deshabilitado)
 	 */
 	whisperUrl: z.string().nullish(),
-	
+
+	/**
+	 * C22.02 (2026-10-29): URL del servicio prefill-monitor.
+	 * El servicio expone el estado del prefill del llama-server vía HTTP.
+	 * Si está vacío/nulo, se usa el default (http://192.168.100.190:19010).
+	 * @default undefined (usa default LAN)
+	 */
+	prefillServiceUrl: z.string().nullish(),
+
+	/**
+	 * C22.02 (2026-10-29): API key del servicio prefill-monitor.
+	 * Se envía como Bearer token en el header Authorization.
+	 * @default undefined (sin auth — solo si el servicio tiene DISABLE_AUTH=true)
+	 */
+	prefillServiceApiKey: z.string().nullish(),
+
+	/**
+	 * C22.04 (2026-10-29): Intervalo de polling del monitor de prefill (ms).
+	 * @default undefined (usa 500ms)
+	 */
+	prefillPollMs: z.number().nullish(),
+
 	/**
 	 * Whether to include diagnostic messages (errors, warnings) in tool outputs
 	 * @default true

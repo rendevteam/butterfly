@@ -16,6 +16,7 @@ import { useExtensionState } from "@src/context/ExtensionStateContext"
 import { useAppTranslation } from "@src/i18n/TranslationContext"
 import {
 	ContextMenuOptionType,
+	getCommandTokenAt,
 	getContextMenuOptions,
 	insertMention,
 	removeMention,
@@ -33,6 +34,9 @@ import { AutoApproveDropdown } from "./AutoApproveDropdown"
 import { MAX_IMAGES_PER_MESSAGE } from "./ChatView"
 import ContextMenu from "./ContextMenu"
 import { IndexingStatusBadge } from "./IndexingStatusBadge"
+import { PrefillStatusChip } from "./PrefillStatusChip"
+// C23.01 (2026-10-29): chips de TPS (prefill + inferencia)
+import { TpsChips } from "./TpsChips"
 import { VoiceInputBar } from "./VoiceInputBar"
 import { ZooCodeAuthBadge } from "./ZooCodeAuthBadge"
 import { usePromptHistory } from "./hooks/usePromptHistory"
@@ -338,14 +342,29 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 				if (type === ContextMenuOptionType.Command && value) {
 					// Handle command selection.
 					setSelectedMenuIndex(-1)
-					setInputValue("")
 					setShowContextMenu(false)
 
-					// Insert the command mention into the textarea
+					// C24.01 (2026-10-30): reemplazar el token /comando "en curso" preservando el
+					// texto circundante (soporta comando a mitad de texto, no solo al inicio).
+					const currentText = textAreaRef.current ? textAreaRef.current.value : ""
 					const commandMention = `/${value}`
-					setInputValue(commandMention + " ")
-					setCursorPosition(commandMention.length + 1)
-					setIntendedCursorPosition(commandMention.length + 1)
+					const token = getCommandTokenAt(currentText, cursorPosition)
+					let newValue: string
+					let newCursor: number
+					if (token) {
+						newValue =
+							currentText.slice(0, token.start) +
+							commandMention +
+							" " +
+							currentText.slice(token.start + token.length)
+						newCursor = token.start + commandMention.length + 1
+					} else {
+						newValue = commandMention + " "
+						newCursor = commandMention.length + 1
+					}
+					setInputValue(newValue)
+					setCursorPosition(newCursor)
+					setIntendedCursorPosition(newCursor)
 
 					// Focus the textarea
 					setTimeout(() => {
@@ -605,51 +624,53 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 				setShowContextMenu(showMenu)
 
 				if (showMenu) {
-					if (newValue.startsWith("/") && !newValue.includes(" ")) {
-						// Handle slash command - request fresh commands
-						const query = newValue
-						setSearchQuery(query)
-						// Set to first selectable item (skip section headers)
-						setSelectedMenuIndex(1) // Section header is at 0, first command is at 1
-						// Request commands fresh each time slash menu is shown
-						vscode.postMessage({ type: "requestCommands" })
-					} else {
-						// Existing @ mention handling.
-						const lastAtIndex = newValue.lastIndexOf("@", newCursorPosition - 1)
-						const query = newValue.slice(lastAtIndex + 1, newCursorPosition)
-						setSearchQuery(query)
-
-						// Send file search request if query is not empty.
-						if (query.length > 0) {
-							setSelectedMenuIndex(0)
-
-							// Don't clear results until we have new ones. This
-							// prevents flickering.
-
-							// Clear any existing timeout.
-							if (searchTimeoutRef.current) {
-								clearTimeout(searchTimeoutRef.current)
-							}
-
-							// Set a timeout to debounce the search requests.
-							searchTimeoutRef.current = setTimeout(() => {
-								// Generate a request ID for this search.
-								const reqId = Math.random().toString(36).substring(2, 9)
-								setSearchRequestId(reqId)
-								setSearchLoading(true)
-
-								// Send message to extension to search files.
-								vscode.postMessage({
-									type: "searchFiles",
-									query: unescapeSpaces(query),
-									requestId: reqId,
-								})
-							}, 200) // 200ms debounce.
+						// C24.01 (2026-10-30): comando de barra al inicio O a mitad de texto.
+						// La query incluye el "/" (getContextMenuOptions la detecta y la filtra con fzf).
+						const commandToken = getCommandTokenAt(newValue, newCursorPosition)
+						if (commandToken) {
+							const query = newValue.slice(commandToken.start, newCursorPosition)
+							setSearchQuery(query)
+							// Set to first selectable item (skip section headers)
+							setSelectedMenuIndex(1) // Section header is at 0, first command is at 1
+							// Request commands fresh each time slash menu is shown
+							vscode.postMessage({ type: "requestCommands" })
 						} else {
-							setSelectedMenuIndex(3) // Set to "File" option by default.
+							// Existing @ mention handling.
+							const lastAtIndex = newValue.lastIndexOf("@", newCursorPosition - 1)
+							const query = newValue.slice(lastAtIndex + 1, newCursorPosition)
+							setSearchQuery(query)
+	
+							// Send file search request if query is not empty.
+							if (query.length > 0) {
+								setSelectedMenuIndex(0)
+	
+								// Don't clear results until we have new ones. This
+								// prevents flickering.
+	
+								// Clear any existing timeout.
+								if (searchTimeoutRef.current) {
+									clearTimeout(searchTimeoutRef.current)
+								}
+	
+								// Set a timeout to debounce the search requests.
+								searchTimeoutRef.current = setTimeout(() => {
+									// Generate a request ID for this search.
+									const reqId = Math.random().toString(36).substring(2, 9)
+									setSearchRequestId(reqId)
+									setSearchLoading(true)
+	
+									// Send message to extension to search files.
+									vscode.postMessage({
+										type: "searchFiles",
+										query: unescapeSpaces(query),
+										requestId: reqId,
+									})
+								}, 200) // 200ms debounce.
+							} else {
+								setSelectedMenuIndex(3) // Set to "File" option by default.
+							}
 						}
-					}
-				} else {
+					} else {
 					setSearchQuery("")
 					setSelectedMenuIndex(-1)
 					setFileSearchResults([]) // Clear file search results.
@@ -1354,6 +1375,7 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 					/>
 				)}
 
+				{/* C23.08 (2026-10-30): una sola fila — controles (izq) + métricas LLM (der) */}
 				<div className="flex items-center gap-2">
 					<div className="flex items-center gap-2 min-w-0 overflow-clip flex-1">
 						<ModeSelector
@@ -1380,7 +1402,7 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 						/>
 						<AutoApproveDropdown triggerClassName="min-w-[28px] text-ellipsis overflow-hidden flex-shrink" />
 					</div>
-					<div className={cn("flex flex-shrink-0 items-center gap-0.5 h-5 leading-none pr-2")}>
+					<div className="flex flex-shrink-0 items-center gap-1.5 h-5 leading-none">
 						{isTtsPlaying && (
 							<StandardTooltip content={t("chat:stopTts")}>
 								<button
@@ -1401,9 +1423,11 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 								</button>
 							</StandardTooltip>
 						)}
+						{/* C23.08: métricas LLM compactas */}
+						{!isEditMode && <PrefillStatusChip />}
+						{!isEditMode && <TpsChips />}
+						{/* Chip de indexación (Búsqueda Semántica) — al final */}
 						{!isEditMode ? <IndexingStatusBadge /> : null}
-						{/* Iteration 14 appendix (2026-07-10): Hidden ZooCode auth badge — not necessary */}
-						{/* {!isEditMode ? <ZooCodeAuthBadge /> : null} */}
 					</div>
 				</div>
 			</div>

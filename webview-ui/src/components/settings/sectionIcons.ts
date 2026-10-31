@@ -6,6 +6,7 @@ import {
 	Languages,
 	DraftingCompass,
 	FileDown,
+	Gauge,
 	GitBranch,
 	GitCommitVertical,
 	Network,
@@ -58,6 +59,8 @@ export const sectionIcons: Record<SectionName, LucideIcon> = {
 	about: FileDown,
 	webSearch: Globe,
 	language: Languages,
+	// C22.02 (2026-10-29): Prefill monitor
+	prefill: Gauge,
 }
 
 export default sectionIcons

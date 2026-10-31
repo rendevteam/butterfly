@@ -73,6 +73,8 @@ export interface ExtensionMessage {
 		| "condenseTaskContextResponse"
 		// C15.01 (2026-10-22): Context Breakdown — response al request del popover
 		| "contextBreakdownResponse"
+		// C22.03 (2026-10-29): Prefill — response del test de conexión
+		| "prefillTestResponse"
 		| "singleRouterModelFetchResponse"
 		| "indexingStatusUpdate"
 		| "indexCleared"
@@ -116,6 +118,10 @@ export interface ExtensionMessage {
 		| "rules"
 		| "fileContent"
 		| "rooHistoryImportProgress"
+		// C22.01 (2026-10-28): Prefill progress — porcentaje en vivo del prefill que reporta
+		// el llama-server (log local). Payload genérico (no asociado a una tarea): {
+		// active, progress, percent, tokens?, tokensPerSecond?, slot?, ts }.
+		| "prefillProgress"
 		text?: string
 	/** For fileContent: { path, content, error? } */
 	fileContent?: { path: string; content: string | null; error?: string }
@@ -153,6 +159,10 @@ export interface ExtensionMessage {
 	autocompleteModels?: string[]
 	// C15.01 (2026-10-22): Context Breakdown — desglose del contexto por categoría
 	contextBreakdown?: ContextBreakdown
+	// C22.01 (2026-10-28): Prefill progress — estado en vivo del prefill del llama-server
+	prefillProgress?: PrefillProgress
+	// C22.03 (2026-10-29): Prefill — resultado del test de conexión
+	prefillTestResult?: { success: boolean; message: string; data?: unknown }
 	ollamaModels?: ModelRecord
 	lmStudioModels?: ModelRecord
 	vsCodeLmModels?: { vendor?: string; family?: string; version?: string; id?: string }[]
@@ -350,6 +360,11 @@ export type ExtensionState = Pick<
 	| "searxngUrl"
 	// Voz (2026-10-11): endpoint Whisper para entrada por voz
 	| "whisperUrl"
+	// C22.02 (2026-10-29): Servicio prefill-monitor (URL HTTP + API key)
+	| "prefillServiceUrl"
+	| "prefillServiceApiKey"
+	// C22.04 (2026-10-29): Polling interval del monitor de prefill
+	| "prefillPollMs"
 	// groupByToolCalls (2026-10-19): Agrupar tool calls en el chat
 	| "groupByToolCalls"
 	// C16.01 (2026-10-24): Context Budget Awareness
@@ -583,6 +598,8 @@ export interface WebviewMessage {
 		| "condenseTaskContextRequest"
 		// C15.01 (2026-10-22): Context Breakdown — request desde el popover
 		| "getContextBreakdown"
+		// C22.03 (2026-10-29): Prefill — test connection desde Settings
+		| "testPrefillConnection"
 		| "requestIndexingStatus"
 		| "startIndexing"
 		| "stopIndexing"
@@ -831,6 +848,31 @@ export interface IndexingStatus {
 export interface IndexingStatusUpdateMessage {
 	type: "indexingStatusUpdate"
 	values: IndexingStatus
+}
+
+// C22.01 (2026-10-28): Prefill progress — estado en vivo del prefill del llama-server,
+// extraído del log local (líneas "prompt processing ... progress = X"). Es genérico:
+// no se asocia a una tarea concreta, refleja el último prefill observado.
+export interface PrefillProgress {
+	/** true si hay un prefill en curso (progress < 1.00); false si está inactivo */
+	active: boolean
+	/** progreso 0..1 del prefill (0.99 → 99 %) */
+	progress: number
+	/** porcentaje entero 0..100 (convención de display) */
+	percent: number
+	/** tokens del prompt ya procesados (si el log lo reporta) */
+	tokens?: number
+	/** velocidad de prefill en tokens/s (si el log la reporta) */
+	tokensPerSecond?: number
+	/** id del slot que lo reporta */
+	slot?: number
+	/** timestamp (ms) del último parseo */
+	ts: number
+	// C23.01 (2026-10-29): TPS persistentes del último task completado
+	/** TPS de prefill del último prompt completado (prompt eval time). Persistente hasta el siguiente task. */
+	prefillTps?: number
+	/** TPS de inferencia del último sampling completado (eval time). Persistente hasta el siguiente task. */
+	inferenceTps?: number
 }
 
 export interface LanguageModelChatSelector {

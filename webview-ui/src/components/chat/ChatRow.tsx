@@ -37,7 +37,8 @@ import WarningRow from "./WarningRow"
 
 import McpResourceRow from "../mcp/McpResourceRow"
 
-import { Mention } from "./Mention"
+// C24.01 (2026-10-30): texto de usuario con chips sutiles para tokens /comando (inicio + mitad)
+import { CommandMentionText } from "./CommandMentionText"
 import { CheckpointSaved } from "./checkpoints/CheckpointSaved"
 import { FollowUpSuggest } from "./FollowUpSuggest"
 import { BatchFilePermission } from "./BatchFilePermission"
@@ -1248,9 +1249,10 @@ export const ChatRowContent = ({
 							</div>
 						</div>
 					)
-				case "user_feedback":
-					// C18.13 (2026-10-27): Chip sutil para distinguir un comando de barra (/...) de la prosa
-					const isSlashCommand = (message.text ?? "").trimStart().startsWith("/")
+				case "user_feedback": {
+					// C18.13 (2026-10-27) + C24.01 (2026-10-30): chip sutil SOLO sobre el token /comando; el resto = prosa.
+					// CommandMentionText segmenta con el mismo criterio (commandRegexGlobal) que el backend.
+					const renderedUserText = <CommandMentionText text={message.text} />
 					return (
 						<div className="group">
 							<div style={headerStyle}>
@@ -1292,14 +1294,8 @@ export const ChatRowContent = ({
 												}
 											}}
 											title={t("chat:queuedMessages.clickToEdit")}>
-											{/* C18.13 (2026-10-27): comando de barra → chip sutil (monoespaciado + fondo/borde derivados del tema) */}
-											{isSlashCommand ? (
-												<span className="rencode-slash-chip">
-													<Mention text={message.text} withShadow />
-												</span>
-											) : (
-												<Mention text={message.text} withShadow />
-											)}
+											{/* C18.13 / C24.01: solo el token /comando como chip; el resto como prosa */}
+											{renderedUserText}
 										</div>
 										<div className="flex gap-2 pr-1">
 											<div
@@ -1329,6 +1325,7 @@ export const ChatRowContent = ({
 							</div>
 						</div>
 					)
+				}
 				case "user_feedback_diff":
 					const tool = safeJsonParse<ClineSayTool>(message.text)
 					return (

@@ -54,7 +54,8 @@
 		"personalization": "Personalization",
 		"webSearch": "Web Search",
 		"voice": "Voice",
-		"assistance": "Assistance"
+		"assistance": "Assistance",
+		"prefill": "Prefill"
 	},
 	"sectionDescriptions": {
 		"providers": "Configure the API providers, models, and credentials your assistant uses.",
@@ -77,6 +78,7 @@
 		"ui": "Customize the appearance and behavior of the interface.",
 		"experimental": "Try experimental features at your own risk.",
 		"webSearch": "Configure the search engine used by the web search tool.",
+		"prefill": "Configure the service that monitors llama-server prefill in real time.",
 		"assistance": "Delegate tasks to a secondary model that works in parallel.",
 		"language": "Choose the interface language.",
 		"about": "Extension info, settings export, and community."
@@ -122,6 +124,23 @@
 		"urlHint": "Server compatible with the OpenAI audio transcription API (multipart form-data with «file» field).",
 		"urlPlaceholder": "http://localhost:8080/v1/audio/transcriptions",
 		"urlEmptyNote": "Leave empty to disable voice input."
+	},
+	"prefill": {
+		"section": "Prefill",
+		"sectionHint": "Service that monitors llama-server prefill in real time.",
+		"urlLabel": "Prefill monitor service URL",
+		"urlHint": "HTTP endpoint exposing prefill status (JSON). The service runs in Docker.",
+		"urlPlaceholder": "https://prefill.rendev.cl",
+		"urlEmptyNote": "Leave empty to use the default URL.",
+		"apiKeyLabel": "Service API key",
+		"apiKeyHint": "Authentication token (sent as Bearer in the Authorization header).",
+		"apiKeyPlaceholder": "sk-prefill-...",
+		"apiKeyEmptyNote": "Leave empty if the service does not require authentication.",
+		"pollMsLabel": "Polling interval (ms)",
+		"pollMsHint": "Frequency at which the monitor queries the service.",
+		"pollMsEmptyNote": "Min 100. Empty = 500ms (default).",
+		"testButton": "Test Connection",
+		"testTimeout": "Request timed out (5s). Check that the service is reachable."
 	},
 	"personalization": {
 		"section": "Personalization",

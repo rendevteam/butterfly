@@ -54,7 +54,8 @@
 		"personalization": "Personalización",
 		"webSearch": "Búsqueda Web",
 		"voice": "Voz",
-		"assistance": "Asistencia"
+		"assistance": "Asistencia",
+		"prefill": "Prefill"
 	},
 	"sectionDescriptions": {
 		"providers": "Configura los proveedores de API, los modelos y las credenciales que usa tu asistente.",
@@ -77,6 +78,7 @@
 		"ui": "Personaliza la apariencia y el comportamiento de la interfaz.",
 		"experimental": "Prueba funcionalidades experimentales bajo tu propio riesgo.",
 		"webSearch": "Configura el motor de búsqueda usado por la herramienta de búsqueda web.",
+		"prefill": "Configura el servicio que monitoriza el prefill del llama-server.",
 		"assistance": "Delega tareas a un modelo secundario que trabaja en paralelo.",
 		"language": "Elige el idioma de la interfaz.",
 		"about": "Información de la extensión, exportación de configuración y comunidad."
@@ -122,6 +124,23 @@
 		"urlHint": "Servidor compatible con la API de transcripción de audio de OpenAI (multipart form-data con campo «file»).",
 		"urlPlaceholder": "http://localhost:8080/v1/audio/transcriptions",
 		"urlEmptyNote": "Déjalo vacío para deshabilitar la entrada por voz."
+	},
+	"prefill": {
+		"section": "Prefill",
+		"sectionHint": "Servicio que monitoriza el prefill del llama-server en tiempo real.",
+		"urlLabel": "URL del servicio prefill-monitor",
+		"urlHint": "Endpoint HTTP que expone el estado del prefill (JSON). El servicio corre en Docker.",
+		"urlPlaceholder": "https://prefill.rendev.cl",
+		"urlEmptyNote": "Déjalo vacío para usar la URL por defecto.",
+		"apiKeyLabel": "API key del servicio",
+		"apiKeyHint": "Token de autenticación (enviado como Bearer en el header Authorization).",
+		"apiKeyPlaceholder": "sk-prefill-...",
+		"apiKeyEmptyNote": "Déjalo vacío si el servicio no requiere autenticación.",
+		"pollMsLabel": "Intervalo de polling (ms)",
+		"pollMsHint": "Frecuencia con la que el monitor consulta el servicio.",
+		"pollMsEmptyNote": "Mínimo 100. Vacío = 500ms (default).",
+		"testButton": "Probar conexión",
+		"testTimeout": "Tiempo de espera agotado (5s). Verifica que el servicio esté accesible."
 	},
 	"personalization": {
 		"section": "Personalización",

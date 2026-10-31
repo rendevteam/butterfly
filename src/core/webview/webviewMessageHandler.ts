@@ -858,6 +858,45 @@ export const webviewMessageHandler = async (
 			})
 			break
 		}
+		// C22.03 (2026-10-29): Prefill — test connection desde Settings (Node.js, sin CSP)
+		case "testPrefillConnection": {
+			try {
+				const values = message.values as { url?: string; apiKey?: string }
+				const url = (values.url?.trim() || "http://192.168.100.190:19010").replace(/\/+$/, "")
+				const apiKey = values.apiKey?.trim() || undefined
+
+				const headers: Record<string, string> = { Accept: "application/json" }
+				if (apiKey) {
+					headers["Authorization"] = `Bearer ${apiKey}`
+				}
+
+				const controller = new AbortController()
+				const timeout = setTimeout(() => controller.abort(), 5000)
+				const res = await fetch(`${url}/`, { signal: controller.signal, headers })
+				clearTimeout(timeout)
+
+				if (!res.ok) {
+					const body = await res.text().catch(() => "")
+					provider.postMessageToWebview({
+						type: "prefillTestResponse",
+						prefillTestResult: { success: false, message: `HTTP ${res.status}${body ? ` — ${body}` : ""}` },
+					})
+				} else {
+					const data = await res.json()
+					provider.postMessageToWebview({
+						type: "prefillTestResponse",
+						prefillTestResult: { success: true, message: "OK", data },
+					})
+				}
+			} catch (e: any) {
+				const msg = e?.name === "AbortError" ? "Timeout (5s)" : e?.message ?? String(e)
+				provider.postMessageToWebview({
+					type: "prefillTestResponse",
+					prefillTestResult: { success: false, message: msg },
+				})
+			}
+			break
+		}
 		case "toggleFavorite":
 			provider.toggleFavorite(message.text!)
 			break

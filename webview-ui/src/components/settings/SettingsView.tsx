@@ -64,6 +64,8 @@ import { WebSearchSettings } from "./WebSearchSettings"
 import { AssistanceSettings } from "./AssistanceSettings"
 // Voz (2026-10-11): entrada por voz vía Whisper
 import { VoiceSettings } from "./VoiceSettings"
+// C22.02 (2026-10-29): Prefill monitor
+import { PrefillSettings } from "./PrefillSettings"
 import { LanguageSettings } from "./LanguageSettings"
 import { About } from "./About"
 import { Section } from "./Section"
@@ -120,6 +122,8 @@ export const sectionNames = [
 	"webSearch",
 	// C17.01 (2026-10-25): Asistencia en paralelo
 	"assistance",
+	// C22.02 (2026-10-29): Prefill monitor
+	"prefill",
 	"language",
 	"about",
 ] as const
@@ -232,6 +236,10 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		assistance,
 		// Voz (2026-10-11): endpoint Whisper
 		whisperUrl,
+		// C22.02 (2026-10-29): Prefill monitor
+		prefillServiceUrl,
+		prefillServiceApiKey,
+		prefillPollMs,
 		includeCurrentTime,
 		includeCurrentCost,
 		maxGitStatusFiles,
@@ -478,6 +486,11 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 					searxngUrl: searxngUrl ?? null,
 					// Voz (2026-10-11): persist endpoint Whisper ("" → deshabilitado)
 					whisperUrl: whisperUrl ?? null,
+					// C22.02 (2026-10-29): persist servicio prefill-monitor ("" → default)
+					prefillServiceUrl: prefillServiceUrl ?? null,
+					prefillServiceApiKey: prefillServiceApiKey ?? null,
+					// C22.04 (2026-10-29): persist intervalo de polling ("" → 500ms)
+					prefillPollMs: prefillPollMs ?? null,
 					profileThresholds,
 					imageGenerationProvider,
 					openRouterImageApiKey,
@@ -573,7 +586,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 	// Cada grupo tiene una etiqueta i18n que se renderiza como título en el sidebar.
 	const sectionGroups: { label: string; sections: SectionName[] }[] = [
 		{ label: "settings:categories.agent", sections: ["providers", "contextManagement", "buildSummary", "autoApprove", "slashCommands", "skills", "rules", "modes", "assistance"] },
-		{ label: "settings:categories.integrations", sections: ["mcp", "checkpoints", "worktrees", "autocomplete", "voice", "terminal"] },
+		{ label: "settings:categories.integrations", sections: ["mcp", "checkpoints", "worktrees", "autocomplete", "voice", "terminal", "prefill"] },
 		{ label: "settings:categories.appearance", sections: ["ui", "notifications", "language", "personalization"] },
 		{ label: "settings:categories.other", sections: ["experimental", "about"] },
 	]
@@ -1062,6 +1075,16 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 							<AssistanceSettings
 								assistance={assistance}
 								listApiConfigMeta={listApiConfigMeta ?? []}
+								setCachedStateField={setCachedStateField}
+							/>
+						)}
+
+						{/* C22.02 (2026-10-29): Prefill monitor */}
+						{renderTab === "prefill" && (
+							<PrefillSettings
+								prefillServiceUrl={prefillServiceUrl}
+								prefillServiceApiKey={prefillServiceApiKey}
+								prefillPollMs={prefillPollMs}
 								setCachedStateField={setCachedStateField}
 							/>
 						)}

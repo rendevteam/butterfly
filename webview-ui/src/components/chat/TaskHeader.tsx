@@ -21,7 +21,8 @@ import { TaskActions } from "./TaskActions"
 import { ContextWindowProgress } from "./ContextWindowProgress"
 // C15.01 (2026-10-22): Context breakdown popover
 import { ContextBreakdownPopover } from "./ContextBreakdownPopover"
-import { Mention } from "./Mention"
+// C24.01 (2026-10-30): texto de tarea con chips sutiles para tokens /comando (inicio + mitad)
+import { CommandMentionText } from "./CommandMentionText"
 import { TodoListDisplay } from "./TodoListDisplay"
 import { LucideIconButton } from "./LucideIconButton"
 
@@ -40,7 +41,6 @@ export interface TaskHeaderProps {
 	buttonsDisabled: boolean
 	handleCondenseContext: (taskId: string) => void
 	todos?: any[]
-	// C15.02 (2026-10-22): loading state for the condense button in the popover
 	isCondensing?: boolean
 }
 
@@ -225,7 +225,7 @@ const TaskHeader = ({
 									{currentTaskItem?.title ? (
 										<span className="font-medium">{currentTaskItem.title}</span>
 									) : (
-										<Mention text={task.text} />
+										<CommandMentionText text={task.text} />
 									)}
 								</div>
 							)}
@@ -369,7 +369,7 @@ const TaskHeader = ({
 									WebkitLineClamp: "unset",
 									WebkitBoxOrient: "vertical",
 								}}>
-								<Mention text={task.text} />
+								<CommandMentionText text={task.text} />
 							</div>
 						</div>
 						{task.images && task.images.length > 0 && <Thumbnails images={task.images} />}

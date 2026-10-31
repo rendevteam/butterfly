@@ -7,6 +7,26 @@ import { mentionRegex } from "@roo/context-mentions"
 import { escapeSpaces } from "./path-mentions"
 
 /**
+ * C24.01 (2026-10-30): Detecta un token de comando (/comando) "en curso" justo delante del cursor.
+ *
+ * Un token de comando es un "/" al inicio del texto o precedido de espacio, seguido de 0+ caracteres
+ * válidos de comando ([a-zA-Z0-9_.-]) y que termina exactamente en el cursor (sin espacio aún).
+ *
+ * Devuelve la posición de inicio (índice del "/") y la longitud del token (incluido el "/"),
+ * o null si el cursor no está dentro de un comando en curso. Permite invocar comandos a mitad
+ * de un texto (ej. "Hola /coman…"), no solo al inicio del textarea.
+ */
+export function getCommandTokenAt(text: string, position: number): { start: number; length: number } | null {
+	const beforeCursor = text.slice(0, position)
+	const m = beforeCursor.match(/(?:^|\s)(\/[a-zA-Z0-9_.-]*)$/)
+	if (!m || m[1] === undefined) {
+		return null
+	}
+	const token = m[1]
+	return { start: beforeCursor.length - token.length, length: token.length }
+}
+
+/**
  * Gets the description for a mode, prioritizing description > whenToUse > roleDefinition
  * and taking only the first line
  */
@@ -367,8 +387,10 @@ export function getContextMenuOptions(
 export function shouldShowContextMenu(text: string, position: number): boolean {
 	const beforeCursor = text.slice(0, position)
 
-	// Check if we're in a slash command context (at the beginning and no space yet)
-	if (text.startsWith("/") && !text.includes(" ") && position <= text.length) {
+	// C24.01 (2026-10-30): contexto de comando de barra — al inicio O a mitad de texto, siempre que el
+	// cursor esté dentro de un token /comando en curso (sin espacio aún). Reemplaza la vieja condición
+	// que exigía text.startsWith("/") && !text.includes(" ") (solo al inicio del textarea).
+	if (getCommandTokenAt(text, position)) {
 		return true
 	}
 

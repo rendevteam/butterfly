@@ -47,6 +47,8 @@ import { aggregateTaskCostsRecursive, type AggregatedCosts } from "./aggregateTa
 import { GhostTask, type GhostApprovalRequest } from "../assistance/GhostTask"
 import { buildActionSummary } from "../assistance/buildActionSummary"
 import { assistanceManager, type AssistanceJob } from "../assistance/AssistanceManager"
+// C22.01 (2026-10-28): Prefill progress — monitor del log local del llama-server
+import { PrefillProgressMonitor } from "../prefill/PrefillProgressMonitor"
 // C20.01 (2026-10-27): Dynamic Summary — open the per-session artifact in the editor
 import { getCachedSummaryPath } from "../tools/BuildSummaryTool"
 // C7.01 (2026-08-16): Autocompletado — servicio + status bar
@@ -158,6 +160,8 @@ export class ClineProvider
 	private disposables: vscode.Disposable[] = []
 	private webviewDisposables: vscode.Disposable[] = []
 	private view?: vscode.WebviewView | vscode.WebviewPanel
+	// C22.01 (2026-10-28): monitor del prefill (log local del llama-server)
+	private prefillMonitor?: PrefillProgressMonitor
 	private clineStack: Task[] = []
 	private delegationTransitionLocks?: Map<string, Promise<void>>
 	private cancelledDelegationChildIds = new Set<string>()
@@ -611,6 +615,9 @@ export class ClineProvider
 		this._disposed = true
 		this.log("Disposing ClineProvider...")
 
+		// C22.01 (2026-10-28): detener el monitor del prefill.
+		this.stopPrefillMonitor()
+
 		// Clear all tasks from the stack.
 		while (this.clineStack.length > 0) {
 			await this.removeClineFromStack()
@@ -823,6 +830,9 @@ export class ClineProvider
 
 		// Initialize code index status subscription for the current workspace.
 		this.updateCodeIndexStatusSubscription()
+
+		// C22.01 (2026-10-28): arranca el monitor del prefill (log local del llama-server).
+		this.startPrefillMonitor()
 
 		// Listen for active editor changes to update code index status for the
 		// current workspace.
@@ -2326,6 +2336,10 @@ export class ClineProvider
 			searxngUrl,
 			// Voz (2026-10-11): endpoint Whisper
 			whisperUrl,
+			// C22.02 (2026-10-29): Servicio prefill-monitor (lección C4.01 Bug 7: en AMBAS)
+			prefillServiceUrl,
+			prefillServiceApiKey,
+			prefillPollMs,
 			// C20.01 (2026-10-27): Dynamic Summary (lección C4.01 Bug 7: en AMBAS)
 			buildSummary,
 		} = await this.getState()
@@ -2496,6 +2510,10 @@ export class ClineProvider
 			searxngUrl,
 			// Voz (2026-10-11): endpoint Whisper (lección C4.01 Bug 7: en AMBAS)
 			whisperUrl,
+			// C22.02 (2026-10-29): Servicio prefill-monitor (lección C4.01 Bug 7: en AMBAS)
+			prefillServiceUrl,
+			prefillServiceApiKey,
+			prefillPollMs,
 			// C20.01 (2026-10-27): Dynamic Summary (lección C4.01 Bug 7: en AMBAS)
 			buildSummary,
 			openAiCodexIsAuthenticated: await (async () => {
@@ -2644,6 +2662,10 @@ export class ClineProvider
 			searxngUrl: stateValues.searxngUrl,
 			// Voz (2026-10-11): endpoint Whisper (lección C4.01 Bug 7: en AMBAS)
 			whisperUrl: stateValues.whisperUrl,
+			// C22.02 (2026-10-29): Servicio prefill-monitor (lección C4.01 Bug 7: en AMBAS)
+			prefillServiceUrl: stateValues.prefillServiceUrl,
+			prefillServiceApiKey: stateValues.prefillServiceApiKey,
+			prefillPollMs: stateValues.prefillPollMs,
 			// C20.01 (2026-10-27): Dynamic Summary (lección C4.01 Bug 7: en AMBAS)
 			buildSummary: stateValues.buildSummary,
 			customCondensingPrompt: stateValues.customCondensingPrompt,
@@ -2935,9 +2957,69 @@ export class ClineProvider
 		}
 	}
 
+	// ─────────────────────────────────────────────────────────────────────────
+	// C22.01 (2026-10-28): Prefill progress
+	//
+	// Muestra el % de avance del prefill que el llama-server procesa (log local),
+	// como señal genérica en el chat. No se asocia a una tarea concreta.
+	// ─────────────────────────────────────────────────────────────────────────
+
 	/**
-	 * TaskProviderLike
-	 */
+		* C22.02 (2026-10-29): Resuelve la configuración del servicio prefill-monitor.
+		*
+		* URL: si `prefillServiceUrl` está configurado, se usa. Si no, default LAN.
+		* API Key: si `prefillServiceApiKey` está configurado, se envía como Bearer.
+		*/
+	private async resolvePrefillConfig(): Promise<{ url: string; apiKey?: string; pollMs: number }> {
+		try {
+			const state = await this.getState()
+			return {
+				url: state?.prefillServiceUrl || "http://192.168.100.190:19010",
+				// C22.06 (2026-10-29): Default API key — el servicio requiere auth Bearer.
+				apiKey: state?.prefillServiceApiKey || "sk-prefill-2026",
+				pollMs: state?.prefillPollMs ?? 500,
+			}
+		} catch {
+			return { url: "http://192.168.100.190:19010", apiKey: "sk-prefill-2026", pollMs: 500 }
+		}
+	}
+
+	/**
+		* C22.02 (2026-10-29): Arranca el monitor del prefill (idempotente).
+		* Degrada a no-op si el servicio no está disponible.
+		*/
+	private async startPrefillMonitor(): Promise<void> {
+		if (this.prefillMonitor) {
+			return
+		}
+		const { url, apiKey, pollMs } = await this.resolvePrefillConfig()
+		this.prefillMonitor = new PrefillProgressMonitor({
+			url,
+			apiKey,
+			pollMs,
+			onProgress: (state) => {
+				if (this._disposed) {
+					return
+				}
+				this.postMessageToWebview({ type: "prefillProgress", prefillProgress: state }).catch(() => {})
+			},
+		})
+		this.prefillMonitor.start()
+	}
+
+	/**
+		* Detiene el monitor del prefill (idempotente).
+		*/
+	private stopPrefillMonitor(): void {
+		if (this.prefillMonitor) {
+			this.prefillMonitor.stop()
+			this.prefillMonitor = undefined
+		}
+	}
+
+	/**
+		* TaskProviderLike
+		*/
 
 	public getCurrentTask(): Task | undefined {
 		if (this.clineStack.length === 0) {

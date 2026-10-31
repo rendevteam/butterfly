@@ -1,5 +1,191 @@
 # CHANGELOG
 
+## [0.0.59] — 30/10/2026
+
+### ✨ Comandos slash: chip por token + menú a mitad de texto + TaskHeader (C24)
+
+**C24.01 — Chip `.rencode-slash-chip` solo sobre el token `/comando`, no todo el mensaje.**
+
+Antes (C18.13), el criterio binario `message.text.startsWith("/")` envolvía **todo** el mensaje (comando + texto libre) dentro del chip. El texto escrito a continuación del comando heredaba el estilo de chip. Ahora se segmenta con el mismo `commandRegexGlobal` que el backend: cada token `/comando` → chip sutil; el resto → prosa normal (Mention, que también resalta `@menciones`).
+
+**C24.02 — Comandos a mitad de texto también resaltados.**
+
+El chip solo se pintaba si el mensaje *empezaba* por `/`. Un `/comando` en medio del texto se renderizaba sin chip. Mismo fix: segmentación por regex.
+
+**C24.03 — Menú de sugerencias a mitad de texto.**
+
+`shouldShowContextMenu` exigía `text.startsWith("/") && !text.includes(" ")` — solo al inicio del textarea. Nueva función `getCommandTokenAt(text, position)` detecta un token `/comando` "en curso" justo delante del cursor (al inicio **o** a mitad de texto). Al seleccionar, el token en curso se reemplaza preservando el texto circundante.
+
+**C24.04 — Componente reutilizable `CommandMentionText`.**
+
+Extracción DRY del render segmentado a `CommandMentionText.tsx` (nuevo), usado en 3 puntos: `ChatRow.tsx` (case `user_feedback`), `TaskHeader.tsx` (vista colapsada + expandida). Esto cubre también el caso del **primer mensaje** (comando como título de tarea).
+
+**Archivos:** `CommandMentionText.tsx` (nuevo) · `ChatRow.tsx` · `TaskHeader.tsx` · `context-mentions.ts` (`getCommandTokenAt` + `shouldShowContextMenu`) · `ChatTextArea.tsx` (handleInputChange + handleMentionSelect).
+
+## [0.0.58] — 29/10/2026
+
+### 🐛 Fix chip de prefill congelado + barra de progreso + chips TPS (C23)
+
+**C23.01 — Fix: el chip de prefill (C22.03) congelaba el % tras el 1er prefill.**
+
+El chip mostraba el porcentaje máximo al que llegó el primer prefill (66%, 88%, 99%…) y lo dejaba pegado indefinidamente, hasta que un prefill posterior superaba ese valor. Causa raíz: el chip usaba un modelo *acumulativo* (C22.05) con `useCallback([isActive])` → **stale closure**: en prefills cortos, entre el tick `{active:true}` y el tick `{active:false}` React no re-renderizaba, así que `if (isActive)` en la rama de "terminado" fallaba y el grace timer (único punto que limpiaba `lastActivePrefill`) **nunca arrancaba**. La regla "no retroceder" (`p.percent < prev.percent → return prev`) además bloqueaba cualquier % menor posterior.
+
+- **Fix:** `PrefillStatusChip.tsx` reescrito en modelo **state-driven** (sin memoria). Muestra el último mensaje recibido; si `active && progress > 0` → lo pinta, si no → reposo inmediato. Elimina grace timer, "no retroceder" y el multi-state (ya no hay stale closure).
+- **Servicio Python NO era el bug:** verificado en vivo que el log llama-server emite `progress = 1.00` al completar y `GET /` devuelve `percent: 0` en reposo.
+
+**C23.02 — Barra de progreso (reemplaza ícono Gauge):**
+
+El ícone `Gauge` se sustituye por una **barrita** (`h-1.5 w-10 rounded-full`, fill `bg-[var(--rencode-color-ren)]` width = %) + el `%` al lado. Reposo: barra vacía `opacity-40`. Activo: `opacity-100`. Sin color hardcodeado (variables `--rencode-*`).
+
+**C23.03 — Chips TPS (prefill + inferencia):**
+
+Nuevo `TpsChips.tsx` (2 chips, 1 listener) a la derecha del chip de prefill, con valores **persistentes** ("último valor conocido", no vuelven a reposo):
+- **Prefill TPS** (ícone `Timer`): `prompt eval time = … tokens per second` del último prompt.
+- **Inferencia TPS** (ícone `Zap`): `eval time = … tokens per second` del último sampling.
+- Muestran `—` hasta el primer parseo.
+
+**Servicio Python (`/opt/production/prefill-monitor/app.py`):** 2 regex nuevas + 2 campos persistentes `prefill_tps` / `inference_tps` (NO se resetean en `_set_inactive()`). `EVAL_LINE` usa lookbehind `(?<!prompt )\beval time` para no matchear `prompt eval time` (sin ancla `^` — la línea empieza por timestamp). Verificado en vivo tras restart: `GET /` → `{"prefillTps": 102.3, "inferenceTps": 39.1}`.
+
+- **Tipos:** `PrefillProgress` añade `prefillTps?` + `inferenceTps?`; `PrefillProgressMonitor.ts` los pasea en `emit`.
+- **Archivos:** `app.py` · `packages/types/src/vscode-extension-host.ts` · `src/core/prefill/PrefillProgressMonitor.ts` · `webview-ui/src/components/chat/PrefillStatusChip.tsx` · `webview-ui/src/components/chat/TpsChips.tsx` (nuevo) · `ChatTextArea.tsx` · i18n `chat.json` (es+en).
+- **Iconos:** `Timer`, `Zap`, `Gauge` verificados en lucide-react 1.24.0.
+
+**C23.04 — Fix: el % parpadeaba (aparecía/desaparecía) durante el prefill.**
+
+El servicio Python definía `active = changed` (el log creció *en ese tick* de 500ms). Durante un prefill largo, los ticks donde el log no crecía devolvían `active:false` aunque el prefill siguiera en curso → el chip hacía `setPrefill(null)` → el % parpadeaba.
+
+- **Fix (`app.py`):** `active` ahora = hay un prefill **en curso** (`progress < 1.0`), no "el log creció este tick". El flag es estable durante todo el prefill y se reestablece solo cuando `progress` llega a `1.0` (→ `_set_inactive` → `percent 0`). Verificado en vivo tras `docker compose restart www`.
+
+**C23.05 — Layout: barra inferior a 2 filas.**
+
+La fila única de selectores + chips no cabía cómodamente. Se divide en 2 filas (`flex flex-col`):
+- **Fila 1:** `ModeSelector` · `ApiConfigSelector` · `AutoApproveDropdown` + (TTS) `IndexingStatusBadge` (Búsqueda Semántica) a la derecha.
+- **Fila 2** (solo `!isEditMode`): `PrefillStatusChip` + `TpsChips` (Estado % · Velocidad prefill · Velocidad sampling).
+
+**C23.06 — Espaciado:** gap horizontal entre chips de la fila 2 `gap-0.5` → `gap-1.5`; gap vertical entre filas `gap-1`.
+
+**C23.07 — Chip de prefill elástico (`flex-1`).**
+
+El chip ocupa **todo el ancho libre** de la fila 2 (antes dejaba espacio sin usar). Nueva distribución: `[Gauge] Prefill [══════barra elástica══════] NN%`. La barra interior (`flex-1 min-w-0`) absorbe el ancho restante; los velocímetros quedan a la derecha. Se añaden ícone `Gauge` + etiqueta `chat:prefill.label` ("Prefill"). En reposo: `opacity-45` + % oculto (layout estable).
+
+- **Archivo:** `webview-ui/src/components/chat/PrefillStatusChip.tsx` (reescrito `flex-1`) · i18n `chat.json` (es+en, key `prefill.label`).
+
+**Nota de funcionamiento:** el monitor y los 3 chips corren de forma **continua e independiente** (un `setInterval` en el extension host que hace `GET` al servicio cada `prefillPollMs`, sin depender de mensajes del usuario). Se arranca al abrir el panel y corre hasta cerrarlo.
+
+**C23.08 — Layout: fusión a una sola fila + chips compactos.**
+
+El layout de 2 filas (C23.05) se percibía caótico y poco ordenado. Se fusiona en **una sola fila** con separación clara entre controles de sesión (izquierda) y métricas LLM (derecha):
+
+`[Modo] [Config] [✓ Aprobaciones]  …  [índice] [Gauge ▓▓▓░░ 66%] [⚡ 74 t/s]`
+
+- **`PrefillStatusChip`:** barra elástica `flex-1` (C23.07) reemplazada por **barra fija `w-10` (40px)** + `%`. Elimina la etiqueta "Prefill" (ahora solo `Gauge + barra + %`). Reposo: `opacity-45`.
+- **`TpsChips`:** 2 chips (`Timer` + `Zap`) reemplazados por **1 mini-chip** con `Zap` que muestra el TPS de inferencia (el más relevante para el usuario). Al hover: tooltip con ambos valores (`Prefill: N t/s · Inferencia: N t/s`).
+- **`ChatTextArea`:** las 2 filas (`flex flex-col`) se fusionan en **1 sola fila** (`flex`). Controles a la izquierda, métricas LLM a la derecha (`flex-shrink-0`).
+- **i18n:** nuevas keys `tpsBothTooltip` + `tpsUnknownTooltip` (es+en).
+
+**Archivos:** `PrefillStatusChip.tsx` · `TpsChips.tsx` (reescrito) · `ChatTextArea.tsx` · i18n `chat.json` (es+en).
+
+## [0.0.57] — 29/10/2026
+
+### 🔧 Prefill Monitor: API key por defecto (C22.06)
+
+**C22.06 — Fix: servicio requería auth pero no se enviaba por defecto.**
+
+El servicio `prefill-monitor` requiere autenticación Bearer (`sk-prefill-2026`) pero `resolvePrefillConfig()` no tenía un default de `apiKey` (era `undefined` → sin header `Authorization`). El monitor siempre recibía `401 Unauthorized` y degradaba a `active: false`, haciendo que el chip permaneciera en modo reposo permanente (invisible).
+
+- **Fix:** Default `apiKey: "sk-prefill-2026"` en `resolvePrefillConfig()` (ClineProvider.ts).
+- Si el usuario configura una key propia en Settings → Prefill, esa tiene prioridad.
+- **Archivos:** `src/core/webview/ClineProvider.ts`
+
+## [0.0.56] — 29/10/2026
+
+### 🔌 Prefill Monitor: servicio HTTP + autenticación + chip siempre visible (C22.02 + C22.03)
+
+**C22.02 — Migración a servicio HTTP:**
+
+El monitor de prefill migra de *tail directo del log* (extension host) a un **servicio HTTP dedicado** (`prefill-monitor`, Docker/Python 3.12 en `/opt/production/prefill-monitor/`). La extensión consume el endpoint vía `fetch()` con autenticación Bearer.
+
+- **Servicio:** `prefill-monitor-www` (python:3.12-slim, `proxy_net` + `internal`, puerto LAN `19010:9100`).
+- **Subdominio canónico:** `prefill.rendev.cl` (NGINX, `server_name` único, CORS restringido).
+- **Autenticación:** API key en `.env` (`sk-prefill-2026`). Middleware Bearer: 401 si no match. `GET /health` siempre abierto.
+- **Config en Settings:** `prefillServiceUrl` (default: `http://192.168.100.190:19010`) + `prefillServiceApiKey`.
+- **Degración elegante:** timeout 3s, si no responde → `active: false` (sin crash).
+
+**C22.03 — Chip siempre visible + Test Connection:**
+
+- **Chip siempre visible** en la barra inferior del chat:
+  - Reposo: ícono Gauge estático, opacidad reducida, tooltip "LLM Server en reposo".
+  - Prefill activo: Gauge girando + `animate-pulse` + porcentaje + tooltip con tokens/tps.
+- **Botón "Probar conexión"** en Settings → Prefill:
+  - Enruta el fetch a través del **extension host** (Node.js) para evitar restricciones CSP del webview.
+  - Timeout 5s. Resultado inline: ✓ + JSON formateado, o ✗ + mensaje de error.
+
+**C22.04 — Polling interval configurable:**
+
+- Nuevo campo `prefillPollMs` en Settings → Prefill (default: 500ms, rango: 100–5000ms).
+- Controla la frecuencia con la que el monitor consulta el servicio.
+- Valores: `100` (máxima fluidez, 10 req/s) → `500` (default, 2 req/s) → `5000` (ahorro, 1 req/5s).
+
+### 📂 Archivos
+
+| Capa | Archivo |
+|------|---------|
+| Servicio | `/opt/production/prefill-monitor/{app.py, docker-compose.yml, .env, prefill-monitor.conf, __documentation/README.md}` |
+| Types | `packages/types/src/global-settings.ts` · `packages/types/src/vscode-extension-host.ts` |
+| Monitor | `src/core/prefill/PrefillProgressMonitor.ts` (reescrito: HTTP + auth) |
+| Provider | `src/core/webview/ClineProvider.ts` (`resolvePrefillConfig`, 3 puntos getState) |
+| Webview | `PrefillStatusChip.tsx` (siempre visible) · `PrefillSettings.tsx` (URL + API key + test) · `SettingsView.tsx` (tab "Prefill") · `sectionIcons.ts` (Gauge) |
+| i18n | `locales/{es,en}/settings.json` · `locales/{es,en}/chat.json` |
+
+---
+
+## [0.0.55] — 28/10/2026
+
+### 📈 Chip de avance de prefill del llama-server (C22.01)
+
+Muestra al usuario el **porcentaje de avance del prefill** que el llama-server está
+procesando en este momento, como **señal genérica** en la barra inferior del chat.
+Resuelve la ansiedad de "¿sigue vivo?" cuando el modelo lee un archivo extenso: en
+ese intervalo (entre enviar la request y recibir el primer token) el prefill puede
+tardar varios segundos con contexto grande, y antes no había feedback.
+
+**Cómo funciona:** el log del llama-server ya emite el progreso en vivo en cada
+request (líneas `prompt processing … progress = X`). El extension host (Node, mismo
+usuario del log) hace *tail* del log cada ~500 ms, parsea la última línea de
+`prompt processing` y decide si hay un prefill "vivo" en curso (con `n_slots = 1`,
+la última línea con `progress < 1` ES el prefill actual). No se asocia a ninguna
+tarea concreta: es el estado genérico del server.
+
+**Características:**
+- **Chip diminuto** en la fila de badges inferior (junto al índice de código): ícono
+  `Gauge` + porcentaje. **Aparece sólo mientras hay prefill en curso**; en reposo no
+  contamina la UI.
+- **Detalle al hover:** tokens procesados + velocidad (tokens/s), si el log lo reporta.
+- **Degradación elegante:** si no se localiza el log del llama-server, la feature no
+  arranca y no muestra nada (cero impacto).
+- **Robusto a rotación/truncado:** el script del cluster trunca el log al reiniciar el
+  server; el monitor se relee el tail en cada tick (no usa un watcher con offset fijo,
+  que se desincronizaría).
+- **Configurable:** la ruta del log se resuelve automáticamente (el `.log` más reciente
+  de `/opt/llamaserver/logs/`) y puede forzarse con el env `PREFILL_LOG_PATH`.
+
+**Arquitectura:** monitor de polling en el extension host + mensaje dedicado de bajo
+costo `prefillProgress` (patrón igual a `indexingStatusUpdate` / `assistanceProgress`)
++ chip reactivo en el webview. 100 % aditivo: no toca el flujo de la request, ni
+`getState()`/`getStateToPostToWebview()`, ni el parser de tools.
+
+**Archivos:**
+- `src/core/prefill/PrefillProgressMonitor.ts` (nuevo — tail + parseo + deduplicación).
+- `src/core/webview/ClineProvider.ts` (arranque/detención + resolución dinámica de la ruta del log).
+- `packages/types/src/vscode-extension-host.ts` (tipo `prefillProgress` + interfaz `PrefillProgress`).
+- `webview-ui/src/components/chat/PrefillStatusChip.tsx` (nuevo — chip + tooltip).
+- `webview-ui/src/components/chat/ChatTextArea.tsx` (anclaje en la fila de badges).
+- `webview-ui/src/i18n/locales/{es,en}/chat.json` (keys `prefill.*`).
+
+**Estado:** beta. Pendiente validación en vivo + sync a producción.
+
+---
+
 ## [0.0.54] — 27/10/2026
 
 ### 📝 Resumen Dinámico: artefacto de continuidad progresivo (C20.01)
