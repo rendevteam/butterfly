@@ -42,6 +42,8 @@ logs
 # Turborepo
 .turbo
 
+.CHANGELOG.md
+
 # IntelliJ and Qodo plugin folders
 .idea/
 .qodo/

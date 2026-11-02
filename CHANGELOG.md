@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## [0.0.60] — 02/11/2026
+
+### 🛡️ Ajuste de system prompt para reducir alucinaciones (C25)
+
+**C25.01 — Refuerzo de reglas anti-alucinación en el system prompt.**
+
+Se ajusta el system prompt para mitigar alucinaciones: se refuerza la instrucción de no afirmar resultados sin verificarlos, de no inventar rutas, nombres de símbolos o outputs, y de distinguir explícitamente entre lo verificado y lo asumido.
+
+**Archivos:** `src/core/prompts/sections/` (secciones de reglas/objective).
+
 ## [0.0.59] — 30/10/2026
 
 ### ✨ Comandos slash: chip por token + menú a mitad de texto + TaskHeader (C24)
