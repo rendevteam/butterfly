@@ -548,14 +548,32 @@
 	/* C18.13 (2026-10-27): Chip sutil para mensajes que SON un comando de barra (/...).
 	   Distingue el comando de la prosa de usuario sin sobreponderarlo: monoespaciado,
 	   fondo y borde derivados del tema (funciona en dark y light). */
-	.rencode-slash-chip {
+	/* C26.01 (2026-11-03): max-width + word-break para que rutas largas no desborden
+	   la fila (un path sin espacios es un único "token" para el line-break). */
+	.rencode-slash-chip,
+	.rencode-path-chip {
 		display: inline-block;
 		font-family: var(--vscode-editor-font-family, monospace);
 		font-size: 0.95em;
 		padding: 1px 6px;
 		border-radius: var(--rencode-radius-input);
+		max-width: 100%;
+		word-break: break-all;
+	}
+
+	.rencode-slash-chip {
 		background: var(--rencode-surface-chip-bg);
 		border: 1px solid var(--rencode-surface-border);
+	}
+
+	/* C26.01 (2026-11-03): Chip para RUTAS absolutas (2+ segmentos, ej. /opt/a/b.md).
+	   Mismo esqueleto que el chip de comando (monoespaciado, padding, radius, borde),
+	   pero con un tint de MENTA (RENMINT) para distinguirlas semánticamente:
+	   comando = acción (/cmd) · ruta = ubicación (/a/b). Background Opacity First:
+	   el tint se mezcla con el fondo base del chip (no hardcodea hex → dark/light OK). */
+	.rencode-path-chip {
+		background: color-mix(in srgb, var(--rencode-color-human) 12%, var(--rencode-surface-chip-bg));
+		border: 1px solid color-mix(in srgb, var(--rencode-color-human) 26%, var(--rencode-surface-border));
 	}
 
 	/* C18.13 (2026-10-27): Fila de contexto (context_status) como metadata informacional —

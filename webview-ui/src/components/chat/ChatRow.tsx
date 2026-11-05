@@ -37,7 +37,8 @@ import WarningRow from "./WarningRow"
 
 import McpResourceRow from "../mcp/McpResourceRow"
 
-// C24.01 (2026-10-30): texto de usuario con chips sutiles para tokens /comando (inicio + mitad)
+// C24.01 (2026-10-30) + C26.01 (2026-11-03): texto de usuario con chips sutiles
+// para tokens /comando (1 segmento) y rutas absolutas /a/b (2+ segmentos)
 import { CommandMentionText } from "./CommandMentionText"
 import { CheckpointSaved } from "./checkpoints/CheckpointSaved"
 import { FollowUpSuggest } from "./FollowUpSuggest"
@@ -1250,8 +1251,10 @@ export const ChatRowContent = ({
 						</div>
 					)
 				case "user_feedback": {
-					// C18.13 (2026-10-27) + C24.01 (2026-10-30): chip sutil SOLO sobre el token /comando; el resto = prosa.
-					// CommandMentionText segmenta con el mismo criterio (commandRegexGlobal) que el backend.
+					// C18.13 (2026-10-27) + C24.01 (2026-10-30) + C26.01 (2026-11-03):
+					// chip sutil SOLO sobre el token /comando (1 segmento) o la ruta absoluta
+					// /a/b (2+ segmentos); el resto = prosa. CommandMentionText segmenta con
+					// commandRegexGlobal + pathRegexGlobal (criterio compartido con el backend).
 					const renderedUserText = <CommandMentionText text={message.text} />
 					return (
 						<div className="group">
@@ -1294,7 +1297,7 @@ export const ChatRowContent = ({
 												}
 											}}
 											title={t("chat:queuedMessages.clickToEdit")}>
-											{/* C18.13 / C24.01: solo el token /comando como chip; el resto como prosa */}
+											{/* C18.13 / C24.01 / C26.01: solo el token /comando o la ruta /a/b como chip; el resto como prosa */}
 											{renderedUserText}
 										</div>
 										<div className="flex gap-2 pr-1">

@@ -21,7 +21,8 @@ import { TaskActions } from "./TaskActions"
 import { ContextWindowProgress } from "./ContextWindowProgress"
 // C15.01 (2026-10-22): Context breakdown popover
 import { ContextBreakdownPopover } from "./ContextBreakdownPopover"
-// C24.01 (2026-10-30): texto de tarea con chips sutiles para tokens /comando (inicio + mitad)
+// C24.01 (2026-10-30) + C26.01 (2026-11-03): texto de tarea con chips sutiles
+// para tokens /comando (1 segmento) y rutas absolutas /a/b (2+ segmentos)
 import { CommandMentionText } from "./CommandMentionText"
 import { TodoListDisplay } from "./TodoListDisplay"
 import { LucideIconButton } from "./LucideIconButton"
