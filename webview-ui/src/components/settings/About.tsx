@@ -24,7 +24,12 @@ type AboutProps = HTMLAttributes<HTMLDivElement> & {
 	setDebug?: (debug: boolean) => void
 }
 
-export const About = ({ debug, setDebug, className, ...props }: AboutProps) => {
+export const About = ({
+	debug,
+	setDebug,
+	className,
+	...props
+}: AboutProps) => {
 	const { t } = useAppTranslation()
 	const [rooHistoryImportProgress, setRooHistoryImportProgress] = useState<RooHistoryImportProgress | null>(null)
 
@@ -192,6 +197,7 @@ export const About = ({ debug, setDebug, className, ...props }: AboutProps) => {
 					</div>
 				</SearchableSetting>
 			</Section>
+
 
 			{/* Iteration 18 (2026-07-10): Ocultamiento de elementos UI - Bloque Historial de RenCode */}
 			{/*

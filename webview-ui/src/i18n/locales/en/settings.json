@@ -1,5 +1,14 @@
 {
 	"back": "Back to tasks view",
+	"liteModePreset": {
+		"label": "Lite Mode (hide advanced sections)",
+		"description": "Hides by default all sections cataloged as advanced. You can tune each section from the visibility control."
+	},
+	"sectionVisibilityControl": {
+		"open": "Customize sections",
+		"reset": "Restore defaults",
+		"permanent": "permanent"
+	},
 	"common": {
 		"save": "Save",
 		"done": "Done",
@@ -42,6 +51,7 @@
 		"notifications": "Notifications",
 		"contextManagement": "Context",
 		"buildSummary": "Dynamic Summary",
+		"promptEvolution": "Agent Evolution",
 		"terminal": "Terminal",
 		"slashCommands": "Slash Commands",
 		"rules": "Rules",
@@ -69,6 +79,7 @@
 		"voice": "Audio transcription for voice input in the chat.",
 		"contextManagement": "Control how your assistant manages and condenses context.",
 		"buildSummary": "Continuity artifact: the agent progressively records what matters from the session to a .md file.",
+		"promptEvolution": "Durable directives: the agent proposes system-prompt improvements that you approve and that are injected for the whole session.",
 		"terminal": "Configure terminal integration and output behavior.",
 		"modes": "Manage your assistant's operating modes.",
 		"personalization": "Customize your assistant's visual identity in the chat.",
@@ -161,7 +172,13 @@
 		"colorNeutral": "Neutral",
 		"colorSteel": "Steel",
 		"colorPlum": "Plum",
-		"colorSlate": "Slate"
+		"colorSlate": "Slate",
+		"motionLabel": "Motion style",
+		"motionHint": "Defines how responses appear and animate in the chat.",
+		"motionCalm": "Calm",
+		"motionCalmDesc": "Minimal movement, faithful to the current state.",
+		"motionFlow": "Flow",
+		"motionFlowDesc": "Responses appear with a subtle slide."
 	},
 	"about": {
 		"bugReport": {
@@ -883,6 +900,17 @@
 		"detailHint": "How much information the agent records per entry.",
 		"detailConcise": "Concise (one phrase)",
 		"detailDetailed": "Detailed (with reasoning)"
+	},
+	"promptEvolution": {
+		"description": "The agent detects patterns during tasks and proposes durable system-prompt improvements (section, title, instruction, rationale). You approve each entry; approved ones are injected into the PROMPT EVOLUTION section of the system prompt for the lifetime of the session.",
+		"enabled": "Enable agent evolution",
+		"enabledHint": "Exposes the agent_evolve tool so the agent can propose durable directives.",
+		"maxTokens": "Token budget (section)",
+		"maxTokensHint": "Token cap for the PROMPT EVOLUTION section. Oldest entries are dropped (LRU rotation) once the cap is exceeded.",
+		"entriesCount": "{{count}} approved directives",
+		"clearAll": "Clear all",
+		"noEntries": "No approved directives yet. When the agent proposes one, it will appear here and in the chat card.",
+		"remove": "Remove"
 	},
 	"contextManagement": {
 		"description": "Control what information is included in the AI's context window, affecting token usage and response quality",

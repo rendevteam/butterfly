@@ -124,6 +124,10 @@ export async function buildNativeToolsArrayWithRestrictions(options: BuildToolsO
 	const buildSummarySettings = provider.getValues()?.buildSummary
 	const buildSummaryEnabled = buildSummarySettings?.enabled === true
 
+	// C25.01 (2026-11-07): Agent Evolution availability (agent_evolve, opt-in).
+	const promptEvolutionSettings = provider.getValues()?.promptEvolution
+	const promptEvolutionEnabled = promptEvolutionSettings?.enabled === true
+
 	// Build settings object for tool filtering.
 	const filterSettings = {
 		todoListEnabled: apiConfiguration?.todoListEnabled ?? true,
@@ -133,6 +137,8 @@ export async function buildNativeToolsArrayWithRestrictions(options: BuildToolsO
 		assistanceEnabled,
 		// C20.01 (2026-10-27): dynamic summary availability (build_summary)
 		buildSummaryEnabled,
+		// C25.01 (2026-11-07): Agent Evolution availability (agent_evolve)
+		promptEvolutionEnabled,
 		disabledTools,
 		modelInfo,
 	}

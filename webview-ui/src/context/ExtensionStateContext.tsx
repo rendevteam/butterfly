@@ -31,6 +31,8 @@ import { experimentDefault } from "@roo/experiments"
 
 import { vscode } from "@src/utils/vscode"
 import { convertTextMateToHljs } from "@src/utils/textMateToHljs"
+// C27.01 (2026-11-11): Modo Lite — catálogo exhaustivo + registro de secciones
+import { sectionNames, SECTION_ADVANCED_CATALOG } from "@src/components/settings/sectionCatalog"
 
 export interface ExtensionStateContextType extends ExtensionState {
 	historyPreviewCollapsed?: boolean // Add the new state property
@@ -57,6 +59,10 @@ export interface ExtensionStateContextType extends ExtensionState {
 	// C4.01 (2026-08-11): Auto-approval for search_web
 	alwaysAllowSearchWeb: boolean
 	setAlwaysAllowSearchWeb: (value: boolean) => void
+	// C27.01 (2026-11-11): Modo Lite — acciones de visibilidad de secciones (expuestas por SettingsView)
+	applyLiteModePreset: (apply: boolean) => void
+	resetSectionVisibilityToCatalog: () => void
+	applySectionVisibilityOverride: (section: string, visible: boolean) => void
 	followupAutoApproveTimeoutMs: number | undefined // Timeout in ms for auto-approving follow-up questions
 	setFollowupAutoApproveTimeoutMs: (value: number) => void // Setter for the timeout
 	marketplaceItems?: any[]
@@ -248,6 +254,12 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 		contextBudget: undefined,
 		// C20.01 (2026-10-27): Dynamic Summary (Resumen Dinámico) — default off
 		buildSummary: undefined,
+		// C25.01 (2026-11-07): Agent Evolution — default off
+		promptEvolution: undefined,
+		// C27.01 (2026-11-11): Modo Lite — default off (no preset aplicado)
+		liteModePreset: false,
+		// C27.01 (2026-11-11): Modo Lite — default vacío (goberna el catálogo)
+		userSectionVisibilityOverrides: {},
 		enterBehavior: "send", // Default: Enter sends, Shift+Enter creates newline
 		cloudUserInfo: null,
 		cloudIsAuthenticated: false,
@@ -528,6 +540,19 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 		}
 	}, [state.agentColor])
 
+	// C21.02 (2026-11-02): Apply the motion preset as a data attribute on <html>.
+	// The CSS uses [data-motion="..."] selectors to resolve tokens. When unset/null
+	// or "calm" (default), the attribute is removed so :root defaults apply.
+	useEffect(() => {
+		const root = document.documentElement
+		const motion = state.chatMotion
+		if (motion && motion !== "calm") {
+			root.setAttribute("data-motion", motion)
+		} else {
+			root.removeAttribute("data-motion")
+		}
+	}, [state.chatMotion])
+
 	const contextValue: ExtensionStateContextType = {
 		...state,
 		// `chatFontSize` is persisted as nullish (null on reset); normalize null to
@@ -666,6 +691,35 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 		showWorktreesInHomeScreen: state.showWorktreesInHomeScreen ?? true,
 		setShowWorktreesInHomeScreen: (value) =>
 			setState((prevState) => ({ ...prevState, showWorktreesInHomeScreen: value })),
+		// C27.01 (2026-11-11): Modo Lite — acciones de visibilidad de secciones
+		applyLiteModePreset: (apply: boolean) => {
+			setState((prevState) => ({
+				...prevState,
+				liteModePreset: apply,
+				// C27.02 (2026-11-12): al desactivar el preset, limpiar overrides
+				// para que todo regrese a la vista avanzada tradicional.
+				...(!apply ? { userSectionVisibilityOverrides: {} } : {}),
+			}))
+		},
+		resetSectionVisibilityToCatalog: () => {
+			setState((prevState) => ({
+				...prevState,
+				liteModePreset: false,
+				userSectionVisibilityOverrides: {},
+			}))
+		},
+		applySectionVisibilityOverride: (section: string, visible: boolean) => {
+			setState((prevState) => {
+				const current = prevState.userSectionVisibilityOverrides ?? {}
+				if (current[section] === visible) {
+					return prevState
+				}
+				return {
+					...prevState,
+					userSectionVisibilityOverrides: { ...current, [section]: visible },
+				}
+			})
+		},
 	}
 
 	return <ExtensionStateContext.Provider value={contextValue}>{children}</ExtensionStateContext.Provider>

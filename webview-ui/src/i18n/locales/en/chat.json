@@ -513,6 +513,16 @@
 		"mid": "Context at {{percent}}% ({{tokens}} / {{window}})",
 		"high": "Context at {{percent}}% — consider condensing"
 	},
+	"promptEvolution": {
+		"title": "Proposed system-prompt improvement",
+		"section": "Section",
+		"instruction": "Instruction",
+		"rationale": "Rationale",
+		"approve": "Approve",
+		"reject": "Reject",
+		"approved": "Directive approved: {{title}}",
+		"rejected": "Directive rejected"
+	},
 	"fetchUrl": {
 		"inProgress": "{{agentName}} is fetching content from «{{url}}»...",
 		"didComplete": "{{agentName}} fetched content from «{{url}}»"

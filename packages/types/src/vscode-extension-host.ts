@@ -356,6 +356,8 @@ export type ExtensionState = Pick<
 	| "agentIcon"
 	// C9.03 (2026-08-19): Color del hilo conductor
 	| "agentColor"
+	// C21.02 (2026-11-02): Motion preset (motion framework)
+	| "chatMotion"
 	// Búsqueda Web (2026-10-10): motor SearXNG configurable
 	| "searxngUrl"
 	// Voz (2026-10-11): endpoint Whisper para entrada por voz
@@ -373,6 +375,11 @@ export type ExtensionState = Pick<
 	| "assistance"
 	// C20.01 (2026-10-27): Dynamic Summary (resumen dinámico progresivo)
 	| "buildSummary"
+	// C25.01 (2026-11-07): Agent Evolution (mejoras duraderas al system prompt)
+	| "promptEvolution"
+	// C27.01 (2026-11-11): Modo Lite — preset + overrides de visibilidad por sección
+	| "liteModePreset"
+	| "userSectionVisibilityOverrides"
 	> & {
 	lockApiConfigAcrossModes?: boolean
 	version: string
@@ -521,6 +528,12 @@ export interface WebviewMessage {
 		| "exportTaskWithId"
 		// C20.01 (2026-10-27): Open the dynamic summary artifact for a task in the editor
 		| "openSummary"
+		// C25.01 (2026-11-07): Agent Evolution — manage the user-approved prompt entries
+		| "promptEvolutionApprove"
+		| "promptEvolutionReject"
+		| "promptEvolutionAdd"
+		| "promptEvolutionRemove"
+		| "promptEvolutionClear"
 		| "importSettings"
 		| "exportSettings"
 		| "resetState"
@@ -833,6 +846,8 @@ export type WebViewMessagePayload =
 	// C17.05 (2026-10-25): control a background (ghost) assistance task. `jobId` is carried
 	// in the message `text` field (consistent with assistanceApprovalResponse).
 	| { mode: "stop" | "abort" }
+	// C25.01 (2026-11-07): Agent Evolution — approve/remove a durable directive entry.
+	| { section: string; title: string; instruction: string; rationale: string }
 
 export interface IndexingStatus {
 	systemStatus: string

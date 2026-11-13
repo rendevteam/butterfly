@@ -13,6 +13,7 @@ import {
 	Paintbrush,
 	Palette,
 	Server,
+	Dna,
 	SquareSlash,
 	Terminal,
 	TestTube,
@@ -50,6 +51,8 @@ export const sectionIcons: Record<SectionName, LucideIcon> = {
 	voice: Mic,
 	contextManagement: Brain,
 	buildSummary: FileText,
+	// C25.01 (2026-11-07): Agent Evolution (mejoras duraderas al system prompt)
+	promptEvolution: Dna,
 	terminal: Terminal,
 	prompts: MessageSquare,
 	worktrees: GitBranch,

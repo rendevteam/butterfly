@@ -305,6 +305,12 @@ export function filterNativeToolsForMode(
 		allowedToolNames.delete("build_summary")
 	}
 
+	// C25.01 (2026-11-07): Agent Evolution — opt-in. Exposed only when the user
+	// has turned `promptEvolution.enabled` on (undefined/off by default).
+	if (settings?.promptEvolutionEnabled !== true) {
+		allowedToolNames.delete("agent_evolve")
+	}
+
 	// Conditionally exclude generate_image if experiment is not enabled
 	if (!experiments?.imageGeneration) {
 		allowedToolNames.delete("generate_image")
@@ -413,6 +419,10 @@ export function isToolAllowedInMode(
 		if (toolName === "build_summary") {
 			// C20.01 (2026-10-27): dynamic summary — opt-in
 			return settings?.buildSummaryEnabled === true
+		}
+		if (toolName === "agent_evolve") {
+			// C25.01 (2026-11-07): Agent Evolution — opt-in
+			return settings?.promptEvolutionEnabled === true
 		}
 		if (toolName === "generate_image") {
 			return experiments?.imageGeneration === true

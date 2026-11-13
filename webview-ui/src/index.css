@@ -132,6 +132,15 @@
 	--rencode-chatrow-border-l-width: 2px;
 	--rencode-chatrow-border-l-color: color-mix(in srgb, var(--rencode-chatrow-accent) 40%, transparent);
 
+	/* C21.02 (2026-11-02): Marco de movimiento (motion framework).
+	   Default = "calm": sin entradas de fila, sin pulsos. Solo transiciones existentes.
+	   Los presets "flow" y "pulse" se activan vía [data-motion] en <html>. */
+	--ren-motion-scale: 1;
+	--ren-motion-enter: 0ms;
+	--ren-motion-enter-dist: 0px;
+	--ren-motion-pulse: 0;
+	--ren-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
 	/* --- 8. Settings: tokens de diseño centralizados (C8.07, 2026-08-18) --- */
 	/* Homologación jerárquica (2026-10-27): las sub-secciones (workspace/globales
 	   y encabezados internos) deben subordinarse al titular de pestaña
@@ -296,6 +305,45 @@
 		--rencode-btn-primary-active: color-mix(in srgb, #475569 88%, #000);
 		--rencode-btn-primary-fg: #ffffff;
 	}
+}
+
+/* C21.02 (2026-11-02): Presets de movimiento.
+   Se aplica vía data-motion en <html> (ExtensionStateContext).
+   Solo transform/opacity → compositor, cero reflow. */
+[data-motion="flow"] {
+	--ren-motion-enter: 260ms;
+	--ren-motion-enter-dist: 4px;
+}
+/* C21.02 (2026-11-02): Accesibilidad — reduce-motion apaga entradas/pulsos. */
+@media (prefers-reduced-motion: reduce) {
+	[data-motion="flow"],
+	[data-motion="pulse"] {
+		--ren-motion-enter: 0ms;
+		--ren-motion-pulse: 0;
+	}
+}
+
+/* C21.02 (2026-11-02): Módulo motion/enter — entrada de fila nueva.
+   Solo transform/opacity (compositor, cero reflow). En "calm" (default)
+   --ren-motion-enter = 0ms → la animación no tiene efecto visible. */
+@keyframes ren-row-enter {
+	from { opacity: 0; transform: translateY(var(--ren-motion-enter-dist)); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+.ren-motion-enter {
+	animation: ren-row-enter var(--ren-motion-enter) var(--ren-motion-ease) backwards;
+}
+
+/* C21.02 (2026-11-02): Módulo motion/pulse — micro-pulso de estado activo.
+   Solo opacity (compositor, cero reflow). La clase se aplica siempre en el
+   elemento; la animación solo corre bajo [data-motion="pulse"]. En reduced-motion
+   se apaga (ver @media arriba). */
+@keyframes ren-state-pulse {
+	0%, 100% { opacity: 1; }
+	50%      { opacity: 0.7; }
+}
+[data-motion="pulse"] .ren-motion-pulse {
+	animation: ren-state-pulse 2s ease-in-out infinite;
 }
 
 /* C8.01 (2026-08-16): Fade-in sutil para el logo — solo opacidad, sin escala (más sobrio) */
@@ -530,11 +578,29 @@
 		animation: smooth-bounce 1s ease-in-out infinite;
 	}
 
-	/* C8.06 (2026-08-17): Línea decorativa de indentación (hilo conductor visual, C8.04d) */
+	/* C8.06 (2026-08-17): Línea decorativa de indentación (hilo conductor visual, C8.04d)
+	   C21.02 (2026-11-02): migrado de border-left plano a pseudo-elemento con gradiente
+	   vertical (acento → transparent). Solo pintura (no reflow). pointer-events: none
+	   para no interceptar clicks. El padding-left (pl-4) del componente consumidor
+	   mantiene el espaciado → cero layout shift. */
 	.rencode-border-l {
-		border-left-width: var(--rencode-chatrow-border-l-width);
-		border-left-style: solid;
-		border-left-color: var(--rencode-chatrow-border-l-color);
+		position: relative;
+	}
+	.rencode-border-l::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		width: var(--rencode-chatrow-border-l-width);
+		background: linear-gradient(
+			to bottom,
+			transparent 0%,
+			var(--rencode-chatrow-border-l-color) 50%,
+			transparent 100%
+		);
+		border-radius: calc(var(--rencode-chatrow-border-l-width) / 2);
+		pointer-events: none;
 	}
 
 	/* C8.06 (2026-08-17): Ícono estándar en headers de ChatRow */

@@ -1,5 +1,79 @@
 # CHANGELOG
 
+## [0.0.64] — 12/11/2026
+
+### 🎨 Consistencia visual del Modo Lite (C27.02)
+
+**C27.02 — Consistencia visual.**
+
+Pulido visual del **Modo Lite** (0.0.63): el control de visibilidad de secciones pasa a ser parte estable de la UI de settings, con comportamiento coherente y estado visual claro.
+
+**Cambios:**
+- **Sección "UI" permanente** (`sectionCatalog`): `"ui"` se cataloga como permanente (no ocultable) — es la casa del control de visibilidad. En el sidebar la fila `ui` se muestra **deshabilitada (gris)** para comunicar que no se puede ocultar.
+- **No colapsable, con íconos:** `SectionVisibilityControl` siempre visible (no se pliega) y cada sección se muestra con su ícono (`sectionIcons`).
+- **Guardado diferido:** los overrides de visibilidad se leen de `cachedState` y se aplican al **Guardar**, no al interactuar (misma convención de deferred save del resto de settings).
+- **Reset limpio:** al desactivar el preset de Lite se **limpian los overrides** del usuario (restaurar vista completa), evitando estado fantasma.
+- **Resync de indexing en caliente:** al cambiar la visibilidad de secciones, se **re-sincroniza el índice de indexing** para que el conteo refleje el nuevo estado sin reinicio.
+- **Sidebar robusto:** scrollbar cuando el contenido desborda y cierre del gap de ancho en modo compacto.
+
+**Archivos:** `webview-ui/src/components/settings/{sectionCatalog,SectionVisibilityControl,SettingsView,About}.ts(x)`, `webview-ui/src/context/ExtensionStateContext.tsx`, `webview-ui/src/components/welcome/WelcomeViewProvider.tsx`, `webview-ui/src/i18n/locales/{es,en}/{settings,welcome}.json`, `packages/types/src/{global-settings,vscode-extension-host}.ts`, `src/core/webview/ClineProvider.ts`.
+
+## [0.0.63] — 11/11/2026
+
+### 🎛 Modo Lite
+
+**C27.01 — Modo Lite.**
+
+Nueva feature que reduce la carga cognitiva de un usuario principiante al abrir Settings: oculta las secciones avanzadas (MCP, prefill, contexto, asistencia, etc.) y da **control absoluto** sobre qué secciones ve cada usuario.
+
+**Modelo de 3 piezas + 1 egress:**
+- `SECTION_ADVANCED_CATALOG` — `Record<SectionName, boolean>` exhaustivo. TypeScript rompe el build si falta catalogar una sección nueva (mismo mecanismo que `sectionIcons`). Catalogar una feature avanzada futura = 1 línea.
+- `userSectionVisibilityOverrides` — `Partial<Record<SectionName, boolean>>`. Override por sección del usuario (control absoluto). Persistido.
+- `liteModePreset` — `boolean`. Preset batch "ocultar todo el avanzado" (Decisión A: el override del usuario siempre manda).
+- Egress `SectionVisibilityControl` — elemento de UI **permanente** (no es una `SectionName`, por construcción no puede ocultarse). Botón de engranaje fijo en el sidebar que expone preset + reset + override por sección. Nunca se oculta aunque el usuario oculte las 21 secciones.
+
+**Derivación (1 línea):** `getEffectiveSectionVisibility(s) = userSectionVisibilityOverrides[s] ?? (liteModePreset ? !SECTION_ADVANCED_CATALOG[s] : true)`.
+
+**Toggles:** en `About` (acceso rápido) y en la pantalla de bienvenida (onboarding, primera vez). Escriben al mismo `liteModePreset`, por lo que se mantienen en sincronía.
+
+**Persistencia:** los 2 campos (`liteModePreset` + `userSectionVisibilityOverrides`) fluyen por el canal bidireccional estándar (`updateSettings`) y sobreviven reinicios. Lección §16.8 aplicada: en AMBAS `getState()` y `getStateToPostToWebview()`.
+
+**Archivos:** `packages/types/src/{global-settings,vscode-extension-host}.ts`, `src/core/webview/ClineProvider.ts`, `webview-ui/src/context/ExtensionStateContext.tsx`, `webview-ui/src/components/settings/{SettingsView,sectionCatalog,SectionVisibilityControl,About}.tsx`, `webview-ui/src/components/welcome/WelcomeViewProvider.tsx`, `webview-ui/src/i18n/locales/{es,en}/{settings,welcome}.json`.
+
+## [0.0.62] — 09/11/2026
+
+### 🧬 Agent Evolution: mejoras duraderas al system prompt (C25)
+
+**C25.01 — Agent Evolution (Evolución del agente).**
+
+Nueva feature opt-in que permite al agente proponer mejoras duraderas al system prompt. Durante la tarea, si el agente detecta un patrón útil (regla de código, preferencia del usuario, corrección recurrente), propone una entrada con `{ section, title, instruction, rationale }` mediante la herramienta `agent_evolve`. La entrada aparece como card interactiva en el chat: el usuario puede **aprobar** (se persiste en `promptEvolution.entries` y se inyecta en la sección «PROMPT EVOLUTION» del system prompt para toda la sesión) o **rechazar** (no-op, la entrada no se escribe).
+
+**Detalles:**
+- Herramienta `agent_evolve` (opt-in, oculta si `promptEvolution.enabled !== true`).
+- Card de chat `PromptEvolutionCard` con parse defensivo (`safeJsonParse` + try/catch) — lección C25.3.
+- **Barra sticky `PromptEvolutionPendingBar`** anclada sobre el input: la propuesta pendiente nunca se pierde al hacer scroll; lista las directivas no resueltas y al resolverla la fila pasa a estado final (feedback) y sale de la barra.
+- **Feedback no invasivo** al aprobar/rechazar: mini línea (verde/rojo) con auto-dismiss (2.5s) tanto en la barra como en la card en línea; la card ya resuelta reemplaza sus botones por ese feedback.
+- Sección «PROMPT EVOLUTION» en el system prompt: declaración de capability (visible aunque no haya directivas aprobadas) + lista de directivas; rotación LRU por `maxTokens` (default 2000).
+- Tab de settings «Evolución del agente»: toggle, presupuesto de tokens, lista de directivas aprobadas con remove individual y clear-all.
+- Icono: `Dna` (lucide-react), sección `promptEvolution`.
+- i18n ES + EN completo.
+
+**Archivos:** `src/core/prompts/{system,types,sections/prompt-evolution}.ts`, `src/core/task/{Task,build-tools}.ts`, `src/core/prompts/tools/filter-tools-for-mode.ts`, `src/core/prompts/tools/native-tools/agent_evolve.ts`, `src/core/tools/AgentEvolveTool.ts`, `src/core/webview/{ClineProvider,webviewMessageHandler}.ts`, `packages/types/src/{vscode-extension-host,global-settings}.ts`, `webview-ui/src/components/chat/{ChatRow,PromptEvolutionCard,PromptEvolutionPendingBar,ChatView}.tsx`, `webview-ui/src/components/settings/{PromptEvolutionSettings,SettingsView,sectionIcons}.ts(x)`, `webview-ui/src/context/ExtensionStateContext.tsx`, `webview-ui/src/i18n/locales/{es,en}/{settings,chat}.json`.
+
+## [0.0.61] — 04/11/2026
+
+### 🔗 Rutas absolutas como chip + Marco de movimiento (motion framework)
+
+**C26.01 — Chip visual para rutas absolutas referenciadas.**
+
+Nueva regex `pathRegexGlobal` que detecta rutas absolutas con 2+ segmentos (ej. `/opt/directiva/directiva-maestra.md`) y las renderiza como chip `.rencode-path-chip` (tint menta RE NMINT, para distinguirlas semánticamente de los comandos de barra: comando = acción `/cmd` · ruta = ubicación `/a/b`). El requisito de 2+ segmentos evita solapamiento con `commandRegexGlobal` (1 segmento). No matchea rutas relativas ni URLs. `max-width: 100%` + `word-break: break-all` para que rutas largas no desborden la fila.
+
+**C21.02 — Marco de movimiento (motion framework).**
+
+Preset de animación configurable en Personalización (`calm` / `flow`). Controla la entrada de filas nuevas y micro-pulsos en estado activo, aplicándose vía `data-motion` en `<html>` (solo `transform`/`opacity` → compositor, cero reflow). Default `calm` = sin entradas ni pulsos (cero reflow). Previsualización en vivo en settings.
+
+**Archivos:** `src/shared/context-mentions.ts`, `webview-ui/src/components/chat/{ChatRow,CommandMentionText,TaskHeader,ReasoningBlock}.tsx`, `webview-ui/src/components/settings/{PersonalizationSettings,SettingsView}.tsx`, `webview-ui/src/context/ExtensionStateContext.tsx`, `packages/types/src/{global-settings,vscode-extension-host}.ts`, `src/core/webview/ClineProvider.ts`, `webview-ui/src/index.css`, i18n ES+EN.
+
 ## [0.0.60] — 02/11/2026
 
 ### 🛡️ Ajuste de system prompt para reducir alucinaciones (C25)

@@ -10,3 +10,5 @@ export { markdownFormattingSection } from "./markdown-formatting"
 export { getSkillsSection } from "./skills"
 export { getContextBudgetSection, getSystemMessagesSection } from "./context-budget"
 export { getBuildSummarySection } from "./build-summary"
+// C25.01 (2026-11-07): Agent Evolution — durable system-prompt directives
+export { getPromptEvolutionSection } from "./prompt-evolution"

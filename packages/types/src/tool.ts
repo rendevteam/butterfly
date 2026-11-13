@@ -52,6 +52,8 @@ export const toolNames = [
 	"check_assistance",
 	// C20.01 (2026-10-27): Dynamic summary — progressive markdown artifact for session continuity
 	"build_summary",
+	// C25.01 (2026-11-07): Agent Evolution — proposes durable improvements to the system prompt
+	"agent_evolve",
 	"custom_tool",
 ] as const
 

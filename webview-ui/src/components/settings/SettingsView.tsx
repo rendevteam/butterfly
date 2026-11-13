@@ -45,9 +45,14 @@ import {
 } from "@src/components/ui"
 
 import { Tab, TabContent, TabHeader, TabList, TabTrigger } from "../common/Tab"
+import { sectionNames } from "./sectionCatalog"
+import type { SectionName } from "./sectionCatalog"
 import { SetCachedStateField, SetExperimentEnabled } from "./types"
 import { SectionHeader } from "./SectionHeader"
 import { sectionIcons } from "./sectionIcons"
+// C27.01 (2026-11-11): Modo Lite — catálogo exhaustivo + egress
+import { SECTION_ADVANCED_CATALOG } from "./sectionCatalog"
+import { SectionVisibilityControl } from "./SectionVisibilityControl"
 import ApiConfigManager from "./ApiConfigManager"
 import ApiOptions from "./ApiOptions"
 import { AutoApproveSettings } from "./AutoApproveSettings"
@@ -55,6 +60,8 @@ import { CheckpointSettings } from "./CheckpointSettings"
 import { NotificationSettings } from "./NotificationSettings"
 import { ContextManagementSettings } from "./ContextManagementSettings"
 import { DynamicSummarySettings } from "./DynamicSummarySettings"
+// C25.01 (2026-11-07): Agent Evolution (mejoras duraderas al system prompt)
+import { PromptEvolutionSettings } from "./PromptEvolutionSettings"
 import { AutocompleteSettings } from "./AutocompleteSettings"
 import { TerminalSettings } from "./TerminalSettings"
 import { ExperimentalSettings } from "./ExperimentalSettings"
@@ -84,7 +91,7 @@ import { useSearchIndexRegistry, SearchIndexProvider } from "./useSettingsSearch
 
 export const settingsTabsContainer = "flex flex-1 overflow-hidden [&.narrow_.tab-label]:hidden"
 export const settingsTabList =
-	"w-48 data-[compact=true]:w-12 flex-shrink-0 flex flex-col overflow-y-auto overflow-x-hidden border-r border-vscode-sideBar-background"
+	"w-48 data-[compact=true]:w-12 flex-shrink-0 flex flex-1 flex-col overflow-y-auto overflow-x-hidden border-r border-vscode-sideBar-background"
 export const settingsTabTrigger =
 	"whitespace-nowrap overflow-hidden min-w-0 h-12 px-4 py-3 box-border flex items-center border-l-2 border-transparent text-vscode-foreground opacity-70 hover:bg-vscode-list-hoverBackground data-[compact=true]:w-12 data-[compact=true]:p-4"
 // Iteration 11 (2026-07-10): Active tab border color is applied via inline style in JSX
@@ -94,41 +101,11 @@ export interface SettingsViewRef {
 	checkUnsaveChanges: (then: () => void) => void
 }
 
-export const sectionNames = [
-	"providers",
-	// C7.01 (2026-08-16): Autocompletado — tras "Proveedores" (decisión del usuario)
-	"autocomplete",
-	"autoApprove",
-	"slashCommands",
-	"skills",
-	"rules",
-	"checkpoints",
-	"notifications",
-	// Voz (2026-10-11): entrada por voz vía Whisper
-	"voice",
-	"contextManagement",
-	// C20.01 (2026-10-27): Resumen Dinámico (build_summary)
-	"buildSummary",
-	"terminal",
-	"modes",
-	// C9.02 (2026-08-18): Personalización — tras "Modos" (decisión del usuario)
-	"personalization",
-	"mcp",
-	"worktrees",
-	"prompts",
-	"ui",
-	"experimental",
-	// Búsqueda Web (2026-10-10): motor SearXNG configurable
-	"webSearch",
-	// C17.01 (2026-10-25): Asistencia en paralelo
-	"assistance",
-	// C22.02 (2026-10-29): Prefill monitor
-	"prefill",
-	"language",
-	"about",
-] as const
-
-export type SectionName = (typeof sectionNames)[number]
+// C27.01 (2026-11-11): Modo Lite — sectionNames + SectionName viven en sectionCatalog.ts
+// (fuente canónica compartida con SECTION_ADVANCED_CATALOG). Re-exportados aquí
+// para compatibilidad con los importadores existentes.
+export { sectionNames } from "./sectionCatalog"
+export type { SectionName } from "./sectionCatalog"
 
 type SettingsViewProps = {
 	onDone: () => void
@@ -140,15 +117,23 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 
 	const extensionState = useExtensionState()
 	const { currentApiConfigName, listApiConfigMeta, uriScheme, settingsImportedAt } = extensionState
-
 	const [isDiscardDialogShow, setDiscardDialogShow] = useState(false)
 	const [isChangeDetected, setChangeDetected] = useState(false)
 	const [errorMessage, setErrorMessage] = useState<string | undefined>(undefined)
-	const [activeTab, setActiveTab] = useState<SectionName>(
-		targetSection && sectionNames.includes(targetSection as SectionName)
-			? (targetSection as SectionName)
-			: "providers",
-	)
+	// C27.01 (2026-11-11): Modo Lite — validar targetSection contra la visibilidad efectiva
+	const [activeTab, setActiveTab] = useState<SectionName>(() => {
+		const overrides = extensionState.userSectionVisibilityOverrides ?? {}
+		const preset = extensionState.liteModePreset ?? false
+		const isVisible = (s: SectionName) => overrides[s] ?? (preset ? !SECTION_ADVANCED_CATALOG[s] : true)
+		if (
+			targetSection &&
+			sectionNames.includes(targetSection as SectionName) &&
+			isVisible(targetSection as SectionName)
+		) {
+			return targetSection as SectionName
+		}
+		return "providers"
+	})
 
 	const scrollPositions = useRef<Record<SectionName, number>>(
 		Object.fromEntries(sectionNames.map((s) => [s, 0])) as Record<SectionName, number>,
@@ -222,6 +207,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		contextBudget,
 		// C20.01 (2026-10-27): Dynamic Summary
 		buildSummary,
+		// C25.01 (2026-11-07): Agent Evolution
+		promptEvolution,
 		chatFontSize,
 		enterBehavior,
 		// C9.02 (2026-08-18): Personalización — nombre/icono del agente
@@ -230,6 +217,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		agentIcon,
 		// C9.03 (2026-08-19): Color del hilo conductor
 		agentColor,
+		// C21.02 (2026-11-02): Motion preset
+		chatMotion,
 		// Búsqueda Web (2026-10-10): motor SearXNG configurable
 		searxngUrl,
 		// C17.01 (2026-10-25): Asistencia en paralelo
@@ -250,6 +239,9 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		autoOpenFiles,
 		// C7.01 (2026-08-16): Autocompletado — config del modelo
 		autocompleteSettings,
+		// C27.01 (2026-11-11): Modo Lite — preset + overrides (deferred a "Guardar")
+		liteModePreset,
+		userSectionVisibilityOverrides,
 	} = cachedState
 
 	const apiConfiguration = useMemo(() => cachedState.apiConfiguration ?? {}, [cachedState.apiConfiguration])
@@ -462,6 +454,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 					contextBudget: contextBudget ?? undefined,
 					// C20.01 (2026-10-27): persist Dynamic Summary config
 					buildSummary: buildSummary ?? undefined,
+					// C25.01 (2026-11-07): persist Agent Evolution config (blob)
+					promptEvolution: promptEvolution ?? undefined,
 					// C17.01 (2026-10-25): persist Asistencia en paralelo (blob)
 					assistance: assistance ?? undefined,
 					chatFontSize: chatFontSize ?? null,
@@ -482,6 +476,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 						agentIcon: agentIcon ?? null,
 						// C9.03 (2026-08-19): Color del hilo conductor
 						agentColor: agentColor ?? null,
+						// C21.02 (2026-11-02): Motion preset ("" → calm)
+						chatMotion: chatMotion ?? null,
 					// Búsqueda Web (2026-10-10): persist motor SearXNG configurable ("" → default)
 					searxngUrl: searxngUrl ?? null,
 					// Voz (2026-10-11): persist endpoint Whisper ("" → deshabilitado)
@@ -497,6 +493,9 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 					openRouterImageGenerationSelectedModel,
 					experiments,
 					customSupportPrompts,
+					// C27.01 (2026-11-11): Modo Lite — persist preset + overrides
+					liteModePreset,
+					userSectionVisibilityOverrides,
 				},
 			})
 
@@ -585,7 +584,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 	// C19.03 (2026-10-27): Orden lógico de secciones con divisores visuales + mini títulos por categoría.
 	// Cada grupo tiene una etiqueta i18n que se renderiza como título en el sidebar.
 	const sectionGroups: { label: string; sections: SectionName[] }[] = [
-		{ label: "settings:categories.agent", sections: ["providers", "contextManagement", "buildSummary", "autoApprove", "slashCommands", "skills", "rules", "modes", "assistance"] },
+		{ label: "settings:categories.agent", sections: ["providers", "contextManagement", "buildSummary", "promptEvolution", "autoApprove", "slashCommands", "skills", "rules", "modes", "assistance"] },
 		{ label: "settings:categories.integrations", sections: ["mcp", "checkpoints", "worktrees", "autocomplete", "voice", "terminal", "prefill"] },
 		{ label: "settings:categories.appearance", sections: ["ui", "notifications", "language", "personalization"] },
 		{ label: "settings:categories.other", sections: ["experimental", "about"] },
@@ -600,12 +599,60 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		[sectionOrder],
 	)
 
-	// Update target section logic to set active tab
+	// C27.01 (2026-11-11): Modo Lite — visibilidad efectiva de una sección.
+	// (override del usuario si existe; si no, el preset si está activo; si no, visible)
+	// C27.02 (2026-11-12): Lee de cachedState (deferred a "Guardar")
+	const getEffectiveSectionVisibility = useCallback(
+		(section: SectionName): boolean =>
+			// C27.02 (2026-11-12): "ui" es permanente (no ocultable) — casa del control de consistencia visual
+			section === "ui" ? true : (userSectionVisibilityOverrides ?? {})[section] ?? (liteModePreset ? !SECTION_ADVANCED_CATALOG[section] : true),
+		[userSectionVisibilityOverrides, liteModePreset],
+	)
+
+	// C27.01 (2026-11-11): Modo Lite — orden de visibles (para indexing) + alias para el indexing
+	const visibleSectionOrder: SectionName[] = useMemo(
+		() => sectionOrder.filter((s) => getEffectiveSectionVisibility(s)),
+		[sectionOrder, getEffectiveSectionVisibility],
+	)
+	const visibleSectionNames: SectionName[] = visibleSectionOrder
+
+	// C27.02 (2026-11-12): re-sincronizar el índice de indexing cuando la visibilidad
+	// cambia EN CALIENTE (toggle lite/override). Sin esto, indexingTabIndex (contador
+	// que solo crece al montar) se desincroniza con el nuevo length → isIndexing se
+	// atasca en true con un índice inválido → renderTab=undefined (contenido vacío).
+	// Solo interviene si el indexing inicial ya completó (tabTitlesRegistered): fija el
+	// contador al nuevo length (indexing completado) sin re-indexear.
+	const prevVisibleLenRef = useRef(visibleSectionOrder.length)
 	useEffect(() => {
-		if (targetSection && sectionNames.includes(targetSection as SectionName)) {
+		if (prevVisibleLenRef.current === visibleSectionOrder.length) {
+			return
+		}
+		prevVisibleLenRef.current = visibleSectionOrder.length
+		if (tabTitlesRegistered.current) {
+			setIndexingTabIndex(visibleSectionOrder.length)
+		}
+	}, [visibleSectionOrder.length])
+
+	// C27.01 (2026-11-11): Modo Lite — grupos visibles derivados (filtro del sidebar)
+	const visibleSectionGroups: { label: string; sections: SectionName[] }[] = useMemo(
+		() =>
+			sectionGroups
+				.map((g) => ({ ...g, sections: g.sections.filter((s) => getEffectiveSectionVisibility(s)) }))
+				.filter((g) => g.sections.length > 0),
+		[sectionGroups, getEffectiveSectionVisibility],
+	)
+
+	// Update target section logic to set active tab
+	// C27.01 (2026-11-11): Modo Lite — validar targetSection contra la visibilidad efectiva
+	useEffect(() => {
+		if (
+			targetSection &&
+			sectionNames.includes(targetSection as SectionName) &&
+			getEffectiveSectionVisibility(targetSection as SectionName)
+		) {
 			setActiveTab(targetSection as SectionName)
 		}
-	}, [targetSection])
+	}, [targetSection, getEffectiveSectionVisibility])
 
 	// Function to scroll the active tab into view for vertical layout
 	const scrollToActiveTab = useCallback(() => {
@@ -647,13 +694,13 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 	// Track which tabs have been indexed (visited at least once)
 	const [indexingTabIndex, setIndexingTabIndex] = useState(0)
 	const initialTab = useRef<SectionName>(activeTab)
-	const isIndexing = indexingTabIndex < sectionNames.length
+	const isIndexing = indexingTabIndex < visibleSectionOrder.length
 	const isIndexingComplete = !isIndexing
 	const tabTitlesRegistered = useRef(false)
 
 	// Index all tabs by cycling through them on mount
 	useLayoutEffect(() => {
-		if (indexingTabIndex >= sectionNames.length) {
+		if (indexingTabIndex >= visibleSectionOrder.length) {
 			// All tabs indexed, now register tab titles as searchable items
 			if (!tabTitlesRegistered.current && searchContextValue) {
 				sections.forEach(({ id }) => {
@@ -678,7 +725,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 	}, [indexingTabIndex, searchContextValue, sections, t])
 
 	// Determine which tab content to render (for indexing or active display)
-	const renderTab = isIndexing ? sectionNames[indexingTabIndex] : activeTab
+	const renderTab = isIndexing ? visibleSectionOrder[indexingTabIndex] : activeTab
 
 	// Handle search navigation - switch to the correct tab and scroll to the element
 	const handleSearchNavigate = useCallback(
@@ -743,14 +790,15 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 
 			{/* Vertical tabs layout */}
 			<div ref={containerRef} className={cn(settingsTabsContainer, isCompactMode && "narrow")}>
-				{/* Tab sidebar */}
+				{/* C27.01 (2026-11-11): Sidebar wrapper — lista de secciones + egress (flex-col, ancho del sidebar) */}
+				<div className={cn("flex-shrink-0 flex flex-col overflow-hidden", isCompactMode ? "w-12" : "w-48", isCompactMode && "narrow")}>
 				<TabList
 					value={activeTab}
 					onValueChange={(value) => handleTabChange(value as SectionName)}
 					className={cn(settingsTabList)}
 					data-compact={isCompactMode}
 					data-testid="settings-tab-list">
-					{sectionGroups.map((group, groupIdx) => {
+					{visibleSectionGroups.map((group, groupIdx) => {
 								const groupElements: React.ReactNode[] = []
 								// C19.03 (2026-10-27): Divisor visual + mini título de categoría
 								if (groupIdx > 0) {
@@ -821,6 +869,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 								return groupElements
 							})}
 				</TabList>
+				</div>
 
 				{/* Content area - renders only the active tab (or indexing tab during initial indexing) */}
 				<TabContent
@@ -976,6 +1025,14 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 							/>
 						)}
 
+						{/* C25.01 (2026-11-07): Agent Evolution (mejoras duraderas al system prompt) */}
+						{renderTab === "promptEvolution" && (
+							<PromptEvolutionSettings
+								promptEvolution={promptEvolution}
+								setCachedStateField={setCachedStateField}
+							/>
+						)}
+
 						{/* Terminal Section */}
 						{renderTab === "terminal" && (
 							<TerminalSettings
@@ -1003,6 +1060,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 									agentName={agentName}
 									agentIcon={agentIcon}
 									agentColor={agentColor}
+									chatMotion={chatMotion}
 									setCachedStateField={setCachedStateField}
 								/>
 						)}
@@ -1029,19 +1087,39 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 
 						{/* UI Section */}
 						{renderTab === "ui" && (
-							<UISettings
-								reasoningBlockCollapsed={reasoningBlockCollapsed ?? true}
-								enterBehavior={enterBehavior ?? "send"}
-								chatFontSize={chatFontSize ?? undefined}
-								autoCloseZooOpenedFiles={autoCloseZooOpenedFiles}
-								autoCloseZooOpenedFilesAfterUserEdited={autoCloseZooOpenedFilesAfterUserEdited}
-								autoCloseZooOpenedNewFiles={autoCloseZooOpenedNewFiles}
-								// Iteration 17 (2026-07-10): Auto-open files in editor tabs
-								autoOpenFiles={autoOpenFiles ?? false}
-								// groupByToolCalls (2026-10-19): Compact display of consecutive tool calls
-								groupByToolCalls={groupByToolCalls ?? false}
-								setCachedStateField={setCachedStateField}
-							/>
+							<>
+								{/* C27.02 (2026-11-12): Consistencia visual — control de secciones (arriba, no colapsable) */}
+								<SectionVisibilityControl
+									liteModePreset={liteModePreset ?? false}
+									sections={sectionOrder}
+									getEffectiveSectionVisibility={getEffectiveSectionVisibility}
+									onApplyOverride={(section, visible) => {
+										const newOverrides = { ...(userSectionVisibilityOverrides ?? {}), [section]: visible }
+										setCachedStateField("userSectionVisibilityOverrides", newOverrides)
+									}}
+									onApplyPreset={(apply) => {
+										setCachedStateField("liteModePreset", apply)
+										if (!apply) setCachedStateField("userSectionVisibilityOverrides", {})
+									}}
+									onReset={() => {
+										setCachedStateField("liteModePreset", false)
+										setCachedStateField("userSectionVisibilityOverrides", {})
+									}}
+								/>
+								<UISettings
+									reasoningBlockCollapsed={reasoningBlockCollapsed ?? true}
+									enterBehavior={enterBehavior ?? "send"}
+									chatFontSize={chatFontSize ?? undefined}
+									autoCloseZooOpenedFiles={autoCloseZooOpenedFiles}
+									autoCloseZooOpenedFilesAfterUserEdited={autoCloseZooOpenedFilesAfterUserEdited}
+									autoCloseZooOpenedNewFiles={autoCloseZooOpenedNewFiles}
+									// Iteration 17 (2026-07-10): Auto-open files in editor tabs
+									autoOpenFiles={autoOpenFiles ?? false}
+									// groupByToolCalls (2026-10-19): Compact display of consecutive tool calls
+									groupByToolCalls={groupByToolCalls ?? false}
+									setCachedStateField={setCachedStateField}
+								/>
+							</>
 						)}
 
 						{/* Experimental Section */}

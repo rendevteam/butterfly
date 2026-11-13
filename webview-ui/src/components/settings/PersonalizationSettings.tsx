@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react"
 import { HTMLAttributes } from "react"
 
-import { DEFAULT_AGENT_NAME, AGENT_BORDER_COLORS, type AgentBorderColor } from "@ren-code/types"
+import { DEFAULT_AGENT_NAME, AGENT_BORDER_COLORS, type AgentBorderColor, CHAT_MOTION_PRESETS, type ChatMotionPreset } from "@ren-code/types"
 import { AGENT_ICON_PALETTE, AgentIcon, type AgentIconName } from "../chat/AgentIcon"
 import type { ExtensionStateContextType } from "@src/context/ExtensionStateContext"
 
@@ -39,6 +39,8 @@ type PersonalizationSettingsProps = HTMLAttributes<HTMLDivElement> & {
 	agentName?: string | null
 	agentIcon?: string | null
 	agentColor?: string | null
+	// C21.02 (2026-11-02): Motion preset
+	chatMotion?: string | null
 	setCachedStateField: SetCachedStateField<keyof ExtensionStateContextType>
 }
 
@@ -46,6 +48,7 @@ export const PersonalizationSettings = ({
 	agentName,
 	agentIcon,
 	agentColor,
+	chatMotion,
 	setCachedStateField,
 	...props
 }: PersonalizationSettingsProps) => {
@@ -53,6 +56,15 @@ export const PersonalizationSettings = ({
 
 	const [icon, setIcon] = useState<AgentIconName | "">((agentIcon as AgentIconName) ?? "")
 	const [color, setColor] = useState<AgentBorderColor | "">((agentColor as AgentBorderColor) ?? "")
+	const [motion, setMotion] = useState<ChatMotionPreset | "">(
+		(chatMotion as ChatMotionPreset) ?? ""
+	)
+	const effectiveMotion = motion || "calm"
+
+	const handleMotionSelect = (m: ChatMotionPreset) => {
+		setMotion(m)
+		setCachedStateField("chatMotion", m === "calm" ? undefined : m)
+	}
 	const effectiveName = agentName?.trim() || DEFAULT_AGENT_NAME
 	const effectiveIcon = icon || "bot"
 	const effectiveColor = color || "navy"
@@ -151,17 +163,66 @@ export const PersonalizationSettings = ({
 							})}
 						</div>
 					</SearchableSetting>
-
-					{/* Vista previa */}
+	
+					{/* C21.02 (2026-11-02): Estilo de movimiento (motion framework) */}
+					<SearchableSetting settingId="chatMotion" section="personalization" label={t("settings:personalization.motionLabel")}>
+						<p className="text-vscode-descriptionForeground text-sm">{t("settings:personalization.motionHint")}</p>
+						<div className="flex flex-wrap gap-2 mt-2">
+							{CHAT_MOTION_PRESETS.map((preset) => {
+								const isSelected = effectiveMotion === preset
+								const labelKey = `settings:personalization.motion${preset.charAt(0).toUpperCase()}${preset.slice(1)}` as const
+								const descKey = `settings:personalization.motion${preset.charAt(0).toUpperCase()}${preset.slice(1)}Desc` as const
+								return (
+									<button
+										key={preset}
+										type="button"
+										data-testid={`personalization-motion-${preset}`}
+										onClick={() => handleMotionSelect(preset)}
+										className={`cursor-pointer flex flex-col items-start gap-0.5 rounded-md px-3 py-2 text-xs transition-colors border ${
+											isSelected
+												? "border-[var(--rencode-color-ren)] bg-[var(--vscode-button-background)]/20"
+												: "border-transparent hover:bg-[var(--vscode-button-background)]/20"
+										}`}>
+										<span className="font-semibold">{t(labelKey)}</span>
+										<span className="text-vscode-descriptionForeground text-[11px]">{t(descKey)}</span>
+									</button>
+								)
+							})}
+						</div>
+					</SearchableSetting>
+	
+					{/* Vista previa — C21.02: live motion preview (staggered) */}
 					<div className="flex flex-col gap-2 mt-2">
 						<p className="text-sm font-semibold m-0">{t("settings:personalization.previewLabel")}</p>
-						<div className="flex flex-col gap-2 rounded-lg border border-[var(--vscode-panel-border)] bg-[var(--vscode-textCodeBlock-background)] p-3 max-w-md">
-							<div className="flex items-center gap-2">
-								<AgentIcon name={effectiveIcon} className="size-4" style={{ color: COLOR_SWATCHES[effectiveColor].swatch }} aria-hidden />
-								<span className="font-bold">{effectiveName}</span>
+						{/* data-motion local: activa los tokens CSS del preset en la preview */}
+						<div
+							data-motion={effectiveMotion === "calm" ? undefined : effectiveMotion}
+							className="flex flex-col gap-2 rounded-lg border border-[var(--vscode-panel-border)] bg-[var(--vscode-textCodeBlock-background)] p-3 max-w-md overflow-hidden">
+							{/* key fuerza remount al cambiar preset → dispara animaciones con stagger */}
+							<div key={effectiveMotion} className="flex flex-col gap-2">
+								{[
+									{ delay: 0, content: (
+										<div className="flex items-center gap-2">
+											<AgentIcon
+												name={effectiveIcon}
+												className="size-4"
+												style={{ color: COLOR_SWATCHES[effectiveColor].swatch }}
+												aria-hidden
+											/>
+											<span className="font-bold">{effectiveName}</span>
+										</div>
+									)},
+									{ delay: 150, content: <span>{preview("chat:fileOperations.wantsToRead")}</span> },
+									{ delay: 300, content: <span>{preview("chat:fileOperations.wantsToEdit")}</span> },
+								].map((item, i) => (
+									<div
+										key={i}
+										className="text-sm m-0 text-vscode-foreground ren-motion-enter"
+										style={{ animationDelay: effectiveMotion === "calm" ? "0ms" : `${item.delay}ms` }}>
+										{item.content}
+									</div>
+								))}
 							</div>
-							<p className="text-sm m-0 text-vscode-foreground">{preview("chat:fileOperations.wantsToRead")}</p>
-							<p className="text-sm m-0 text-vscode-foreground">{preview("chat:fileOperations.wantsToEdit")}</p>
 						</div>
 					</div>
 				</div>

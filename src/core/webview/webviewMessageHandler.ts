@@ -10,7 +10,6 @@ import {
 	type Language,
 	type GlobalState,
 	type ClineMessage,
-	type UserSettingsConfig,
 	type ModelRecord,
 	type Command as SlashCommand,
 	type WebviewMessage,
@@ -964,6 +963,57 @@ export const webviewMessageHandler = async (
 		case "openSummary":
 			provider.openSummary(message.text!)
 			break
+
+		// C25.01 (2026-11-07): Agent Evolution — approve a proposed entry (from the chat card
+		// or the settings list). `message.payload` carries { section, title, instruction, rationale }.
+		case "promptEvolutionApprove":
+		case "promptEvolutionAdd":
+			if (message.payload) {
+				await provider.persistPromptEvolutionEntries(
+					message.payload as { section: string; title: string; instruction: string; rationale: string },
+				)
+			}
+			break
+
+		// C25.01 (2026-11-07): Agent Evolution — reject a proposed entry. No state change: the
+		// entry was never persisted, so we simply don't write it.
+		case "promptEvolutionReject":
+			break
+
+		// C25.01 (2026-11-07): Agent Evolution — remove an approved entry by (section, title).
+		case "promptEvolutionRemove": {
+			if (message.payload) {
+				const { section, title } = message.payload as { section: string; title: string; instruction: string; rationale: string }
+				const state = await provider.getState()
+				const entries = state?.promptEvolution?.entries ?? []
+				const next = entries.filter(
+					(e) => !(e.section === section && e.title === title),
+				)
+				await provider.setValues({
+					promptEvolution: {
+						enabled: state?.promptEvolution?.enabled ?? false,
+						maxTokens: state?.promptEvolution?.maxTokens,
+						entries: next,
+					},
+				})
+				await provider.postStateToWebview()
+			}
+			break
+		}
+
+		// C25.01 (2026-11-07): Agent Evolution — clear all approved entries.
+		case "promptEvolutionClear": {
+			const state = await provider.getState()
+			await provider.setValues({
+				promptEvolution: {
+					enabled: state?.promptEvolution?.enabled ?? false,
+					maxTokens: state?.promptEvolution?.maxTokens,
+					entries: [],
+				},
+			})
+			await provider.postStateToWebview()
+			break
+		}
 		case "getTaskWithAggregatedCosts": {
 			try {
 				const taskId = message.text

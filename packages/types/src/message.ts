@@ -182,6 +182,8 @@ export const clineSays = [
 	"assistance_approval",
 	// C20.01 (2026-10-27): Dynamic summary — chip showing the artifact path + entries added
 	"build_summary",
+	// C25.01 (2026-11-07): Agent Evolution — card showing the proposed entry to the user
+	"agent_evolve",
 ] as const
 
 export const clineSaySchema = z.enum(clineSays)

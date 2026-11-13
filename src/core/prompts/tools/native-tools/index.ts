@@ -8,6 +8,8 @@ import { createAskForAssistanceTool, type AskForAssistanceToolOptions } from "./
 import checkAssistance from "./check_assistance"
 // C20.01 (2026-10-27): build_summary (Resumen Dinámico — progressive continuity artifact)
 import { createBuildSummaryTool, type BuildSummaryToolOptions } from "./build_summary"
+// C25.01 (2026-11-07): agent_evolve (Agent Evolution — durable system-prompt improvements)
+import { createAgentEvolveTool } from "./agent_evolve"
 import attemptCompletion from "./attempt_completion"
 import codebaseSearch from "./codebase_search"
 import editTool from "./edit"
@@ -46,6 +48,7 @@ export interface NativeToolsOptions {
 	buildSummary?: BuildSummaryToolOptions
 }
 
+
 /**
  * Get native tools array, optionally customizing based on settings.
  *
@@ -64,6 +67,8 @@ export function getNativeTools(options: NativeToolsOptions = {}): OpenAI.Chat.Ch
 	const askForAssistance = createAskForAssistanceTool(assistance)
 	// C20.01 (2026-10-27): build build_summary with the configured detail level.
 	const buildSummaryTool = createBuildSummaryTool(buildSummary)
+	// C25.01 (2026-11-07): agent_evolve (durable system-prompt improvements).
+	const agentEvolveTool = createAgentEvolveTool()
 
 	return [
 		accessMcpResource,
@@ -75,6 +80,8 @@ export function getNativeTools(options: NativeToolsOptions = {}): OpenAI.Chat.Ch
 		checkAssistance,
 		// C20.01 (2026-10-27): dynamic summary (progressive continuity artifact)
 		buildSummaryTool,
+		// C25.01 (2026-11-07): Agent Evolution (durable system-prompt improvements)
+		agentEvolveTool,
 		attemptCompletion,
 		codebaseSearch,
 		searchWeb,

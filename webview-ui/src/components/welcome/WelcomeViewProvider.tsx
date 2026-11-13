@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react"
 import { Trans } from "react-i18next"
 import { ArrowLeft, Brain } from "lucide-react"
+import { VSCodeCheckbox } from "@vscode/webview-ui-toolkit/react"
 
 import { openRouterDefaultModelId, type ProviderSettings } from "@ren-code/types"
 
@@ -53,6 +54,9 @@ const WelcomeViewProvider = () => {
 		agentName,
 		agentIcon,
 		agentColor,
+		// C27.01 (2026-11-11): Modo Lite — preset
+		liteModePreset,
+		applyLiteModePreset,
 	} = useExtensionState()
 	const { t } = useAppTranslation()
 	const [errorMessage, setErrorMessage] = useState<string | undefined>(undefined)
@@ -137,6 +141,21 @@ const WelcomeViewProvider = () => {
 						<Button onClick={handleLandingContinue} variant="primary" data-testid="button-primary">
 							{t("welcome:agentNaming.heading")}
 						</Button>
+					</div>
+
+					{/* C27.01 (2026-11-11): Modo Lite — toggle de onboarding (primera vez) */}
+					<div className="mt-4">
+						<VSCodeCheckbox
+							checked={liteModePreset ?? false}
+							onChange={(e: any) => {
+								const checked = e.target.checked === true
+								applyLiteModePreset(checked)
+							}}>
+							{t("welcome:liteModePreset.label")}
+						</VSCodeCheckbox>
+						<p className="text-vscode-descriptionForeground text-sm mt-0">
+							{t("welcome:liteModePreset.description")}
+						</p>
 					</div>
 
 					<div className="absolute bottom-6 left-6">

@@ -3853,6 +3853,8 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 			assistance,
 			// C20.01 (2026-10-27): Dynamic Summary — enable the RESUMEN DINAMICO section
 			buildSummary,
+			// C25.01 (2026-11-07): Agent Evolution — durable directives + token budget
+			promptEvolution,
 		} = state ?? {}
 
 		const result = await (async () => {
@@ -3887,13 +3889,17 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 						.get<boolean>("newTaskRequireTodos", false),
 					isStealthModel: modelInfo?.isStealthModel,
 					// C9.02 (2026-08-18): personalized agent name for the role definition
-					agentName,
+					agentName: agentName ?? undefined,
 					// C16.01 (2026-10-24): include SYSTEM MESSAGES section when enabled
 					contextBudgetEnabled: contextBudget?.enabled ?? true,
 					// C17.01 (2026-10-25): include the assistance sysmsg policy when the feature is on
 					assistanceEnabled: assistance?.enabled === true,
 					// C20.01 (2026-10-27): include the RESUMEN DINAMICO section when the feature is on
 					buildSummaryEnabled: buildSummary?.enabled === true,
+					// C25.01 (2026-11-07): include the PROMPT EVOLUTION section when the feature is on
+					promptEvolutionEnabled: promptEvolution?.enabled === true,
+					promptEvolutionEntries: promptEvolution?.entries,
+					promptEvolutionMaxTokens: promptEvolution?.maxTokens ?? 2000,
 				},
 				undefined, // todoList
 				this.api.getModel().id,

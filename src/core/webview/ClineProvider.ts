@@ -2306,6 +2306,8 @@ export class ClineProvider
 			agentIcon,
 			// C9.03 (2026-08-19): Color del hilo conductor
 			agentColor,
+			// C21.02 (2026-11-02): Motion preset (motion framework)
+			chatMotion,
 			customCondensingPrompt,
 			codebaseIndexConfig,
 			codebaseIndexModels,
@@ -2342,6 +2344,11 @@ export class ClineProvider
 			prefillPollMs,
 			// C20.01 (2026-10-27): Dynamic Summary (lección C4.01 Bug 7: en AMBAS)
 			buildSummary,
+			// C25.01 (2026-11-07): Agent Evolution (lección C4.01 Bug 7: en AMBAS)
+			promptEvolution,
+			// C27.01 (2026-11-11): Modo Lite (lección C4.01 Bug 7: en AMBAS)
+			liteModePreset,
+			userSectionVisibilityOverrides,
 		} = await this.getState()
 
 		const mergedAllowedCommands = this.mergeAllowedCommands(allowedCommands)
@@ -2467,6 +2474,8 @@ export class ClineProvider
 			agentIcon,
 			// C9.03 (2026-08-19): Color del hilo conductor
 			agentColor,
+			// C21.02 (2026-11-02): Motion preset (lección C4.01 Bug 7: en AMBAS)
+			chatMotion,
 			customCondensingPrompt,
 			codebaseIndexModels: codebaseIndexModels ?? EMBEDDING_MODEL_PROFILES,
 			codebaseIndexConfig: {
@@ -2516,6 +2525,11 @@ export class ClineProvider
 			prefillPollMs,
 			// C20.01 (2026-10-27): Dynamic Summary (lección C4.01 Bug 7: en AMBAS)
 			buildSummary,
+			// C25.01 (2026-11-07): Agent Evolution (lección C4.01 Bug 7: en AMBAS)
+			promptEvolution,
+			// C27.01 (2026-11-11): Modo Lite (lección C4.01 Bug 7: en AMBAS)
+			liteModePreset,
+			userSectionVisibilityOverrides,
 			openAiCodexIsAuthenticated: await (async () => {
 				try {
 					const { openAiCodexOAuthManager } = await import("../../integrations/openai-codex/oauth")
@@ -2658,6 +2672,8 @@ export class ClineProvider
 			agentIcon: stateValues.agentIcon,
 			// C9.03 (2026-08-19): Color del hilo conductor
 			agentColor: stateValues.agentColor,
+			// C21.02 (2026-11-02): Motion preset (lección C4.01 Bug 7: en AMBAS)
+			chatMotion: stateValues.chatMotion,
 			// Búsqueda Web (2026-10-10): motor SearXNG configurable (lección C4.01 Bug 7: en AMBAS)
 			searxngUrl: stateValues.searxngUrl,
 			// Voz (2026-10-11): endpoint Whisper (lección C4.01 Bug 7: en AMBAS)
@@ -2668,6 +2684,11 @@ export class ClineProvider
 			prefillPollMs: stateValues.prefillPollMs,
 			// C20.01 (2026-10-27): Dynamic Summary (lección C4.01 Bug 7: en AMBAS)
 			buildSummary: stateValues.buildSummary,
+			// C25.01 (2026-11-07): Agent Evolution (lección C4.01 Bug 7: en AMBAS)
+			promptEvolution: stateValues.promptEvolution,
+			// C27.01 (2026-11-11): Modo Lite (lección C4.01 Bug 7: en AMBAS)
+			liteModePreset: stateValues.liteModePreset ?? false,
+			userSectionVisibilityOverrides: stateValues.userSectionVisibilityOverrides ?? {},
 			customCondensingPrompt: stateValues.customCondensingPrompt,
 			codebaseIndexModels: stateValues.codebaseIndexModels ?? EMBEDDING_MODEL_PROFILES,
 			codebaseIndexConfig: {
@@ -2820,6 +2841,39 @@ export class ClineProvider
 
 	public async setValues(values: RooCodeSettings) {
 		await this.contextProxy.setValues(values)
+	}
+
+	// C25.01 (2026-11-07): Agent Evolution — persist a user-approved durable directive.
+	// Appends (or upserts by section+title) the entry to `promptEvolution.entries` and
+	// re-posts the state so the webview's settings list and the next system prompt
+	// pick it up. `enabled` stays as-is (the toggle is independent of the entry list).
+	public async persistPromptEvolutionEntries(entry: {
+		section: string
+		title: string
+		instruction: string
+		rationale: string
+	}): Promise<void> {
+		const current = await this.getState()
+		const existing = current?.promptEvolution
+		const entries = existing?.entries ?? []
+		// Upsert by (section, title): editing an already-approved entry replaces it
+		// instead of duplicating.
+		const idx = entries.findIndex(
+			(e) => e.section === entry.section && e.title === entry.title,
+		)
+		if (idx >= 0) {
+			entries[idx] = entry
+		} else {
+			entries.push(entry)
+		}
+		await this.setValues({
+			promptEvolution: {
+				enabled: existing?.enabled ?? false,
+				maxTokens: existing?.maxTokens,
+				entries,
+			},
+		})
+		await this.postStateToWebview()
 	}
 
 	// C7.01 (2026-08-16): Autocompletado — referencia al servicio + status bar

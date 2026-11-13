@@ -44,6 +44,8 @@ import { askForAssistanceTool } from "../tools/AskForAssistanceTool"
 import { checkAssistanceTool } from "../tools/CheckAssistanceTool"
 // C20.01 (2026-10-27): dynamic summary (progressive continuity artifact)
 import { buildSummaryTool } from "../tools/BuildSummaryTool"
+// C25.01 (2026-11-07): Agent Evolution (durable system-prompt improvements)
+import { agentEvolveTool } from "../tools/AgentEvolveTool"
 
 import { formatResponse } from "../prompts/responses"
 import { sanitizeToolUseId } from "../../utils/tool-id"
@@ -776,6 +778,14 @@ export async function presentAssistantMessage(cline: Task) {
 				// C20.01 (2026-10-27): dynamic summary
 				case "build_summary":
 					await buildSummaryTool.handle(cline, block as ToolUse<"build_summary">, {
+						askApproval,
+						handleError,
+						pushToolResult,
+					})
+					break
+				// C25.01 (2026-11-07): Agent Evolution
+				case "agent_evolve":
+					await agentEvolveTool.handle(cline, block as ToolUse<"agent_evolve">, {
 						askApproval,
 						handleError,
 						pushToolResult,

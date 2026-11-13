@@ -88,6 +88,11 @@ export const toolParamNames = [
 	// C20.01 (2026-10-27): build_summary parameters
 	"entries",
 	"name",
+	// C25.01 (2026-11-07): agent_evolve parameters
+	"section",
+	"title",
+	"instruction",
+	"rationale",
 ] as const
 
 export type ToolParamName = (typeof toolParamNames)[number]
@@ -136,6 +141,13 @@ export type NativeToolArgs = {
 	check_assistance: { task_id: string }
 	// C20.01 (2026-10-27): dynamic summary
 	build_summary: { entries: string[]; name?: string | null }
+	// C25.01 (2026-11-07): Agent Evolution — propose a durable system-prompt improvement
+	agent_evolve: {
+		section: string
+		title: string
+		instruction: string
+		rationale: string
+	}
 	// Add more tools as they are migrated to native protocol
 }
 
@@ -316,6 +328,8 @@ export const TOOL_DISPLAY_NAMES: Record<ToolName, string> = {
 	check_assistance: "check assistance status",
 	// C20.01 (2026-10-27): dynamic summary
 	build_summary: "build summary",
+	// C25.01 (2026-11-07): Agent Evolution
+	agent_evolve: "evolve system prompt",
 	custom_tool: "use custom tools",
 } as const
 
@@ -334,6 +348,8 @@ export const TOOL_GROUPS: Record<ToolGroup, ToolGroupConfig> = {
 			"check_assistance",
 			// C20.01 (2026-10-27): dynamic summary — append-only meta write to agent summaries dir
 			"build_summary",
+			// C25.01 (2026-11-07): Agent Evolution — proposes a durable prompt improvement (no workspace mutation)
+			"agent_evolve",
 		],
 	},
 	edit: {
@@ -363,6 +379,8 @@ export const ALWAYS_AVAILABLE_TOOLS: ToolName[] = [
 	"skill",
 	// C20.01 (2026-10-27): dynamic summary (always available when enabled)
 	"build_summary",
+	// C25.01 (2026-11-07): Agent Evolution (always available when enabled)
+	"agent_evolve",
 ] as const
 
 /**

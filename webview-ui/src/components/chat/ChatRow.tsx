@@ -34,6 +34,9 @@ import Thumbnails from "../common/Thumbnails"
 import ImageBlock from "../common/ImageBlock"
 import ErrorRow from "./ErrorRow"
 import WarningRow from "./WarningRow"
+// C25.01 (2026-11-07): Agent Evolution — chat card for proposed prompt directives
+import PromptEvolutionCard from "./PromptEvolutionCard"
+import type { AgentEvolveEntry } from "./PromptEvolutionCard"
 
 import McpResourceRow from "../mcp/McpResourceRow"
 
@@ -158,6 +161,11 @@ interface ChatRowProps {
 	hasCheckpoint?: boolean
 	completionCheckpoint?: CompletionCheckpoint
 	onJumpToPreviousCheckpoint?: () => void
+	// C25.01 (2026-11-07): Agent Evolution — estado de la fila agent_evolve ya resuelta
+	agentEvolveResolved?: "approved" | "rejected"
+	// C25.01 (2026-11-07): Agent Evolution — resolver una propuesta desde la card en línea
+	onEvolveApprove?: (ts: number, entry: AgentEvolveEntry) => void
+	onEvolveReject?: (ts: number, entry: AgentEvolveEntry) => void
 }
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
@@ -171,7 +179,9 @@ const ChatRow = memo(
 		const prevHeightRef = useRef(0)
 
 		const [chatrow, { height }] = useSize(
-			<div className="px-[15px] py-[10px] pr-[6px]">
+			// C21.02 (2026-11-02): motion/enter — animación de entrada de fila.
+			// En "calm" (default) --ren-motion-enter=0ms → sin efecto visible.
+			<div className="px-[15px] py-[10px] pr-[6px] ren-motion-enter">
 				<ChatRowContent {...props} />
 			</div>,
 		)
@@ -213,6 +223,9 @@ export const ChatRowContent = ({
 	isFollowUpAutoApprovalPaused,
 	completionCheckpoint,
 	onJumpToPreviousCheckpoint,
+	agentEvolveResolved,
+	onEvolveApprove,
+	onEvolveReject,
 }: ChatRowContentProps) => {
 	const { t, i18n } = useTranslation()
 
@@ -1537,10 +1550,22 @@ export const ChatRowContent = ({
 									<FileText className="rencode-chatrow-icon" style={{ width: 14, height: 14 }} />
 									<span style={{ fontSize: "var(--rencode-chatrow-status-size)" }}>{label}</span>
 								</button>
-							</div>
-						)
-					}
-					case "user_edit_todos":
+								</div>
+							)
+						}
+						// C25.01 (2026-11-07): Agent Evolution — proposed prompt directive card
+						case "agent_evolve": {
+							return (
+								<PromptEvolutionCard
+									messageText={message.text ?? ""}
+									ts={message.ts}
+									resolved={agentEvolveResolved}
+									onApprove={onEvolveApprove ? (ts, e) => onEvolveApprove(ts, e) : undefined}
+									onReject={onEvolveReject ? (ts, e) => onEvolveReject(ts, e) : undefined}
+								/>
+							)
+						}
+						case "user_edit_todos":
 					return <UpdateTodoListToolBlock userEdited onChange={() => {}} />
 				case "tool" as any:
 					// Handle say tool messages

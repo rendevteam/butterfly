@@ -1,5 +1,14 @@
 {
 	"back": "Volver a la vista de tareas",
+	"liteModePreset": {
+		"label": "Modo Lite (ocultar secciones avanzadas)",
+		"description": "Oculta por defecto todas las secciones catalogadas como avanzadas. Puedes ajustar cada sección desde el control de visibilidad."
+	},
+	"sectionVisibilityControl": {
+		"open": "Personalizar secciones",
+		"reset": "Restaurar por defecto",
+		"permanent": "permanente"
+	},
 	"common": {
 		"save": "Guardar",
 		"done": "Hecho",
@@ -41,6 +50,7 @@
 		"notifications": "Notificaciones",
 		"contextManagement": "Contexto",
 		"buildSummary": "Resumen dinámico",
+		"promptEvolution": "Evolución del agente",
 		"terminal": "Terminal",
 		"slashCommands": "Comandos de Barra",
 		"prompts": "Indicaciones",
@@ -69,6 +79,7 @@
 		"voice": "Transcripción de audio para entrada por voz en el chat.",
 		"contextManagement": "Controla cómo tu asistente gestiona y condensa el contexto.",
 		"buildSummary": "Artefacto de continuidad: el agente registra progresivamente lo relevante de la sesión en un archivo .md.",
+		"promptEvolution": "Directivas duraderas: el agente propone mejoras al system prompt que tú apruebas y que se inyectan en cada sesión.",
 		"terminal": "Configura la integración con la terminal y el comportamiento de la salida.",
 		"modes": "Gestiona los modos de operación de tu asistente.",
 		"personalization": "Personaliza la identidad visual de tu asistente en el chat.",
@@ -161,7 +172,13 @@
 		"colorNeutral": "Neutral",
 		"colorSteel": "Acero",
 		"colorPlum": "Ciruela",
-		"colorSlate": "Pizarra"
+		"colorSlate": "Pizarra",
+		"motionLabel": "Estilo de movimiento",
+		"motionHint": "Define cómo las respuestas aparecen y se animan en el chat.",
+		"motionCalm": "Serenidad",
+		"motionCalmDesc": "Movimiento mínimo, fiel al estado actual.",
+		"motionFlow": "Flujo",
+		"motionFlowDesc": "Las respuestas aparecen con un desliz sutil."
 	},
 	"about": {
 		"bugReport": {
@@ -795,6 +812,17 @@
 		"detailHint": "Cuánta información registra el agente en cada entrada.",
 		"detailConcise": "Conciso (1 frase)",
 		"detailDetailed": "Detallado (con razones)"
+	},
+	"promptEvolution": {
+		"description": "El agente detecta patrones y propone mejoras duraderas al system prompt (sección, título, instrucción, razón). Tú apruebas cada entrada; las aprobadas se inyectan en la sección «PROMPT EVOLUTION» del system prompt para toda la sesión.",
+		"enabled": "Activar evolución del agente",
+		"enabledHint": "Muestra la herramienta agent_evolve al agente para que proponga directivas duraderas.",
+		"maxTokens": "Presupuesto de tokens (sección)",
+		"maxTokensHint": "Tope de tokens para la sección «PROMPT EVOLUTION». Las entradas más antiguas se descartan (rotación LRU) al superar el tope.",
+		"entriesCount": "{{count}} directivas aprobadas",
+		"clearAll": "Vaciar todo",
+		"noEntries": "Sin directivas aprobadas todavía. Cuando el agente proponga una, aparecerá aquí y en la card del chat.",
+		"remove": "Eliminar"
 	},
 	"contextManagement": {
 		"description": "Controle qué información se incluye en la ventana de contexto de la IA, afectando el uso de token y la calidad de respuesta",

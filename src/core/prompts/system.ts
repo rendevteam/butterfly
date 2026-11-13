@@ -31,6 +31,8 @@ import {
 	getSkillsSection,
 	getSystemMessagesSection,
 	getBuildSummarySection,
+	// C25.01 (2026-11-07): Agent Evolution
+	getPromptEvolutionSection,
 } from "./sections"
 
 // Helper function to get prompt component, filtering out empty objects
@@ -124,6 +126,14 @@ async function generatePrompt(
 	const buildSummarySection = settings?.buildSummaryEnabled
 		? `\n${getBuildSummarySection()}\n`
 		: ""
+	// C25.01 (2026-11-07): Agent Evolution — render user-approved durable directives.
+	// Empty string when no entries, so it inlines cleanly without branching (same as buildSummary).
+	const promptEvolutionSection = settings?.promptEvolutionEnabled
+		? `\n${getPromptEvolutionSection({
+				entries: settings?.promptEvolutionEntries ?? [],
+				maxTokens: settings?.promptEvolutionMaxTokens ?? 2000,
+			})}\n`
+		: ""
 
 	const basePrompt = `${getRulesSection(cwd, settings)}
 
@@ -140,6 +150,7 @@ ${
 ${getToolUseGuidelinesSection()}
 ${contextBudgetSection}
 ${buildSummarySection}
+${promptEvolutionSection}
 ${getSystemInfoSection(cwd)}
 
 ${getObjectiveSection()}

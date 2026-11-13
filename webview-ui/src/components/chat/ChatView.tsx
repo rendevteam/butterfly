@@ -37,6 +37,8 @@ import ChatRow from "./ChatRow"
 import CompactToolRow from "./CompactToolRow" // groupByToolCalls (2026-10-19)
 import WarningRow from "./WarningRow"
 import { ChatTextArea } from "./ChatTextArea"
+// C25.01 (2026-11-07): Agent Evolution — barra sticky de propuestas pendientes
+import PromptEvolutionPendingBar, { type AgentEvolveEntry } from "./PromptEvolutionPendingBar"
 import TaskHeader from "./TaskHeader"
 import ProfileViolationWarning from "./ProfileViolationWarning"
 // C15.03 (2026-10-22): proactive context warning banner
@@ -179,6 +181,64 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 	const [_didClickCancel, setDidClickCancel] = useState(false)
 	const virtuosoRef = useRef<VirtuosoHandle>(null)
 	const [expandedRows, setExpandedRows] = useState<Record<number, boolean>>({})
+	// C25.01 (2026-11-07): Agent Evolution — ts de filas agent_evolve ya resueltas
+	// (aprobadas o rechazadas), para que la barra sticky y la card muestren el estado
+	// final en vez de volver a preguntar.
+	const [resolvedEvolveTs, setResolvedEvolveTs] = useState<Record<number, "approved" | "rejected">>({})
+
+	// C25.01 (2026-11-07): Agent Evolution — filas aún pendientes de acción del usuario.
+	// Pendientes: las filas `say: agent_evolve` que el usuario aún no ha
+	// aprobado/rechazado. `message.text` es el JSON.stringify(entry) que emite
+	// el tool (LECCIÓN C25.3) y la card lo parsea con safeJsonParse.
+	const pendingEvolveRows = useMemo(() => {
+		const out: ClineMessage[] = []
+		for (const m of modifiedMessages) {
+			if (m.type !== "say") continue
+			if (m.say !== "agent_evolve") continue
+			if (resolvedEvolveTs[m.ts]) continue
+			out.push(m)
+		}
+		return out
+	}, [modifiedMessages, resolvedEvolveTs])
+
+	// Resolvió una fila (aprobó o rechazó). Marca el estado y, en el caso de
+	// aprobación, ya se persistió vía persistPromptEvolutionEntries en el click.
+	const handleEvolveResolve = useCallback(
+		(ts: number, status: "approved" | "rejected", entry: AgentEvolveEntry) => {
+			setResolvedEvolveTs((prev) => ({ ...prev, [ts]: status }))
+		},
+		[],
+	)
+	const handleEvolveApprove = useCallback(
+		(ts: number, entry: AgentEvolveEntry) => {
+			vscode.postMessage({
+				type: "promptEvolutionApprove",
+				payload: {
+					section: entry.section,
+					title: entry.title,
+					instruction: entry.instruction,
+					rationale: entry.rationale,
+				},
+			})
+			handleEvolveResolve(ts, "approved", entry)
+		},
+		[handleEvolveResolve],
+	)
+	const handleEvolveReject = useCallback(
+		(ts: number, entry: AgentEvolveEntry) => {
+			vscode.postMessage({
+				type: "promptEvolutionReject",
+				payload: {
+					section: entry.section,
+					title: entry.title,
+					instruction: entry.instruction,
+					rationale: entry.rationale,
+				},
+			})
+			handleEvolveResolve(ts, "rejected", entry)
+		},
+		[handleEvolveResolve],
+	)
 	const prevExpandedRowsRef = useRef<Record<number, boolean>>()
 	const scrollContainerRef = useRef<HTMLDivElement>(null)
 	const lastTtsRef = useRef<string>("")
@@ -515,6 +575,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 	// useScrollLifecycle which has its own effect keyed on taskTs.
 	useEffect(() => {
 		setExpandedRows({})
+		setResolvedEvolveTs({})
 		everVisibleMessagesTsRef.current.clear()
 		setCurrentFollowUpTs(null)
 		setIsCondensing(false)
@@ -1591,6 +1652,9 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 					hasCheckpoint={hasCheckpoint}
 					completionCheckpoint={messageOrGroup.ts === completionResultTs ? completionCheckpoint : undefined}
 					onJumpToPreviousCheckpoint={handleScrollToLatestCheckpoint}
+					agentEvolveResolved={resolvedEvolveTs[messageOrGroup.ts]}
+					onEvolveApprove={handleEvolveApprove}
+					onEvolveReject={handleEvolveReject}
 				/>
 			)
 		},
@@ -1953,6 +2017,15 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 						/>
 					))}
 				</div>
+			)}
+			{/* C25.01 (2026-11-07): Agent Evolution — sticky bar de propuestas pendientes
+			    (queda visible sobre el input aunque el chat siga avanzando). */}
+			{task && pendingEvolveRows.length > 0 && (
+				<PromptEvolutionPendingBar
+					pending={pendingEvolveRows}
+					onApprove={handleEvolveApprove}
+					onReject={handleEvolveReject}
+				/>
 			)}
 			<ChatTextArea
 				ref={textAreaRef}

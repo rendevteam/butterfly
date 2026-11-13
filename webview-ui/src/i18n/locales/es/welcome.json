@@ -34,5 +34,9 @@
 		"goBack": "Atrás",
 		"finish": "Finalizar"
 	},
-	"importSettings": "Importar configuración"
+	"importSettings": "Importar configuración",
+	"liteModePreset": {
+		"label": "Iniciar con Modo Lite (ocultar secciones avanzadas)",
+		"description": "Muestra solo las secciones esenciales al abrir Ajustes. Puedes desactivarlo o ajustar cada sección cuando lo necesites."
+	}
 }

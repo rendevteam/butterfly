@@ -34,5 +34,9 @@
 		"goBack": "Back",
 		"finish": "Finish"
 	},
-	"importSettings": "Import Settings"
+	"importSettings": "Import Settings",
+	"liteModePreset": {
+		"label": "Start in Lite Mode (hide advanced sections)",
+		"description": "Show only essential sections when opening Settings. You can turn this off or tune each section whenever you need to."
+	}
 }

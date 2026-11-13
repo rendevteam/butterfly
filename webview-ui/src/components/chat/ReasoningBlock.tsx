@@ -51,7 +51,8 @@ export const ReasoningBlock = ({ content, isStreaming, isLast }: ReasoningBlockP
 			<div
 				className="flex items-center justify-between mb-2.5 pr-2 cursor-pointer select-none"
 				onClick={handleToggle}>
-				<div className="flex items-center gap-2">
+				{/* C21.02 (2026-11-02): motion/pulse — micro-pulso en estado activo (solo preset "pulse") */}
+				<div className={cn("flex items-center gap-2", isStreaming && isLast && "ren-motion-pulse")}>
 					{/* Iteración 09 apéndice (2026-07-11): Astroid para bloque de reasoning/thinking con animación sutil */}
 						<Astroid
 							className={cn("rencode-chatrow-icon", isStreaming && isLast && "animate-spin")}

@@ -30,4 +30,22 @@ export interface SystemPromptSettings {
 	 * section that declares the build_summary capability and write/no-write policy.
 	 */
 	buildSummaryEnabled?: boolean
+	/**
+	 * C25.01 (2026-11-07): When true, the system prompt includes the "PROMPT EVOLUTION"
+	 * section listing the user-approved durable directives. The per-entry content is
+	 * passed separately (it changes only on explicit user approval/removal, so it is
+	 * not part of the boolean flag).
+	 */
+	promptEvolutionEnabled?: boolean
+	promptEvolutionEntries?: Array<{
+		section: string
+		title: string
+		instruction: string
+		rationale: string
+	}>
+	/**
+	 * C25.01 (2026-11-07): Token budget for the PROMPT EVOLUTION section (LRU rotation
+	 * drops the oldest entries past it). Defaults to 2000 when unset.
+	 */
+	promptEvolutionMaxTokens?: number
 }

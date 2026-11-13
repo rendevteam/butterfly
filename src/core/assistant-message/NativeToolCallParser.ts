@@ -605,6 +605,18 @@ export class NativeToolCallParser {
 					}
 				}
 				break
+	
+			// C25.01 (2026-11-07): Agent Evolution (string fields; non-streaming payload)
+			case "agent_evolve":
+				if (partialArgs.instruction !== undefined) {
+					nativeArgs = {
+						section: String(partialArgs.section ?? ""),
+						title: String(partialArgs.title ?? ""),
+						instruction: String(partialArgs.instruction ?? ""),
+						rationale: String(partialArgs.rationale ?? ""),
+					}
+				}
+				break
 
 			case "use_mcp_tool":
 				if (partialArgs.server_name !== undefined || partialArgs.tool_name !== undefined) {
@@ -994,6 +1006,18 @@ export class NativeToolCallParser {
 						nativeArgs = {
 							entries: Array.isArray(args.entries) ? (args.entries as string[]) : [String(args.entries)],
 							name: (args.name as string | null | undefined) ?? null,
+						} as NativeArgsFor<TName>
+					}
+					break
+	
+				// C25.01 (2026-11-07): Agent Evolution
+				case "agent_evolve":
+					if (args.instruction !== undefined) {
+						nativeArgs = {
+							section: String(args.section ?? ""),
+							title: String(args.title ?? ""),
+							instruction: String(args.instruction ?? ""),
+							rationale: String(args.rationale ?? ""),
 						} as NativeArgsFor<TName>
 					}
 					break

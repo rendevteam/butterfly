@@ -126,6 +126,11 @@ export const AGENT_BORDER_COLORS = ["navy", "mint", "cyan", "coral", "amber", "n
 export type AgentBorderColor = (typeof AGENT_BORDER_COLORS)[number]
 export const DEFAULT_AGENT_COLOR: AgentBorderColor = "navy"
 
+// C21.02 (2026-11-02): Presets de movimiento (motion framework)
+export const CHAT_MOTION_PRESETS = ["calm", "flow"] as const
+export type ChatMotionPreset = (typeof CHAT_MOTION_PRESETS)[number]
+export const DEFAULT_CHAT_MOTION: ChatMotionPreset = "calm"
+
 /**
  * Búsqueda Web (2026-10-10): URL base por defecto del motor SearXNG.
  *
@@ -297,6 +302,32 @@ export const globalSettingsSchema = z.object({
 			baseDir: z.string().nullish(),
 			/** Level of detail: concise (one phrase per event) or detailed (includes reasoning). */
 			detail: z.enum(["concise", "detailed"]).optional(),
+		})
+		.optional(),
+
+	/**
+	 * C25.01 (2026-11-07): Agent Evolution — durable system-prompt improvements proposed
+	 * by the agent during a task. The user approves/rejects each entry via the
+	 * PromptEvolutionCard in the chat; approved entries are injected into the
+	 * "PROMPT EVOLUTION" section of the system prompt, capped by maxTokens with LRU
+	 * rotation. Default: disabled (opt-in) — `enabled` is the master switch.
+	 */
+	promptEvolution: z
+		.object({
+			enabled: z.boolean().default(false),
+			/** Maximum token budget for the PROMPT EVOLUTION section (rotation drops oldest past it). */
+			maxTokens: z.number().int().min(200).optional(),
+			/** Approved entries (insertion order = recency). Managed from Settings. */
+			entries: z
+				.array(
+					z.object({
+						section: z.string(),
+						title: z.string(),
+						instruction: z.string(),
+						rationale: z.string(),
+					}),
+				)
+				.default([]),
 		})
 		.optional(),
 
@@ -501,6 +532,17 @@ export const globalSettingsSchema = z.object({
 	 * @default "navy" (via DEFAULT_AGENT_COLOR)
 	 */
 	agentColor: z.enum(AGENT_BORDER_COLORS).nullish(),
+	/**
+	 * C21.02 (2026-11-02): Motion preset for the chat UI (motion framework).
+	 * Controls animation of new rows, micro-pulses, and hover effects.
+	 * When unset/null, defaults to "calm" (no animation beyond existing transitions).
+	 * @default "calm" (via DEFAULT_CHAT_MOTION)
+	 */
+	chatMotion: z.enum(CHAT_MOTION_PRESETS).nullish(),
+	// C27.01 (2026-11-11): Modo Lite — preset "ocultar todo el avanzado"
+	liteModePreset: z.boolean().optional(),
+	// C27.01 (2026-11-11): Modo Lite — overrides de visibilidad por sección (el usuario elige)
+	userSectionVisibilityOverrides: z.record(z.string(), z.boolean()).optional(),
 })
 
 export type GlobalSettings = z.infer<typeof globalSettingsSchema>

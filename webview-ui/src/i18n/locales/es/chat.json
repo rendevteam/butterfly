@@ -513,6 +513,16 @@
 		"mid": "Se ha utilizado la mitad de la ventana de contexto disponible.",
 		"high": "Ventana de contexto utilizada: {{percent}}%"
 	},
+	"promptEvolution": {
+		"title": "Propuesta de mejora del system prompt",
+		"section": "Sección",
+		"instruction": "Instrucción",
+		"rationale": "Motivo",
+		"approve": "Aprobar",
+		"reject": "Rechazar",
+		"approved": "Directiva aprobada: {{title}}",
+		"rejected": "Directiva rechazada"
+	},
 	"fetchUrl": {
 		"inProgress": "{{agentName}} está obteniendo el contenido de «{{url}}»...",
 		"didComplete": "{{agentName}} obtuvo el contenido de «{{url}}»"
