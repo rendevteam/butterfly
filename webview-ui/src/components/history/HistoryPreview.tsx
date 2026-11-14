@@ -1,4 +1,4 @@
-import { memo, useState } from "react"
+import { memo, useMemo, useState } from "react"
 
 import { vscode } from "@src/utils/vscode"
 import { useAppTranslation } from "@src/i18n/TranslationContext"
@@ -24,8 +24,14 @@ const HistoryPreview = () => {
 		setDeleteTaskId(taskId)
 	}
 
-	// Show up to 4 groups (parent + subtasks count as 1 block)
-	const displayGroups = groups.slice(0, 6)
+	// C28 (2026-11-13): show featured ("Destacados") first, then the rest of the chats.
+	const favoriteGroups = useMemo(() => groups.filter((g) => g.parent.isFavorite), [groups])
+	const restGroups = useMemo(() => groups.filter((g) => !g.parent.isFavorite), [groups])
+	// Only the non-featured section is capped, so the preview stays compact.
+	const displayRestGroups = restGroups.slice(0, 6)
+
+	const hasFavorites = favoriteGroups.length > 0
+	const hasRest = displayRestGroups.length > 0
 
 	return (
 		<div className="flex flex-col gap-1">
@@ -38,9 +44,15 @@ const HistoryPreview = () => {
 					{t("history:viewAllHistory")}
 				</button>
 			</div>
-			{displayGroups.length !== 0 && (
+
+			{hasFavorites && (
+				<div className="px-1 pt-1 pb-0.5 text-[10px] font-semibold uppercase tracking-wider opacity-50 select-none">
+					{t("history:favorites")}
+				</div>
+			)}
+			{hasFavorites && (
 				<>
-					{displayGroups.map((group) => (
+					{favoriteGroups.map((group) => (
 						<TaskGroupItem
 							key={group.parent.id}
 							group={group}
@@ -52,6 +64,31 @@ const HistoryPreview = () => {
 					))}
 				</>
 			)}
+
+			{hasFavorites && hasRest && (
+				<div
+					aria-hidden
+					data-testid="history-preview-divider"
+					className="mx-1 my-1 h-px shrink-0"
+					style={{ backgroundColor: "var(--rencode-surface-border)" }}
+				/>
+			)}
+
+			{hasRest && (
+				<>
+					{displayRestGroups.map((group) => (
+						<TaskGroupItem
+							key={group.parent.id}
+							group={group}
+							variant="compact"
+							onDelete={handleDelete}
+							onToggleExpand={() => toggleExpand(group.parent.id)}
+							onToggleSubtaskExpand={toggleExpand}
+						/>
+					))}
+				</>
+			)}
+
 			{deleteTaskId && (
 				<DeleteTaskDialog
 					taskId={deleteTaskId}

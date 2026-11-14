@@ -124,7 +124,7 @@ describe("HistoryPreview", () => {
 		expect(screen.queryByTestId(/task-group-/)).not.toBeInTheDocument()
 	})
 
-	it("renders up to 4 groups when tasks are available", () => {
+	it("renders up to 6 groups (non-featured) when tasks are available", () => {
 		mockUseTaskSearch.mockReturnValue({
 			tasks: mockTasks,
 			searchQuery: "",
@@ -147,13 +147,53 @@ describe("HistoryPreview", () => {
 
 		render(<HistoryPreview />)
 
-		// Should render only the first 4 groups
+		// All 6 (no favorites) render — the cap is 6 for the non-featured section
 		expect(screen.getByTestId("task-group-task-1")).toBeInTheDocument()
 		expect(screen.getByTestId("task-group-task-2")).toBeInTheDocument()
 		expect(screen.getByTestId("task-group-task-3")).toBeInTheDocument()
 		expect(screen.getByTestId("task-group-task-4")).toBeInTheDocument()
-		expect(screen.queryByTestId("task-group-task-5")).not.toBeInTheDocument()
-		expect(screen.queryByTestId("task-group-task-6")).not.toBeInTheDocument()
+		expect(screen.getByTestId("task-group-task-5")).toBeInTheDocument()
+		expect(screen.getByTestId("task-group-task-6")).toBeInTheDocument()
+	})
+
+	it("renders featured (Destacadas) first, then the rest, with a divider", () => {
+		const favoriteTask = { ...mockTasks[3], isFavorite: true } // task-4 "Fourth task"
+		const allTasks = mockTasks.map((t, i) => (i === 3 ? favoriteTask : t))
+
+		mockUseTaskSearch.mockReturnValue({
+			tasks: allTasks,
+			searchQuery: "",
+			setSearchQuery: vi.fn(),
+			sortOption: "newest",
+			setSortOption: vi.fn(),
+			lastNonRelevantSort: null,
+			setLastNonRelevantSort: vi.fn(),
+			showAllWorkspaces: false,
+			setShowAllWorkspaces: vi.fn(),
+		})
+
+		const mockGroups = createMockGroups(allTasks)
+		mockUseGroupedTasks.mockReturnValue({
+			groups: mockGroups,
+			flatTasks: null,
+			toggleExpand: vi.fn(),
+			isSearchMode: false,
+		})
+
+		render(<HistoryPreview />)
+
+		// Featured section header
+		expect(screen.getByText("history:favorites")).toBeInTheDocument()
+		// Featured item is present
+		expect(screen.getByTestId("task-group-task-4")).toBeInTheDocument()
+
+		// Featured appears before the first non-featured item in DOM order
+		const favorite = screen.getByTestId("task-group-task-4")
+		const firstRest = screen.getByTestId("task-group-task-1")
+		expect(favorite.compareDocumentPosition(firstRest) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+
+		// Divider between sections
+		expect(screen.getByTestId("history-preview-divider")).toBeInTheDocument()
 	})
 
 	it("renders all groups when there are 4 or fewer", () => {

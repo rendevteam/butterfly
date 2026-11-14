@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## [0.0.65] — 13/11/2026
+
+### 🎯 Mejoras en la vista de tareas recientes (C28)
+
+**C28.01 — Borrado rápido: anclar al top (fix) + C28.02 — "Destacadas" primero.**
+
+Dos mejoras de UX en la vista de tareas recientes (la preview de la pantalla de chat):
+
+- **C28.01 — Anclar al top para permitir borrado rápido.** El contenedor de bienvenida/preview usaba `my-auto`, que centraba el bloque verticalmente; al borrar una tarea el bloque se contraía y se re-centraba en el mismo tick, impidiendo el `shift`+clic múltiple para borrar varias de seguidas. Ahora el centrado es condicional: con tareas recientes el bloque se ancla al top (las restantes no se mueven al borrar → el `shift`+clic encadenado funciona); sin tareas (bienvenida) se mantiene centrado como antes.
+- **C28.02 — Sección "Destacadas" primero.** La preview separa ahora los grupos en dos: **"Destacadas"** (favoritos, `isFavorite`, sin límite) al inicio, y el **resto de chats** debajo (con el límite existente de 6), separadas por un divisor sutil (`--rencode-surface-border`, dark/light compatible). Sin favoritos → la vista es idéntica a la anterior (no aparece sección ni divisor); sin dead-ends. Los favoritos heredan la animación de borrado rápido de C28.01 (anclados al top), por lo que el `shift`+clic sigue funcionando.
+
+100% frontend. Reutiliza la key i18n existente `history:favorites` (ES/EN).
+
+**Archivos:** `webview-ui/src/components/chat/ChatView.tsx`, `webview-ui/src/components/history/HistoryPreview.tsx`, `webview-ui/src/components/history/__tests__/HistoryPreview.spec.tsx`.
+
 ## [0.0.64] — 12/11/2026
 
 ### 🎨 Consistencia visual del Modo Lite (C27.02)
