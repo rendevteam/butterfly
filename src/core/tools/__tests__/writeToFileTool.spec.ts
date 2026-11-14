@@ -460,16 +460,20 @@ describe("writeToFileTool", () => {
 			expect(mockCline.diffViewProvider.reset).toHaveBeenCalled()
 		})
 
-		it("handles partial streaming errors after path stabilizes", async () => {
+		it("suppresses partial streaming errors (no UI/model spam) — C29.01", async () => {
 			mockCline.diffViewProvider.open.mockRejectedValue(new Error("Open failed"))
 
 			// First call - path not yet stabilized, no error yet
 			await executeWriteFileTool({}, { isPartial: true })
 			expect(mockHandleError).not.toHaveBeenCalled()
 
-			// Second call with same path - path is now stabilized, error occurs
+			// Second call with same path - path is now stabilized, error occurs in
+			// handlePartial. C29.01: handlePartial is streaming UI feedback only — its
+			// errors are suppressed (not forwarded to the model/UI per chunk, which caused
+			// N error rows + N tool_results → retry loop). The real error is reported once
+			// in execute(), so handleError is NOT called during streaming.
 			await executeWriteFileTool({}, { isPartial: true })
-			expect(mockHandleError).toHaveBeenCalledWith("handling partial write_to_file", expect.any(Error))
+			expect(mockHandleError).not.toHaveBeenCalled()
 		})
 	})
 })

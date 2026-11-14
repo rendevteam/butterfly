@@ -198,7 +198,24 @@ export class WriteToFileTool extends BaseTool<"write_to_file"> {
 
 			return
 		} catch (error) {
-			await handleError("writing file", error as Error)
+			// C29.01 (2026-11-14): Permission errors are NOT "wrong path" — the path is often
+			// correct and the model cannot fix filesystem perms itself. Surface the context
+			// (current user, "permission issue, not a path error") so the model can reason
+			// (ask the user, use sudo, or pick a writable path) instead of blindly retrying.
+			const err = error as Error & { code?: string }
+			const isPermissionError =
+				err.code === "EACCES" || err.code === "EPERM" || /EACCES|EPERM/.test(err.message ?? "")
+			const errorForModel = isPermissionError
+				? new Error(
+						`Permission denied writing to '${relPath}' (${err.code ?? "EACCES"}). ` +
+							`This is a filesystem permission issue, NOT a path error: the target ` +
+							`path is correct, but the current user lacks write access to it. ` +
+							`You cannot change filesystem permissions yourself. Consider asking ` +
+							`the user to grant write access to the target directory, running with ` +
+							`elevated privileges, or writing to a path the user can write to.`
+				  )
+				: error
+			await handleError("writing file", errorForModel)
 			await task.diffViewProvider.reset()
 			this.resetPartialState()
 			return

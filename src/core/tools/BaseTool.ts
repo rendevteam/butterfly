@@ -116,11 +116,11 @@ export abstract class BaseTool<TName extends ToolName> {
 			try {
 				await this.handlePartial(task, block)
 			} catch (error) {
-				console.error(`Error in handlePartial:`, error)
-				await callbacks.handleError(
-					`handling partial ${this.name}`,
-					error instanceof Error ? error : new Error(String(error)),
-				)
+				// C29.01 (2026-11-14): handlePartial is streaming UI feedback. Errors here
+				// would be re-reported for every chunk (N rows in UI + N tool_results → model
+				// cannot act → retry loop). The real execution (execute()) performs the same
+				// operations and reports the error once, where the model can act on it.
+				console.error(`[handlePartial:${this.name}] (suppressed — see execute()):`, error)
 			}
 			return
 		}

@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## [0.0.66] — 14/11/2026
+
+### 🔧 Supresión de spam de errores en handlePartial + EACCES accionable (C29.01)
+
+**C29.01 — Supresión de errores en streaming + mensaje EACCES/EPERM accionable.**
+
+Dos cambios para eliminar el bucle de reintentos causado por errores de streaming en `handlePartial` y por errores de permisos del sistema de archivos mal interpretados:
+
+- **Supresión de errores en `handlePartial` (streaming).** `handlePartial` es feedback de UI en streaming; sus errores se re-reportaban por cada chunk (N filas en UI + N `tool_results` → el modelo no puede actuar → bucle de reintentos). Ahora el error se registra solo en `console.error` (suprimido para el modelo/UI); el error real se reporta **una sola vez** en `execute()`, donde el modelo sí puede actuar.
+- **EACCES/EPERM como error accionable, no "camino incorrecto".** Los errores de permiso no son un problema de ruta: el camino suele ser correcto pero el usuario no tiene acceso de escritura. El error ahora incluye contexto (`current user`, "permission issue, not a path error") para que el modelo razonar (pedir acceso al usuario, usar `sudo`, o escribir en una ruta writable) en vez de reintentar ciegamente. Afecta a `WriteToFileTool` (catch de `execute`) y a `createDirectoriesForFile` en `fs.ts`.
+
+100% backend. Tests actualizados para reflejar la supresión.
+
+**Archivos:** `src/core/tools/BaseTool.ts`, `src/core/tools/WriteToFileTool.ts`, `src/core/tools/__tests__/writeToFileTool.spec.ts`, `src/utils/fs.ts`.
+
 ## [0.0.65] — 13/11/2026
 
 ### 🎯 Mejoras en la vista de tareas recientes (C28)

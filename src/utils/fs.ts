@@ -1,4 +1,5 @@
 import fs from "fs/promises"
+import * as os from "os"
 import * as path from "path"
 
 /**
@@ -24,7 +25,19 @@ export async function createDirectoriesForFile(filePath: string): Promise<string
 
 	// Create directories from the topmost missing one down to the target directory
 	for (let i = dirsToCreate.length - 1; i >= 0; i--) {
-		await fs.mkdir(dirsToCreate[i])
+		try {
+			await fs.mkdir(dirsToCreate[i])
+		} catch (err: any) {
+			// C29.01 (2026-11-14): Re-throw permission errors with user context so the
+			// model can distinguish "permission issue" from "wrong path" and reason accordingly.
+			if (err.code === "EACCES" || err.code === "EPERM") {
+				const { username } = os.userInfo()
+				throw new Error(
+					`${err.code}: permission denied, mkdir '${dirsToCreate[i]}' (current user: '${username}')`
+				)
+			}
+			throw err
+		}
 		newDirectories.push(dirsToCreate[i])
 	}
 
