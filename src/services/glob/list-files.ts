@@ -187,12 +187,23 @@ async function handleSpecialDirectories(dirPath: string): Promise<[string[], boo
 
 /**
  * Get the path to the ripgrep binary
+ * C14.04: fallback al `rg` del sistema cuando no está en appRoot (CLI/standalone)
  */
 async function getRipgrepPath(): Promise<string> {
 	const vscodeAppRoot = vscode.env.appRoot
 	const rgPath = await getBinPath(vscodeAppRoot)
 
 	if (!rgPath) {
+		// Fallback: buscar `rg` en PATH (solo se activa fuera de VS Code)
+		try {
+			const { execSync } = await import("child_process")
+			const systemRg = execSync("which rg", { encoding: "utf8" }).trim()
+			if (systemRg) {
+				return systemRg
+			}
+		} catch {
+			// rg no encontrado en sistema
+		}
 		throw new Error("Could not find ripgrep binary")
 	}
 
