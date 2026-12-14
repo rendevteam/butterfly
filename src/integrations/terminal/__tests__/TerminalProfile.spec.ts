@@ -27,7 +27,7 @@ describe("Terminal VS Code terminal profile (#277)", () => {
 	const mockTerminal = () =>
 		({
 			exitStatus: undefined,
-			name: "RenCode",
+			name: "Butterfly",
 			processId: Promise.resolve(123),
 			creationOptions: {},
 			state: { isInteractedWith: true },
@@ -643,7 +643,7 @@ describe("Terminal VS Code terminal profile (#277)", () => {
 			expect(options.shellArgs).toBeUndefined()
 		})
 
-		it("merges safe profile env while preserving RenCode shell-integration vars", () => {
+		it("merges safe profile env while preserving Butterfly shell-integration vars", () => {
 			stubProfiles({
 				[Terminal.getPlatformProfileKey(process.platform)]: {
 					"Custom Bash": {

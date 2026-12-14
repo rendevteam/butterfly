@@ -239,7 +239,7 @@ export class ContextProxy {
 				return
 			}
 
-			logger.info("[ContextProxy] Migrating legacy RenCode Router state to setup-needed fallback")
+			logger.info("[ContextProxy] Migrating legacy Butterfly Router state to setup-needed fallback")
 			this.stateCache = migratedState as GlobalState
 			await Promise.all([
 				this.originalContext.globalState.update("apiProvider", undefined),
@@ -248,7 +248,7 @@ export class ContextProxy {
 			])
 		} catch (error) {
 			logger.error(
-				`Error during RenCode Router migration: ${error instanceof Error ? error.message : String(error)}`,
+				`Error during Butterfly Router migration: ${error instanceof Error ? error.message : String(error)}`,
 			)
 		}
 	}

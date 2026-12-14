@@ -1,7 +1,7 @@
 {
 	"landing": {
 		"greeting": "Welcome!",
-		"introduction": "With a range of built-in and extensible Modes, RENCODE lets you plan, architect, code, debug and boost your productivity like never before.",
+		"introduction": "Butterfly is your coding agent in VS Code: it plans, writes code, debugs and runs tasks with you, step by step.",
 		"getStarted": "Choose your provider"
 	},
 	"agentNaming": {
@@ -30,7 +30,7 @@
 	},
 	"providerSignup": {
 		"heading": "Choose your provider",
-		"chooseProvider": "RENCODE needs an LLM provider to work. Choose one to get started, you can add more later.",
+		"chooseProvider": "Butterfly needs an LLM provider to work. Choose one to get started, you can add more later.",
 		"goBack": "Back",
 		"finish": "Finish"
 	},

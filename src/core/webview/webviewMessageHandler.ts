@@ -2668,7 +2668,7 @@ export const webviewMessageHandler = async (
 				await provider.postStateToWebview()
 			} catch (error) {
 				provider.log(
-					`Failed to sign out of RenCode: ${error instanceof Error ? error.message : String(error)}`,
+					`Failed to sign out of Butterfly: ${error instanceof Error ? error.message : String(error)}`,
 				)
 			}
 			break

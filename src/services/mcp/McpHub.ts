@@ -696,7 +696,7 @@ export class McpHub {
 		try {
 			const client = new Client(
 				{
-					name: "RenCode",
+					name: "Butterfly",
 					version: this.providerRef.deref()?.context.extension?.packageJSON?.version ?? "1.0.0",
 				},
 				{

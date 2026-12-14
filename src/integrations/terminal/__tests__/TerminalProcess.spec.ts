@@ -35,7 +35,7 @@ describe("TerminalProcess", () => {
 			shellIntegration: {
 				executeCommand: vi.fn(),
 			},
-			name: "RenCode",
+			name: "Butterfly",
 			processId: Promise.resolve(123),
 			creationOptions: {},
 			exitStatus: undefined,

@@ -150,7 +150,7 @@ export class McpOAuthClientProvider implements OAuthClientProvider {
 			state,
 			authServerMeta,
 			resourceIndicator,
-			serverName || "RenCode",
+			serverName || "Butterfly",
 		)
 	}
 

@@ -199,7 +199,7 @@ export const About = ({
 			</Section>
 
 
-			{/* Iteration 18 (2026-07-10): Ocultamiento de elementos UI - Bloque Historial de RenCode */}
+			{/* Iteration 18 (2026-07-10): Ocultamiento de elementos UI - Bloque Historial de Butterfly */}
 			{/*
 			<Section className="space-y-0">
 				<SearchableSetting

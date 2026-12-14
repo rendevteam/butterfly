@@ -356,6 +356,35 @@
 	}
 }
 
+/* C31.01 (2026-12-13): Logo de Butterfly en la vista de inicio. Colores por tema: en oscuro, los del ícono
+   oficial sobre fondo oscuro (cuerpo claro); en claro, los de assets/icons/icon.svg (cuerpo oscuro). */
+.rencode-hero-logo {
+	--rencode-logo-upper-a: #5a71d0;
+	--rencode-logo-upper-b: #4c63c1;
+	--rencode-logo-lower-a: #27d3be;
+	--rencode-logo-lower-b: #1ec4b0;
+	--rencode-logo-body: #f1f4f6;
+	--rencode-logo-antenna: #a3acb5;
+	animation: roo-hero-fade 600ms ease-out both;
+}
+body.vscode-light .rencode-hero-logo {
+	--rencode-logo-upper-a: #293e98;
+	--rencode-logo-upper-b: #1f3180;
+	--rencode-logo-lower-a: #04c99d;
+	--rencode-logo-lower-b: #109895;
+	--rencode-logo-body: #20252b;
+	--rencode-logo-antenna: #5e6873;
+}
+.rencode-logo-upper-a { stop-color: var(--rencode-logo-upper-a); }
+.rencode-logo-upper-b { stop-color: var(--rencode-logo-upper-b); }
+.rencode-logo-lower-a { stop-color: var(--rencode-logo-lower-a); }
+.rencode-logo-lower-b { stop-color: var(--rencode-logo-lower-b); }
+.rencode-logo-body { fill: var(--rencode-logo-body); }
+.rencode-logo-antenna { stroke: var(--rencode-logo-antenna); }
+@media (prefers-reduced-motion: reduce) {
+	.rencode-hero-logo { animation: none; }
+}
+
 /* C8.01 (2026-08-16): Elevación sutil para chips/cards al pasar el cursor */
 @keyframes ren-lift {
 	from {

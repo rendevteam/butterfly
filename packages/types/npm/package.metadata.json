@@ -1,13 +1,13 @@
 {
 	"name": "@ren-code/types",
 	"version": "1.115.0",
-	"description": "TypeScript type definitions for RenCode.",
+	"description": "TypeScript type definitions for Butterfly.",
 	"publishConfig": {
 		"access": "public",
 		"name": "@ren-code/types",
 		"registry": "https://registry.npmjs.org/"
 	},
-	"author": "RenCode Team",
+	"author": "Butterfly Team",
 	"license": "MIT",
 	"repository": {
 		"type": "git",

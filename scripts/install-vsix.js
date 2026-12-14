@@ -31,10 +31,10 @@ async function main() {
 
 		const vsixFileName = `./bin/${name}-${version}.vsix`
 		const extensionId = `${publisher}.${name}`
-		console.log(`\n🚀 RenCode VSIX Installer`)
+		console.log(`\n🚀 Butterfly VSIX Installer`)
 		console.log("========================")
 		console.log("\nThis script will:")
-		console.log("1. Uninstall any existing version of the RenCode extension")
+		console.log("1. Uninstall any existing version of the Butterfly extension")
 		console.log("2. Install the newly built VSIX package")
 		console.log(`\nExtension: ${extensionId}`)
 		console.log(`VSIX file: ${vsixFileName}`)

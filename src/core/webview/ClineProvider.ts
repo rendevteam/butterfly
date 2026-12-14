@@ -1292,7 +1292,7 @@ export class ClineProvider
 						window.IMAGES_BASE_URI = "${imagesUri}"
 						window.AUDIO_BASE_URI = "${audioUri}"
 					</script>
-					<title>RenCode</title>
+					<title>Butterfly</title>
 				</head>
 				<body>
 					<div id="root"></div>
@@ -1365,7 +1365,7 @@ export class ClineProvider
 				window.IMAGES_BASE_URI = "${imagesUri}"
 				window.AUDIO_BASE_URI = "${audioUri}"
 			</script>
-            <title>RenCode</title>
+            <title>Butterfly</title>
           </head>
           <body>
             <noscript>You need to enable JavaScript to run this app.</noscript>
@@ -2903,7 +2903,7 @@ export class ClineProvider
 		)
 		this.autocompleteStatusBar.text = `$(lightbulb) ${short}`
 		this.autocompleteStatusBar.tooltip = tooltip
-		this.autocompleteStatusBar.name = "Autocompletado RenCode"
+		this.autocompleteStatusBar.name = "Autocompletado Butterfly"
 	}
 
 	// dev
@@ -3089,7 +3089,7 @@ export class ClineProvider
 			return
 		}
 		this.log(
-			`[RenCode] Webview hidden during active task.\n` +
+			`[Butterfly] Webview hidden during active task.\n` +
 				`  taskId:       ${task.taskId}\n` +
 				`  messageCount: ${task.clineMessages.length}\n` +
 				`  stackDepth:   ${this.clineStack.length}\n` +

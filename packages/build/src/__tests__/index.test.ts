@@ -109,7 +109,7 @@ describe("generatePackageJson", () => {
 			},
 			overrideJson: {
 				name: "zoo-code-nightly",
-				displayName: "RenCode Nightly",
+				displayName: "Butterfly Nightly",
 				publisher: "ZooCodeOrganization",
 				version: "0.0.1",
 				icon: "assets/icons/icon-nightly.png",
@@ -120,7 +120,7 @@ describe("generatePackageJson", () => {
 
 		expect(generatedPackageJson).toStrictEqual({
 			name: "zoo-code-nightly",
-			displayName: "RenCode Nightly",
+			displayName: "Butterfly Nightly",
 			description: "%extension.description%",
 			publisher: "ZooCodeOrganization",
 			version: "0.0.1",

@@ -3783,7 +3783,7 @@ describe("ClineProvider - Comprehensive Edit/Delete Edge Cases", () => {
 		})
 	})
 
-	describe("RenCode auth profile sync", () => {
+	describe("Butterfly auth profile sync", () => {
 		beforeEach(async () => {
 			const { getCachedZooCodeToken } = await import("../../../services/rencode-auth")
 			vi.mocked(getCachedZooCodeToken).mockReturnValue("")

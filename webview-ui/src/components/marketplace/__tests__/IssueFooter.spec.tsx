@@ -18,7 +18,7 @@ vi.mock("react-i18next", () => ({
 }))
 
 describe("IssueFooter", () => {
-	it("links marketplace issue reporting to the RenCode repository", () => {
+	it("links marketplace issue reporting to the Butterfly repository", () => {
 		render(<IssueFooter />)
 
 		expect(screen.getByRole("link", { name: "Open a GitHub issue" })).toHaveAttribute(

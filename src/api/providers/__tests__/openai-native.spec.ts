@@ -103,7 +103,7 @@ describe("OpenAiNativeHandler", () => {
 			)
 		})
 
-		it("should identify itself as RenCode in request headers", () => {
+		it("should identify itself as Butterfly in request headers", () => {
 			;(OpenAI as unknown as ReturnType<typeof vitest.fn>).mockClear()
 			new OpenAiNativeHandler({
 				apiModelId: "gpt-4.1",

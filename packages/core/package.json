@@ -1,6 +1,6 @@
 {
 	"name": "@ren-code/core",
-	"description": "Platform agnostic core functionality for RenCode.",
+	"description": "Platform agnostic core functionality for Butterfly.",
 	"version": "0.0.1",
 	"type": "module",
 	"exports": {

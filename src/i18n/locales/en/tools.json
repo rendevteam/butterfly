@@ -25,7 +25,7 @@
 		"invalidImageFormat": "Invalid image format received",
 		"unknownError": "Unknown error occurred",
 		"roo": {
-			"authRequired": "RenCode Cloud authentication is required for image generation. Please sign in to RenCode Cloud."
+			"authRequired": "Butterfly Cloud authentication is required for image generation. Please sign in to Butterfly Cloud."
 		}
 	}
 }

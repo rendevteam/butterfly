@@ -88,7 +88,7 @@ describe("webviewMessageHandler - requestRouterModels provider filter", () => {
 		expect(mockProvider.postMessageToWebview).toHaveBeenCalledWith({
 			type: "singleRouterModelFetchResponse",
 			success: false,
-			error: "RenCode Router has been removed. Please select and configure a different provider.",
+			error: "Butterfly Router has been removed. Please select and configure a different provider.",
 			values: { provider: "roo" },
 		})
 	})

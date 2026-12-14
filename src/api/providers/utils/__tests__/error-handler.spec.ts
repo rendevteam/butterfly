@@ -275,9 +275,9 @@ describe("handleOpenAIError (backward compatibility)", () => {
 		const error = new Error("Authentication failed") as any
 		error.status = 401
 
-		const result = handleOpenAIError(error, "RenCode Cloud")
+		const result = handleOpenAIError(error, "Butterfly Cloud")
 
-		expect(result.message).toBe("RenCode Cloud completion error: Authentication failed")
+		expect(result.message).toBe("Butterfly Cloud completion error: Authentication failed")
 		expect((result as any).status).toBe(401)
 	})
 })

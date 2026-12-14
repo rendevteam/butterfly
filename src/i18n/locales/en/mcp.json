@@ -27,7 +27,7 @@
 	},
 	"oauth": {
 		"callback": {
-			"title": "OAuth Callback - RenCode",
+			"title": "OAuth Callback - Butterfly",
 			"success": "Success!",
 			"failed": "Failed",
 			"auth_failed": "Authentication failed. Please check the MCP server logs.",

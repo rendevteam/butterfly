@@ -674,7 +674,7 @@ describe("webviewMessageHandler - requestRouterModels", () => {
 		expect(mockClineProvider.postMessageToWebview).toHaveBeenCalledWith({
 			type: "singleRouterModelFetchResponse",
 			success: false,
-			error: "RenCode Router has been removed. Please select and configure a different provider.",
+			error: "Butterfly Router has been removed. Please select and configure a different provider.",
 			values: { provider: "roo" },
 		})
 	})
@@ -1356,7 +1356,7 @@ describe("zooCodeSignOut", () => {
 		vi.clearAllMocks()
 	})
 
-	it("disconnects RenCode and clears tokens from all zoo-gateway profiles", async () => {
+	it("disconnects Butterfly and clears tokens from all zoo-gateway profiles", async () => {
 		const { disconnectZooCode } = await import("../../../services/rencode-auth")
 		const upsertProviderProfile = vi.fn().mockResolvedValue(undefined)
 		const saveConfig = vi.fn().mockResolvedValue(undefined)

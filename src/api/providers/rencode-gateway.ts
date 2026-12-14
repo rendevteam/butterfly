@@ -138,7 +138,7 @@ interface RencodeGatewayUsage extends OpenAI.CompletionUsage {
 	cost?: number
 }
 
-const ZOO_GATEWAY_AUTH_ERROR = "Zoo Gateway requires authentication. Please sign in to RENCODE first.
+const ZOO_GATEWAY_AUTH_ERROR = "Zoo Gateway requires authentication. Please sign in to Butterfly first.
 
 export class RencodeGatewayHandler extends RouterProvider implements SingleCompletionHandler {
 	constructor(options: ApiHandlerOptions) {

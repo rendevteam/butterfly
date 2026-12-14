@@ -1,6 +1,6 @@
 {
 	"extension": {
-		"name": "RENCODE",
+		"name": "Butterfly",
 		"description": "Un equipo completo de desarrolladores con IA en tu editor."
 	},
 	"number_format": {
@@ -112,8 +112,8 @@
 			"thinking_complete_recitation": "(Pensamiento completado, pero la salida fue bloqueada debido a la comprobación de recitación.)"
 		},
 		"roo": {
-			"authenticationRequired": "El proveedor requiere autenticación en la nube. Por favor, inicia sesión en RenCode Cloud.",
-			"routerRemoved": "RenCode Router ha sido eliminado. Selecciona y configura un proveedor diferente."
+			"authenticationRequired": "El proveedor requiere autenticación en la nube. Por favor, inicia sesión en Butterfly Cloud.",
+			"routerRemoved": "Butterfly Router ha sido eliminado. Selecciona y configura un proveedor diferente."
 		},
 		"api": {
 			"invalidKeyInvalidChars": "La clave API contiene caracteres inválidos.",
@@ -142,16 +142,16 @@
 			"unexpectedStreamError": "Unexpected error processing response stream",
 			"completionError": "OpenAI Codex completion error: {{message}}"
 		},
-		"rooHistoryImport": "Error al importar el historial de RenCode: {{error}}"
+		"rooHistoryImport": "Error al importar el historial de Roo Code: {{error}}"
 	},
 	"warnings": {
 		"no_terminal_content": "No hay contenido de terminal seleccionado",
 		"missing_task_files": "Los archivos de esta tarea faltan. ¿Deseas eliminarla de la lista de tareas?",
-		"auto_import_failed": "Error al importar automáticamente la configuración de RENCODE: {{error}}",
+		"auto_import_failed": "Error al importar automáticamente la configuración de Butterfly: {{error}}",
 		"rooHistoryImport": {
-			"nothingFound": "No se encontró historial de tareas de RenCode para importar desde {{domain}}.",
-			"alreadyImported_one": "El historial de {{count}} tarea de RenCode ya ha sido importado en RenCode.",
-			"alreadyImported_other": "Los {{count}} historiales de tareas de RenCode ya han sido importados en RenCode."
+			"nothingFound": "No se encontró historial de tareas de Roo Code para importar desde {{domain}}.",
+			"alreadyImported_one": "El historial de {{count}} tarea de Roo Code ya ha sido importado en Butterfly.",
+			"alreadyImported_other": "Los {{count}} historiales de tareas de Roo Code ya han sido importados en Butterfly."
 		}
 	},
 	"info": {
@@ -161,7 +161,7 @@
 		"custom_storage_path_set": "Ruta de almacenamiento personalizada establecida: {{path}}",
 		"default_storage_path": "Se ha vuelto a usar la ruta de almacenamiento predeterminada",
 		"settings_imported": "Configuración importada correctamente.",
-		"auto_import_success": "Configuración de RENCODE importada automáticamente desde {{filename}}",
+		"auto_import_success": "Configuración de Butterfly importada automáticamente desde {{filename}}",
 		"share_link_copied": "Enlace de compartir copiado al portapapeles",
 		"image_copied_to_clipboard": "URI de datos de imagen copiada al portapapeles",
 		"image_saved": "Imagen guardada en {{path}}",
@@ -170,11 +170,11 @@
 		"mode_exported": "Modo '{{mode}}' exportado correctamente",
 		"mode_imported": "Modo importado correctamente",
 		"roo": {
-			"signInUnavailable": "El inicio de sesión de RenCode Cloud no está disponible en este momento. Configura otro proveedor para continuar."
+			"signInUnavailable": "El inicio de sesión de Butterfly Cloud no está disponible en este momento. Configura otro proveedor para continuar."
 		},
 		"rooHistoryImport": {
-			"success_one": "Se importó {{count}} historial de tarea de RenCode en RenCode.",
-			"success_other": "Se importaron {{count}} historiales de tareas de RenCode en RenCode."
+			"success_one": "Se importó {{count}} historial de tarea de Roo Code en Butterfly.",
+			"success_other": "Se importaron {{count}} historiales de tareas de Roo Code en Butterfly."
 		}
 	},
 	"answers": {
@@ -201,8 +201,8 @@
 	},
 	"storage": {
 		"prompt_custom_path": "Ingresa la ruta de almacenamiento personalizada para el historial de conversaciones, déjala vacía para usar la ubicación predeterminada",
-		"path_placeholder": "D:\\RENCODEStorage",
-		"enter_absolute_path": "Por favor, ingresa una ruta absoluta (por ejemplo, D:\\RENCODEStorage o /home/user/storage)",
+		"path_placeholder": "D:\\ButterflyStorage",
+		"enter_absolute_path": "Por favor, ingresa una ruta absoluta (por ejemplo, D:\\ButterflyStorage o /home/user/storage)",
 		"enter_valid_path": "Por favor, ingresa una ruta válida"
 	},
 	"input": {
@@ -236,8 +236,8 @@
 	},
 	"mdm": {
 		"errors": {
-			"cloud_auth_required": "Tu organización requiere autenticación de RenCode Cloud. Por favor, inicia sesión para continuar.",
-			"organization_mismatch": "Debes estar autenticado con la cuenta de RenCode Cloud de tu organización.",
+			"cloud_auth_required": "Tu organización requiere autenticación de Butterfly Cloud. Por favor, inicia sesión para continuar.",
+			"organization_mismatch": "Debes estar autenticado con la cuenta de Butterfly Cloud de tu organización.",
 			"verification_failed": "No se pudo verificar la autenticación de la organización."
 		},
 		"info": {
@@ -263,18 +263,18 @@
 	},
 	"zooAuth": {
 		"errors": {
-			"invalid_token_received": "RenCode: Se recibió un token de autenticación inválido.",
-			"token_verification_failed": "RenCode: Error al verificar el token.",
-			"invalid_token": "RenCode: Token inválido.",
-			"could_not_verify_token": "RenCode: No se pudo verificar el token.",
-			"session_expired": "Sesión de RenCode caducada. Inicia sesión de nuevo para seguir usando RenCode Gateway.",
-			"out_of_credits": "RenCode Gateway: créditos insuficientes. Añade créditos para continuar.",
-			"account_unavailable": "RenCode Gateway: tu cuenta no está disponible. Contacta con soporte.",
-			"budget_exceeded": "RenCode Gateway: presupuesto de uso alcanzado. Espera al restablecimiento o recarga."
+			"invalid_token_received": "Butterfly: Se recibió un token de autenticación inválido.",
+			"token_verification_failed": "Butterfly: Error al verificar el token.",
+			"invalid_token": "Butterfly: Token inválido.",
+			"could_not_verify_token": "Butterfly: No se pudo verificar el token.",
+			"session_expired": "Sesión de Butterfly caducada. Inicia sesión de nuevo para seguir usando Butterfly Gateway.",
+			"out_of_credits": "Butterfly Gateway: créditos insuficientes. Añade créditos para continuar.",
+			"account_unavailable": "Butterfly Gateway: tu cuenta no está disponible. Contacta con soporte.",
+			"budget_exceeded": "Butterfly Gateway: presupuesto de uso alcanzado. Espera al restablecimiento o recarga."
 		},
 		"info": {
-			"connected": "RenCode: ¡Conectado correctamente! Ahora puedes usar RenCode como proveedor de IA.",
-			"disconnected": "RenCode: Desconectado correctamente."
+			"connected": "Butterfly: ¡Conectado correctamente! Ahora puedes usar Butterfly como proveedor de IA.",
+			"disconnected": "Butterfly: Desconectado correctamente."
 		},
 		"buttons": {
 			"sign_in": "Iniciar sesión",
@@ -283,9 +283,9 @@
 		}
 	},
 	"codeActions": {
-		"explain": "Explicar con RenCode",
-		"fix": "Corregir con RenCode",
-		"improve": "Mejorar prompt con RenCode",
-		"addToContext": "Añadir al contexto de RenCode"
+		"explain": "Explicar con Butterfly",
+		"fix": "Corregir con Butterfly",
+		"improve": "Mejorar prompt con Butterfly",
+		"addToContext": "Añadir al contexto de Butterfly"
 	}
 }

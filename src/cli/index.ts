@@ -84,7 +84,7 @@ function parseArgs(argv: string[]): CliArgs {
 function printHelp(): void {
 	process.stderr.write(
 		[
-			"RenCode CLI — asistente de IA agéntico en terminal",
+			"Butterfly CLI — asistente de IA agéntico en terminal",
 			"",
 			"Uso:",
 			"  rencode                          Modo interactivo (TUI)",

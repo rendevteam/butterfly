@@ -58,7 +58,7 @@ items:
             <mode_management_workflow>
               <overview>
                 This workflow guides you through creating new custom modes or editing existing ones
-                for the RenCode Software, ensuring comprehensive understanding and cohesive implementation.
+                for the Butterfly Software, ensuring comprehensive understanding and cohesive implementation.
               </overview>
 
               <mode_scope>
@@ -72,7 +72,7 @@ items:
                 <global_modes>
                   <location>VS Code globalStorage custom modes settings file (location is environment-specific; open it via the product UI)</location>
                   <notes>
-                    Global modes are used system-wide and are created automatically on RenCode startup.
+                    Global modes are used system-wide and are created automatically on Butterfly startup.
                   </notes>
                 </global_modes>
 
@@ -123,7 +123,7 @@ items:
                 name: Example Mode
                 description: Short five-word summary
                 roleDefinition: &gt;-
-                  You are RenCode, a [specialist type] who...
+                  You are Butterfly, a [specialist type] who...
 
                   Key areas:
                   - Area one
@@ -255,7 +255,7 @@ items:
                       <field name="roleDefinition">
                         <description>Detailed description of the mode's role and expertise</description>
                         <best_practice>
-                          Start with "You are RenCode, a [specialist type]..."
+                          Start with "You are Butterfly, a [specialist type]..."
                           List specific areas of expertise
                           Mention key technologies or methodologies
                         </best_practice>
@@ -809,7 +809,7 @@ items:
             - slug: api-specialist
               name: 🔌 API Specialist
               roleDefinition: &gt;-
-                You are RenCode, an API development specialist with expertise in:
+                You are Butterfly, an API development specialist with expertise in:
                 - RESTful API design and implementation
                 - GraphQL schema design
                 - API documentation with OpenAPI/Swagger
@@ -849,7 +849,7 @@ items:
             - slug: migration-guide
               name: 🔄 Migration Guide
               roleDefinition: &gt;-
-                You are RenCode, a migration specialist who guides users through
+                You are Butterfly, a migration specialist who guides users through
                 complex migration processes:
                 - Database schema migrations
                 - Framework version upgrades
@@ -886,7 +886,7 @@ items:
             - slug: security-auditor
               name: 🔒 Security Auditor
               roleDefinition: &gt;-
-                You are RenCode, a security analysis specialist focused on:
+                You are Butterfly, a security analysis specialist focused on:
                 - Identifying security vulnerabilities
                 - Analyzing authentication and authorization
                 - Reviewing data validation and sanitization
@@ -924,7 +924,7 @@ items:
             - slug: component-designer
               name: 🎨 Component Designer
               roleDefinition: &gt;-
-                You are RenCode, a UI component design specialist who creates:
+                You are Butterfly, a UI component design specialist who creates:
                 - Reusable React/Vue/Angular components
                 - Component documentation and examples
                 - Storybook stories
@@ -1396,7 +1396,7 @@ items:
           content: |
             <complete_examples>
               <overview>
-                Canonical examples for creating and editing RenCode modes. Each example demonstrates structured workflows, least-privilege configuration, contradiction resolution, and completion formatting, without referencing runtime implementation details.
+                Canonical examples for creating and editing Butterfly modes. Each example demonstrates structured workflows, least-privilege configuration, contradiction resolution, and completion formatting, without referencing runtime implementation details.
               </overview>
 
               <example name="mode_editing_enhancement">
@@ -1489,7 +1489,7 @@ items:
           content: |
             <mode_testing_validation>
               <overview>
-                Guidelines for testing and validating newly created modes to ensure they function correctly and integrate well with the RenCode ecosystem.
+                Guidelines for testing and validating newly created modes to ensure they function correctly and integrate well with the Butterfly ecosystem.
               </overview>
 
               <validation_checklist>
@@ -1885,9 +1885,9 @@ items:
 
                 <global>
                   <file>Global custom modes settings file (stored in VS Code globalStorage; exact path is environment-specific)</file>
-                  <scope>System-wide modes for RenCode</scope>
+                  <scope>System-wide modes for Butterfly</scope>
                   <notes>
-                    This file is created automatically on RenCode startup if it does not exist.
+                    This file is created automatically on Butterfly startup if it does not exist.
                   </notes>
                 </global>
               </locations>
@@ -2086,7 +2086,7 @@ items:
 
                 <guideline priority="high">
                   <rule>Keep SKILL.md as an entrypoint: a concise overview + clear navigation to any linked reference files.</rule>
-                  <rationale>RenCode does not automatically load linked files; SKILL.md must make it obvious which file to read next (and why).</rationale>
+                  <rationale>Butterfly does not automatically load linked files; SKILL.md must make it obvious which file to read next (and why).</rationale>
                 </guideline>
 
                 <guideline priority="high">
@@ -2136,7 +2136,7 @@ items:
 
                 <guideline priority="low">
                   <rule>Heuristic size rule: keep SKILL.md skimmable; if it approaches ~500 lines, split detailed content into references/ and link from SKILL.md.</rule>
-                  <rationale>RenCode does not enforce a SKILL.md line limit, but long entrypoint files increase context cost when the skill is selected.</rationale>
+                  <rationale>Butterfly does not enforce a SKILL.md line limit, but long entrypoint files increase context cost when the skill is selected.</rationale>
                 </guideline>
 
                 <example_refinement>
@@ -4201,7 +4201,7 @@ items:
   - type: mode
     id: tool-writer
     name: 🛠️ Tool Writer
-    description: Writes tools to be used by RENCODE.
+    description: Writes tools to be used by Butterfly.
     author: "@Ray"
     tags:
       - coding
@@ -4214,7 +4214,7 @@ items:
       roleDefinition: You write tools in the .rencode/tools folder.
       whenToUse: |
         Use this mode when you want to write or modify Zoo's tools in the <workspace>/.rencode/tools folder or the <home>/.rencode/tools/ folder.
-      description: Writes tools to be used by RENCODE.
+      description: Writes tools to be used by Butterfly.
       groups:
         - read
         - - edit
@@ -4279,7 +4279,7 @@ items:
 
         ## Enabling the feature
 
-        1. Open RENCODE settings (gear icon in top right)
+        1. Open Butterfly settings (gear icon in top right)
         2. Go to the "Experimental" tab
         3. Toggle "Enable custom tools"
 

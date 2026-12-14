@@ -469,7 +469,7 @@ Some content here.
 
 ## License
 
-[Apache 2.0 © 2025 RenCode, Inc.](./LICENSE)
+[Apache 2.0 © 2025 Butterfly, Inc.](./LICENSE)
 
 ---
 

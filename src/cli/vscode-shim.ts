@@ -513,7 +513,7 @@ export const window = {
 export const env = {
 	language: (process.env.LC_ALL || "es").split(".")[0],
 	uriScheme: "rencode",
-	appName: "RenCode CLI",
+	appName: "Butterfly CLI",
 	appRoot: CWD,
 	openExternal: (uri: Uri | string) => {
 		process.stderr.write(`[open-external] ${typeof uri === "string" ? uri : uri.toString()}\n`)

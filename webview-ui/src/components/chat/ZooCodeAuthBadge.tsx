@@ -94,7 +94,7 @@ export const ZooCodeAuthBadge: React.FC<ZooCodeAuthBadgeProps> = ({ className })
 						"text-[9px] font-semibold text-[var(--vscode-button-foreground,#ffffff)]",
 				)}
 				style={avatarButtonStyle}
-				title={zooCodeIsAuthenticated ? `RenCode: ${zooCodeUserEmail || "Connected"}` : "Sign in to RenCode"}>
+				title={zooCodeIsAuthenticated ? `Butterfly: ${zooCodeUserEmail || "Connected"}` : "Sign in to Butterfly"}>
 				{zooCodeIsAuthenticated ? (
 					showImage ? (
 						<img
@@ -121,7 +121,7 @@ export const ZooCodeAuthBadge: React.FC<ZooCodeAuthBadgeProps> = ({ className })
 					)}>
 					{!zooCodeIsAuthenticated ? (
 						<a href={authUrl} onClick={() => setIsOpen(false)} className={menuItemClasses}>
-							Sign in to RenCode
+							Sign in to Butterfly
 						</a>
 					) : (
 						<>

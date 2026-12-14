@@ -51,8 +51,8 @@ export function generateRoomodesJsonSchema(): Record<string, unknown> {
 	}) as Record<string, unknown>
 
 	jsonSchema["$id"] = "https://github.com/RooCodeInc/Roo-Code/blob/main/schemas/roomodes.json"
-	jsonSchema["title"] = "RenCode Custom Modes"
-	jsonSchema["description"] = "Schema for .roomodes configuration files used by RenCode to define custom modes."
+	jsonSchema["title"] = "Butterfly Custom Modes"
+	jsonSchema["description"] = "Schema for .roomodes configuration files used by Butterfly to define custom modes."
 
 	return jsonSchema
 }

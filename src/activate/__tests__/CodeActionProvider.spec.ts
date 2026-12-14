@@ -8,10 +8,10 @@ import { CodeActionProvider } from "../CodeActionProvider"
 vi.mock("../../i18n", () => ({
 	t: vi.fn((key: string) => {
 		const translations: Record<string, string> = {
-			"common:codeActions.explain": "Explain with RenCode",
-			"common:codeActions.fix": "Fix with RenCode",
-			"common:codeActions.improve": "Improve with RenCode",
-			"common:codeActions.addToContext": "Add to RenCode",
+			"common:codeActions.explain": "Explain with Butterfly",
+			"common:codeActions.fix": "Fix with Butterfly",
+			"common:codeActions.improve": "Improve with Butterfly",
+			"common:codeActions.addToContext": "Add to Butterfly",
 		}
 		return translations[key] || key
 	}),
@@ -92,9 +92,9 @@ describe("CodeActionProvider", () => {
 			const actions = provider.provideCodeActions(mockDocument, mockRange, mockContext)
 
 			expect(actions).toHaveLength(3)
-			expect((actions as any)[0].title).toBe("Add to RenCode")
-			expect((actions as any)[1].title).toBe("Explain with RenCode")
-			expect((actions as any)[2].title).toBe("Improve with RenCode")
+			expect((actions as any)[0].title).toBe("Add to Butterfly")
+			expect((actions as any)[1].title).toBe("Explain with Butterfly")
+			expect((actions as any)[2].title).toBe("Improve with Butterfly")
 		})
 
 		it("should provide fix action instead of fix logic when diagnostics exist", () => {
@@ -105,8 +105,8 @@ describe("CodeActionProvider", () => {
 			const actions = provider.provideCodeActions(mockDocument, mockRange, mockContext)
 
 			expect(actions).toHaveLength(2)
-			expect((actions as any).some((a: any) => a.title === "Fix with RenCode")).toBe(true)
-			expect((actions as any).some((a: any) => a.title === "Add to RenCode")).toBe(true)
+			expect((actions as any).some((a: any) => a.title === "Fix with Butterfly")).toBe(true)
+			expect((actions as any).some((a: any) => a.title === "Add to Butterfly")).toBe(true)
 		})
 
 		it("should return empty array when no effective range", () => {

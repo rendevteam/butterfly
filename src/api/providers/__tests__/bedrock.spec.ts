@@ -75,10 +75,10 @@ describe("AwsBedrockHandler", () => {
 			expect(modelInfo.info.contextWindow).toBeDefined()
 		})
 
-		it("should identify itself as RenCode in the AWS client app id", () => {
+		it("should identify itself as Butterfly in the AWS client app id", () => {
 			expect(mockBedrockRuntimeClient).toHaveBeenCalledWith(
 				expect.objectContaining({
-					userAgentAppId: expect.stringMatching(/^ZooCode#/),
+					userAgentAppId: expect.stringMatching(/^Butterfly#/),
 				}),
 			)
 		})

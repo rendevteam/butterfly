@@ -75,7 +75,7 @@ export class OpenRouterEmbedder implements IEmbedder {
 				apiKey: apiKey,
 				defaultHeaders: {
 					"HTTP-Referer": "https://github.com/rendevteam/rencode",
-					"X-Title": "RENCODE",
+					"X-Title": "Butterfly",
 				},
 			})
 		} catch (error) {

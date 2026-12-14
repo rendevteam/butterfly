@@ -185,7 +185,7 @@ describe("RencodeGatewayHandler", () => {
 				apiKey: mockOptions.zooSessionToken,
 				defaultHeaders: expect.objectContaining({
 					"HTTP-Referer": "https://github.com/rendevteam/rencode",
-					"X-Title": "RENCODE",
+					"X-Title": "Butterfly",
 					"X-Zoo-Editor": "vscode",
 					"X-Zoo-Extension-Version": Package.version,
 				}),
@@ -226,7 +226,7 @@ describe("RencodeGatewayHandler", () => {
 		it("requires authentication at request time when no session token is available", async () => {
 			const handler = new RencodeGatewayHandler({})
 			await expect(drainCreateMessage(handler)).rejects.toThrow(
-				"Zoo Gateway requires authentication. Please sign in to RENCODE first.",
+				"Zoo Gateway requires authentication. Please sign in to Butterfly first.",
 			)
 		})
 
@@ -260,7 +260,7 @@ describe("RencodeGatewayHandler", () => {
 				for await (const _chunk of stream) {
 					// drain
 				}
-			}).rejects.toThrow("Zoo Gateway requires authentication. Please sign in to RENCODE first.")
+			}).rejects.toThrow("Zoo Gateway requires authentication. Please sign in to Butterfly first.")
 		})
 
 		it("streams text and usage chunks", async () => {

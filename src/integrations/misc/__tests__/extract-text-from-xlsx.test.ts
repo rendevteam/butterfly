@@ -152,13 +152,13 @@ describe("extractTextFromXLSX", () => {
 			const worksheet = workbook.addWorksheet("Sheet1")
 
 			worksheet.getCell("A1").value = {
-				text: "RenCode",
+				text: "Butterfly",
 				hyperlink: "https://roocode.com/",
 			}
 
 			const result = await extractTextFromXLSX(workbook)
 
-			expect(result).toContain("RenCode (https://roocode.com/)")
+			expect(result).toContain("Butterfly (https://roocode.com/)")
 		})
 
 		it("should handle formulas with and without results", async () => {

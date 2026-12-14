@@ -1,7 +1,7 @@
 {
 	"landing": {
 		"greeting": "¡Te damos la bienvenida!",
-		"introduction": "Con una variedad de Modos integrados y extensibles, RENCODE te permite planificar, arquitectar, codificar, depurar y aumentar tu productividad como nunca antes.",
+		"introduction": "Butterfly es tu agente de programación en VS Code: planifica, escribe código, depura y ejecuta tareas contigo, paso a paso.",
 		"getStarted": "Elige tu proveedor"
 	},
 	"agentNaming": {
@@ -30,7 +30,7 @@
 	},
 	"providerSignup": {
 		"heading": "Elige tu proveedor",
-		"chooseProvider": "RENCODE necesita un proveedor de LLM para funcionar. Elige uno para comenzar, puedes añadir más después.",
+		"chooseProvider": "Butterfly necesita un proveedor de LLM para funcionar. Elige uno para comenzar, puedes añadir más después.",
 		"goBack": "Atrás",
 		"finish": "Finalizar"
 	},

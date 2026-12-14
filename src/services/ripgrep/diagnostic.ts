@@ -61,7 +61,7 @@ export function trySpawnRipgrep(rgPath: string): Promise<{
 export async function getRipgrepDiagnostic(vscodeAppRoot: string): Promise<string> {
 	const appRootEmpty = !vscodeAppRoot || vscodeAppRoot.trim() === ""
 	const lines: string[] = [
-		`RenCode Ripgrep Diagnostic (${new Date().toISOString()})`,
+		`Butterfly Ripgrep Diagnostic (${new Date().toISOString()})`,
 		`vscode.version: ${vscode.version}`,
 		`vscode.env.appRoot: ${appRootEmpty ? "(empty)" : vscodeAppRoot}`,
 		...(appRootEmpty ? [] : [`process.platform/arch: ${process.platform}/${process.arch}`]),
@@ -131,14 +131,14 @@ export async function getRipgrepDiagnostic(vscodeAppRoot: string): Promise<strin
  * the composite Disposable returned here.
  */
 export function registerRipgrepDiagnosticCommand(): vscode.Disposable {
-	const channel = vscode.window.createOutputChannel("RenCode Ripgrep Diagnostic")
+	const channel = vscode.window.createOutputChannel("Butterfly Ripgrep Diagnostic")
 	const command = vscode.commands.registerCommand(getCommand("showRipgrepDiagnostic"), async () => {
 		const report = await getRipgrepDiagnostic(vscode.env.appRoot)
 		channel.clear()
 		channel.appendLine(report)
 		channel.show(true)
 		await vscode.env.clipboard.writeText(report)
-		await vscode.window.showInformationMessage("RenCode: ripgrep diagnostic copied to clipboard.")
+		await vscode.window.showInformationMessage("Butterfly: ripgrep diagnostic copied to clipboard.")
 	})
 	return vscode.Disposable.from(command, channel)
 }

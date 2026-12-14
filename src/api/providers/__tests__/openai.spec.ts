@@ -120,8 +120,8 @@ describe("OpenAiHandler", () => {
 				apiKey: expect.any(String),
 				defaultHeaders: {
 					"HTTP-Referer": "https://github.com/rendevteam/rencode",
-					"X-Title": "RENCODE",
-					"User-Agent": `ZooCode/${Package.version}`,
+					"X-Title": "Butterfly",
+					"User-Agent": `Butterfly/${Package.version}`,
 				},
 				timeout: MOCK_TIMEOUT_MS,
 			})

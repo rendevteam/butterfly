@@ -1,6 +1,6 @@
 {
 	"name": "@ren-code/ipc",
-	"description": "IPC server and client for remote RenCode access.",
+	"description": "IPC server and client for remote Butterfly access.",
 	"version": "0.0.1",
 	"type": "module",
 	"exports": "./src/index.ts",

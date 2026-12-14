@@ -49,6 +49,7 @@
 		"mostRelevant": "Most Relevant"
 	},
 	"viewAllHistory": "View all",
+	"deleteAllTasks": "Delete all chats",
 	"subtasks_one": "{{count}} subtask",
 	"subtasks_other": "{{count}} subtasks",
 	"subtaskTag": "Subtask",

@@ -133,8 +133,8 @@ describe("VercelAiGatewayHandler", () => {
 			apiKey: mockOptions.vercelAiGatewayApiKey,
 			defaultHeaders: expect.objectContaining({
 				"HTTP-Referer": "https://github.com/rendevteam/rencode",
-				"X-Title": "RENCODE",
-				"User-Agent": expect.stringContaining("ZooCode/"),
+				"X-Title": "Butterfly",
+				"User-Agent": expect.stringContaining("Butterfly/"),
 			}),
 			timeout: expect.any(Number),
 		})

@@ -193,7 +193,7 @@
 			"label": "¿Descubriste una vulnerabilidad?",
 			"link": "Sigue nuestro proceso de divulgación"
 		},
-		"community": "¿Quieres consejos o simplemente pasar el rato con otros usuarios de Ren Code? Únete a <redditLink>reddit.com/r/RENCODE</redditLink> o <discordLink>discord.gg/VxfP4Vx3gX</discordLink>",
+		"community": "Butterfly es un proyecto de rendev.",
 		"contactAndCommunity": "Contacto y Comunidad",
 		"manageSettings": "Gestionar Configuración",
 		"debugMode": {
@@ -201,22 +201,22 @@
 			"description": "Activa el modo de depuración para mostrar botones adicionales en el encabezado de la tarea que permitan ver el historial de conversación de la API y los mensajes de la UI como JSON formateado en archivos temporales."
 		},
 		"rooHistoryImport": {
-			"settingLabel": "Importar historial desde RenCode",
-			"cardTitle": "Historial de RenCode",
-			"cardDescription": "Copia las conversaciones guardadas de RenCode a Ren Code.",
+			"settingLabel": "Importar historial desde Roo Code",
+			"cardTitle": "Historial de Roo Code",
+			"cardDescription": "Copia las conversaciones guardadas de Roo Code a Butterfly.",
 			"statusImporting": "Importando historial",
 			"statusFailed": "Importación fallida",
 			"statusComplete": "Importación completada",
-			"buttonImporting": "Importando desde RenCode...",
-			"buttonIdle": "Importar historial desde RenCode",
+			"buttonImporting": "Importando desde Roo Code...",
+			"buttonIdle": "Importar historial desde Roo Code",
 			"summaryFailedWithFiles": "Se copiaron {{copied}} de {{total}} archivos antes de que se detuviera la importación.",
 			"summaryFailedNoFiles": "La importación se detuvo antes de copiar cualquier archivo.",
 			"summaryCopied": "{{copied}} de {{total}} archivos copiados",
 			"detailFailed": "Inicia un nuevo intento de importación para volver a intentarlo.",
 			"detailTasksImported_one": "Importado {{count}} de {{total}} historial de tareas.",
 			"detailTasksImported_other": "Importados {{count}} de {{total}} historiales de tareas.",
-			"detailPreparing": "Preparando la importación del historial de RenCode.",
-			"progressAriaLabel": "Progreso de importación del historial de RenCode"
+			"detailPreparing": "Preparando la importación del historial de Roo Code.",
+			"progressAriaLabel": "Progreso de importación del historial de Roo Code"
 		}
 	},
 	"slashCommands": {
@@ -255,7 +255,7 @@
 		"footer": "Usa comandos de barra para acceder rápidamente a indicaciones y flujos de trabajo frecuentemente utilizados."
 	},
 	"rules": {
-		"description": "Gestiona los archivos de reglas de Ren Code desde los directorios .rencode/rules globales y del espacio de trabajo. Crea reglas generales o específicas de modo sin navegar manualmente por carpetas de configuración.",
+		"description": "Gestiona los archivos de reglas de Butterfly desde los directorios .rencode/rules globales y del espacio de trabajo. Crea reglas generales o específicas de modo sin navegar manualmente por carpetas de configuración.",
 		"workspaceRules": "Reglas del espacio de trabajo",
 		"globalRules": "Reglas globales",
 		"noWorkspaceRules": "Aún no hay reglas en este proyecto.",
@@ -674,7 +674,7 @@
 			"draftModelDesc": "El modelo borrador debe ser de la misma familia de modelos para que la decodificación especulativa funcione correctamente.",
 			"selectDraftModel": "Seleccionar modelo borrador",
 			"noModelsFound": "No se encontraron modelos borrador. Asegúrese de que LM Studio esté ejecutándose con el Modo Servidor habilitado.",
-			"description": "LM Studio le permite ejecutar modelos localmente en su computadora. Para obtener instrucciones sobre cómo comenzar, consulte su <a>guía de inicio rápido</a>. También necesitará iniciar la función de <b>servidor local</b> de LM Studio para usarlo con esta extensión. <span>Nota:</span> Ren Code utiliza prompts complejos y funciona mejor con modelos Claude. Los modelos menos capaces pueden no funcionar como se espera."
+			"description": "LM Studio le permite ejecutar modelos localmente en su computadora. Para obtener instrucciones sobre cómo comenzar, consulte su <a>guía de inicio rápido</a>. También necesitará iniciar la función de <b>servidor local</b> de LM Studio para usarlo con esta extensión. <span>Nota:</span> Butterfly utiliza prompts complejos y funciona mejor con modelos Claude. Los modelos menos capaces pueden no funcionar como se espera."
 		},
 		"ollama": {
 			"baseUrl": "URL base (opcional)",
@@ -686,7 +686,7 @@
 			"thinking": "Activar razonamiento",
 			"thinkingHelp": "Activa el razonamiento nativo de Ollama para modelos de razonamiento (p. ej. qwen3, deepseek-r1). Cuando está activado, el razonamiento del modelo se transmite y se muestra por separado. Los modelos no compatibles ignorarán esta configuración.",
 			"description": "Ollama le permite ejecutar modelos localmente en su computadora. Para obtener instrucciones sobre cómo comenzar, consulte la guía de inicio rápido.",
-			"warning": "Nota: Ren Code utiliza prompts complejos y funciona mejor con modelos Claude. Los modelos menos capaces pueden no funcionar como se espera."
+			"warning": "Nota: Butterfly utiliza prompts complejos y funciona mejor con modelos Claude. Los modelos menos capaces pueden no funcionar como se espera."
 		},
 		"openRouter": {
 			"providerRouting": {
@@ -696,7 +696,7 @@
 			}
 		},
 		"customModel": {
-			"capabilities": "Configure las capacidades y precios para su modelo personalizado compatible con OpenAI. Tenga cuidado al especificar las capacidades del modelo, ya que pueden afectar cómo funciona Ren Code.",
+			"capabilities": "Configure las capacidades y precios para su modelo personalizado compatible con OpenAI. Tenga cuidado al especificar las capacidades del modelo, ya que pueden afectar cómo funciona Butterfly.",
 			"maxTokens": {
 				"label": "Tokens máximos de salida",
 				"description": "Número máximo de tokens que el modelo puede generar en una respuesta. (Especifique -1 para permitir que el servidor establezca los tokens máximos.)"
@@ -773,9 +773,9 @@
 			"maxTokensDescription": "Número máximo de tokens de salida para las respuestas de Claude Code. El valor predeterminado es 8000."
 		},
 		"zooGateway": {
-			"account": "Cuenta de Ren Code",
-			"signInButton": "Iniciar sesión en Ren Code",
-			"signInDescription": "Inicia sesión para usar Ren Gateway con tu cuenta",
+			"account": "Cuenta de Butterfly",
+			"signInButton": "Iniciar sesión en Butterfly",
+			"signInDescription": "Inicia sesión para usar Butterfly Gateway con tu cuenta",
 			"authenticated": "Autenticado",
 			"authenticatedAs": "Autenticado como {{name}}"
 		}
@@ -1004,9 +1004,9 @@
 			"description": "Activa para heredar variables de entorno del proceso padre de VS Code. <0>Más información</0>"
 		},
 		"profile": {
-			"label": "Perfil de terminal de Ren Code",
+			"label": "Perfil de terminal de Butterfly",
 			"followVscode": "Siguiendo el perfil de VS Code (recomendado)",
-			"description": "De forma predeterminada, Ren Code usa la shell que VS Code tiene configurada. Selecciona un perfil de shell de la lista para elegir un perfil de shell con ruta expuesto por VS Code. Los perfiles solo de fuente (p. ej., la entrada integrada de PowerShell) no se pueden listar aquí. <0>Más información</0>",
+			"description": "De forma predeterminada, Butterfly usa la shell que VS Code tiene configurada. Selecciona un perfil de shell de la lista para elegir un perfil de shell con ruta expuesto por VS Code. Los perfiles solo de fuente (p. ej., la entrada integrada de PowerShell) no se pueden listar aquí. <0>Más información</0>",
 			"configureButton": "Elegir perfil predeterminado en VS Code",
 			"noProfiles": "(no se encontraron perfiles con ruta en terminal.integrated.profiles)"
 		}
@@ -1135,7 +1135,7 @@
 		}
 	},
 	"modelPicker": {
-		"automaticFetch": "La extensión obtiene automáticamente la lista más reciente de modelos disponibles en <serviceLink>{{serviceName}}</serviceLink>. Si no está seguro de qué modelo elegir, Ren Code funciona mejor con <defaultModelLink>{{defaultModelId}}</defaultModelLink>. También puede buscar \"free\" para opciones sin costo actualmente disponibles.",
+		"automaticFetch": "La extensión obtiene automáticamente la lista más reciente de modelos disponibles en <serviceLink>{{serviceName}}</serviceLink>. Si no está seguro de qué modelo elegir, Butterfly funciona mejor con <defaultModelLink>{{defaultModelId}}</defaultModelLink>. También puede buscar \"free\" para opciones sin costo actualmente disponibles.",
 		"label": "Modelo",
 		"searchPlaceholder": "Buscar",
 		"noMatchFound": "No se encontraron coincidencias",
@@ -1170,7 +1170,7 @@
 		"modelNotAllowed": "El modelo '{{model}}' no está permitido para el proveedor '{{provider}}' por su organización",
 		"profileInvalid": "Este perfil contiene un proveedor o modelo que no está permitido por su organización",
 		"qwenCodeOauthPath": "Debes proporcionar una ruta válida de credenciales OAuth",
-		"zooGatewaySignIn": "Inicia sesión en Ren Code para usar Ren Gateway."
+		"zooGatewaySignIn": "Inicia sesión en Butterfly para usar Butterfly Gateway."
 	},
 	"placeholders": {
 		"apiKey": "Ingrese clave API...",
@@ -1235,7 +1235,7 @@
 		},
 		"chatFontSize": {
 			"label": "Tamaño de fuente del chat",
-			"description": "Establece el tamaño de fuente (en píxeles) del chat de Ren Code. Déjalo en el valor predeterminado para que coincida con el tamaño de fuente de VS Code.",
+			"description": "Establece el tamaño de fuente (en píxeles) del chat de Butterfly. Déjalo en el valor predeterminado para que coincida con el tamaño de fuente de VS Code.",
 			"reset": "Usar el valor predeterminado de VS Code"
 		},
 		"autoCloseZooOpenedFiles": {

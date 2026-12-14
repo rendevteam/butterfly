@@ -59,7 +59,7 @@
 		"ui": "UI",
 		"experimental": "Experimental",
 		"language": "Language",
-		"about": "About RENCODE",
+		"about": "About Butterfly",
 		"autocomplete": "Autocomplete",
 		"personalization": "Personalization",
 		"webSearch": "Web Search",
@@ -193,7 +193,7 @@
 			"label": "Discovered a vulnerability?",
 			"link": "Follow our disclosure process"
 		},
-		"community": "Want tips or to just hang out with other RENCODE users? Join <redditLink>reddit.com/r/RENCODE</redditLink> or <discordLink>discord.gg/VxfP4Vx3gX</discordLink>",
+		"community": "Butterfly is a rendev project.",
 		"contactAndCommunity": "Contact & Community",
 		"manageSettings": "Manage Settings",
 		"debugMode": {
@@ -201,22 +201,22 @@
 			"description": "Enable debug mode to show additional buttons in the task header for viewing API conversation history and UI messages as prettified JSON in temporary files."
 		},
 		"rooHistoryImport": {
-			"settingLabel": "Import history from RenCode",
-			"cardTitle": "RenCode history",
-			"cardDescription": "Copy saved RenCode conversations into RENCODE.",
+			"settingLabel": "Import history from Roo Code",
+			"cardTitle": "Roo Code history",
+			"cardDescription": "Copy saved Roo Code conversations into Butterfly.",
 			"statusImporting": "Importing history",
 			"statusFailed": "Import failed",
 			"statusComplete": "Import complete",
-			"buttonImporting": "Importing from RenCode...",
-			"buttonIdle": "Import history from RenCode",
+			"buttonImporting": "Importing from Roo Code...",
+			"buttonIdle": "Import history from Roo Code",
 			"summaryFailedWithFiles": "{{copied}} of {{total}} files copied before the import stopped.",
 			"summaryFailedNoFiles": "The import stopped before any files were copied.",
 			"summaryCopied": "{{copied}} of {{total}} files copied",
 			"detailFailed": "Start a new import attempt to try again.",
 			"detailTasksImported_one": "Imported {{count}} of {{total}} task history.",
 			"detailTasksImported_other": "Imported {{count}} of {{total}} task histories.",
-			"detailPreparing": "Preparing RenCode history import.",
-			"progressAriaLabel": "RenCode history import progress"
+			"detailPreparing": "Preparing Roo Code history import.",
+			"progressAriaLabel": "Roo Code history import progress"
 		}
 	},
 	"slashCommands": {
@@ -255,7 +255,7 @@
 		"footer": "Use slash commands for quick access to frequently used prompts and workflows."
 	},
 	"rules": {
-		"description": "Manage RENCODE rule files from global and workspace .rencode/rules directories. Create general rules or mode-specific rules without manually browsing configuration folders.",
+		"description": "Manage Butterfly rule files from global and workspace .rencode/rules directories. Create general rules or mode-specific rules without manually browsing configuration folders.",
 		"workspaceRules": "Workspace Rules",
 		"globalRules": "Global Rules",
 		"noWorkspaceRules": "No rules in this project yet.",
@@ -364,7 +364,7 @@
 		},
 		"chatFontSize": {
 			"label": "Chat font size",
-			"description": "Set the font size (in pixels) for the RENCODE chat. Leave at the default to match VS Code's font size.",
+			"description": "Set the font size (in pixels) for the Butterfly chat. Leave at the default to match VS Code's font size.",
 			"reset": "Use VS Code default"
 		},
 		"autoCloseZooOpenedFiles": {
@@ -762,7 +762,7 @@
 			"draftModelDesc": "Draft model must be from the same model family for speculative decoding to work correctly.",
 			"selectDraftModel": "Select Draft Model",
 			"noModelsFound": "No draft models found. Please ensure LM Studio is running with Server Mode enabled.",
-			"description": "LM Studio allows you to run models locally on your computer. For instructions on how to get started, see their <a>quickstart guide</a>. You will also need to start LM Studio's <b>local server</b> feature to use it with this extension. <span>Note:</span> RENCODE uses complex prompts and works best with Claude models. Less capable models may not work as expected."
+			"description": "LM Studio allows you to run models locally on your computer. For instructions on how to get started, see their <a>quickstart guide</a>. You will also need to start LM Studio's <b>local server</b> feature to use it with this extension. <span>Note:</span> Butterfly uses complex prompts and works best with Claude models. Less capable models may not work as expected."
 		},
 		"ollama": {
 			"baseUrl": "Base URL (optional)",
@@ -774,7 +774,7 @@
 			"thinking": "Enable Thinking",
 			"thinkingHelp": "Enable Ollama's native thinking for reasoning models (e.g. qwen3, deepseek-r1). When enabled, the model's reasoning is streamed and displayed separately. Unsupported models will ignore this setting.",
 			"description": "Ollama allows you to run models locally on your computer. For instructions on how to get started, see their quickstart guide.",
-			"warning": "Note: RENCODE uses complex prompts and works best with Claude models. Less capable models may not work as expected."
+			"warning": "Note: Butterfly uses complex prompts and works best with Claude models. Less capable models may not work as expected."
 		},
 		"openRouter": {
 			"providerRouting": {
@@ -784,14 +784,14 @@
 			}
 		},
 		"zooGateway": {
-			"account": "RENCODE Account",
-			"signInButton": "Sign in to RENCODE",
-			"signInDescription": "Sign in to use Ren Gateway with your account",
+			"account": "Butterfly Account",
+			"signInButton": "Sign in to Butterfly",
+			"signInDescription": "Sign in to use Butterfly Gateway with your account",
 			"authenticated": "Authenticated",
 			"authenticatedAs": "Authenticated as {{name}}"
 		},
 		"customModel": {
-			"capabilities": "Configure the capabilities and pricing for your custom OpenAI-compatible model. Be careful when specifying the model capabilities, as they can affect how RENCODE performs.",
+			"capabilities": "Configure the capabilities and pricing for your custom OpenAI-compatible model. Be careful when specifying the model capabilities, as they can affect how Butterfly performs.",
 			"maxTokens": {
 				"label": "Max Output Tokens",
 				"description": "Maximum number of tokens the model can generate in a response. (Specify -1 to allow the server to set the max tokens.)"
@@ -1092,11 +1092,11 @@
 			"description": "Turn this on to inherit environment variables from the parent VS Code process. <0>Learn more</0>"
 		},
 		"profile": {
-			"label": "Shell for RENCODE",
+			"label": "Shell for Butterfly",
 			"followVscode": "Follow VS Code profile (recommended)",
 			"configureButton": "Choose default profile in VS Code",
 			"noProfiles": "(no path-based profiles found in terminal.integrated.profiles)",
-			"description": "RENCODE uses the shell configured in VS Code by default. Select a specific terminal profile to override this. Only path-based profiles from terminal.integrated.profiles are listed here. <0>Learn more</0>"
+			"description": "Butterfly uses the shell configured in VS Code by default. Select a specific terminal profile to override this. Only path-based profiles from terminal.integrated.profiles are listed here. <0>Learn more</0>"
 		}
 	},
 	"advancedSettings": {
@@ -1223,7 +1223,7 @@
 		}
 	},
 	"modelPicker": {
-		"automaticFetch": "The extension automatically fetches the latest list of models available on <serviceLink>{{serviceName}}</serviceLink>. If you're unsure which model to choose, RENCODE works best with <defaultModelLink>{{defaultModelId}}</defaultModelLink>. You can also try searching \"free\" for no-cost options currently available.",
+		"automaticFetch": "The extension automatically fetches the latest list of models available on <serviceLink>{{serviceName}}</serviceLink>. If you're unsure which model to choose, Butterfly works best with <defaultModelLink>{{defaultModelId}}</defaultModelLink>. You can also try searching \"free\" for no-cost options currently available.",
 		"label": "Model",
 		"searchPlaceholder": "Search",
 		"noMatchFound": "No match found",
@@ -1258,7 +1258,7 @@
 		"modelNotAllowed": "Model '{{model}}' is not allowed for provider '{{provider}}' by your organization",
 		"profileInvalid": "This profile contains a provider or model that is not allowed by your organization",
 		"qwenCodeOauthPath": "You must provide a valid OAuth credentials path.",
-		"zooGatewaySignIn": "Sign in to RENCODE to use Ren Gateway."
+		"zooGatewaySignIn": "Sign in to Butterfly to use Butterfly Gateway."
 	},
 	"placeholders": {
 		"apiKey": "Enter API Key...",

@@ -84,7 +84,7 @@ describe("OpenRouterEmbedder", () => {
 				apiKey: mockApiKey,
 				defaultHeaders: {
 					"HTTP-Referer": "https://github.com/rendevteam/rencode",
-					"X-Title": "RENCODE",
+					"X-Title": "Butterfly",
 				},
 			})
 		})

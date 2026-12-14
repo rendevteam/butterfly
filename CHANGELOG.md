@@ -1,5 +1,48 @@
 # CHANGELOG
 
+## [0.0.68] — 13/12/2026
+
+### 🦋 Logo de Butterfly en la bienvenida y nombre unificado en toda la interfaz (C31)
+
+**C31.01 — Vista de bienvenida con el logo y el nombre de Butterfly.**
+
+- **Logo:** La vista de inicio muestra el logo de Butterfly (64 px, fundido suave de entrada, sin animación con «reducir movimiento»). SVG en línea con la geometría de `assets/icons/icon.svg` y colores desde variables `--rencode-logo-*`: cuerpo claro en tema oscuro y cuerpo oscuro en tema claro. IDs de degradados únicos por instancia (`useId`). Solo aparece con `showLogo`; la pantalla vacía del chat no cambia.
+- **Texto:** «Butterfly es tu agente de programación en VS Code: planifica, escribe código, depura y ejecuta tareas contigo, paso a paso.» (EN: «Butterfly is your coding agent in VS Code: it plans, writes code, debugs and runs tasks with you, step by step.»). Reemplaza el texto heredado que hablaba de «Modos integrados y extensibles» y decía RENCODE.
+
+**C31.02 — Nombre Butterfly en todos los textos visibles.**
+
+Se reemplazan RENCODE, RenCode y Ren Code por Butterfly en todo texto que ve quien usa la extensión:
+
+- **i18n** de la interfaz y de la extensión (ES + EN) y `package.nls` (ruta de ejemplo `D:\ButterflyStorage`, descripción de correcciones rápidas).
+- **VS Code:** título del panel y del webview, nombre de la terminal, etiqueta de la vista de diferencias (`Original ↔ Butterfly Changes`), canales de salida, barra de estado del autocompletado y acciones «Explicar / Corregir / Mejorar con Butterfly».
+- **Mensajes de error** (LM Studio, VS Code LM API, eliminación del router) y prefijo de logs `Butterfly <Language Model API>`.
+- **Identificación ante terceros:** `X-Title` y `User-Agent` hacia los proveedores, `userAgentAppId` de Bedrock, nombre del cliente MCP (OAuth), autor de los checkpoints.
+- **Metadatos:** schema de modos personalizados, descripciones de `packages/core`, `packages/ipc` y `packages/types`, scripts de instalación y contenido del marketplace de modos.
+- **Importación de historial:** los textos ahora nombran a Roo Code, que es el origen real de esas conversaciones.
+- **«Acerca de»:** el texto de comunidad (enlaces a Reddit y Discord sin destino configurado) pasa a «Butterfly es un proyecto de rendev.».
+- **Tareas recientes:** corregida la errata «Renómbrolas» → «Renómbralas»; el texto en inglés ahora dice lo mismo que el español.
+
+Sin cambios en identificadores internos (`@ren-code/*`, `--rencode-*`, funciones `ZooCode*`), variables de entorno `RENCODE_AUTOCOMPLETE_*`, la carpeta `.rencode/rules` ni comentarios. Tests actualizados a los textos nuevos; sin fallas nuevas respecto de 0.0.67.
+
+**Archivos:** 97 en `src/`, `webview-ui/`, `packages/`, `schemas/` y `scripts/` (C31.02), más `webview-ui/src/components/welcome/RooHero.tsx`, `WelcomeViewProvider.tsx`, `webview-ui/src/index.css` y `welcome.json` ES/EN (C31.01).
+
+## [0.0.67] — 28/11/2026
+
+### 🗑️ Botón "Borrar todos los chats" en la vista de tareas recientes (C30.01)
+
+**C30.01 — Botón de basura para borrar todos los chats.**
+
+Nuevo botón de basura (ícono `Trash2`) en la vista de tareas recientes (preview de la pantalla de chat), ubicado debajo de la lista de tareas. Al hacer clic, abre un diálogo de confirmación que permite borrar todas las tareas de una sola vez.
+
+- **Ubicación:** Debajo de la lista de tareas en la preview (solo visible cuando hay tareas).
+- **Confirmación:** Reutiliza `BatchDeleteTaskDialog` existente (mismo diálogo que el borrado por selección en la vista completa de historial).
+- **Acción:** Envía `deleteMultipleTasksWithIds` con todos los IDs de tareas visibles.
+- **i18n:** Key `history:deleteAllTasks` (ES: "Borrar todos los chats" / EN: "Delete all chats").
+
+100% frontend.
+
+**Archivos:** `webview-ui/src/components/history/HistoryPreview.tsx`, `webview-ui/src/i18n/locales/es/history.json`, `webview-ui/src/i18n/locales/en/history.json`.
+
 ## [0.0.66] — 14/11/2026
 
 ### 🔧 Supresión de spam de errores en handlePartial + EACCES accionable (C29.01)

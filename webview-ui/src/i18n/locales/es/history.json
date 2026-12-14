@@ -49,6 +49,7 @@
 		"mostRelevant": "Más relevantes"
 	},
 	"viewAllHistory": "Ver todo",
+	"deleteAllTasks": "Borrar todos los chats",
 	"subtasks_one": "{{count}} subtarea",
 	"subtasks_other": "{{count}} subtareas",
 	"subtaskTag": "Subtarea",
