@@ -21,7 +21,11 @@ La extensión traía fijos una URL de la red local y una API key del servicio `p
 **C32.03 — Licencia y README.**
 
 - `LICENSE`: se restituye el aviso «Copyright 2025 Roo Code, Inc.», que Apache 2.0 exige conservar, junto a «Copyright 2026 rendev».
-- `README.md`: título «Butterfly», enlace al Marketplace de la versión estable, clon desde `rendevteam/rencode`, licencia Apache 2.0 (decía MIT) con mención a Roo Code, y cifras del prompt de sistema según la medición del 13/12/2026.
+- `README.md`: título «Butterfly», enlace al Marketplace de la versión estable, clon desde `rendevteam/butterfly`, licencia Apache 2.0 (decía MIT) con mención a Roo Code, y cifras del prompt de sistema según la medición del 13/12/2026.
+
+**C32.04 — Repositorio público `rendevteam/butterfly`.**
+
+El repositorio de producción se renombró de `rendevteam/rencode` a `rendevteam/butterfly` y es público (GitHub redirige el nombre anterior). Se actualizan el enlace `GITHUB_REPO` de la interfaz, la cabecera `HTTP-Referer` hacia los proveedores (y sus pruebas), las plantillas de issues, `CONTRIBUTING.md` (EN/ES), `locales/es/README.md`, el `repository.url` de producción y la misma cabecera en `src/dist-cli/cli.mjs` (sin recompilar).
 
 ## [0.0.68] — 13/12/2026
 

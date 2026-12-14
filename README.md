@@ -64,8 +64,8 @@ Tu IA agéntica, más fácil. Extensión de VS Code que genera código, refactor
 ## Desarrollo
 
 ```bash
-git clone https://github.com/rendevteam/rencode.git
-cd rencode
+git clone https://github.com/rendevteam/butterfly.git
+cd butterfly
 pnpm install
 pnpm install:vsix
 ```

@@ -116,7 +116,7 @@ describe("OpenRouterHandler", () => {
 			baseURL: "https://openrouter.ai/api/v1",
 			apiKey: mockOptions.openRouterApiKey,
 			defaultHeaders: {
-				"HTTP-Referer": "https://github.com/rendevteam/rencode",
+				"HTTP-Referer": "https://github.com/rendevteam/butterfly",
 				"X-Title": "Butterfly",
 				"User-Agent": `Butterfly/${Package.version}`,
 			},

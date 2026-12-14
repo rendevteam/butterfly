@@ -184,7 +184,7 @@ describe("ZooGatewayHandler", () => {
 				baseURL: "https://staging.example.com/api/gateway/v1",
 				apiKey: mockOptions.zooSessionToken,
 				defaultHeaders: expect.objectContaining({
-					"HTTP-Referer": "https://github.com/rendevteam/rencode",
+					"HTTP-Referer": "https://github.com/rendevteam/butterfly",
 					"X-Title": "Butterfly",
 					"X-Zoo-Editor": "vscode",
 					"X-Zoo-Extension-Version": Package.version,

@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Thank you for your report! Please search existing issues first:
-        https://github.com/rendevteam/rencode/issues
+        https://github.com/rendevteam/butterfly/issues
 
   - type: textarea
     id: problem

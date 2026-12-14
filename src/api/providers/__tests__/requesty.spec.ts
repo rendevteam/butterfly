@@ -98,7 +98,7 @@ describe("RequestyHandler", () => {
 			baseURL: "https://router.requesty.ai/v1",
 			apiKey: mockOptions.requestyApiKey,
 			defaultHeaders: {
-				"HTTP-Referer": "https://github.com/rendevteam/rencode",
+				"HTTP-Referer": "https://github.com/rendevteam/butterfly",
 				"X-Title": "Butterfly",
 				"User-Agent": `Butterfly/${Package.version}`,
 			},
@@ -114,7 +114,7 @@ describe("RequestyHandler", () => {
 			baseURL: "https://custom.requesty.ai/v1",
 			apiKey: mockOptions.requestyApiKey,
 			defaultHeaders: {
-				"HTTP-Referer": "https://github.com/rendevteam/rencode",
+				"HTTP-Referer": "https://github.com/rendevteam/butterfly",
 				"X-Title": "Butterfly",
 				"User-Agent": `Butterfly/${Package.version}`,
 			},

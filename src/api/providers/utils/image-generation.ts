@@ -70,7 +70,7 @@ export async function generateImageWithProvider(options: ImageGenerationOptions)
 			headers: {
 				Authorization: `Bearer ${authToken}`,
 				"Content-Type": "application/json",
-				"HTTP-Referer": "https://github.com/rendevteam/rencode",
+				"HTTP-Referer": "https://github.com/rendevteam/butterfly",
 				"X-Title": "Butterfly",
 			},
 			body: JSON.stringify({
@@ -216,7 +216,7 @@ export async function generateImageWithImagesApi(options: ImagesApiOptions): Pro
 			headers: {
 				Authorization: `Bearer ${authToken}`,
 				"Content-Type": "application/json",
-				"HTTP-Referer": "https://github.com/rendevteam/rencode",
+				"HTTP-Referer": "https://github.com/rendevteam/butterfly",
 				"X-Title": "Butterfly",
 			},
 			body: JSON.stringify(requestBody),

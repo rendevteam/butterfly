@@ -66,7 +66,7 @@ Mention alignment with these areas in your PRs.
 
 All contributions start with a GitHub Issue using our skinny templates.
 
-- **Check existing issues**: Search [GitHub Issues](https://github.com/rendevteam/rencode/issues).
+- **Check existing issues**: Search [GitHub Issues](https://github.com/rendevteam/butterfly/issues).
 - **Create an issue** using:
     - **Enhancements:** "Enhancement Request" template (plain language focused on user benefit).
     - **Bugs:** "Bug Report" template (minimal repro + expected vs actual + version).
@@ -75,17 +75,17 @@ All contributions start with a GitHub Issue using our skinny templates.
 
 ### Deciding What to Work On
 
-- Check the [GitHub Issues page](https://github.com/rendevteam/rencode/issues) for issues.
+- Check the [GitHub Issues page](https://github.com/rendevteam/butterfly/issues) for issues.
 - For docs, visit [RENCODE Docs](https://github.com/rendevteam/rencode-Docs).
 
 ### Reporting Bugs
 
 - Check for existing reports first.
-- Create a new bug using the ["Bug Report" template](https://github.com/rendevteam/rencode/issues/new/choose) with:
+- Create a new bug using the ["Bug Report" template](https://github.com/rendevteam/butterfly/issues/new/choose) with:
     - Clear, numbered reproduction steps
     - Expected vs actual result
     - RENCODE version (required); API provider/model if relevant
-- **Security issues**: Report privately via [security advisories](https://github.com/rendevteam/rencode/security/advisories/new).
+- **Security issues**: Report privately via [security advisories](https://github.com/rendevteam/butterfly/security/advisories/new).
 
 ## Development & Submission Process
 

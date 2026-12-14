@@ -71,7 +71,7 @@ Mencione la alineación con estas áreas en sus solicitudes de extracción.
 
 Todas las contribuciones comienzan con una incidencia de GitHub utilizando nuestras plantillas simplificadas.
 
-- **Compruebe las incidencias existentes**: busque en [Incidencias de GitHub](https://github.com/rendevteam/rencode/issues).
+- **Compruebe las incidencias existentes**: busque en [Incidencias de GitHub](https://github.com/rendevteam/butterfly/issues).
 - **Cree una incidencia** utilizando:
     - **Mejoras:** plantilla "Solicitud de mejora" (lenguaje sencillo centrado en el beneficio del usuario).
     - **Errores:** plantilla "Informe de error" (reproducción mínima + esperado vs. real + versión).
@@ -80,17 +80,17 @@ Todas las contribuciones comienzan con una incidencia de GitHub utilizando nuest
 
 ### Decidir en qué trabajar
 
-- Consulta la [página de GitHub Issues](https://github.com/rendevteam/rencode/issues) para ver las issues.
+- Consulta la [página de GitHub Issues](https://github.com/rendevteam/butterfly/issues) para ver las issues.
 - Para la documentación, visite [Documentos de RENCODE](https://github.com/rendevteam/rencode-Docs).
 
 ### Informar de errores
 
 - Compruebe primero si existen informes.
-- Cree un nuevo error utilizando la [plantilla "Informe de error"](https://github.com/rendevteam/rencode/issues/new/choose) con:
+- Cree un nuevo error utilizando la [plantilla "Informe de error"](https://github.com/rendevteam/butterfly/issues/new/choose) con:
     - Pasos de reproducción claros y numerados
     - Resultado esperado vs. real
     - Versión de RENCODE (obligatorio); proveedor/modelo de API si es relevante
-- **Problemas de seguridad**: informe de forma privada a través de [avisos de seguridad](https://github.com/rendevteam/rencode/security/advisories/new).
+- **Problemas de seguridad**: informe de forma privada a través de [avisos de seguridad](https://github.com/rendevteam/butterfly/security/advisories/new).
 
 ## Proceso de desarrollo y envío
 

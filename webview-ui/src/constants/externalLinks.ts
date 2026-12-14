@@ -1,5 +1,5 @@
 export const EXTERNAL_LINKS = {
-	GITHUB_REPO: "https://github.com/rendevteam/rencode",
+	GITHUB_REPO: "https://github.com/rendevteam/butterfly",
 	// C21.01: placeholders hasta configurar el flujo de issues
 	GITHUB_ISSUES: "#",
 	BUG_REPORT: "#",

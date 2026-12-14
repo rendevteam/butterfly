@@ -555790,7 +555790,7 @@ var init_openrouter2 = __esm({
             baseURL: this.baseUrl,
             apiKey,
             defaultHeaders: {
-              "HTTP-Referer": "https://github.com/rendevteam/rencode",
+              "HTTP-Referer": "https://github.com/rendevteam/butterfly",
               "X-Title": "RENCODE"
             }
           });
@@ -607004,7 +607004,7 @@ init_model_params();
 // src/api/providers/constants.ts
 init_package2();
 var DEFAULT_HEADERS = {
-  "HTTP-Referer": "https://github.com/rendevteam/rencode",
+  "HTTP-Referer": "https://github.com/rendevteam/butterfly",
   "X-Title": "RENCODE",
   "User-Agent": `ZooCode/${Package.version}`
 };
@@ -665628,7 +665628,7 @@ async function generateImageWithProvider(options2) {
       headers: {
         Authorization: `Bearer ${authToken}`,
         "Content-Type": "application/json",
-        "HTTP-Referer": "https://github.com/rendevteam/rencode",
+        "HTTP-Referer": "https://github.com/rendevteam/butterfly",
         "X-Title": "RENCODE"
       },
       body: JSON.stringify({
