@@ -67,7 +67,7 @@ export const mentionRegexGlobal = new RegExp(mentionRegex.source, "g")
 // Regex to match command mentions like /command-name anywhere in text
 export const commandRegexGlobal = /(?:^|\s)\/([a-zA-Z0-9_\.-]+)(?=\s|$)/g
 
-// C26.01 (2026-11-03): rutas absolutas con 2+ segmentos (ej. /opt/directiva/directiva-maestra.md).
+// C26.01 (2026-11-03): rutas absolutas con 2+ segmentos (ej. /home/usuario/proyecto/notas.md).
 // El requisito de 2+ segmentos las separa de los comandos de barra (1 segmento, commandRegexGlobal):
 // /comando → chip de comando; /a/b → chip de ruta (sin solapamiento). El lookahead final excluye
 // puntuación de cierre (.,;:!? ) cuando va seguida de espacio o fin de texto, para que la prosa

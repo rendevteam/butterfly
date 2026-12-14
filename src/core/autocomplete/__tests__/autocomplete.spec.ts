@@ -38,7 +38,7 @@ describe("resolveAutocompleteConfig", () => {
 	it("applies saved values over defaults", () => {
 		const config = resolveAutocompleteConfig({
 			enabled: true,
-			baseUrl: "https://ada.rendev.cl/v1",
+			baseUrl: "https://llm.example.com/v1",
 			apiKey: "secret",
 			modelId: "qwen2.5-coder:7b",
 			context: {
@@ -48,7 +48,7 @@ describe("resolveAutocompleteConfig", () => {
 			},
 		})
 		expect(config.enabled).toBe(true)
-		expect(config.baseUrl).toBe("https://ada.rendev.cl/v1")
+		expect(config.baseUrl).toBe("https://llm.example.com/v1")
 		expect(config.apiKey).toBe("secret")
 		expect(config.modelId).toBe("qwen2.5-coder:7b")
 		expect(config.includeRecentMessages).toBe(true)

@@ -861,7 +861,14 @@ export const webviewMessageHandler = async (
 		case "testPrefillConnection": {
 			try {
 				const values = message.values as { url?: string; apiKey?: string }
-				const url = (values.url?.trim() || "http://192.168.100.190:19010").replace(/\/+$/, "")
+				const url = (values.url?.trim() ?? "").replace(/\/+$/, "")
+				if (!url) {
+					provider.postMessageToWebview({
+						type: "prefillTestResponse",
+						prefillTestResult: { success: false, message: "URL vacía / Empty URL" },
+					})
+					break
+				}
 				const apiKey = values.apiKey?.trim() || undefined
 
 				const headers: Record<string, string> = { Accept: "application/json" }

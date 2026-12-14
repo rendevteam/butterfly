@@ -2,8 +2,8 @@
  * C22.01 (2026-10-28): PrefillProgressMonitor
  * C22.02 (2026-10-29): Migrado a modo HTTP — consume el servicio prefill-monitor.
  *
- * El monitor hace polling HTTP al servicio `prefill-monitor` (Python/Docker en
- * /opt/production/prefill-monitor) que expone el estado del prefill del
+ * El monitor hace polling HTTP al servicio `prefill-monitor` (Python/Docker)
+ * que expone el estado del prefill del
  * llama-server como JSON.
  *
  * Flujo:
@@ -16,7 +16,7 @@
 import type { PrefillProgress } from "@ren-code/types"
 
 export interface PrefillMonitorOptions {
-	/** URL base del servicio prefill-monitor (ej: https://prefill.rendev.cl). */
+	/** URL base del servicio prefill-monitor (ej: https://prefill.example.com). */
 	url: string
 	/** API key para autenticación (Bearer token). Opcional. */
 	apiKey?: string

@@ -367,8 +367,8 @@ export const globalSettingsSchema = z.object({
 	/**
 	 * C22.02 (2026-10-29): URL del servicio prefill-monitor.
 	 * El servicio expone el estado del prefill del llama-server vía HTTP.
-	 * Si está vacío/nulo, se usa el default (http://192.168.100.190:19010).
-	 * @default undefined (usa default LAN)
+	 * Si está vacío/nulo, el monitor del prefill no se activa.
+	 * @default undefined
 	 */
 	prefillServiceUrl: z.string().nullish(),
 

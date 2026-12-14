@@ -176,12 +176,12 @@ describe("ZooGatewayHandler", () => {
 		it("initializes OpenAI with Zoo enrichment headers and session token", () => {
 			const handler = new ZooGatewayHandler({
 				...mockOptions,
-				zooGatewayBaseUrl: "https://staging.butterfly.rendev.cl/api/gateway/v1",
+				zooGatewayBaseUrl: "https://staging.example.com/api/gateway/v1",
 			})
 
 			expect(handler).toBeInstanceOf(ZooGatewayHandler)
 			expect(OpenAI).toHaveBeenCalledWith({
-				baseURL: "https://staging.butterfly.rendev.cl/api/gateway/v1",
+				baseURL: "https://staging.example.com/api/gateway/v1",
 				apiKey: mockOptions.zooSessionToken,
 				defaultHeaders: expect.objectContaining({
 					"HTTP-Referer": "https://github.com/rendevteam/rencode",

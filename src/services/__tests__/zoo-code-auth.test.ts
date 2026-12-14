@@ -184,9 +184,9 @@ describe("zoo-code-auth", () => {
 
 		it("respects ZOO_CODE_BASE_URL", () => {
 			const originalEnv = process.env.ZOO_CODE_BASE_URL
-			process.env.ZOO_CODE_BASE_URL = "https://staging.butterfly.rendev.cl"
+			process.env.ZOO_CODE_BASE_URL = "https://staging.example.com"
 
-			expect(getZooCodeBaseUrl()).toBe("https://staging.butterfly.rendev.cl")
+			expect(getZooCodeBaseUrl()).toBe("https://staging.example.com")
 
 			if (originalEnv) {
 				process.env.ZOO_CODE_BASE_URL = originalEnv

@@ -74,7 +74,7 @@ export const PrefillSettings = ({
 	}
 
 	const handleTest = () => {
-		const url = prefillServiceUrl?.trim() || "http://192.168.100.190:19010"
+		const url = prefillServiceUrl?.trim() || ""
 		const apiKey = prefillServiceApiKey?.trim() || undefined
 
 		setTestResult({ status: "testing" })

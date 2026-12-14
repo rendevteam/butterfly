@@ -3949,7 +3949,7 @@ describe("ClineProvider - Comprehensive Edit/Delete Edge Cases", () => {
 					listConfig: vi.fn().mockResolvedValue([{ name: "Zoo Gateway", apiProvider: "zoo-gateway" }]),
 					getProfile: vi.fn().mockResolvedValue({
 						zooSessionToken: "current-token",
-						zooGatewayBaseUrl: "https://staging.butterfly.rendev.cl/api/gateway/v1",
+						zooGatewayBaseUrl: "https://staging.example.com/api/gateway/v1",
 					}),
 				}
 

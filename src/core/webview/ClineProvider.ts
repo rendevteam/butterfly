@@ -3021,20 +3021,19 @@ export class ClineProvider
 	/**
 		* C22.02 (2026-10-29): Resuelve la configuración del servicio prefill-monitor.
 		*
-		* URL: si `prefillServiceUrl` está configurado, se usa. Si no, default LAN.
-		* API Key: si `prefillServiceApiKey` está configurado, se envía como Bearer.
+		* URL y API key salen solo de Settings (`prefillServiceUrl`, `prefillServiceApiKey`).
+		* C32.01: sin valores por defecto; si no hay URL configurada, el monitor no arranca.
 		*/
-	private async resolvePrefillConfig(): Promise<{ url: string; apiKey?: string; pollMs: number }> {
+	private async resolvePrefillConfig(): Promise<{ url?: string; apiKey?: string; pollMs: number }> {
 		try {
 			const state = await this.getState()
 			return {
-				url: state?.prefillServiceUrl || "http://192.168.100.190:19010",
-				// C22.06 (2026-10-29): Default API key — el servicio requiere auth Bearer.
-				apiKey: state?.prefillServiceApiKey || "sk-prefill-2026",
+				url: state?.prefillServiceUrl?.trim() || undefined,
+				apiKey: state?.prefillServiceApiKey?.trim() || undefined,
 				pollMs: state?.prefillPollMs ?? 500,
 			}
 		} catch {
-			return { url: "http://192.168.100.190:19010", apiKey: "sk-prefill-2026", pollMs: 500 }
+			return { pollMs: 500 }
 		}
 	}
 
@@ -3047,6 +3046,9 @@ export class ClineProvider
 			return
 		}
 		const { url, apiKey, pollMs } = await this.resolvePrefillConfig()
+		if (!url) {
+			return
+		}
 		this.prefillMonitor = new PrefillProgressMonitor({
 			url,
 			apiKey,

@@ -1,5 +1,28 @@
 # CHANGELOG
 
+## [0.0.69] — 13/12/2026
+
+### 🔒 Limpieza de datos internos antes de publicar el repositorio (C32)
+
+**C32.01 — Monitor del prefill sin valores por defecto.**
+
+La extensión traía fijos una URL de la red local y una API key del servicio `prefill-monitor`. Se quitaron: el monitor solo se activa si se configura una URL en Settings → Prefill, y la API key se envía solo si se configura. «Probar conexión» con la URL vacía responde con un error en lugar de usar una dirección interna. La key anterior se rotó en el servicio, así que la que quedó en versiones publicadas ya no sirve.
+
+- **Archivos:** `src/core/webview/ClineProvider.ts` (`resolvePrefillConfig`, `startPrefillMonitor`), `src/core/webview/webviewMessageHandler.ts` (`testPrefillConnection`), `webview-ui/src/components/settings/PrefillSettings.tsx`, `packages/types/src/global-settings.ts`, `src/core/prefill/PrefillProgressMonitor.ts`, `settings.json` ES/EN (placeholder y nota de URL vacía).
+- **Ojo:** quien usaba el monitor sin configurarlo debe poner la URL y la key del servicio en Settings → Prefill y recargar la ventana.
+
+**C32.02 — Datos internos fuera del repositorio.**
+
+- CHANGELOG, comentarios y `docs/ciclo11`: sin rutas del servidor, IP de la red local, subdominios internos ni la key del servicio.
+- Pruebas: subdominios internos reemplazados por `staging.example.com` y `llm.example.com`.
+- `src/dist-cli/cli.mjs`: mismo cambio de comentario que en `global-settings.ts` (sin recompilar).
+- `.github/CODEOWNERS`: ahora `@rendevteam` (antes nombraba al equipo de Roo Code).
+
+**C32.03 — Licencia y README.**
+
+- `LICENSE`: se restituye el aviso «Copyright 2025 Roo Code, Inc.», que Apache 2.0 exige conservar, junto a «Copyright 2026 rendev».
+- `README.md`: título «Butterfly», enlace al Marketplace de la versión estable, clon desde `rendevteam/rencode`, licencia Apache 2.0 (decía MIT) con mención a Roo Code, y cifras del prompt de sistema según la medición del 13/12/2026.
+
 ## [0.0.68] — 13/12/2026
 
 ### 🦋 Logo de Butterfly en la bienvenida y nombre unificado en toda la interfaz (C31)
@@ -139,7 +162,7 @@ Nueva feature opt-in que permite al agente proponer mejoras duraderas al system 
 
 **C26.01 — Chip visual para rutas absolutas referenciadas.**
 
-Nueva regex `pathRegexGlobal` que detecta rutas absolutas con 2+ segmentos (ej. `/opt/directiva/directiva-maestra.md`) y las renderiza como chip `.rencode-path-chip` (tint menta RE NMINT, para distinguirlas semánticamente de los comandos de barra: comando = acción `/cmd` · ruta = ubicación `/a/b`). El requisito de 2+ segmentos evita solapamiento con `commandRegexGlobal` (1 segmento). No matchea rutas relativas ni URLs. `max-width: 100%` + `word-break: break-all` para que rutas largas no desborden la fila.
+Nueva regex `pathRegexGlobal` que detecta rutas absolutas con 2+ segmentos (ej. `/home/usuario/proyecto/notas.md`) y las renderiza como chip `.rencode-path-chip` (tint menta RE NMINT, para distinguirlas semánticamente de los comandos de barra: comando = acción `/cmd` · ruta = ubicación `/a/b`). El requisito de 2+ segmentos evita solapamiento con `commandRegexGlobal` (1 segmento). No matchea rutas relativas ni URLs. `max-width: 100%` + `word-break: break-all` para que rutas largas no desborden la fila.
 
 **C21.02 — Marco de movimiento (motion framework).**
 
@@ -201,7 +224,7 @@ Nuevo `TpsChips.tsx` (2 chips, 1 listener) a la derecha del chip de prefill, con
 - **Inferencia TPS** (ícone `Zap`): `eval time = … tokens per second` del último sampling.
 - Muestran `—` hasta el primer parseo.
 
-**Servicio Python (`/opt/production/prefill-monitor/app.py`):** 2 regex nuevas + 2 campos persistentes `prefill_tps` / `inference_tps` (NO se resetean en `_set_inactive()`). `EVAL_LINE` usa lookbehind `(?<!prompt )\beval time` para no matchear `prompt eval time` (sin ancla `^` — la línea empieza por timestamp). Verificado en vivo tras restart: `GET /` → `{"prefillTps": 102.3, "inferenceTps": 39.1}`.
+**Servicio Python (`prefill-monitor/app.py`):** 2 regex nuevas + 2 campos persistentes `prefill_tps` / `inference_tps` (NO se resetean en `_set_inactive()`). `EVAL_LINE` usa lookbehind `(?<!prompt )\beval time` para no matchear `prompt eval time` (sin ancla `^` — la línea empieza por timestamp). Verificado en vivo tras restart: `GET /` → `{"prefillTps": 102.3, "inferenceTps": 39.1}`.
 
 - **Tipos:** `PrefillProgress` añade `prefillTps?` + `inferenceTps?`; `PrefillProgressMonitor.ts` los pasea en `emit`.
 - **Archivos:** `app.py` · `packages/types/src/vscode-extension-host.ts` · `src/core/prefill/PrefillProgressMonitor.ts` · `webview-ui/src/components/chat/PrefillStatusChip.tsx` · `webview-ui/src/components/chat/TpsChips.tsx` (nuevo) · `ChatTextArea.tsx` · i18n `chat.json` (es+en).
@@ -248,9 +271,9 @@ El layout de 2 filas (C23.05) se percibía caótico y poco ordenado. Se fusiona 
 
 **C22.06 — Fix: servicio requería auth pero no se enviaba por defecto.**
 
-El servicio `prefill-monitor` requiere autenticación Bearer (`sk-prefill-2026`) pero `resolvePrefillConfig()` no tenía un default de `apiKey` (era `undefined` → sin header `Authorization`). El monitor siempre recibía `401 Unauthorized` y degradaba a `active: false`, haciendo que el chip permaneciera en modo reposo permanente (invisible).
+El servicio `prefill-monitor` requiere autenticación Bearer pero `resolvePrefillConfig()` no tenía un default de `apiKey` (era `undefined` → sin header `Authorization`). El monitor siempre recibía `401 Unauthorized` y degradaba a `active: false`, haciendo que el chip permaneciera en modo reposo permanente (invisible).
 
-- **Fix:** Default `apiKey: "sk-prefill-2026"` en `resolvePrefillConfig()` (ClineProvider.ts).
+- **Fix:** API key por defecto en `resolvePrefillConfig()` (ClineProvider.ts). *Retirado en C32.01: ya no hay valores por defecto.*
 - Si el usuario configura una key propia en Settings → Prefill, esa tiene prioridad.
 - **Archivos:** `src/core/webview/ClineProvider.ts`
 
@@ -260,12 +283,12 @@ El servicio `prefill-monitor` requiere autenticación Bearer (`sk-prefill-2026`)
 
 **C22.02 — Migración a servicio HTTP:**
 
-El monitor de prefill migra de *tail directo del log* (extension host) a un **servicio HTTP dedicado** (`prefill-monitor`, Docker/Python 3.12 en `/opt/production/prefill-monitor/`). La extensión consume el endpoint vía `fetch()` con autenticación Bearer.
+El monitor de prefill migra de *tail directo del log* (extension host) a un **servicio HTTP dedicado** (`prefill-monitor`, Docker/Python 3.12). La extensión consume el endpoint vía `fetch()` con autenticación Bearer.
 
 - **Servicio:** `prefill-monitor-www` (python:3.12-slim, `proxy_net` + `internal`, puerto LAN `19010:9100`).
-- **Subdominio canónico:** `prefill.rendev.cl` (NGINX, `server_name` único, CORS restringido).
-- **Autenticación:** API key en `.env` (`sk-prefill-2026`). Middleware Bearer: 401 si no match. `GET /health` siempre abierto.
-- **Config en Settings:** `prefillServiceUrl` (default: `http://192.168.100.190:19010`) + `prefillServiceApiKey`.
+- **Publicación:** detrás de NGINX con un subdominio propio (`server_name` único, CORS restringido).
+- **Autenticación:** API key en `.env` del servicio. Middleware Bearer: 401 si no match. `GET /health` siempre abierto.
+- **Config en Settings:** `prefillServiceUrl` + `prefillServiceApiKey`.
 - **Degración elegante:** timeout 3s, si no responde → `active: false` (sin crash).
 
 **C22.03 — Chip siempre visible + Test Connection:**
@@ -287,7 +310,7 @@ El monitor de prefill migra de *tail directo del log* (extension host) a un **se
 
 | Capa | Archivo |
 |------|---------|
-| Servicio | `/opt/production/prefill-monitor/{app.py, docker-compose.yml, .env, prefill-monitor.conf, __documentation/README.md}` |
+| Servicio | `prefill-monitor/{app.py, docker-compose.yml, .env, prefill-monitor.conf, __documentation/README.md}` (repositorio aparte) |
 | Types | `packages/types/src/global-settings.ts` · `packages/types/src/vscode-extension-host.ts` |
 | Monitor | `src/core/prefill/PrefillProgressMonitor.ts` (reescrito: HTTP + auth) |
 | Provider | `src/core/webview/ClineProvider.ts` (`resolvePrefillConfig`, 3 puntos getState) |
@@ -324,7 +347,7 @@ tarea concreta: es el estado genérico del server.
   server; el monitor se relee el tail en cada tick (no usa un watcher con offset fijo,
   que se desincronizaría).
 - **Configurable:** la ruta del log se resuelve automáticamente (el `.log` más reciente
-  de `/opt/llamaserver/logs/`) y puede forzarse con el env `PREFILL_LOG_PATH`.
+  del directorio de logs del servidor de modelos) y puede forzarse con el env `PREFILL_LOG_PATH`.
 
 **Arquitectura:** monitor de polling en el extension host + mensaje dedicado de bajo
 costo `prefillProgress` (patrón igual a `indexingStatusUpdate` / `assistanceProgress`)
@@ -752,7 +775,7 @@ explícito (para endpoints de listado no estándar como Ollama).
 - `src/services/code-index/__tests__/service-factory.spec.ts` — tests actualizados a async + nuevos casos de auto-detección.
 
 **Estado:** beta + producción. Build `pnpm build` 3/3 ✓. Nota de infraestructura: Ollama desplegado
-en local (`/opt/production/ollama/`, puerto LAN `19034`); Qdrant pendiente (ver README Sección 6.10.3).
+en local (Ollama); Qdrant pendiente (ver README Sección 6.10.3).
 
 ---
 
