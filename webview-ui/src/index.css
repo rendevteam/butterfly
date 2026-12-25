@@ -1,0 +1,1171 @@
+/**
+ * Normally we'd import tailwind with the following:
+ *
+ * @import "tailwindcss";
+ *
+ * However, we need to customize the preflight styles since the extension's
+ * current UI assumes there's no CSS resetting or normalization.
+ *
+ * We're excluding tailwind's default preflight and importing our own, which
+ * is based on the original:
+ * https://github.com/tailwindlabs/tailwindcss/blob/main/packages/tailwindcss/preflight.css
+ *
+ * Reference: https://tailwindcss.com/docs/preflight
+ */
+
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "./preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "katex/dist/katex.min.css";
+
+@plugin "tailwindcss-animate";
+
+/* Iteration 9 (2026-07-09): RENCODE design tokens for icon colors */
+/* Iteration C8.01 (2026-08-16): RENDEV Minimal 2026 — reescritura completa del sistema de tokens */
+/* Paleta canónica RENDEV: #203285 (RENAVY) · #06c79c (RENMINT) · #0e9894 (RENCYAN) */
+/* La base visual proviene de los tokens nativos de VS Code (integración dark/light nativa); */
+/* la identidad RENDEV solo vive en acentos pequeños y de propósito (íconos, anillos de foco, */
+/* botón primario, barra de contexto). Cada color de marca existe en dos variantes: */
+/* base (light) y -dark (dark), conmutables vía @media (prefers-color-scheme: dark). */
+:root {
+	/* --- 1. Paleta canónica RENDEV (light) --- */
+	--rencode-rennavy: #203285;
+	--rencode-rennavy-strong: #16235f; /* hover/activo del primario */
+	--rencode-renmint: #06c79c;
+	--rencode-rencyan: #0e9894;
+
+	/* --- 1b. Variantes dark (brilladas para contraste sobre fondo oscuro) --- */
+	--rencode-rennavy-dark: #7d97f5;
+	--rencode-rennavy-strong-dark: #9db1f8;
+	--rencode-renmint-dark: #2fe0b5;
+	--rencode-rencyan-dark: #1fc0b6;
+	/* C8.01b (2026-08-16): teal oscuro legible sobre fondo claro (la menta #06c79c queda muy pálida en light) */
+	--rencode-teal-dark: #0f766e;
+
+	/* --- 2. Roles semánticos (resuelven a la variante según tema) --- */
+	--rencode-color-ren: var(--rencode-rennavy);
+	/* "Ren ha dicho" — cian profundo */
+	--rencode-color-ren-talk: var(--rencode-rencyan);
+	/* Input del usuario — menta */
+	--rencode-color-human: var(--rencode-renmint);
+
+	/* C8.01c (2026-08-17): halo de foco neutro para el input (foreground, no marca) */
+	--rencode-ring-input: 0 0 0 3px color-mix(in srgb, var(--vscode-foreground) 20%, transparent);
+	/* C8.01: halo de foco suave (sustituye el outline duro de 1px por un ring de 3px) */
+	--rencode-ring-human: 0 0 0 3px color-mix(in srgb, var(--rencode-color-human) 28%, transparent);
+	--rencode-ring-ren: 0 0 0 3px color-mix(in srgb, var(--rencode-color-ren) 30%, transparent);
+
+	/* C8.01b (2026-08-16): borde sutil en reposo del campo de chat (presente en dark y light) */
+	--rencode-input-border: color-mix(in srgb, var(--vscode-foreground) 14%, transparent);
+
+	/* --- 3. Botones --- */
+	/* C8.01b (2026-08-16): primario indigo desaturado — conserva la identidad navy de RENDEV
+	   pero sin la agresión del #203285 puro (feedback: "demasiado agresivo") */
+	--rencode-btn-primary-bg: #374375;
+	--rencode-btn-primary-fg: #f5f6fb;
+	--rencode-btn-primary-hover: #485892;
+	--rencode-btn-primary-active: #31406f;
+	--rencode-btn-primary-shadow: 0 1px 2px color-mix(in srgb, var(--rencode-rennavy) 20%, transparent);
+	/* Secundario: neutro, delegado al tema de VS Code */
+	--rencode-btn-secondary-bg: var(--vscode-button-secondaryBackground);
+	--rencode-btn-secondary-fg: var(--vscode-button-secondaryForeground);
+
+	/* --- 4. Superficies minimalistas (hover/active de iconos y chips) --- */
+	/* Sustituyen los rgba(255,255,255,…) hardcodeados: funcionan en dark y light */
+	--rencode-surface-hover: color-mix(in srgb, var(--vscode-foreground) 7%, transparent);
+	--rencode-surface-active: color-mix(in srgb, var(--vscode-foreground) 13%, transparent);
+	--rencode-surface-border: color-mix(in srgb, var(--vscode-foreground) 18%, transparent);
+	--rencode-surface-chip-bg: color-mix(in srgb, var(--vscode-foreground) 4%, transparent);
+
+	/* --- 5. Indicadores y acentos --- */
+	--rencode-color-settings-tab-active: var(--rencode-renmint);
+	--rencode-color-settings-icon: var(--rencode-rencyan);
+
+	/* C8.01 (2026-08-16): Stop — rojo desaturado, sobrio */
+	--rencode-color-stop: #e5484d;
+
+	/* C8.01 (2026-08-16): Éxito/éxito de tarea — acento menta de marca (RENMINT) */
+	--rencode-color-success: var(--rencode-renmint);
+
+	/* Iteration 15 (2026-07-10): Context window progress — umbral 70% */
+	/* (2026-10-24): la barra "safe" hereda el acento personalizable del usuario
+	   (--rencode-chatrow-accent) para que sea consistente con su paleta. El estado
+	   warning (>=70%) conserva su rojo semántico (alerta que NO debe adoptar el acento). */
+	--rencode-color-context-safe: var(--rencode-chatrow-accent);
+	--rencode-color-context-warning: #f5a3a0;
+	--rencode-color-context-bg: color-mix(in srgb, var(--vscode-foreground) 22%, transparent);
+
+	/* Favorite heart — coral cálido */
+	--rencode-color-favorite: #e8457c;
+
+	/* --- 6. Geometría --- */
+	/* C8.01: radius unificado — inputs 6px, superficies/cards 8px */
+	--rencode-radius-input: 6px;
+	--rencode-radius-surface: 8px;
+
+	/* --- 7. ChatRow: tokens de diseño centralizados (C8.06, 2026-08-17) --- */
+	/* Acento del chat (C9.03b, 2026-08-19): ÚNICA fuente de verdad para el color
+	   personalizable. Resuelve el color elegido (data-border-color) + tema (light/dark).
+	   Deriva DOS cosas: (a) todos los íconos de ChatRow y (b) la línea del hilo
+	   (border-l, a 40% de opacidad). Default: navy (marca RENDEV). */
+	--rencode-chatrow-accent: #203285;
+	/* Color de íconos en headers de ChatRow → hereda el acento (un solo color para todos) */
+	--rencode-chatrow-icon: var(--rencode-chatrow-accent);
+	/* Color de títulos en headers de ChatRow ("Tarea completada", "Ren ha dicho", etc.) */
+	--rencode-chatrow-title: var(--vscode-foreground);
+	/* Tamaño de fuente de títulos en headers de ChatRow (unificación: text-sm = 14px) */
+	--rencode-chatrow-title-size: 12px;
+	/* Grosor de fuente de títulos en headers de ChatRow */
+	--rencode-chatrow-title-weight: 700;
+	/* Tamaño de íconos en headers de ChatRow (w-4/size-4 = 16px) */
+	--rencode-chatrow-icon-size: 16px;
+	/* Espaciado entre ícono y título en headers de ChatRow */
+	--rencode-chatrow-header-gap: 10px;
+	/* C9.03 (2026-08-19): Subtítulos de estado ("Solicitud procesada", "Procesando solicitud") */
+	--rencode-chatrow-status-size: 10px;
+	--rencode-chatrow-status-weight: 400;
+	/* Línea decorativa de indentación (hilo conductor visual, C8.04d) */
+	/* C9.03b (2026-08-19): el hilo deriva del acento (40% opacidad). Solo la
+	   opacidad es lo específico de la línea; el COLOR vive en --rencode-chatrow-accent. */
+	--rencode-chatrow-border-l-width: 2px;
+	--rencode-chatrow-border-l-color: color-mix(in srgb, var(--rencode-chatrow-accent) 40%, transparent);
+
+	/* C21.02 (2026-11-02): Marco de movimiento (motion framework).
+	   Default = "calm": sin entradas de fila, sin pulsos. Solo transiciones existentes.
+	   Los presets "flow" y "pulse" se activan vía [data-motion] en <html>. */
+	--ren-motion-scale: 1;
+	--ren-motion-enter: 0ms;
+	--ren-motion-enter-dist: 0px;
+	--ren-motion-pulse: 0;
+	--ren-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+	/* --- 8. Settings: tokens de diseño centralizados (C8.07, 2026-08-18) --- */
+	/* Homologación jerárquica (2026-10-27): las sub-secciones (workspace/globales
+	   y encabezados internos) deben subordinarse al titular de pestaña
+	   (SectionHeader = 12px/700). Antes usaban 18px/500 y 14px/700 → gritaban más
+	   que el titular (jerarquía invertida). Ahora mismo size (12px) y peso menor
+	   (600): la sub-sección NUNCA excede al titular; la jerarquía se refuerza por
+	   el ícono de acento + sticky + padding superior del SectionHeader.
+	   Punto único de verdad: corrige los 6 componentes de golpe (Skills,
+	   SlashCommands, Rules, AutoApprove, Terminal, ContextManagement). */
+	/* Sub-secciones principales (workspace/globales en Rules/Skills/SlashCommands) */
+	--rencode-settings-section-title-size: 12px;
+	--rencode-settings-section-title-weight: 600;
+	--rencode-settings-section-gap: 8px;
+	/* Sub-títulos internos (encabezados dentro de rencode-border-l) */
+	--rencode-settings-subtitle-size: 12px;
+	--rencode-settings-subtitle-weight: 600;
+	--rencode-settings-subtitle-gap: 8px;
+}
+
+/* C8.01 (2026-08-16): Variante dark — colores brillados + botón primario NAVY oscuro con texto claro (marca) */
+@media (prefers-color-scheme: dark) {
+	:root {
+		--rencode-color-ren: var(--rencode-rennavy-dark);
+		--rencode-color-ren-talk: var(--rencode-rencyan-dark);
+		--rencode-color-human: var(--rencode-renmint-dark);
+		/* C8.01b (2026-08-16): indigo desaturado en dark — menos agresivo que #24389c */
+		--rencode-btn-primary-bg: #46569c;
+		--rencode-btn-primary-fg: #f4f6fb;
+		--rencode-btn-primary-hover: #5466b4;
+		--rencode-btn-primary-active: #3a4885;
+		--rencode-btn-primary-shadow: 0 1px 3px color-mix(in srgb, var(--rencode-rennavy) 40%, transparent);
+		--rencode-color-settings-tab-active: var(--rencode-renmint-dark);
+		--rencode-color-settings-icon: var(--rencode-rencyan-dark);
+		--rencode-color-success: var(--rencode-renmint-dark);
+		/* (2026-10-24): safe hereda el acento del usuario (dark); warning mantiene rojo */
+		--rencode-color-context-safe: var(--rencode-chatrow-accent);
+		--rencode-color-context-warning: #f3b0ad;
+		/* C9.03b (2026-08-19): Default navy en dark */
+		--rencode-chatrow-accent: #7d97f5;
+	}
+}
+
+/* C9.03b (2026-08-19): Acento del chat — selección de color vía data attribute.
+	 Se aplica en <html> (documentElement) desde React vía useEffect. Cada regla
+	 resuelve UNA sola variable (--rencode-chatrow-accent) con el hex del tema. */
+/* C9.04 (2026-08-20): el mismo acento también recolorea el BOTÓN PRIMARIO.
+	 Fondo del botón = HEX LIGHT (oscuro → texto blanco legible en light y dark).
+	 Íconos/hilo usan el hex del tema (brillados en dark). Navy (default) NO tiene
+	 selector: conserva su indigo por defecto (cero regresión). */
+[data-border-color="mint"]  {
+	--rencode-chatrow-accent: #06c79c;
+	--rencode-btn-primary-bg: #06c79c;
+	--rencode-btn-primary-hover:  color-mix(in srgb, #06c79c 85%, #fff);
+	--rencode-btn-primary-active: color-mix(in srgb, #06c79c 88%, #000);
+	--rencode-btn-primary-fg: #ffffff;
+}
+[data-border-color="cyan"]  {
+	--rencode-chatrow-accent: #0e9894;
+	--rencode-btn-primary-bg: #0e9894;
+	--rencode-btn-primary-hover:  color-mix(in srgb, #0e9894 85%, #fff);
+	--rencode-btn-primary-active: color-mix(in srgb, #0e9894 88%, #000);
+	--rencode-btn-primary-fg: #ffffff;
+}
+[data-border-color="coral"] {
+	--rencode-chatrow-accent: #e8457c;
+	--rencode-btn-primary-bg: #e8457c;
+	--rencode-btn-primary-hover:  color-mix(in srgb, #e8457c 85%, #fff);
+	--rencode-btn-primary-active: color-mix(in srgb, #e8457c 88%, #000);
+	--rencode-btn-primary-fg: #ffffff;
+}
+[data-border-color="amber"] {
+	--rencode-chatrow-accent: #b45309;
+	--rencode-btn-primary-bg: #b45309;
+	--rencode-btn-primary-hover:  color-mix(in srgb, #b45309 85%, #fff);
+	--rencode-btn-primary-active: color-mix(in srgb, #b45309 88%, #000);
+	--rencode-btn-primary-fg: #ffffff;
+}
+/* C19.02 (2026-10-26): Nuevos colores — neutral, steel, plum, slate */
+[data-border-color="neutral"] {
+	--rencode-chatrow-accent: #6b7280;
+	--rencode-btn-primary-bg: #6b7280;
+	--rencode-btn-primary-hover:  color-mix(in srgb, #6b7280 85%, #fff);
+	--rencode-btn-primary-active: color-mix(in srgb, #6b7280 88%, #000);
+	--rencode-btn-primary-fg: #ffffff;
+}
+[data-border-color="steel"] {
+	--rencode-chatrow-accent: #4a6fa5;
+	--rencode-btn-primary-bg: #4a6fa5;
+	--rencode-btn-primary-hover:  color-mix(in srgb, #4a6fa5 85%, #fff);
+	--rencode-btn-primary-active: color-mix(in srgb, #4a6fa5 88%, #000);
+	--rencode-btn-primary-fg: #ffffff;
+}
+[data-border-color="plum"] {
+	--rencode-chatrow-accent: #7c3aed;
+	--rencode-btn-primary-bg: #7c3aed;
+	--rencode-btn-primary-hover:  color-mix(in srgb, #7c3aed 85%, #fff);
+	--rencode-btn-primary-active: color-mix(in srgb, #7c3aed 88%, #000);
+	--rencode-btn-primary-fg: #ffffff;
+}
+[data-border-color="slate"] {
+	--rencode-chatrow-accent: #475569;
+	--rencode-btn-primary-bg: #475569;
+	--rencode-btn-primary-hover:  color-mix(in srgb, #475569 85%, #fff);
+	--rencode-btn-primary-active: color-mix(in srgb, #475569 88%, #000);
+	--rencode-btn-primary-fg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+	[data-border-color="mint"]  {
+		--rencode-chatrow-accent: #2fe0b5;
+		--rencode-btn-primary-bg: #06c79c;
+		--rencode-btn-primary-hover:  color-mix(in srgb, #06c79c 85%, #fff);
+		--rencode-btn-primary-active: color-mix(in srgb, #06c79c 88%, #000);
+		--rencode-btn-primary-fg: #ffffff;
+	}
+	[data-border-color="cyan"]  {
+		--rencode-chatrow-accent: #1fc0b6;
+		--rencode-btn-primary-bg: #0e9894;
+		--rencode-btn-primary-hover:  color-mix(in srgb, #0e9894 85%, #fff);
+		--rencode-btn-primary-active: color-mix(in srgb, #0e9894 88%, #000);
+		--rencode-btn-primary-fg: #ffffff;
+	}
+	[data-border-color="coral"] {
+		--rencode-chatrow-accent: #f06292;
+		--rencode-btn-primary-bg: #e8457c;
+		--rencode-btn-primary-hover:  color-mix(in srgb, #e8457c 85%, #fff);
+		--rencode-btn-primary-active: color-mix(in srgb, #e8457c 88%, #000);
+		--rencode-btn-primary-fg: #ffffff;
+	}
+	[data-border-color="amber"] {
+		--rencode-chatrow-accent: #f59e0b;
+		--rencode-btn-primary-bg: #b45309;
+		--rencode-btn-primary-hover:  color-mix(in srgb, #b45309 85%, #fff);
+		--rencode-btn-primary-active: color-mix(in srgb, #b45309 88%, #000);
+		--rencode-btn-primary-fg: #ffffff;
+	}
+	/* C19.02 (2026-10-26): Nuevos colores dark */
+	[data-border-color="neutral"] {
+		--rencode-chatrow-accent: #9ca3af;
+		--rencode-btn-primary-bg: #6b7280;
+		--rencode-btn-primary-hover:  color-mix(in srgb, #6b7280 85%, #fff);
+		--rencode-btn-primary-active: color-mix(in srgb, #6b7280 88%, #000);
+		--rencode-btn-primary-fg: #ffffff;
+	}
+	[data-border-color="steel"] {
+		--rencode-chatrow-accent: #7ba3d4;
+		--rencode-btn-primary-bg: #4a6fa5;
+		--rencode-btn-primary-hover:  color-mix(in srgb, #4a6fa5 85%, #fff);
+		--rencode-btn-primary-active: color-mix(in srgb, #4a6fa5 88%, #000);
+		--rencode-btn-primary-fg: #ffffff;
+	}
+	[data-border-color="plum"] {
+		--rencode-chatrow-accent: #a78bfa;
+		--rencode-btn-primary-bg: #7c3aed;
+		--rencode-btn-primary-hover:  color-mix(in srgb, #7c3aed 85%, #fff);
+		--rencode-btn-primary-active: color-mix(in srgb, #7c3aed 88%, #000);
+		--rencode-btn-primary-fg: #ffffff;
+	}
+	[data-border-color="slate"] {
+		--rencode-chatrow-accent: #94a3b8;
+		--rencode-btn-primary-bg: #475569;
+		--rencode-btn-primary-hover:  color-mix(in srgb, #475569 85%, #fff);
+		--rencode-btn-primary-active: color-mix(in srgb, #475569 88%, #000);
+		--rencode-btn-primary-fg: #ffffff;
+	}
+}
+
+/* C21.02 (2026-11-02): Presets de movimiento.
+   Se aplica vía data-motion en <html> (ExtensionStateContext).
+   Solo transform/opacity → compositor, cero reflow. */
+[data-motion="flow"] {
+	--ren-motion-enter: 260ms;
+	--ren-motion-enter-dist: 4px;
+}
+/* C21.02 (2026-11-02): Accesibilidad — reduce-motion apaga entradas/pulsos. */
+@media (prefers-reduced-motion: reduce) {
+	[data-motion="flow"],
+	[data-motion="pulse"] {
+		--ren-motion-enter: 0ms;
+		--ren-motion-pulse: 0;
+	}
+}
+
+/* C21.02 (2026-11-02): Módulo motion/enter — entrada de fila nueva.
+   Solo transform/opacity (compositor, cero reflow). En "calm" (default)
+   --ren-motion-enter = 0ms → la animación no tiene efecto visible. */
+@keyframes ren-row-enter {
+	from { opacity: 0; transform: translateY(var(--ren-motion-enter-dist)); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+.ren-motion-enter {
+	animation: ren-row-enter var(--ren-motion-enter) var(--ren-motion-ease) backwards;
+}
+
+/* C21.02 (2026-11-02): Módulo motion/pulse — micro-pulso de estado activo.
+   Solo opacity (compositor, cero reflow). La clase se aplica siempre en el
+   elemento; la animación solo corre bajo [data-motion="pulse"]. En reduced-motion
+   se apaga (ver @media arriba). */
+@keyframes ren-state-pulse {
+	0%, 100% { opacity: 1; }
+	50%      { opacity: 0.7; }
+}
+[data-motion="pulse"] .ren-motion-pulse {
+	animation: ren-state-pulse 2s ease-in-out infinite;
+}
+
+/* C8.01 (2026-08-16): Fade-in sutil para el logo — solo opacidad, sin escala (más sobrio) */
+@keyframes roo-hero-fade {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+/* C31.01 (2026-12-13): Logo de Butterfly en la vista de inicio. Colores por tema: en oscuro, los del ícono
+   oficial sobre fondo oscuro (cuerpo claro); en claro, los de assets/icons/icon.svg (cuerpo oscuro). */
+.rencode-hero-logo {
+	--rencode-logo-upper-a: #5a71d0;
+	--rencode-logo-upper-b: #4c63c1;
+	--rencode-logo-lower-a: #27d3be;
+	--rencode-logo-lower-b: #1ec4b0;
+	--rencode-logo-body: #f1f4f6;
+	--rencode-logo-antenna: #a3acb5;
+	animation: roo-hero-fade 600ms ease-out both;
+}
+body.vscode-light .rencode-hero-logo {
+	--rencode-logo-upper-a: #293e98;
+	--rencode-logo-upper-b: #1f3180;
+	--rencode-logo-lower-a: #04c99d;
+	--rencode-logo-lower-b: #109895;
+	--rencode-logo-body: #20252b;
+	--rencode-logo-antenna: #5e6873;
+}
+.rencode-logo-upper-a { stop-color: var(--rencode-logo-upper-a); }
+.rencode-logo-upper-b { stop-color: var(--rencode-logo-upper-b); }
+.rencode-logo-lower-a { stop-color: var(--rencode-logo-lower-a); }
+.rencode-logo-lower-b { stop-color: var(--rencode-logo-lower-b); }
+.rencode-logo-body { fill: var(--rencode-logo-body); }
+.rencode-logo-antenna { stroke: var(--rencode-logo-antenna); }
+@media (prefers-reduced-motion: reduce) {
+	.rencode-hero-logo { animation: none; }
+}
+
+/* C8.01 (2026-08-16): Elevación sutil para chips/cards al pasar el cursor */
+@keyframes ren-lift {
+	from {
+		transform: translateY(0);
+	}
+	to {
+		transform: translateY(-1px);
+	}
+}
+
+@theme {
+	--font-display: var(--vscode-font-family);
+
+	--text-xs: calc(var(--vscode-font-size) * 0.9);
+	--text-sm: calc(var(--vscode-font-size) * 0.9);
+	--text-base: var(--vscode-font-size);
+	--text-lg: calc(var(--vscode-font-size) * 1);
+
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
+	--radius-lg: var(--radius);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-sm: calc(var(--radius) - 4px);
+
+	/**
+	 * Allow VSCode colors to be used with Tailwind.
+	 */
+
+	--color-vscode-foreground: var(--vscode-foreground);
+
+	--color-vscode-editor-foreground: var(--vscode-editor-foreground);
+	--color-vscode-editor-background: var(--vscode-editor-background);
+
+	--color-vscode-editorGroup-border: var(--vscode-editorGroup-border);
+
+	--color-vscode-editorWarning-foreground: var(--vscode-editorWarning-foreground);
+	--color-vscode-editorWarning-background: var(--vscode-editorWarning-background);
+
+	--color-vscode-button-foreground: var(--vscode-button-foreground);
+	--color-vscode-button-background: var(--vscode-button-background);
+	--color-vscode-button-secondaryForeground: var(--vscode-button-secondaryForeground);
+	--color-vscode-button-secondaryBackground: var(--vscode-button-secondaryBackground);
+	--color-vscode-button-hoverBackground: var(--vscode-button-hoverBackground);
+
+	--color-vscode-dropdown-foreground: var(--vscode-dropdown-foreground);
+	--color-vscode-dropdown-background: var(--vscode-dropdown-background);
+	--color-vscode-dropdown-border: var(--vscode-dropdown-border);
+
+	--color-vscode-input-foreground: var(--vscode-input-foreground);
+	--color-vscode-input-background: var(--vscode-input-background);
+	--color-vscode-input-border: var(
+		--vscode-input-border,
+		transparent
+	); /* Some themes don't have a border color, so we can fallback to transparent */
+
+	--color-vscode-focusBorder: var(--vscode-focusBorder);
+
+	--color-vscode-badge-foreground: var(--vscode-badge-foreground);
+	--color-vscode-badge-background: var(--vscode-badge-background);
+
+	--color-vscode-notifications-foreground: var(--vscode-notifications-foreground);
+	--color-vscode-notifications-background: var(--vscode-notifications-background);
+	--color-vscode-notifications-border: var(--vscode-notifications-border);
+
+	--color-vscode-descriptionForeground: var(--vscode-descriptionForeground);
+	--color-vscode-errorForeground: var(--vscode-errorForeground);
+
+	--color-vscode-list-hoverForeground: var(--vscode-list-hoverForeground);
+	--color-vscode-list-hoverBackground: var(--vscode-list-hoverBackground);
+	--color-vscode-list-focusBackground: var(--vscode-list-focusBackground);
+	--color-vscode-list-activeSelectionBackground: var(--vscode-list-activeSelectionBackground);
+	--color-vscode-list-activeSelectionForeground: var(--vscode-list-activeSelectionForeground);
+
+	--color-vscode-toolbar-hoverBackground: var(--vscode-toolbar-hoverBackground);
+	--color-vscode-toolbar-hoverOutline: var(--vscode-toolbar-hoverOutline);
+
+	--color-vscode-panel-border: var(--vscode-panel-border);
+
+	--color-vscode-sideBar-foreground: var(--vscode-sideBar-foreground);
+	--color-vscode-sideBar-background: var(--vscode-sideBar-background);
+	--color-vscode-sideBar-border: var(--vscode-sideBar-border);
+
+	--color-vscode-sideBarSectionHeader-foreground: var(--vscode-sideBarSectionHeader-foreground);
+	--color-vscode-sideBarSectionHeader-background: var(--vscode-sideBarSectionHeader-background);
+	--color-vscode-sideBarSectionHeader-border: var(--vscode-sideBarSectionHeader-border);
+
+	--color-vscode-titleBar-activeForeground: var(--vscode-titleBar-activeForeground);
+	--color-vscode-titleBar-inactiveForeground: var(--vscode-titleBar-inactiveForeground);
+
+	--color-vscode-charts-green: var(--vscode-charts-green);
+	--color-vscode-charts-red: var(--vscode-charts-red);
+	--color-vscode-charts-yellow: var(--vscode-charts-yellow);
+
+	--color-vscode-inputValidation-infoForeground: var(--vscode-inputValidation-infoForeground);
+	--color-vscode-inputValidation-infoBackground: var(--vscode-inputValidation-infoBackground);
+	--color-vscode-inputValidation-infoBorder: var(--vscode-inputValidation-infoBorder);
+
+	--color-vscode-inputValidation-warningForeground: var(--vscode-inputValidation-warningForeground);
+	--color-vscode-inputValidation-warningBackground: var(--vscode-inputValidation-warningBackground);
+	--color-vscode-inputValidation-warningBorder: var(--vscode-inputValidation-warningBorder);
+
+	--color-vscode-widget-border: var(--vscode-widget-border);
+	--color-vscode-widget-shadow: var(--vscode-widget-shadow);
+
+	--color-vscode-textLink-foreground: var(--vscode-textLink-foreground);
+
+	--color-vscode-textCodeBlock-background: var(--vscode-textCodeBlock-background);
+
+	--color-vscode-editorHoverWidget-foreground: var(--vscode-editorHoverWidget-foreground);
+	--color-vscode-editorHoverWidget-background: var(--vscode-editorHoverWidget-background);
+	--color-vscode-editorHoverWidget-border: var(--vscode-editorHoverWidget-border);
+
+	--color-vscode-banner-background: var(--vscode-banner-background);
+	--color-vscode-banner-foreground: var(--vscode-banner-foreground);
+}
+
+@layer base {
+	:root {
+		--background: var(--vscode-editor-background);
+		--foreground: var(--vscode-editor-foreground);
+		--card: var(--vscode-editor-background);
+		--card-foreground: var(--vscode-editor-foreground);
+		--popover: var(--vscode-menu-background, var(--vscode-editor-background));
+		--popover-foreground: var(--vscode-menu-foreground, var(--vscode-editor-foreground));
+		/* C8.01 (2026-08-16): Map primary/secondary to RENCODE button variables (RENAVY primario) */
+		--primary: var(--rencode-btn-primary-bg);
+		--primary-foreground: var(--rencode-btn-primary-fg);
+		--secondary: var(--rencode-btn-secondary-bg);
+		--secondary-foreground: var(--rencode-btn-secondary-fg);
+		--muted: var(--vscode-disabledForeground);
+		--muted-foreground: var(--vscode-descriptionForeground);
+		--accent: var(--vscode-list-hoverBackground);
+		--accent-foreground: var(--vscode-list-hoverForeground);
+		--destructive: var(--vscode-errorForeground);
+		--destructive-foreground: var(--vscode-editor-background);
+		--border: var(--vscode-input-border, transparent); /* --border gets theme value or transparent fallback */
+		--input: var(--vscode-input-background);
+		--ring: var(--vscode-input-border);
+		--chart-1: var(--vscode-charts-red);
+		--chart-2: var(--vscode-charts-blue);
+		--chart-3: var(--vscode-charts-yellow);
+		--chart-4: var(--vscode-charts-orange);
+		--chart-5: var(--vscode-charts-green);
+		--radius: 0.5rem;
+	}
+
+	/* Higher specififty than VSCode's theme and root. */
+	/* Used for baseline theme overrides, but avoid using for styling. */
+
+	body {
+		--vscode-input-border: var(--border);
+	}
+}
+
+@layer components {
+	/* Border Styles */
+	.border,
+	.border-r,
+	.border-l,
+	.border-t,
+	.border-b,
+	.border-x,
+	.border-y {
+		border-color: var(--border);
+	}
+
+	/* Code Block Styles */
+	pre,
+	code {
+		background-color: var(--vscode-textCodeBlock-background);
+	}
+
+	/* Search result highlighting */
+	.history-item-highlight {
+		@apply underline;
+	}
+
+	/* Custom smooth bounce animation for Roo hero */
+	@keyframes smooth-bounce {
+		0% {
+			transform: translateY(0);
+		}
+		25% {
+			transform: translateY(-25%);
+		}
+		50% {
+			transform: translateY(0);
+		}
+		75% {
+			transform: translateY(-12.5%);
+		}
+		100% {
+			transform: translateY(0);
+		}
+	}
+
+	.animate-smooth-bounce {
+		animation: smooth-bounce 1s ease-in-out infinite;
+	}
+
+	/* C8.06 (2026-08-17): Línea decorativa de indentación (hilo conductor visual, C8.04d)
+	   C21.02 (2026-11-02): migrado de border-left plano a pseudo-elemento con gradiente
+	   vertical (acento → transparent). Solo pintura (no reflow). pointer-events: none
+	   para no interceptar clicks. El padding-left (pl-4) del componente consumidor
+	   mantiene el espaciado → cero layout shift. */
+	.rencode-border-l {
+		position: relative;
+	}
+	.rencode-border-l::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		width: var(--rencode-chatrow-border-l-width);
+		background: linear-gradient(
+			to bottom,
+			transparent 0%,
+			var(--rencode-chatrow-border-l-color) 50%,
+			transparent 100%
+		);
+		border-radius: calc(var(--rencode-chatrow-border-l-width) / 2);
+		pointer-events: none;
+	}
+
+	/* C8.06 (2026-08-17): Ícono estándar en headers de ChatRow */
+	.rencode-chatrow-icon {
+		width: var(--rencode-chatrow-icon-size);
+		height: var(--rencode-chatrow-icon-size);
+		flex-shrink: 0;
+		color: var(--rencode-chatrow-icon-color, var(--rencode-chatrow-icon));
+	}
+
+	/* C18.13 (2026-10-27): Chip sutil para mensajes que SON un comando de barra (/...).
+	   Distingue el comando de la prosa de usuario sin sobreponderarlo: monoespaciado,
+	   fondo y borde derivados del tema (funciona en dark y light). */
+	/* C26.01 (2026-11-03): max-width + word-break para que rutas largas no desborden
+	   la fila (un path sin espacios es un único "token" para el line-break). */
+	.rencode-slash-chip,
+	.rencode-path-chip {
+		display: inline-block;
+		font-family: var(--vscode-editor-font-family, monospace);
+		font-size: 0.95em;
+		padding: 1px 6px;
+		border-radius: var(--rencode-radius-input);
+		max-width: 100%;
+		word-break: break-all;
+	}
+
+	.rencode-slash-chip {
+		background: var(--rencode-surface-chip-bg);
+		border: 1px solid var(--rencode-surface-border);
+	}
+
+	/* C26.01 (2026-11-03): Chip para RUTAS absolutas (2+ segmentos, ej. /opt/a/b.md).
+	   Mismo esqueleto que el chip de comando (monoespaciado, padding, radius, borde),
+	   pero con un tint de MENTA (RENMINT) para distinguirlas semánticamente:
+	   comando = acción (/cmd) · ruta = ubicación (/a/b). Background Opacity First:
+	   el tint se mezcla con el fondo base del chip (no hardcodea hex → dark/light OK). */
+	.rencode-path-chip {
+		background: color-mix(in srgb, var(--rencode-color-human) 12%, var(--rencode-surface-chip-bg));
+		border: 1px solid color-mix(in srgb, var(--rencode-color-human) 26%, var(--rencode-surface-border));
+	}
+
+	/* C18.13 (2026-10-27): Fila de contexto (context_status) como metadata informacional —
+	   atenuada para distinguirla de la prosa del chat sin gritar (Background Opacity First). */
+	.rencode-context-status {
+		opacity: 0.7;
+	}
+
+	/* C8.07 (2026-08-18): Títulos de sección principal en Settings (cards de Rules/Skills/SlashCommands) */
+	.rencode-settings-section-title {
+		font-size: var(--rencode-settings-section-title-size);
+		font-weight: var(--rencode-settings-section-title-weight);
+	}
+
+	/* C8.07 (2026-08-18): Títulos de sub-settings en Settings (encabezados dentro de secciones) */
+	.rencode-settings-subtitle {
+		font-size: var(--rencode-settings-subtitle-size);
+		font-weight: var(--rencode-settings-subtitle-weight);
+	}
+}
+
+/* Form Element Focus States */
+/* C8.03b (2026-08-17): Sin box-shadow en textarea — generaba arcos visibles en las esquinas
+   (el box-shadow no respeta border-radius). La diferenciación del input es solo por background */
+textarea:focus {
+	outline: none;
+	box-shadow: none;
+}
+
+.focus\:outline-0 {
+	outline: 0 !important; /* Allow tailwind to override the `textarea:focus` rule */
+}
+
+/**
+ * Use vscode native scrollbar styles
+ * https://github.com/gitkraken/vscode-gitlens/blob/b1d71d4844523e8b2ef16f9e007068e91f46fd88/src/webviews/apps/home/home.scss
+ */
+
+html {
+	height: 100%;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	/*
+	 * Font size for the RenCode chat message surface (consumed by MarkdownBlock).
+	 * Defaults to VS Code's font size so appearance is unchanged unless the user
+	 * configures the "Chat font size" setting, which overrides this variable at
+	 * runtime. Scoped to chat rendering so it does not resize settings/other UI.
+	 */
+	--zoo-chat-font-size: var(--vscode-font-size);
+}
+
+body {
+	margin: 0;
+	line-height: 1.25;
+}
+
+body.scrollable,
+.scrollable,
+body.code-block-scrollable,
+.code-block-scrollable {
+	border-color: transparent;
+	transition: border-color 0.7s linear;
+}
+
+body:hover.scrollable,
+body:hover .scrollable,
+body:focus-within.scrollable,
+body:focus-within .scrollable,
+body:hover.code-block-scrollable,
+body:hover .code-block-scrollable,
+body:focus-within.code-block-scrollable,
+body:focus-within .code-block-scrollable {
+	border-color: var(--vscode-scrollbarSlider-background);
+	transition: none;
+}
+
+.scrollable::-webkit-scrollbar-corner {
+	background-color: transparent !important;
+}
+
+.scrollable::-webkit-scrollbar-thumb {
+	background-color: transparent;
+	border-color: inherit;
+	border-right-style: inset;
+	border-right-width: calc(100vw + 100vh);
+	border-radius: unset !important;
+}
+
+.scrollable::-webkit-scrollbar-thumb:hover {
+	border-color: var(--vscode-scrollbarSlider-hoverBackground);
+}
+
+.scrollable::-webkit-scrollbar-thumb:active {
+	border-color: var(--vscode-scrollbarSlider-activeBackground);
+}
+
+/**
+ * Fix VSCode ignoring webkit scrollbar modifiers
+ * https://github.com/microsoft/vscode/issues/213045
+ */
+@supports selector(::-webkit-scrollbar) {
+	html {
+		scrollbar-color: unset;
+	}
+}
+
+/**
+ * The above scrollbar styling uses some transparent background color magic to accomplish its animation. However this doesn't play nicely with SyntaxHighlighter, so we need to set a background color for the code blocks' horizontal scrollbar. This actually has the unintended consequence of always showing the scrollbar which I prefer since it makes it more obvious that there is more content to scroll to.
+ */
+
+.code-block-scrollable::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.code-block-scrollable::-webkit-scrollbar-thumb {
+	background-color: var(--vscode-scrollbarSlider-background);
+	border-radius: 5px;
+	border: 2px solid transparent;
+	background-clip: content-box;
+}
+
+.code-block-scrollable::-webkit-scrollbar-thumb:hover {
+	background-color: var(--vscode-scrollbarSlider-hoverBackground);
+}
+
+.code-block-scrollable::-webkit-scrollbar-thumb:active {
+	background-color: var(--vscode-scrollbarSlider-activeBackground);
+}
+
+.code-block-scrollable::-webkit-scrollbar-corner {
+	background-color: transparent;
+}
+
+/**
+ * Add a way to hide scrollbars.
+ */
+
+.scrollbar-hide {
+	-ms-overflow-style: none; /* IE and Edge */
+	scrollbar-width: none; /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+	display: none; /* Chrome, Safari and Opera */
+}
+
+/**
+ * Dropdown label
+ * https://github.com/microsoft/vscode-webview-ui-toolkit/tree/main/src/dropdown#with-label
+ */
+
+.dropdown-container {
+	box-sizing: border-box;
+	display: flex;
+	flex-flow: column nowrap;
+	align-items: flex-start;
+	justify-content: flex-start;
+}
+
+.dropdown-container label {
+	display: block;
+	color: var(--vscode-foreground);
+	cursor: pointer;
+	font-size: var(--vscode-font-size);
+	line-height: normal;
+	margin-bottom: 2px;
+}
+
+/* Fix dropdown double scrollbar overflow */
+
+#api-provider > div > ul {
+	overflow: unset;
+}
+
+/* Fix scrollbar in dropdown */
+
+vscode-dropdown::part(listbox) {
+	border-color: var(--vscode-scrollbarSlider-background);
+	transition: none;
+	scrollbar-color: var(--vscode-scrollbarSlider-background) transparent;
+}
+
+/* Faded icon buttons in textfields */
+.input-icon-button {
+	cursor: pointer;
+	opacity: 0.65;
+}
+
+.input-icon-button:hover {
+	opacity: 1;
+}
+
+.input-icon-button.disabled {
+	cursor: not-allowed;
+	opacity: 0.4;
+}
+
+.input-icon-button.disabled:hover {
+	opacity: 0.4;
+}
+
+/* Context mentions */
+
+.mention-context-textarea-highlight {
+	background-color: color-mix(in srgb, var(--vscode-badge-foreground) 30%, transparent);
+	border-radius: 3px;
+	box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--vscode-badge-foreground) 30%, transparent);
+	color: transparent;
+}
+
+.mention-context-highlight {
+	background-color: color-mix(in srgb, var(--vscode-badge-foreground) 15%, transparent);
+	border-radius: 6px;
+	padding: 1px 4px;
+	font-family: var(--font-mono);
+}
+
+.mention-context-highlight-with-shadow {
+	background-color: color-mix(in srgb, var(--vscode-badge-foreground) 15%, transparent);
+	border-radius: 3px;
+	padding: 1px 4px;
+	box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--vscode-badge-foreground) 30%, transparent);
+	font-family: var(--font-mono);
+}
+
+/**
+ * vscrui Overrides / Hacks
+ */
+
+.vscrui-checkbox__listbox > ul {
+	max-height: unset !important;
+}
+
+.vscrui-checkbox svg {
+	min-width: 16px;
+	min-height: 16px;
+}
+
+/**
+ * @shadcn/ui Overrides / Hacks
+ */
+
+input[cmdk-input]:focus {
+	outline: none;
+}
+
+/**
+ * Markdown
+ */
+
+.custom-markdown > pre {
+	background-color: transparent !important;
+}
+
+/*
+ * Use geometric precision for codicons to avoid blurriness 
+ */
+
+.codicon[class*="codicon-"] {
+	text-rendering: geometricPrecision !important;
+}
+
+/**
+ * Custom animations for UI elements
+ */
+
+@keyframes slide-in-right {
+	from {
+		transform: translateX(100%);
+	}
+	to {
+		transform: translateX(0);
+	}
+}
+
+.animate-slide-in-right {
+	animation: slide-in-right 0.3s ease-out;
+}
+
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+.animate-fade-in {
+	animation: fade-in 0.2s ease-out;
+}
+
+@keyframes pulse {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.7;
+	}
+}
+
+.animate-pulse {
+	animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Transition utilities */
+.transition-all {
+	transition-property: all;
+	transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+	transition-duration: 150ms;
+}
+
+.transition-colors {
+	transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+	transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+	transition-duration: 150ms;
+}
+
+/* DiffView code font: use VS Code editor font and enable ligatures */
+.diff-view,
+.diff-view pre,
+.diff-view code,
+.diff-view .hljs {
+	font-family:
+		var(--vscode-editor-font-family), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+		"Courier New", monospace;
+	font-variant-ligatures: contextual;
+	font-feature-settings:
+		"calt" 1,
+		"liga" 1;
+}
+
+/* DiffView background tints via CSS classes instead of inline styles */
+.diff-content-inserted {
+	background-color: color-mix(in srgb, var(--vscode-diffEditor-insertedTextBackground) 70%, transparent);
+}
+.diff-content-removed {
+	background-color: color-mix(in srgb, var(--vscode-diffEditor-removedTextBackground) 70%, transparent);
+}
+.diff-content-context {
+	background-color: color-mix(in srgb, var(--vscode-editorGroup-border) 100%, transparent);
+}
+
+@keyframes ground-slide {
+	0% {
+		transform: translateX(0);
+	}
+	100% {
+		transform: translateX(-30px);
+	}
+}
+
+.animate-ground-slide {
+	animation: ground-slide 1s linear infinite;
+}
+
+@keyframes sun {
+	0% {
+		transform: translateX(200px);
+	}
+	100% {
+		transform: translateX(-200px);
+	}
+}
+
+.animate-sun {
+	animation: sun 30s linear infinite;
+}
+
+/* Settings search highlight animation */
+@keyframes settings-highlight-fade {
+	0% {
+		background-color: color-mix(in srgb, var(--vscode-focusBorder) 40%, transparent);
+	}
+	100% {
+		background-color: transparent;
+	}
+}
+
+.settings-highlight {
+	animation: settings-highlight-fade 1.5s ease-out forwards;
+	border-radius: 4px;
+	padding: 8px;
+	margin: -8px;
+}
+
+/* Iteración 09 apéndice (2026-07-11): Ola escalonada para elipsis "..." */
+/* Cada punto se ilumina en secuencia con delay escalonado */
+@keyframes ren-ellipsis-dot {
+	0%, 80%, 100% { opacity: 0.2; }
+	40% { opacity: 1; }
+}
+
+/* C8.01c (2026-08-17): puntos sin espaciado extra — fluyen como texto normal */
+.ren-ellipsis-animated {
+	display: inline;
+}
+
+.ren-ellipsis-dot {
+	display: inline;
+	animation: ren-ellipsis-dot 1.2s ease-in-out infinite;
+}
+
+.ren-ellipsis-dot:nth-child(1) {
+	animation-delay: 0s;
+}
+
+.ren-ellipsis-dot:nth-child(2) {
+	animation-delay: 0.15s;
+}
+
+.ren-ellipsis-dot:nth-child(3) {
+	animation-delay: 0.3s;
+}
+
+/* Iteración 21 (2026-07-14): Variables CSS centralizadas para animaciones sutiles del chat */
+/* Duraciones configurables para mantener consistencia y evitar hardcodeo */
+:root {
+	/* Duraciones base */
+	--rencode-anim-duration-normal: 250ms;
+
+	/* Easing functions centralizados */
+	--rencode-anim-easing-default: cubic-bezier(0.4, 0, 0.2, 1);
+	--rencode-anim-easing-enter: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+	/* Opacity para estados */
+	--rencode-anim-opacity-enter: 0;
+	--rencode-anim-opacity-visible: 1;
+	--rencode-anim-opacity-subtle: 0.7;
+}
+
+/* Iteración 21: Keyframes para animaciones sutiles del chat */
+/* Iteración 25 (2026-07-15): Eliminado ren-chat-row-enter (rompía cálculos de Virtuoso) */
+
+/* C8.01 (2026-08-16): Pulse sobrio — solo opacidad, sin escala */
+@keyframes ren-badge-pulse {
+	0%, 100% {
+		opacity: var(--rencode-anim-opacity-visible);
+	}
+	50% {
+		opacity: 0.55;
+	}
+}
+
+/* Press effect para botones interactivos */
+@keyframes ren-button-press {
+	0% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(0.96);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+/* Progress bar fill animation */
+@keyframes ren-progress-fill {
+	from {
+		width: 0%;
+	}
+}
+
+/* Scale in para elementos que aparecen con zoom */
+@keyframes ren-scale-in {
+	from {
+		opacity: var(--rencode-anim-opacity-enter);
+		transform: scale(0.95);
+	}
+	to {
+		opacity: var(--rencode-anim-opacity-visible);
+		transform: scale(1);
+	}
+}
+
+/* Iteración 21: Clases utilitarias para animaciones */
+/* Iteración 25 (2026-07-15): Eliminada ren-animate-chat-row-enter (rompía cálculos de Virtuoso) */
+
+/* Badge pulse animation */
+.ren-animate-badge-pulse {
+	animation: ren-badge-pulse 2s var(--rencode-anim-easing-default) infinite;
+}
+
+/* Button press animation (triggered on active) */
+.ren-animate-button-press:active {
+	animation: ren-button-press 150ms var(--rencode-anim-easing-default);
+}
+
+/* Scale in animation */
+.ren-animate-scale-in {
+	animation: ren-scale-in var(--rencode-anim-duration-normal) var(--rencode-anim-easing-enter) forwards;
+}
+
+/* Iteración 25 (2026-07-15): Solo ren-transition-normal en uso (FollowUpSuggest tooltip) */
+.ren-transition-normal {
+	transition-duration: var(--rencode-anim-duration-normal);
+	transition-timing-function: var(--rencode-anim-easing-default);
+}

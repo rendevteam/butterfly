@@ -1,0 +1,65 @@
+import { memo } from "react"
+
+import { ToolUseBlock, ToolUseBlockHeader } from "../common/ToolUseBlock"
+import { vscode } from "@src/utils/vscode"
+import { formatPathTooltip } from "@src/utils/formatPathTooltip"
+import { PathTooltip } from "../ui/PathTooltip"
+
+interface FilePermissionItem {
+	path: string
+	lineSnippet?: string
+	isOutsideWorkspace?: boolean
+	key: string
+	content?: string // full path
+}
+
+interface BatchFilePermissionProps {
+	files: FilePermissionItem[]
+	onPermissionResponse?: (response: { [key: string]: boolean }) => void
+	ts: number
+}
+
+export const BatchFilePermission = memo(({ files = [], onPermissionResponse, ts }: BatchFilePermissionProps) => {
+	// Don't render if there are no files or no response handler
+	if (!files?.length || !onPermissionResponse) {
+		return null
+	}
+
+	return (
+		<div className="pt-[5px]">
+			{/* Individual files */}
+			{/* C8.04 (2026-08-17): Background Opacity First — sin borde, diferenciación por background */}
+			{/* C8.04f (2026-08-17): gap entre items + padding en wrapper para apilamiento limpio */}
+			<div className="flex flex-col gap-1 rounded-md p-1.5 bg-[var(--rencode-surface-chip-bg)]">
+				{files.map((file, index) => {
+					return (
+						<div key={`${file.path}-${index}-${ts}`} className="flex items-center gap-2">
+							<ToolUseBlock className="flex-1">
+								<ToolUseBlockHeader
+									onClick={() => vscode.postMessage({ type: "openFile", text: file.content })}>
+									{file.path?.startsWith(".") && <span>.</span>}
+									<PathTooltip
+										content={formatPathTooltip(
+											file.path,
+											file.lineSnippet ? ` ${file.lineSnippet}` : undefined,
+										)}>
+										<span className="whitespace-nowrap overflow-hidden text-ellipsis text-left mr-2 rtl">
+											{formatPathTooltip(
+												file.path,
+												file.lineSnippet ? ` ${file.lineSnippet}` : undefined,
+											)}
+										</span>
+									</PathTooltip>
+									<div className="flex-grow"></div>
+									<span className="codicon codicon-link-external text-[13.5px] my-[1px]" />
+								</ToolUseBlockHeader>
+							</ToolUseBlock>
+						</div>
+					)
+				})}
+			</div>
+		</div>
+	)
+})
+
+BatchFilePermission.displayName = "BatchFilePermission"

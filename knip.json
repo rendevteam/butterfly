@@ -1,0 +1,56 @@
+{
+	"$schema": "https://unpkg.com/knip@5/schema.json",
+	"ignore": ["**/__tests__/**", "scripts/**"],
+	"ignoreDependencies": ["lint-staged", "ovsx"],
+	"ignoreExportsUsedInFile": true,
+	"workspaces": {
+		"src": {
+			"entry": ["extension.ts", "extension/api.ts", "workers/countTokens.ts"],
+			"project": ["**/*.ts", "!**/__tests__/**"],
+			"ignoreDependencies": [
+				"@ren-code/config-typescript",
+				"@types/node-cache",
+				"@types/vscode",
+				"@vscode/ripgrep",
+				"esbuild-wasm",
+				"tree-sitter-wasms",
+				"vscode-material-icons"
+			]
+		},
+		"webview-ui": {
+			"entry": ["src/index.tsx"],
+			"project": ["src/**/*.{ts,tsx}", "../src/shared/*.ts"],
+			"ignoreDependencies": [
+				"@ren-code/config-typescript",
+				"@types/katex",
+				"@types/stacktrace-js",
+				"babel-plugin-react-compiler",
+				"katex",
+				"react-compiler-runtime",
+				"source-map",
+				"tailwindcss",
+				"tailwindcss-animate",
+				"vscode"
+			]
+		},
+		"packages/config-typescript": {
+			"ignoreUnresolved": ["vitest/globals"]
+		},
+		"packages/core": {
+			"project": ["src/**/*.ts"],
+			"ignoreDependencies": ["esbuild"]
+		},
+		"packages/{build,ipc,types}": {
+			"project": ["src/**/*.ts"]
+		}
+	},
+	"rules": {
+		"classMembers": "off",
+		"duplicates": "warn",
+		"enumMembers": "warn",
+		"exports": "warn",
+		"nsExports": "warn",
+		"types": "warn",
+		"nsTypes": "warn"
+	}
+}

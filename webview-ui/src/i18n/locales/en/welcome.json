@@ -1,0 +1,42 @@
+{
+	"landing": {
+		"greeting": "Welcome!",
+		"introduction": "Butterfly is your coding agent in VS Code: it plans, writes code, debugs and runs tasks with you, step by step.",
+		"getStarted": "Choose your provider"
+	},
+	"agentNaming": {
+		"heading": "Give your assistant some personality!",
+		"description": "Next, you can choose a name for your companion on your development and productivity adventures.",
+		"nameLabel": "Assistant name",
+		"nameHint": "It will appear exactly as you type it. You can change it later if you wish.",
+		"namePlaceholder": "Ren",
+		"iconLabel": "Representative icon",
+		"iconHint": "Pick one from the palette. You can also skip it.",
+		"skip": "Skip — Use defaults",
+		"previewLabel": "Preview",
+		"previewToggle": "Preview",
+		"continue": "Choose your provider",
+		"colorLabel": "Thread line color",
+		"colorHint": "Color of the vertical line connecting chat blocks.",
+		"color_navy": "Navy",
+		"color_mint": "Mint",
+		"color_cyan": "Cyan",
+		"color_coral": "Coral",
+		"color_amber": "Amber",
+		"color_neutral": "Neutral",
+		"color_steel": "Steel",
+		"color_plum": "Plum",
+		"color_slate": "Slate"
+	},
+	"providerSignup": {
+		"heading": "Choose your provider",
+		"chooseProvider": "Butterfly needs an LLM provider to work. Choose one to get started, you can add more later.",
+		"goBack": "Back",
+		"finish": "Finish"
+	},
+	"importSettings": "Import Settings",
+	"liteModePreset": {
+		"label": "Start in Lite Mode (hide advanced sections)",
+		"description": "Show only essential sections when opening Settings. You can turn this off or tune each section whenever you need to."
+	}
+}

@@ -1,0 +1,65 @@
+.pnpm-store
+dist
+# Butterfly CLI build output (node src/cli/esbuild.mjs) — generated, like dist
+dist-cli
+out
+out-*
+node_modules
+package-lock.json
+coverage/
+mock/
+
+.DS_Store
+
+# IDEs
+.idea
+
+# Builds
+bin/
+*.vsix
+
+# Local prompts and rules
+/local-prompts
+AGENTS.local.md
+
+# Test environment
+.test_env
+.vscode-test/
+
+# Docs
+docs/_site/
+
+# Dotenv
+.env
+.env.*
+!.env.*.sample
+
+# Logging
+logs
+*.log
+
+# Vite development
+.vite-port
+
+# Turborepo
+.turbo
+
+.CHANGELOG.md
+
+# IntelliJ and Qodo plugin folders
+.idea/
+.qodo/
+.vercel
+.rencode/mcp.json
+
+# Qdrant
+qdrant_storage/
+
+# Architect plans
+plans/
+
+roo-cli-*.tar.gz*
+
+
+#Documentación
+__documentation

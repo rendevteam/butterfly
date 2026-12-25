@@ -1,0 +1,42 @@
+{
+	"landing": {
+		"greeting": "¡Te damos la bienvenida!",
+		"introduction": "Butterfly es tu agente de programación en VS Code: planifica, escribe código, depura y ejecuta tareas contigo, paso a paso.",
+		"getStarted": "Elige tu proveedor"
+	},
+	"agentNaming": {
+		"heading": "¡Dale personalidad a tu asistente!",
+		"description": "A continuación podrás elegir el nombre para tu compañero en tus aventuras de desarrollo y productividad.",
+		"nameLabel": "Nombre de tu asistente",
+		"nameHint": "Se verá tal cual lo ingreses. Lo puedes modificar más adelante si deseas.",
+		"namePlaceholder": "Ren",
+		"iconLabel": "Icono representativo",
+		"iconHint": "Elige uno de la paleta. También puedes omitirlo.",
+		"skip": "Omitir — Usar defaults",
+		"previewLabel": "Vista previa",
+		"previewToggle": "Previsualizar",
+		"continue": "Elige tu proveedor",
+		"colorLabel": "Color del hilo conductor",
+		"colorHint": "Color de la línea vertical que une los bloques del chat.",
+		"color_navy": "Azul",
+		"color_mint": "Menta",
+		"color_cyan": "Cian",
+		"color_coral": "Coral",
+		"color_amber": "Ámbar",
+		"color_neutral": "Neutral",
+		"color_steel": "Acero",
+		"color_plum": "Ciruela",
+		"color_slate": "Pizarra"
+	},
+	"providerSignup": {
+		"heading": "Elige tu proveedor",
+		"chooseProvider": "Butterfly necesita un proveedor de LLM para funcionar. Elige uno para comenzar, puedes añadir más después.",
+		"goBack": "Atrás",
+		"finish": "Finalizar"
+	},
+	"importSettings": "Importar configuración",
+	"liteModePreset": {
+		"label": "Iniciar con Modo Lite (ocultar secciones avanzadas)",
+		"description": "Muestra solo las secciones esenciales al abrir Ajustes. Puedes desactivarlo o ajustar cada sección cuando lo necesites."
+	}
+}
