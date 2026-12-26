@@ -13,6 +13,7 @@
 import { memo, useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { CheckCircle2, XCircle, TimerOff, Loader2, ListChecks, ChevronDown, Square, Hand, X } from "lucide-react"
+import { AnimatedEllipsis } from "./AnimatedEllipsis"
 
 export type AssistanceProgressStatus = "working" | "completed" | "captured" | "error" | "timeout"
 
@@ -167,7 +168,10 @@ export const AssistanceProgressCard = memo(({ progress, onControl, onDismiss }: 
 							</span>
 						)}
 						{status === "working" && !action && (
-							<span className="text-xs text-vscode-descriptionForeground">{t("chat:assistanceProgress.started")}</span>
+							<AnimatedEllipsis
+								text={t("chat:assistanceProgress.started")}
+								className="text-xs text-vscode-descriptionForeground"
+							/>
 						)}
 					</div>
 					{isTerminal && summary && (

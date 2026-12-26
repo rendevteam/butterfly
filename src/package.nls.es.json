@@ -24,6 +24,7 @@
 	"command.marketplace.title": "Mercado",
 	"command.openInEditor.title": "Abrir en Editor",
 	"command.settings.title": "Configuración",
+	"command.about.title": "Acerca de Butterfly",
 	"command.documentation.title": "Documentación",
 	"configuration.title": "Butterfly",
 	"commands.allowedCommands.description": "Comandos que pueden ejecutarse automáticamente cuando 'Aprobar siempre operaciones de ejecución' está activado",

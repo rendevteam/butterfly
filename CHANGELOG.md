@@ -1,5 +1,44 @@
 # CHANGELOG
 
+## [0.0.78] — 26/12/2026
+
+### ℹ️ Acerca de Butterfly (C39)
+
+**C39.08 — Ícono de información en la barra del panel.** Está a la derecha de Configuración, tanto en la barra lateral como al abrir Butterfly en una pestaña. Muestra el nombre y la versión instalada, y un enlace al sitio web, que se abre en tu navegador. También se puede abrir antes de terminar la configuración inicial, y desde la paleta de comandos como «Acerca de Butterfly».
+
+**Archivos:** `webview-ui/src/components/about/AboutView.tsx` (nuevo), `webview-ui/src/App.tsx`, `webview-ui/src/components/welcome/RooHero.tsx`, `src/activate/registerCommands.ts`, `src/package.json`, `src/package.nls.json`, `src/package.nls.es.json`, `packages/types/src/vscode.ts`, `packages/types/src/vscode-extension-host.ts`, textos ES y EN.
+
+### 🦋 La mariposa aletea (C39)
+
+**C39.09 — El logo del inicio del chat mueve las alas** cada cinco segundos, con dos aleteos suaves, y luego queda quieto. Mientras descansa no consume recursos, y no se mueve si el sistema pide reducir el movimiento.
+
+**Archivos:** `webview-ui/src/components/welcome/RooHero.tsx`, `webview-ui/src/index.css`.
+
+## [0.0.77] — 26/12/2026
+
+### 🌿 Elige la línea que acompaña cada mensaje (C39)
+
+**C39.05 — Nueve formas para la línea decorativa del chat.** Están en Configuración → Personalización, debajo de la vista previa: línea simple, rama, punteada, punto final, con brillo, desvanecida, difuminada, barra y con halo. Por defecto se usa la línea simple; la de versiones anteriores es «Difuminada».
+
+- Cada opción se muestra dibujada con tu ícono y tu color. Al elegir una, la ves al momento; si sales sin guardar, vuelve la anterior.
+- La línea sale del centro del ícono; antes quedaba un poco a la derecha. También se aplica a los ajustes con sangría de Configuración.
+
+**Archivos:** `packages/types/src/global-settings.ts`, `packages/types/src/vscode-extension-host.ts`, `src/core/webview/ClineProvider.ts`, `webview-ui/src/index.css`, `webview-ui/src/utils/accentColor.ts`, `PersonalizationSettings.tsx`, `SettingsView.tsx`, `ExtensionStateContext.tsx`, `CustomToolsSettings.tsx`, textos ES y EN.
+
+### 💬 Textos en progreso (C39)
+
+**C39.04 — Los puntos suspensivos se mueven siempre que algo está en curso.** Faltaba al condensar o truncar el contexto y al listar los archivos de un directorio. También se aplica a los botones y avisos de carga: indexación, worktrees, MCP, modos, dictado, diagramas y Configuración. Los campos de texto no cambian.
+
+**C39.06 — Una acción está en curso hasta que el modelo responde.** «Está leyendo un archivo...» se quedaba quieto en cuanto empezaba «Procesando solicitud...», aunque el modelo todavía estuviera leyendo el resultado. Ahora se mueven los dos. Cuando la acción termina, los puntos desaparecen, así que el historial ya no muestra acciones terminadas como si siguieran en marcha. Vale para leer, editar, listar, buscar en la web, obtener una página, los reintentos y «Pensando...».
+
+**Archivos:** `webview-ui/src/utils/activeRows.ts` (nuevo), `AnimatedEllipsis.tsx`, `ChatView.tsx`, `ChatRow.tsx`, `ErrorRow.tsx`, `InProgressRow.tsx`, y los componentes que muestran textos en progreso.
+
+### 🦋 El logo en la pantalla de inicio (C39)
+
+**C39.07 — El inicio del chat lleva el logo de Butterfly,** pequeño y discreto, centrado sobre el texto de bienvenida. Aparece con y sin tareas recientes, y usa los colores de cada tema, claro u oscuro.
+
+**Archivos:** `RooHero.tsx`, `RooTips.tsx`, `ChatView.tsx`.
+
 ## [0.0.76] — 26/12/2026
 
 ### 🦋 Los archivos y carpetas llevan el nombre de Butterfly (C39)

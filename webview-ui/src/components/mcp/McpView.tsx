@@ -27,6 +27,7 @@ import McpToolRow from "./McpToolRow"
 import McpResourceRow from "./McpResourceRow"
 import McpEnabledToggle from "./McpEnabledToggle"
 import { McpErrorRow } from "./McpErrorRow"
+import { AnimatedEllipsis } from "@src/components/chat/AnimatedEllipsis"
 
 const McpView = () => {
 	const { mcpServers: servers, alwaysAllowMcp, mcpEnabled } = useExtensionState()
@@ -511,9 +512,11 @@ const ServerRow = ({ server, alwaysAllowMcp }: { server: McpServer; alwaysAllowM
 								onClick={handleRestart}
 								disabled={server.status === "connecting"}
 								style={{ width: "calc(100% - 20px)", margin: "0 10px 10px 10px" }}>
-								{server.status === "connecting"
-									? t("mcp:serverStatus.retrying")
-									: t("mcp:serverStatus.retryConnection")}
+								{server.status === "connecting" ? (
+									<AnimatedEllipsis text={t("mcp:serverStatus.retrying")} />
+								) : (
+									t("mcp:serverStatus.retryConnection")
+								)}
 							</Button>
 						</div>
 					)}

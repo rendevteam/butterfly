@@ -139,6 +139,7 @@ export interface ExtensionMessage {
 		| "settingsButtonClicked"
 		| "historyButtonClicked"
 		| "marketplaceButtonClicked"
+		| "aboutButtonClicked"
 		| "didBecomeVisible"
 		| "focusInput"
 		| "switchTab"
@@ -364,6 +365,8 @@ export type ExtensionState = Pick<
 	| "agentColor"
 	// C21.02 (2026-11-02): Motion preset (motion framework)
 	| "chatMotion"
+	// C39.05 (2026-12-26): Forma del hilo conductor
+	| "chatThreadStyle"
 	// Búsqueda Web (2026-10-10): motor SearXNG configurable
 	| "searxngUrl"
 	// Voz (2026-10-11): endpoint Whisper para entrada por voz

@@ -8,6 +8,7 @@ import { useAppTranslation } from "@/i18n/TranslationContext"
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, Button, Input } from "@/components/ui"
 import { SearchableSelect, type SearchableSelectOption } from "@/components/ui/searchable-select"
 import { CornerDownRight, Folder, FolderSearch, Info } from "lucide-react"
+import { AnimatedEllipsis } from "@src/components/chat/AnimatedEllipsis"
 
 interface CreateWorktreeModalProps {
 	open: boolean
@@ -173,7 +174,7 @@ export const CreateWorktreeModal = ({
 						{!branches ? (
 							<div className="flex items-center gap-2 h-8 px-2 text-sm text-vscode-descriptionForeground">
 								<span className="codicon codicon-loading codicon-modifier-spin" />
-								<span>{t("worktrees:loadingBranches")}</span>
+								<AnimatedEllipsis text={t("worktrees:loadingBranches")} />
 							</div>
 						) : (
 							<SearchableSelect
@@ -228,9 +229,10 @@ export const CreateWorktreeModal = ({
 						<div className="flex flex-col gap-2 px-3 py-3 rounded-lg bg-vscode-editor-background border border-vscode-panel-border">
 							<div className="flex items-center gap-2 text-sm">
 								<span className="codicon codicon-loading codicon-modifier-spin text-vscode-button-background" />
-								<span className="text-vscode-foreground font-medium">
-									{t("worktrees:copyingFiles")}
-								</span>
+								<AnimatedEllipsis
+									text={t("worktrees:copyingFiles")}
+									className="text-vscode-foreground font-medium"
+								/>
 							</div>
 							<div className="text-xs text-vscode-descriptionForeground truncate">
 								{t("worktrees:copyingProgress", {
@@ -250,7 +252,7 @@ export const CreateWorktreeModal = ({
 						{isCreating ? (
 							<>
 								<span className="codicon codicon-loading codicon-modifier-spin mr-2" />
-								{t("worktrees:creating")}
+								<AnimatedEllipsis text={t("worktrees:creating")} />
 							</>
 						) : (
 							t("worktrees:create")

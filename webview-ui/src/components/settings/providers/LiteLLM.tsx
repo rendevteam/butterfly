@@ -18,6 +18,7 @@ import { Button } from "@src/components/ui"
 
 import { inputEventTransform } from "../transforms"
 import { ModelPicker } from "../ModelPicker"
+import { AnimatedEllipsis } from "@src/components/chat/AnimatedEllipsis"
 
 type LiteLLMProps = {
 	apiConfiguration: ProviderSettings
@@ -144,7 +145,7 @@ export const LiteLLM = ({
 			</Button>
 			{refreshStatus === "loading" && (
 				<div className="text-sm text-vscode-descriptionForeground">
-					{t("settings:providers.refreshModels.loading")}
+					<AnimatedEllipsis text={t("settings:providers.refreshModels.loading")} />
 				</div>
 			)}
 			{refreshStatus === "success" && (

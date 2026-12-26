@@ -150,6 +150,8 @@ interface ChatRowProps {
 	lastModifiedMessage?: ClineMessage
 	isExpanded: boolean
 	isLast: boolean
+	/** C39.06: what this row says is still in progress (see utils/activeRows). */
+	isActive?: boolean
 	isStreaming: boolean
 	onToggleExpand: (ts: number) => void
 	onHeightChange: (isTaller: boolean) => void
@@ -215,6 +217,7 @@ export const ChatRowContent = ({
 	lastModifiedMessage,
 	isExpanded,
 	isLast,
+	isActive = isLast,
 	isStreaming,
 	onToggleExpand,
 	onSuggestionClick,
@@ -405,7 +408,7 @@ export const ChatRowContent = ({
 					) : apiRequestFailedMessage ? (
 						<span style={{ color: errorColor, fontSize: "var(--rencode-chatrow-status-size)", fontWeight: "var(--rencode-chatrow-status-weight)" }}>{t("chat:apiRequest.failed")}</span>
 					) : (
-						<AnimatedEllipsis text={t("chat:apiRequest.streaming")} animate={isLast} style={{ color: normalColor, fontSize: "var(--rencode-chatrow-status-size)", fontWeight: "var(--rencode-chatrow-status-weight)" }} />
+						<AnimatedEllipsis text={t("chat:apiRequest.streaming")} animate={isActive} style={{ color: normalColor, fontSize: "var(--rencode-chatrow-status-size)", fontWeight: "var(--rencode-chatrow-status-weight)" }} />
 					),
 				]
 			case "followup":
@@ -427,6 +430,7 @@ export const ChatRowContent = ({
 		apiRequestFailedMessage,
 		t,
 		isLast,
+		isActive,
 	])
 
 	// C8.06 (2026-08-17): Centralized header style for all ChatRow headers
@@ -508,7 +512,9 @@ export const ChatRowContent = ({
 								? t("chat:fileOperations.wantsToEditProtected")
 								: tool.isOutsideWorkspace
 									? t("chat:fileOperations.wantsToEditOutsideWorkspace")
-									: t("chat:fileOperations.wantsToEdit")} animate={isLast} />
+									: isActive
+										? t("chat:fileOperations.wantsToEdit")
+										: t("chat:fileOperations.editing")} animate={isActive} />
 						</div>
 						<div className="rencode-border-l ml-2 pl-4">
 							<CodeAccordion
@@ -598,7 +604,7 @@ export const ChatRowContent = ({
 						<>
 							<div style={headerStyle}>
 								<Eye className="rencode-chatrow-icon" aria-label="View files icon" />
-								<AnimatedEllipsis text={t("chat:fileOperations.wantsToReadMultiple")} animate={isLast} />
+								<AnimatedEllipsis text={t("chat:fileOperations.wantsToReadMultiple")} animate={isActive} />
 							</div>
 							<BatchFilePermission
 								files={tool.batchFiles || []}
@@ -626,7 +632,7 @@ export const ChatRowContent = ({
 												})
 											: t("chat:fileOperations.wantsToRead")
 									: t("chat:fileOperations.didRead")}
-								animate={isLast}
+								animate={isActive}
 							/>
 						</div>
 						<div className="rencode-border-l ml-2 pl-4">
@@ -740,7 +746,7 @@ export const ChatRowContent = ({
 									: tool.isOutsideWorkspace
 										? t("chat:directoryOperations.didViewTopLevelOutsideWorkspace")
 										: t("chat:directoryOperations.didViewTopLevel")}
-								animate={isLast}
+								animate={isActive}
 							/>
 						</div>
 						<div className="rencode-border-l ml-2 pl-4">
@@ -759,15 +765,16 @@ export const ChatRowContent = ({
 					<>
 						<div style={headerStyle}>
 							<FolderTree className="rencode-chatrow-icon" aria-label="Folder tree icon" />
-							<span>
-								{message.type === "ask"
+							<AnimatedEllipsis
+								text={message.type === "ask"
 									? tool.isOutsideWorkspace
 										? t("chat:directoryOperations.wantsToViewRecursiveOutsideWorkspace")
 										: t("chat:directoryOperations.wantsToViewRecursive")
 									: tool.isOutsideWorkspace
 										? t("chat:directoryOperations.didViewRecursiveOutsideWorkspace")
 										: t("chat:directoryOperations.didViewRecursive")}
-							</span>
+								animate={isActive}
+							/>
 						</div>
 						<div className="rencode-border-l ml-2 pl-4">
 							<CodeAccordion
@@ -1046,7 +1053,7 @@ export const ChatRowContent = ({
 									? t("chat:searchWeb.inProgress", { query: tool.query })
 									: t("chat:searchWeb.didFind", { query: tool.query })
 							}
-							animate={isLast}
+							animate={isActive}
 						/>
 					</div>
 				)
@@ -1063,7 +1070,7 @@ export const ChatRowContent = ({
 						<span>
 							{before}
 							<WebLink url={tool.url ?? ""} className="text-vscode-textLink-foreground" />
-							<AnimatedEllipsis text={after} animate={isLast} />
+							<AnimatedEllipsis text={after} animate={isActive} />
 						</span>
 					</div>
 				)
@@ -1388,7 +1395,12 @@ export const ChatRowContent = ({
 
 					// Fallback for generic errors
 					return (
-						<ErrorRow type="error" message={message.text || t("chat:error")} errorDetails={message.text} />
+						<ErrorRow
+							type="error"
+							message={message.text || t("chat:error")}
+							errorDetails={message.text}
+							isActive={isActive}
+						/>
 					)
 				case "completion_result":
 					return (
@@ -1791,7 +1803,14 @@ export const ChatRowContent = ({
 		case "ask":
 			switch (message.ask) {
 				case "mistake_limit_reached":
-					return <ErrorRow type="mistake_limit" message={message.text || ""} errorDetails={message.text} />
+					return (
+						<ErrorRow
+							type="mistake_limit"
+							message={message.text || ""}
+							errorDetails={message.text}
+							isActive={isActive}
+						/>
+					)
 				case "command":
 					return (
 						<CommandExecution

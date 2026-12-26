@@ -7,6 +7,7 @@ import { AGENT_ICON_PALETTE, AgentIcon, type AgentIconName } from "../chat/Agent
 import { useAppTranslation } from "@src/i18n/TranslationContext"
 import { Button, Input } from "@src/components/ui"
 import { applyAccentColor } from "@src/utils/accentColor"
+import { AnimatedEllipsis } from "@src/components/chat/AnimatedEllipsis"
 
 /**
  * C9.01 (2026-08-18): Agent naming — onboarding step.
@@ -180,8 +181,12 @@ export const AgentNamingStep = ({ initialName, initialIcon, initialColor, onBack
 							<AgentIcon name={effectiveIcon} className="size-4" style={{ color: COLOR_SWATCHES[color] }} aria-hidden />
 							<span className="font-bold">{effectiveName}</span>
 						</div>
-						<p className="text-sm m-0 text-vscode-foreground">{preview("chat:fileOperations.wantsToRead")}</p>
-						<p className="text-sm m-0 text-vscode-foreground">{preview("chat:fileOperations.wantsToEdit")}</p>
+						<p className="text-sm m-0 text-vscode-foreground">
+							<AnimatedEllipsis text={preview("chat:fileOperations.wantsToRead")} />
+						</p>
+						<p className="text-sm m-0 text-vscode-foreground">
+							<AnimatedEllipsis text={preview("chat:fileOperations.wantsToEdit")} />
+						</p>
 					</div>
 				)}
 			</div>

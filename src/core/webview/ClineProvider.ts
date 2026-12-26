@@ -2333,6 +2333,7 @@ export class ClineProvider
 			agentColor,
 			// C21.02 (2026-11-02): Motion preset (motion framework)
 			chatMotion,
+			chatThreadStyle,
 			customCondensingPrompt,
 			codebaseIndexConfig,
 			codebaseIndexModels,
@@ -2505,6 +2506,7 @@ export class ClineProvider
 			agentColor,
 			// C21.02 (2026-11-02): Motion preset (lección C4.01 Bug 7: en AMBAS)
 			chatMotion,
+			chatThreadStyle,
 			customCondensingPrompt,
 			codebaseIndexModels: codebaseIndexModels ?? EMBEDDING_MODEL_PROFILES,
 			codebaseIndexConfig: {
@@ -2706,6 +2708,7 @@ export class ClineProvider
 			agentColor: stateValues.agentColor,
 			// C21.02 (2026-11-02): Motion preset (lección C4.01 Bug 7: en AMBAS)
 			chatMotion: stateValues.chatMotion,
+			chatThreadStyle: stateValues.chatThreadStyle,
 			// Búsqueda Web (2026-10-10): motor SearXNG configurable (lección C4.01 Bug 7: en AMBAS)
 			searxngUrl: stateValues.searxngUrl,
 			// Voz (2026-10-11): endpoint Whisper (lección C4.01 Bug 7: en AMBAS)

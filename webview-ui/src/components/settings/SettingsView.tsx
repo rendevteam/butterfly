@@ -24,7 +24,7 @@ import {
 } from "@ren-code/types"
 
 import { vscode } from "@src/utils/vscode"
-import { useAccentPreview } from "@src/utils/accentColor"
+import { useAccentPreview, useThreadStylePreview } from "@src/utils/accentColor"
 import { cn } from "@src/lib/utils"
 import { useAppTranslation } from "@src/i18n/TranslationContext"
 import { ExtensionStateContextType, useExtensionState } from "@src/context/ExtensionStateContext"
@@ -147,6 +147,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 
 	const [cachedState, setCachedState] = useState(() => extensionState)
 	useAccentPreview(cachedState.agentColor, extensionState.agentColor)
+	useThreadStylePreview(cachedState.chatThreadStyle, extensionState.chatThreadStyle)
 
 	const {
 		alwaysAllowReadOnly,
@@ -224,6 +225,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		agentColor,
 		// C21.02 (2026-11-02): Motion preset
 		chatMotion,
+		chatThreadStyle,
 		// Búsqueda Web (2026-10-10): motor SearXNG configurable
 		searxngUrl,
 		// C17.01 (2026-10-25): Asistencia en paralelo
@@ -486,6 +488,8 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 						agentColor: agentColor ?? null,
 						// C21.02 (2026-11-02): Motion preset ("" → calm)
 						chatMotion: chatMotion ?? null,
+						// C39.05 (2026-12-26): Forma del hilo conductor
+						chatThreadStyle: chatThreadStyle ?? null,
 					// Búsqueda Web (2026-10-10): persist motor SearXNG configurable ("" → default)
 					searxngUrl: searxngUrl ?? null,
 					// Voz (2026-10-11): persist endpoint Whisper ("" → deshabilitado)
@@ -1074,6 +1078,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 									agentIcon={agentIcon}
 									agentColor={agentColor}
 									chatMotion={chatMotion}
+									chatThreadStyle={chatThreadStyle}
 									setCachedStateField={setCachedStateField}
 								/>
 						)}

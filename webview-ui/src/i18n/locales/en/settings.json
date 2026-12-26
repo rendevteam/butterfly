@@ -179,7 +179,18 @@
 		"motionCalm": "Calm",
 		"motionCalmDesc": "Minimal movement, faithful to the current state.",
 		"motionFlow": "Flow",
-		"motionFlowDesc": "Responses appear with a subtle slide."
+		"motionFlowDesc": "Responses appear with a subtle slide.",
+		"threadLabel": "Thread line style",
+		"threadHint": "Shape of the line that goes with each chat message.",
+		"threadPlain": "Simple line",
+		"threadBranch": "Branch",
+		"threadDots": "Dotted",
+		"threadDot": "End dot",
+		"threadGlow": "Glow",
+		"threadDescend": "Fading",
+		"threadFade": "Soft",
+		"threadBar": "Bar",
+		"threadHalo": "Halo"
 	},
 	"about": {
 		"bugReport": {

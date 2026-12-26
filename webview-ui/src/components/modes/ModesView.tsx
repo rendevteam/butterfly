@@ -54,6 +54,7 @@ import { DeleteModeDialog } from "@src/components/modes/DeleteModeDialog"
 import McpServerRestriction from "@src/components/modes/McpServerRestriction"
 import McpServerChecklist from "@src/components/modes/McpServerChecklist"
 import { useEscapeKey } from "@src/hooks/useEscapeKey"
+import { AnimatedEllipsis } from "@src/components/chat/AnimatedEllipsis"
 
 // Get all available groups that should show in prompts view
 const availableGroups = (Object.keys(TOOL_GROUPS) as ToolGroup[]).filter((group) => !TOOL_GROUPS[group].alwaysAvailable)
@@ -1758,7 +1759,11 @@ const ModesView = () => {
 									}
 								}}
 								disabled={isImporting}>
-								{isImporting ? t("prompts:importMode.importing") : t("prompts:importMode.import")}
+								{isImporting ? (
+									<AnimatedEllipsis text={t("prompts:importMode.importing")} />
+								) : (
+									t("prompts:importMode.import")
+								)}
 							</Button>
 						</div>
 					</div>

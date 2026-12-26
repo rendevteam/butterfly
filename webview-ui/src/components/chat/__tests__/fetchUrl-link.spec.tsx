@@ -32,6 +32,7 @@ const renderRow = (url: string) =>
 					message={message(url)}
 					isExpanded={false}
 					isLast={false}
+					isActive
 					isStreaming={false}
 					onToggleExpand={vi.fn()}
 					onSuggestionClick={vi.fn()}

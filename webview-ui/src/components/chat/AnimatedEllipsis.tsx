@@ -3,7 +3,11 @@ import React from "react"
 // Iteration 8 (2026-07-09): Automatic detection and animation of "..." ellipsis patterns
 // This component detects "..." and applies a subtle pulsing animation.
 // Animation is controlled via the `animate` prop (default: true).
-// Set animate={false} for completed blocks where "..." should remain static.
+// C39.04 (2026-12-26): every text that says something is in progress goes through here, also in
+// buttons and settings. Only the ending dots move ("..." or "…"): the ones in the middle may
+// belong to what the user wrote. Placeholders and menu items do not use it.
+// C39.06 (2026-12-26): with animate={false} the action is over, so the ending dots are not shown.
+// Dots on screen always move; still dots would say something is in progress when it is not.
 // Usage: <AnimatedEllipsis text="Pensando..." animate={isStreaming && isLast} />
 
 interface AnimatedEllipsisProps {
@@ -13,44 +17,27 @@ interface AnimatedEllipsisProps {
 	style?: React.CSSProperties
 }
 
-const ELLIPSIS_REGEX = /\.\.\./g
+const ENDING_ELLIPSIS = /(?:\.{3}|…)\s*$/
 
 export const AnimatedEllipsis = ({ text, animate = true, className, style }: AnimatedEllipsisProps) => {
-	// If no ellipsis pattern exists, render plain text (zero overhead)
-	if (!text.includes("...")) {
+	const ending = text.match(ENDING_ELLIPSIS)
+
+	if (!ending || !animate) {
 		return (
 			<span className={className} style={style}>
-				{text}
+				{ending ? text.slice(0, ending.index) : text}
 			</span>
 		)
 	}
-
-	// If animation disabled, render text as-is
-	if (!animate) {
-		return (
-			<span className={className} style={style}>
-				{text}
-			</span>
-		)
-	}
-
-	// Split text by ellipsis to wrap each dot in animated spans
-	const parts = text.split(ELLIPSIS_REGEX)
 
 	return (
 		<span className={className} style={style}>
-			{parts.map((part, index) => (
-				<React.Fragment key={index}>
-					{part}
-					{index < parts.length - 1 && (
-						<span className="ren-ellipsis-animated">
-							<span className="ren-ellipsis-dot">.</span>
-							<span className="ren-ellipsis-dot">.</span>
-							<span className="ren-ellipsis-dot">.</span>
-						</span>
-					)}
-				</React.Fragment>
-			))}
+			{text.slice(0, ending.index)}
+			<span className="ren-ellipsis-animated">
+				<span className="ren-ellipsis-dot">.</span>
+				<span className="ren-ellipsis-dot">.</span>
+				<span className="ren-ellipsis-dot">.</span>
+			</span>
 		</span>
 	)
 }

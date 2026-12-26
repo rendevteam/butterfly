@@ -24,8 +24,9 @@ const RooTips = () => {
 	const { t } = useTranslation("chat")
 
 	return (
-		<div className="flex flex-col gap-2 mb-4 max-w-[500px] text-vscode-descriptionForeground">
-			<p className="my-0 pr-2">
+		// C39.07 (2026-12-26): centered, below the logo
+		<div className="flex flex-col gap-2 mx-auto max-w-[500px] text-center text-balance text-vscode-descriptionForeground">
+			<p className="my-0">
 				<Trans i18nKey="chat:about" />
 			</p>
 {/* Iteration C3.03 (2025-08-08): Commented out tips and docs — only show "about" text

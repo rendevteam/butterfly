@@ -179,7 +179,18 @@
 		"motionCalm": "Serenidad",
 		"motionCalmDesc": "Movimiento mínimo, fiel al estado actual.",
 		"motionFlow": "Flujo",
-		"motionFlowDesc": "Las respuestas aparecen con un desliz sutil."
+		"motionFlowDesc": "Las respuestas aparecen con un desliz sutil.",
+		"threadLabel": "Forma del hilo conductor",
+		"threadHint": "Forma de la línea que acompaña cada mensaje del chat.",
+		"threadPlain": "Línea simple",
+		"threadBranch": "Rama",
+		"threadDots": "Punteada",
+		"threadDot": "Punto final",
+		"threadGlow": "Con brillo",
+		"threadDescend": "Desvanecida",
+		"threadFade": "Difuminada",
+		"threadBar": "Barra",
+		"threadHalo": "Con halo"
 	},
 	"about": {
 		"bugReport": {

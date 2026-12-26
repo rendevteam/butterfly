@@ -3,7 +3,7 @@
 	"displayName": "Butterfly",
 	"description": "Tu IA agéntica, más fácil",
 	"publisher": "rendevteam",
-	"version": "0.0.76",
+	"version": "0.0.78",
 	"icon": "assets/icons/icon.png",
 	"galleryBanner": {
 		"color": "#617A91",
@@ -94,6 +94,11 @@
 				"command": "rencode.settingsButtonClicked",
 				"title": "%command.settings.title%",
 				"icon": "$(settings-gear)"
+			},
+			{
+				"command": "rencode.aboutButtonClicked",
+				"title": "%command.about.title%",
+				"icon": "$(info)"
 			},
 			{
 				"command": "rencode.openInNewTab",
@@ -232,6 +237,11 @@
 					"command": "rencode.settingsButtonClicked",
 					"group": "navigation@4",
 					"when": "view == rencode.SidebarProvider"
+				},
+				{
+					"command": "rencode.aboutButtonClicked",
+					"group": "navigation@5",
+					"when": "view == rencode.SidebarProvider"
 				}
 			],
 			"editor/title": [
@@ -253,6 +263,11 @@
 				{
 					"command": "rencode.settingsButtonClicked",
 					"group": "navigation@4",
+					"when": "activeWebviewPanelId == rencode.TabPanelProvider"
+				},
+				{
+					"command": "rencode.aboutButtonClicked",
+					"group": "navigation@5",
 					"when": "activeWebviewPanelId == rencode.TabPanelProvider"
 				}
 			]

@@ -11,6 +11,7 @@ import { Button } from "../ui"
 import { useExtensionState } from "@src/context/ExtensionStateContext"
 import { useSelectedModel } from "@src/components/ui/hooks/useSelectedModel"
 import { PROVIDERS } from "../settings/constants"
+import { AnimatedEllipsis } from "./AnimatedEllipsis"
 
 /**
  * Unified error display component for all error types in the chat.
@@ -69,6 +70,8 @@ export interface ErrorRowProps {
 	code?: number
 	docsURL?: string // Optional documentation link
 	errorDetails?: string // Optional detailed error message shown in modal
+	/** C39.06: the text comes from the extension ("Retrying...") and tells if that is still going on. */
+	isActive?: boolean
 }
 
 /**
@@ -88,6 +91,7 @@ export const ErrorRow = memo(
 		docsURL,
 		code,
 		errorDetails,
+		isActive,
 	}: ErrorRowProps) => {
 		const { t } = useTranslation()
 		const [isExpanded, setIsExpanded] = useState(defaultExpanded)
@@ -194,6 +198,9 @@ export const ErrorRow = memo(
 		)
 
 		const errorTitle = getDefaultTitle()
+		// Without isActive the text is an error as it was received: it is shown untouched
+		const withProgress = (text: string) =>
+			isActive === undefined ? text : <AnimatedEllipsis text={text} animate={isActive} />
 
 		// For diff_error type with expandable content
 		if (type === "diff_error" && expandable) {
@@ -236,7 +243,7 @@ export const ErrorRow = memo(
 					{errorTitle && (
 						<div className={headerClassName || "flex items-center justify-between gap-2 break-words"}>
 							<MessageCircleWarning className="rencode-chatrow-icon" style={{ color: "var(--vscode-errorForeground)" }} />
-							<span className="grow cursor-default" style={{ fontSize: "var(--rencode-chatrow-title-size)", fontWeight: "var(--rencode-chatrow-title-weight)" }}>{errorTitle}</span>
+							<span className="grow cursor-default" style={{ fontSize: "var(--rencode-chatrow-title-size)", fontWeight: "var(--rencode-chatrow-title-weight)" }}>{withProgress(errorTitle)}</span>
 							<div className="flex items-center gap-2">
 								{docsURL && (
 									<a
@@ -272,7 +279,7 @@ export const ErrorRow = memo(
 								messageClassName ||
 								"cursor-default my-0 font-light whitespace-pre-wrap break-words text-vscode-descriptionForeground"
 							}>
-							{message}
+							{withProgress(message)}
 							{formattedErrorDetails && (
 								<button
 									onClick={() => setIsDetailsDialogOpen(true)}

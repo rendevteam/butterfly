@@ -3,6 +3,7 @@ import { X, Square, ArrowUp, Loader2 } from "lucide-react"
 import { useAppTranslation } from "@src/i18n/TranslationContext"
 import { cn } from "@src/lib/utils"
 import { StandardTooltip } from "@src/components/ui"
+import { AnimatedEllipsis } from "./AnimatedEllipsis"
 
 /**
  * Voz (2026-10-11): Barra de entrada por voz.
@@ -333,7 +334,7 @@ export const VoiceInputBar: React.FC<VoiceInputBarProps> = ({ whisperUrl, onComp
 				{isTranscribing ? (
 					<div className="flex items-center gap-2 text-vscode-descriptionForeground text-sm">
 						<Loader2 className="w-4 h-4 animate-spin" />
-						<span className="truncate">{t("chat:voice.transcribing")}</span>
+						<AnimatedEllipsis text={t("chat:voice.transcribing")} className="truncate" />
 					</div>
 				) : state === "error" ? (
 					<div className="flex items-center gap-2 text-vscode-errorForeground text-sm truncate">

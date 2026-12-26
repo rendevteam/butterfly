@@ -7,6 +7,7 @@ import { useAppTranslation } from "@src/i18n/TranslationContext"
 import { useExtensionState } from "@src/context/ExtensionStateContext"
 import { type SuggestionItem } from "@ren-code/types"
 import { cn } from "@/lib/utils"
+import { AnimatedEllipsis } from "./AnimatedEllipsis"
 
 const DEFAULT_FOLLOWUP_TIMEOUT_MS = 60000
 const COUNTDOWN_INTERVAL_MS = 1000
@@ -136,7 +137,7 @@ export const FollowUpSuggest = ({
 							// ren-animate-badge-pulse: badge pulse sutil para el temporizador
 							<p className="rounded-b-xl border-1 border-t-0 border-vscode-foreground/60 text-vscode-descriptionForeground text-xs m-0 mt-1 px-3 pt-2 pb-2 ren-animate-badge-pulse">
 								<Timer className="size-3 inline-block -mt-0.5 mr-1 animate-pulse" />
-								{t("chat:followUpSuggest.timerPrefix", { seconds: countdown })}
+								<AnimatedEllipsis text={t("chat:followUpSuggest.timerPrefix", { seconds: countdown })} />
 							</p>
 						)}
 						{/* Mode badges (→ code, → architect, etc.) removed in Iteration 4 — single "Ren" mode makes them obsolete */}

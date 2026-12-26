@@ -199,6 +199,7 @@
 		"wantsToReadOutsideWorkspace": "{{agentName}} wants to read this file outside of the workspace",
 		"didRead": "{{agentName}} read this file",
 		"wantsToEdit": "{{agentName}} is editing a file. In progress...",
+		"editing": "{{agentName}} is editing a file",
 		"wantsToEditOutsideWorkspace": "{{agentName}} wants to edit this file outside of the workspace",
 		"wantsToEditProtected": "{{agentName}} wants to edit a protected configuration file",
 		"wantsToCreate": "{{agentName}} wants to create a new file",

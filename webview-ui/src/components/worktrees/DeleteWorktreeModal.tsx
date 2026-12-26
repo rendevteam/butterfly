@@ -6,6 +6,7 @@ import { vscode } from "@/utils/vscode"
 import { useAppTranslation } from "@/i18n/TranslationContext"
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, Button, Checkbox } from "@/components/ui"
 import { Folder, GitBranch, TriangleAlert } from "lucide-react"
+import { AnimatedEllipsis } from "@src/components/chat/AnimatedEllipsis"
 
 interface DeleteWorktreeModalProps {
 	open: boolean
@@ -127,7 +128,7 @@ export const DeleteWorktreeModal = ({ open, onClose, worktree, onSuccess }: Dele
 						{isDeleting ? (
 							<>
 								<span className="codicon codicon-loading codicon-modifier-spin mr-2" />
-								{t("worktrees:deleting")}
+								<AnimatedEllipsis text={t("worktrees:deleting")} />
 							</>
 						) : (
 							t("worktrees:delete")

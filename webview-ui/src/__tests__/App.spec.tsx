@@ -58,6 +58,17 @@ vi.mock("@src/components/history/HistoryView", () => ({
 	},
 }))
 
+vi.mock("@src/components/about/AboutView", () => ({
+	__esModule: true,
+	default: function AboutView({ onDone }: { onDone: () => void }) {
+		return (
+			<div data-testid="about-view" onClick={onDone}>
+				About View
+			</div>
+		)
+	},
+}))
+
 vi.mock("@src/components/mcp/McpView", () => ({
 	__esModule: true,
 	default: function McpView() {
@@ -463,5 +474,32 @@ describe("App", () => {
 		const chatView = screen.getByTestId("chat-view")
 		expect(chatView.getAttribute("data-hidden")).toBe("false")
 		expect(screen.queryByTestId("marketplace-view")).not.toBeInTheDocument()
+	})
+
+	it("opens About from its button and goes back to the chat", async () => {
+		render(<AppWithProviders />)
+
+		act(() => {
+			triggerMessage("aboutButtonClicked")
+		})
+		const aboutView = await screen.findByTestId("about-view")
+		expect(screen.getByTestId("chat-view").getAttribute("data-hidden")).toBe("true")
+
+		act(() => {
+			aboutView.click()
+		})
+		expect(screen.queryByTestId("about-view")).not.toBeInTheDocument()
+		expect(screen.getByTestId("chat-view").getAttribute("data-hidden")).toBe("false")
+	})
+
+	it("opens About before the initial setup is complete", async () => {
+		mockUseExtensionState.mockImplementation(() => createSetupIncompleteState())
+		render(<AppWithProviders />)
+
+		act(() => {
+			triggerMessage("aboutButtonClicked")
+		})
+		expect(await screen.findByTestId("about-view")).toBeInTheDocument()
+		expect(screen.queryByTestId("welcome-view")).not.toBeInTheDocument()
 	})
 })

@@ -1,7 +1,16 @@
 import { useMemo, useState } from "react"
 import { HTMLAttributes } from "react"
 
-import { DEFAULT_AGENT_NAME, AGENT_BORDER_COLORS, type AgentBorderColor, CHAT_MOTION_PRESETS, type ChatMotionPreset } from "@ren-code/types"
+import {
+	DEFAULT_AGENT_NAME,
+	AGENT_BORDER_COLORS,
+	type AgentBorderColor,
+	CHAT_MOTION_PRESETS,
+	type ChatMotionPreset,
+	CHAT_THREAD_STYLES,
+	type ChatThreadStyle,
+	DEFAULT_CHAT_THREAD_STYLE,
+} from "@ren-code/types"
 import { AGENT_ICON_PALETTE, AgentIcon, type AgentIconName } from "../chat/AgentIcon"
 import type { ExtensionStateContextType } from "@src/context/ExtensionStateContext"
 
@@ -12,6 +21,7 @@ import { SetCachedStateField } from "./types"
 import { Section } from "./Section"
 import { SectionHeader } from "./SectionHeader"
 import { SearchableSetting } from "./SearchableSetting"
+import { AnimatedEllipsis } from "@src/components/chat/AnimatedEllipsis"
 
 /**
  * C9.02 (2026-08-18): Personalización — editar nombre/icono del agente.
@@ -35,12 +45,27 @@ const COLOR_SWATCHES: Record<AgentBorderColor, { swatch: string; labelKey: strin
 	slate: { swatch: "#475569", labelKey: "settings:personalization.colorSlate" },
 }
 
+/** C39.05 (2026-12-26): names of the thread line shapes. */
+const THREAD_STYLE_LABELS: Record<ChatThreadStyle, string> = {
+	plain: "settings:personalization.threadPlain",
+	branch: "settings:personalization.threadBranch",
+	dots: "settings:personalization.threadDots",
+	dot: "settings:personalization.threadDot",
+	glow: "settings:personalization.threadGlow",
+	descend: "settings:personalization.threadDescend",
+	fade: "settings:personalization.threadFade",
+	bar: "settings:personalization.threadBar",
+	halo: "settings:personalization.threadHalo",
+}
+
 type PersonalizationSettingsProps = HTMLAttributes<HTMLDivElement> & {
 	agentName?: string | null
 	agentIcon?: string | null
 	agentColor?: string | null
 	// C21.02 (2026-11-02): Motion preset
 	chatMotion?: string | null
+	// C39.05 (2026-12-26): Shape of the thread line
+	chatThreadStyle?: string | null
 	setCachedStateField: SetCachedStateField<keyof ExtensionStateContextType>
 }
 
@@ -49,6 +74,7 @@ export const PersonalizationSettings = ({
 	agentIcon,
 	agentColor,
 	chatMotion,
+	chatThreadStyle,
 	setCachedStateField,
 	...props
 }: PersonalizationSettingsProps) => {
@@ -65,6 +91,7 @@ export const PersonalizationSettings = ({
 		setMotion(m)
 		setCachedStateField("chatMotion", m === "calm" ? undefined : m)
 	}
+	const effectiveThreadStyle = chatThreadStyle || DEFAULT_CHAT_THREAD_STYLE
 	const effectiveName = agentName?.trim() || DEFAULT_AGENT_NAME
 	const effectiveIcon = icon || "bot"
 	const effectiveColor = color || "navy"
@@ -212,8 +239,8 @@ export const PersonalizationSettings = ({
 											<span className="font-bold">{effectiveName}</span>
 										</div>
 									)},
-									{ delay: 150, content: <span>{preview("chat:fileOperations.wantsToRead")}</span> },
-									{ delay: 300, content: <span>{preview("chat:fileOperations.wantsToEdit")}</span> },
+									{ delay: 150, content: <AnimatedEllipsis text={preview("chat:fileOperations.wantsToRead")} /> },
+									{ delay: 300, content: <AnimatedEllipsis text={preview("chat:fileOperations.wantsToEdit")} /> },
 								].map((item, i) => (
 									<div
 										key={i}
@@ -225,6 +252,55 @@ export const PersonalizationSettings = ({
 							</div>
 						</div>
 					</div>
+
+					{/* C39.05 (2026-12-26): Forma del hilo conductor. Cada opción se dibuja con el mismo
+					    estilo del chat: data-thread en la muestra activa sus variables CSS. */}
+					<SearchableSetting
+						settingId="chatThreadStyle"
+						section="personalization"
+						label={t("settings:personalization.threadLabel")}>
+						<p className="text-vscode-descriptionForeground text-sm">{t("settings:personalization.threadHint")}</p>
+						<div className="grid grid-cols-[repeat(auto-fill,minmax(100px,1fr))] gap-2 mt-2 max-w-md">
+							{CHAT_THREAD_STYLES.map((style) => {
+								const isSelected = effectiveThreadStyle === style
+								return (
+									<button
+										key={style}
+										type="button"
+										data-testid={`personalization-thread-${style}`}
+										aria-pressed={isSelected}
+										onClick={() =>
+											setCachedStateField(
+												"chatThreadStyle",
+												style === DEFAULT_CHAT_THREAD_STYLE ? undefined : style,
+											)
+										}
+										className={`cursor-pointer flex flex-col gap-2 rounded-md px-3 py-2 text-xs text-left transition-colors border ${
+											isSelected
+												? "border-[var(--rencode-chatrow-accent)] bg-[var(--vscode-button-background)]/20"
+												: "border-transparent hover:bg-[var(--vscode-button-background)]/20"
+										}`}>
+										{/* Mismas medidas que una fila del chat: ícono y título, 10px y el contenido */}
+										<span data-thread={style} className="block w-full" aria-hidden>
+											<span className="flex items-center gap-2.5 mb-2.5">
+												<AgentIcon name={effectiveIcon} className="rencode-chatrow-icon" />
+												<span className="w-1/2 h-1 rounded-full bg-vscode-foreground opacity-60" />
+											</span>
+											<span className="rencode-border-l flex flex-col justify-between h-12 ml-2 pl-4 py-1">
+												{["w-full", "w-11/12", "w-full", "w-3/5"].map((width, i) => (
+													<span
+														key={i}
+														className={`${width} h-1 rounded-full bg-vscode-foreground opacity-20`}
+													/>
+												))}
+											</span>
+										</span>
+										<span>{t(THREAD_STYLE_LABELS[style])}</span>
+									</button>
+								)
+							})}
+						</div>
+					</SearchableSetting>
 				</div>
 			</Section>
 		</div>

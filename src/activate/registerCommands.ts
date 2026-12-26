@@ -146,6 +146,14 @@ const getCommandsMap = ({
 				outputChannel.appendLine(`[marketplaceButtonClicked] postMessageToWebview failed: ${error}`),
 			)
 	},
+	// C39.08 (2026-12-26): "Acerca de", con enlaces de interés
+	aboutButtonClicked: () => {
+		const visibleProvider = getVisibleProviderOrLog(outputChannel)
+		if (!visibleProvider) return
+		void visibleProvider
+			.postMessageToWebview({ type: "action", action: "aboutButtonClicked" })
+			.catch((error) => outputChannel.appendLine(`[aboutButtonClicked] postMessageToWebview failed: ${error}`))
+	},
 	newTask: handleNewTask,
 	setCustomStoragePath: async () => {
 		const { promptForCustomStoragePath } = await import("../utils/storage")

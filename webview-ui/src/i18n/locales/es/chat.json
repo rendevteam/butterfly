@@ -199,6 +199,7 @@
 		"wantsToReadOutsideWorkspace": "{{agentName}} está leyendo archivos fuera del espacio de trabajo",
 		"didRead": "{{agentName}} leyó este archivo",
 		"wantsToEdit": "{{agentName}} está editando un archivo. En proceso...",
+		"editing": "{{agentName}} está editando un archivo",
 		"wantsToEditOutsideWorkspace": "{{agentName}} está leyendo archivos fuera del espacio de trabajo",
 		"wantsToEditProtected": "{{agentName}} quiere editar un archivo de configuración protegido",
 		"wantsToCreate": "{{agentName}} quiere crear un nuevo archivo",

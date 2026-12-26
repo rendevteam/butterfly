@@ -12,6 +12,7 @@ import { useExtensionState } from "@src/context/ExtensionStateContext"
 import { PopoverTrigger, StandardTooltip, Button } from "@src/components/ui"
 
 import { CodeIndexPopover } from "./CodeIndexPopover"
+import { AnimatedEllipsis } from "./AnimatedEllipsis"
 
 interface IndexingStatusBadgeProps {
 	className?: string
@@ -88,7 +89,7 @@ export const IndexingStatusBadge: React.FC<IndexingStatusBadgeProps> = ({ classN
 
 	return (
 		<CodeIndexPopover indexingStatus={indexingStatus}>
-			<StandardTooltip content={tooltipText}>
+			<StandardTooltip content={<AnimatedEllipsis text={tooltipText} />}>
 				<PopoverTrigger asChild>
 					<Button
 						variant="ghost"

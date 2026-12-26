@@ -47,6 +47,7 @@ import {
 	OPENROUTER_DEFAULT_PROVIDER_NAME,
 } from "@src/components/ui/hooks/useOpenRouterModelProviders"
 import { AutocompleteModelPicker } from "@src/components/settings/AutocompleteModelPicker"
+import { AnimatedEllipsis } from "./AnimatedEllipsis"
 
 // Default URLs for providers
 const DEFAULT_QDRANT_URL = "http://localhost:6333"
@@ -671,7 +672,12 @@ export const CodeIndexPopover: React.FC<CodeIndexPopoverProps> = ({
 									})}
 								/>
 								{t(`settings:codeIndex.indexingStatuses.${indexingStatus.systemStatus.toLowerCase()}`)}
-								{indexingStatus.message ? ` - ${indexingStatus.message}` : ""}
+								{indexingStatus.message && (
+									<AnimatedEllipsis
+										text={` - ${indexingStatus.message}`}
+										animate={["Indexing", "Stopping"].includes(indexingStatus.systemStatus)}
+									/>
+								)}
 							</div>
 
 							{indexingStatus.systemStatus === "Indexing" && (
@@ -1683,7 +1689,7 @@ export const CodeIndexPopover: React.FC<CodeIndexPopoverProps> = ({
 
 								{currentSettings.codebaseIndexEnabled && indexingStatus.systemStatus === "Stopping" && (
 									<Button variant="destructive" disabled>
-										{t("settings:codeIndex.stoppingButton")}
+										<AnimatedEllipsis text={t("settings:codeIndex.stoppingButton")} />
 									</Button>
 								)}
 
@@ -1722,9 +1728,11 @@ export const CodeIndexPopover: React.FC<CodeIndexPopoverProps> = ({
 							<Button
 								onClick={handleSaveSettings}
 								disabled={!hasUnsavedChanges || saveStatus === "saving"}>
-								{saveStatus === "saving"
-									? t("settings:codeIndex.saving")
-									: t("settings:codeIndex.saveSettings")}
+								{saveStatus === "saving" ? (
+									<AnimatedEllipsis text={t("settings:codeIndex.saving")} />
+								) : (
+									t("settings:codeIndex.saveSettings")
+								)}
 							</Button>
 						</div>
 

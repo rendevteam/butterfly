@@ -23,6 +23,7 @@ import { ProfileValidator } from "@roo/ProfileValidator"
 import { getLatestTodo } from "@roo/todo"
 
 import { vscode } from "@src/utils/vscode"
+import { getActiveRows } from "@src/utils/activeRows"
 import { useAppTranslation } from "@src/i18n/TranslationContext"
 import { useExtensionState } from "@src/context/ExtensionStateContext"
 import { useSelectedModel } from "@src/components/ui/hooks/useSelectedModel"
@@ -1421,6 +1422,12 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		return result
 	}, [isCondensing, visibleMessages, contextStrategy, requestedStrategy])
 
+	// C39.06 (2026-12-26): rows that describe something still in progress
+	const activeRows = useMemo(
+		() => getActiveRows(groupedMessages, modifiedMessages.at(-1)),
+		[groupedMessages, modifiedMessages],
+	)
+
 	const checkpointIndices = useMemo(() => {
 		const indices: number[] = []
 		for (let i = 0; i < groupedMessages.length; i++) {
@@ -1653,6 +1660,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 					onToggleExpand={toggleRowExpansion} // This was already stabilized
 					lastModifiedMessage={modifiedMessages.at(-1)} // Original direct access
 					isLast={index === groupedMessages.length - 1} // Original direct access
+					isActive={activeRows.has(index)}
 					onHeightChange={handleRowHeightChange}
 					isStreaming={isStreaming}
 					onSuggestionClick={handleSuggestionClickInRow} // This was already stabilized
@@ -1690,6 +1698,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 			toggleRowExpansion,
 			modifiedMessages,
 			groupedMessages.length,
+			activeRows,
 			completionCheckpoint,
 			completionResultTs,
 			handleRowHeightChange,
@@ -1854,7 +1863,8 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 							className="absolute top-2 right-3 z-10"
 						/>
 						<div className="flex flex-col gap-4 w-full">
-							<RooHero />
+							{/* C39.07 (2026-12-26): logo discreto y centrado, con o sin tareas */}
+							<RooHero showLogo centered />
 							<RooTips />
 							{/* Everyone should see their task history if any */}
 							{taskHistory.length > 0 && <HistoryPreview />}

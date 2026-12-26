@@ -21,6 +21,7 @@ import { Button } from "@src/components/ui"
 import { inputEventTransform } from "../transforms"
 import { ModelPicker } from "../ModelPicker"
 import { handleModelChangeSideEffects } from "../utils/providerModelConfig"
+import { AnimatedEllipsis } from "@src/components/chat/AnimatedEllipsis"
 
 type PoeProps = {
 	apiConfiguration: ProviderSettings
@@ -135,7 +136,7 @@ export const Poe = ({
 			</Button>
 			{refreshStatus === "loading" && (
 				<div className="text-sm text-vscode-descriptionForeground">
-					{t("settings:providers.refreshModels.loading")}
+					<AnimatedEllipsis text={t("settings:providers.refreshModels.loading")} />
 				</div>
 			)}
 			{refreshStatus === "success" && (

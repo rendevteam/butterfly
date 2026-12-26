@@ -217,6 +217,15 @@ describe("registerCommands handlers", () => {
 		})
 	})
 
+	it("aboutButtonClicked posts aboutButtonClicked action", () => {
+		handlers["zoo-code.aboutButtonClicked"]()
+
+		expect(mockVisibleProvider.postMessageToWebview).toHaveBeenCalledWith({
+			type: "action",
+			action: "aboutButtonClicked",
+		})
+	})
+
 	it("acceptInput posts acceptInput message", () => {
 		handlers["zoo-code.acceptInput"]()
 
@@ -305,6 +314,7 @@ describe("registerCommands handlers", () => {
 		{ command: "zoo-code.settingsButtonClicked", prefix: "settingsButtonClicked", expectedCalls: 2 },
 		{ command: "zoo-code.historyButtonClicked", prefix: "historyButtonClicked", expectedCalls: 1 },
 		{ command: "zoo-code.marketplaceButtonClicked", prefix: "marketplaceButtonClicked", expectedCalls: 1 },
+		{ command: "zoo-code.aboutButtonClicked", prefix: "aboutButtonClicked", expectedCalls: 1 },
 		{ command: "zoo-code.acceptInput", prefix: "acceptInput", expectedCalls: 1 },
 	])(
 		"$command logs to outputChannel when postMessageToWebview rejects",

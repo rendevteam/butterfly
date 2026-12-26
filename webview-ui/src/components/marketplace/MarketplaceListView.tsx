@@ -11,6 +11,7 @@ import { useAppTranslation } from "@/i18n/TranslationContext"
 import { useStateManager } from "./useStateManager"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 import { IssueFooter } from "./IssueFooter"
+import { AnimatedEllipsis } from "@src/components/chat/AnimatedEllipsis"
 
 export interface MarketplaceListViewProps {
 	stateManager: MarketplaceViewStateManager
@@ -194,7 +195,7 @@ export function MarketplaceListView({ stateManager, allTags, filteredTags, filte
 					<div className="animate-spin mb-4">
 						<span className="codicon codicon-sync text-3xl"></span>
 					</div>
-					<p>{t("marketplace:items.refresh.refreshing")}</p>
+					<p><AnimatedEllipsis text={t("marketplace:items.refresh.refreshing")} /></p>
 					<p className="text-sm mt-2 animate-pulse">{t("marketplace:items.refresh.mayTakeMoment")}</p>
 				</div>
 			)}

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next"
 import { AlertTriangle, X } from "lucide-react"
 
 import { Button } from "@/components/ui"
+import { AnimatedEllipsis } from "./AnimatedEllipsis"
 
 /**
  * C15.03 (2026-10-22): Proactive context warning banner.
@@ -52,11 +53,15 @@ export const ContextWarningBanner = memo(
 					className="h-6 shrink-0 px-2 text-xs"
 					disabled={isCondensing}
 					onClick={onCondense}>
-					{truncates
-						? t("chat:contextManagement.truncation.actionShort")
-						: isCondensing
-							? t("chat:contextBreakdown.condensing")
-							: t("chat:contextWarning.condenseNow")}
+					<AnimatedEllipsis
+						text={
+							truncates
+								? t("chat:contextManagement.truncation.actionShort")
+								: isCondensing
+									? t("chat:contextBreakdown.condensing")
+									: t("chat:contextWarning.condenseNow")
+						}
+					/>
 				</Button>
 				<button
 					className="shrink-0 text-xs text-vscode-descriptionForeground transition-colors hover:text-vscode-foreground"

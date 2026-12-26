@@ -7,6 +7,7 @@ import { Popover, PopoverContent, PopoverTrigger, Button, StandardTooltip } from
 import { LucideIconButton } from "./LucideIconButton"
 import { formatLargeNumber } from "@/utils/format"
 import { vscode } from "@/utils/vscode"
+import { AnimatedEllipsis } from "./AnimatedEllipsis"
 
 // C15.01 (2026-10-22): RENDEV color per category (existing CSS variables)
 const CATEGORY_COLORS: Record<string, string> = {
@@ -161,7 +162,7 @@ export const ContextBreakdownPopover = memo(
 					onOpenAutoFocus={(e) => e.preventDefault()}>
 					{loading && (
 						<div className="flex items-center justify-center py-8 text-xs text-vscode-descriptionForeground">
-							{t("chat:contextBreakdown.loading")}
+							<AnimatedEllipsis text={t("chat:contextBreakdown.loading")} />
 						</div>
 					)}
 
@@ -220,11 +221,15 @@ export const ContextBreakdownPopover = memo(
 									disabled={condenseDisabled}
 									onClick={onCondense}>
 									<FoldVertical className="size-3.5 mr-1.5" />
-									{truncates
-										? t("chat:contextManagement.truncation.action")
-										: isCondensing
-											? t("chat:contextBreakdown.condensing")
-											: t("chat:contextBreakdown.condenseHint")}
+									<AnimatedEllipsis
+										text={
+											truncates
+												? t("chat:contextManagement.truncation.action")
+												: isCondensing
+													? t("chat:contextBreakdown.condensing")
+													: t("chat:contextBreakdown.condenseHint")
+										}
+									/>
 								</Button>
 								{isOptimized && !isCondensing && (
 									<p className="m-0 mt-2 text-center text-[11px] text-vscode-descriptionForeground">

@@ -23,6 +23,7 @@ import {
 	RadioGroup,
 	RadioGroupItem,
 } from "@/components/ui"
+import { AnimatedEllipsis } from "@src/components/chat/AnimatedEllipsis"
 
 interface ResetStateDialogProps {
 	open: boolean
@@ -81,7 +82,7 @@ export const ResetStateDialog = ({ open, onOpenChange }: ResetStateDialogProps) 
 
 					{entries === null ? (
 						<div className="text-sm text-vscode-descriptionForeground">
-							{t("settings:resetDialog.loading")}
+							<AnimatedEllipsis text={t("settings:resetDialog.loading")} />
 						</div>
 					) : (
 						<div className="flex min-w-0 flex-col gap-2">

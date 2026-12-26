@@ -3,6 +3,7 @@ import type { OpenAiCodexRateLimitInfo } from "@ren-code/types"
 
 import { useAppTranslation } from "@src/i18n/TranslationContext"
 import { vscode } from "@src/utils/vscode"
+import { AnimatedEllipsis } from "@src/components/chat/AnimatedEllipsis"
 
 interface OpenAICodexRateLimitDashboardProps {
 	isAuthenticated: boolean
@@ -134,7 +135,7 @@ export const OpenAICodexRateLimitDashboard: React.FC<OpenAICodexRateLimitDashboa
 				style={{ backgroundColor: "color-mix(in srgb, var(--vscode-editor-background) 92%, var(--vscode-foreground))" }}
 			>
 				<div className="text-sm text-vscode-descriptionForeground">
-					{t("settings:providers.openAiCodexRateLimits.loading")}
+					<AnimatedEllipsis text={t("settings:providers.openAiCodexRateLimits.loading")} />
 				</div>
 			</div>
 		)

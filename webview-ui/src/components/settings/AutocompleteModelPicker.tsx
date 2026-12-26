@@ -20,6 +20,7 @@ import {
 	PopoverTrigger,
 	Button,
 } from "@src/components/ui"
+import { AnimatedEllipsis } from "@src/components/chat/AnimatedEllipsis"
 
 type AutocompleteModelPickerProps = {
 	/** Modelo actualmente guardado. */
@@ -194,7 +195,7 @@ export const AutocompleteModelPicker = ({
 									</div>
 								) : loading ? (
 									<div className="py-2 px-1 text-sm text-vscode-descriptionForeground">
-										{t("settings:autocomplete.model.loading")}
+										<AnimatedEllipsis text={t("settings:autocomplete.model.loading")} />
 									</div>
 								) : (
 									<div className="py-2 px-1 text-sm text-vscode-descriptionForeground">

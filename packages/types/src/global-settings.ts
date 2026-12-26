@@ -161,6 +161,24 @@ export type ChatMotionPreset = (typeof CHAT_MOTION_PRESETS)[number]
 export const DEFAULT_CHAT_MOTION: ChatMotionPreset = "calm"
 
 /**
+ * C39.05 (2026-12-26): shape of the line that goes with each chat message (hilo conductor).
+ * Each slug maps to a [data-thread="..."] block in index.css; the color comes from `agentColor`.
+ */
+export const CHAT_THREAD_STYLES = [
+	"plain",
+	"branch",
+	"dots",
+	"dot",
+	"glow",
+	"descend",
+	"fade",
+	"bar",
+	"halo",
+] as const
+export type ChatThreadStyle = (typeof CHAT_THREAD_STYLES)[number]
+export const DEFAULT_CHAT_THREAD_STYLE: ChatThreadStyle = "plain"
+
+/**
  * Búsqueda Web (2026-10-10): URL base por defecto del motor SearXNG.
  *
  * La herramienta `search_web` consulta un motor SearXNG (`/search?format=json`).
@@ -573,6 +591,11 @@ export const globalSettingsSchema = z.object({
 	 * @default "calm" (via DEFAULT_CHAT_MOTION)
 	 */
 	chatMotion: z.enum(CHAT_MOTION_PRESETS).nullish(),
+	/**
+	 * C39.05 (2026-12-26): Shape of the chat thread line.
+	 * @default "plain" (via DEFAULT_CHAT_THREAD_STYLE)
+	 */
+	chatThreadStyle: z.enum(CHAT_THREAD_STYLES).nullish(),
 	// C27.01 (2026-11-11): Modo Lite — preset "ocultar todo el avanzado"
 	liteModePreset: z.boolean().optional(),
 	// C27.01 (2026-11-11): Modo Lite — overrides de visibilidad por sección (el usuario elige)

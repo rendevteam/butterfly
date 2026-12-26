@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next"
 
+import { AnimatedEllipsis } from "../AnimatedEllipsis"
 import { ProgressIndicator } from "../ProgressIndicator"
 
 interface InProgressRowProps {
@@ -21,7 +22,7 @@ export function InProgressRow({ eventType }: InProgressRowProps) {
 	return (
 		<div className="flex items-center gap-2">
 			<ProgressIndicator />
-			<span className="font-bold text-vscode-foreground">{progressText}</span>
+			<AnimatedEllipsis text={progressText} className="font-bold text-vscode-foreground" />
 		</div>
 	)
 }

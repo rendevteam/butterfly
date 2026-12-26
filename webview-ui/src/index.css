@@ -110,7 +110,7 @@
 	/* Acento del chat (C9.03b, 2026-08-19): ÚNICA fuente de verdad para el color
 	   personalizable. Resuelve el color elegido (data-border-color) + tema (light/dark).
 	   Deriva DOS cosas: (a) todos los íconos de ChatRow y (b) la línea del hilo
-	   (border-l, a 40% de opacidad). Default: navy (marca RENDEV). */
+	   ([data-thread]). Default: navy (marca RENDEV). */
 	--rencode-chatrow-accent: #203285;
 	/* Color de íconos en headers de ChatRow → hereda el acento (un solo color para todos) */
 	--rencode-chatrow-icon: var(--rencode-chatrow-accent);
@@ -127,11 +127,8 @@
 	/* C9.03 (2026-08-19): Subtítulos de estado ("Solicitud procesada", "Procesando solicitud") */
 	--rencode-chatrow-status-size: 10px;
 	--rencode-chatrow-status-weight: 400;
-	/* Línea decorativa de indentación (hilo conductor visual, C8.04d) */
-	/* C9.03b (2026-08-19): el hilo deriva del acento (40% opacidad). Solo la
-	   opacidad es lo específico de la línea; el COLOR vive en --rencode-chatrow-accent. */
-	--rencode-chatrow-border-l-width: 2px;
-	--rencode-chatrow-border-l-color: color-mix(in srgb, var(--rencode-chatrow-accent) 40%, transparent);
+	/* Línea decorativa de indentación (hilo conductor visual, C8.04d): su forma y su
+	   opacidad están en los bloques [data-thread]; el COLOR vive en --rencode-chatrow-accent. */
 
 	/* C21.02 (2026-11-02): Marco de movimiento (motion framework).
 	   Default = "calm": sin entradas de fila, sin pulsos. Solo transiciones existentes.
@@ -318,6 +315,107 @@
 	}
 }
 
+/* C39.05 (2026-12-26): Formas del hilo conductor (Personalización → chatThreadStyle).
+   Se aplican vía data-thread en <html>; el selector también lo usa en cada muestra, por eso
+   [data-thread] parte siempre de los valores por defecto: una muestra no hereda nada de la
+   forma elegida. `left` centra el trazo bajo el ícono. */
+:root,
+[data-thread] {
+	--rencode-thread-left: -0.5px;
+	--rencode-thread-width: 1px;
+	--rencode-thread-height: 100%;
+	--rencode-thread-border: 0;
+	--rencode-thread-radius: 0;
+	--rencode-thread-line: color-mix(in srgb, var(--rencode-chatrow-accent) 50%, transparent);
+	--rencode-thread-halo: none;
+}
+/* Baja desde el ícono y dobla hacia el contenido. En bloques largos la esquina no pasa de 66px. */
+[data-thread="branch"] {
+	--rencode-thread-width: 9px;
+	--rencode-thread-height: min(50% + 1px, 66px);
+	--rencode-thread-border: 0 0 1px 1px;
+	--rencode-thread-radius: 0 0 0 7px;
+	--rencode-thread-line: none;
+}
+[data-thread="dots"] {
+	--rencode-thread-left: -1px;
+	--rencode-thread-width: 2px;
+	--rencode-thread-line: radial-gradient(
+			circle at 1px 1px,
+			color-mix(in srgb, var(--rencode-chatrow-accent) 70%, transparent) 1px,
+			transparent 1.2px
+		)
+		0 0 / 2px 6px repeat-y;
+}
+[data-thread="dot"] {
+	--rencode-thread-left: -3px;
+	--rencode-thread-width: 6px;
+	--rencode-thread-line: radial-gradient(
+			circle at 3px calc(100% - 3px),
+			color-mix(in srgb, var(--rencode-chatrow-accent) 65%, transparent) 2.2px,
+			transparent 2.8px
+		),
+		linear-gradient(
+				to bottom,
+				color-mix(in srgb, var(--rencode-chatrow-accent) 75%, transparent),
+				color-mix(in srgb, var(--rencode-chatrow-accent) 25%, transparent)
+			)
+			2px 0 / 2px calc(100% - 6px) no-repeat;
+}
+[data-thread="glow"] {
+	--rencode-thread-left: -1px;
+	--rencode-thread-width: 2px;
+	--rencode-thread-radius: 2px;
+	--rencode-thread-line: linear-gradient(
+			to bottom,
+			color-mix(in srgb, var(--rencode-chatrow-accent) 85%, transparent),
+			color-mix(in srgb, var(--rencode-chatrow-accent) 35%, transparent) 40%,
+			transparent
+		),
+		color-mix(in srgb, var(--rencode-chatrow-accent) 18%, transparent);
+}
+[data-thread="descend"] {
+	--rencode-thread-left: -1px;
+	--rencode-thread-width: 2px;
+	--rencode-thread-radius: 2px;
+	--rencode-thread-line: linear-gradient(
+		to bottom,
+		color-mix(in srgb, var(--rencode-chatrow-accent) 80%, transparent),
+		color-mix(in srgb, var(--rencode-chatrow-accent) 6%, transparent)
+	);
+}
+[data-thread="fade"] {
+	--rencode-thread-left: -1px;
+	--rencode-thread-width: 2px;
+	--rencode-thread-line: linear-gradient(
+		to bottom,
+		transparent,
+		color-mix(in srgb, var(--rencode-chatrow-accent) 40%, transparent) 50%,
+		transparent
+	);
+}
+[data-thread="bar"] {
+	--rencode-thread-left: -1.5px;
+	--rencode-thread-width: 3px;
+	--rencode-thread-radius: 3px;
+	--rencode-thread-line: color-mix(in srgb, var(--rencode-chatrow-accent) 38%, transparent);
+}
+[data-thread="halo"] {
+	--rencode-thread-left: -1px;
+	--rencode-thread-width: 2px;
+	--rencode-thread-radius: 2px;
+	--rencode-thread-line: linear-gradient(
+		to bottom,
+		color-mix(in srgb, var(--rencode-chatrow-accent) 75%, transparent),
+		color-mix(in srgb, var(--rencode-chatrow-accent) 25%, transparent)
+	);
+	--rencode-thread-halo: linear-gradient(
+		to right,
+		color-mix(in srgb, var(--rencode-chatrow-accent) 11%, transparent),
+		transparent 130px
+	);
+}
+
 /* C21.02 (2026-11-02): Presets de movimiento.
    Se aplica vía data-motion en <html> (ExtensionStateContext).
    Solo transform/opacity → compositor, cero reflow. */
@@ -392,8 +490,22 @@ body.vscode-light .rencode-hero-logo {
 .rencode-logo-lower-b { stop-color: var(--rencode-logo-lower-b); }
 .rencode-logo-body { fill: var(--rencode-logo-body); }
 .rencode-logo-antenna { stroke: var(--rencode-logo-antenna); }
+/* C39.09 (2026-12-26): aleteo del logo del inicio. Las alas se pliegan dos veces hacia el cuerpo,
+   la segunda más suave. RooHero.tsx pone la clase cada tanto y la quita al terminar. */
+@keyframes rencode-logo-flutter {
+	0%, 100% { transform: scaleX(1); }
+	22% { transform: scaleX(0.5); }
+	50% { transform: scaleX(1); }
+	72% { transform: scaleX(0.74); }
+}
+.rencode-logo-flutter {
+	transform-box: view-box;
+	transform-origin: 0 0;
+	animation: rencode-logo-flutter 1300ms ease-in-out;
+}
 @media (prefers-reduced-motion: reduce) {
-	.rencode-hero-logo { animation: none; }
+	.rencode-hero-logo,
+	.rencode-logo-flutter { animation: none; }
 }
 
 /* C8.01 (2026-08-16): Elevación sutil para chips/cards al pasar el cursor */
@@ -619,27 +731,28 @@ body.vscode-light .rencode-hero-logo {
 	}
 
 	/* C8.06 (2026-08-17): Línea decorativa de indentación (hilo conductor visual, C8.04d)
-	   C21.02 (2026-11-02): migrado de border-left plano a pseudo-elemento con gradiente
-	   vertical (acento → transparent). Solo pintura (no reflow). pointer-events: none
-	   para no interceptar clicks. El padding-left (pl-4) del componente consumidor
-	   mantiene el espaciado → cero layout shift. */
+	   C39.05 (2026-12-26): la forma sale de las variables --rencode-thread-* ([data-thread]).
+	   Solo pintura (no reflow). pointer-events: none para no interceptar clicks. El
+	   consumidor debe dejar al menos 12px (pl-3) a la izquierda: la rama ocupa 9px. */
 	.rencode-border-l {
 		position: relative;
+		background-image: var(--rencode-thread-halo);
 	}
 	.rencode-border-l::before {
 		content: "";
+		box-sizing: border-box;
 		position: absolute;
 		top: 0;
-		bottom: 0;
-		left: 0;
-		width: var(--rencode-chatrow-border-l-width);
-		background: linear-gradient(
-			to bottom,
-			transparent 0%,
-			var(--rencode-chatrow-border-l-color) 50%,
-			transparent 100%
-		);
-		border-radius: calc(var(--rencode-chatrow-border-l-width) / 2);
+		left: var(--rencode-thread-left);
+		width: var(--rencode-thread-width);
+		height: var(--rencode-thread-height);
+		background: var(--rencode-thread-line);
+		/* Sin la forma abreviada `border`: al compilar, el color se repite en un @supports
+		   posterior y la abreviada devolvería el grosor a 3px en los cuatro lados. */
+		border-style: solid;
+		border-color: color-mix(in srgb, var(--rencode-chatrow-accent) 55%, transparent);
+		border-width: var(--rencode-thread-border);
+		border-radius: var(--rencode-thread-radius);
 		pointer-events: none;
 	}
 

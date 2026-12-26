@@ -10,6 +10,7 @@ import { useAppTranslation } from "@/i18n/TranslationContext"
 import { vscode } from "@/utils/vscode"
 
 import { Button } from "@/components/ui"
+import { AnimatedEllipsis } from "@src/components/chat/AnimatedEllipsis"
 
 interface ToolParameter {
 	name: string
@@ -108,9 +109,11 @@ export const CustomToolsSettings = ({ enabled, onChange }: CustomToolsSettingsPr
 								) : (
 									<RefreshCw className="w-4 h-4" />
 								)}
-								{isRefreshing
-									? t("settings:experimental.CUSTOM_TOOLS.refreshing")
-									: t("settings:experimental.CUSTOM_TOOLS.refreshButton")}
+								{isRefreshing ? (
+									<AnimatedEllipsis text={t("settings:experimental.CUSTOM_TOOLS.refreshing")} />
+								) : (
+									t("settings:experimental.CUSTOM_TOOLS.refreshButton")
+								)}
 							</div>
 						</Button>
 					</div>
@@ -156,7 +159,7 @@ export const CustomToolsSettings = ({ enabled, onChange }: CustomToolsSettingsPr
 											{tool.parameters.map((param) => (
 												<div
 													key={param.name}
-													className="flex items-start gap-2 text-xs pl-2 py-1 rencode-border-l">
+													className="flex items-start gap-2 text-xs pl-3 py-1 rencode-border-l">
 													<code className="text-vscode-textLink-foreground font-mono">
 														{param.name}
 													</code>
