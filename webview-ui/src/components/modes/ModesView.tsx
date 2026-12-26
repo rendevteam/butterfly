@@ -663,7 +663,7 @@ const ModesView = () => {
 												e.preventDefault() // Prevent blur
 												vscode.postMessage({
 													type: "openFile",
-													text: "./.roomodes",
+													text: "./.butterflymodes",
 													values: {
 														create: true,
 														content: JSON.stringify({ customModes: [] }, null, 2),
@@ -1317,7 +1317,7 @@ const ModesView = () => {
 											// Open or create an empty file
 											vscode.postMessage({
 												type: "openFile",
-												text: `./.rencode/rules-${currentMode.slug}/rules.md`,
+												text: `./.butterfly/rules-${currentMode.slug}/rules.md`,
 												values: {
 													create: true,
 													content: "",
@@ -1418,7 +1418,7 @@ const ModesView = () => {
 										onClick={() =>
 											vscode.postMessage({
 												type: "openFile",
-												text: "./.rencode/rules/rules.md",
+												text: "./.butterfly/rules/rules.md",
 												values: {
 													create: true,
 													content: "",

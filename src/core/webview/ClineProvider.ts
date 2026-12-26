@@ -1710,21 +1710,21 @@ export class ClineProvider
 		// Get platform-specific application data directory
 		let mcpServersDir: string
 		if (process.platform === "win32") {
-			// Windows: %APPDATA%\Roo-Code\MCP
-			mcpServersDir = path.join(os.homedir(), "AppData", "Roaming", "Roo-Code", "MCP")
+			// Windows: %APPDATA%\Butterfly\MCP
+			mcpServersDir = path.join(os.homedir(), "AppData", "Roaming", "Butterfly", "MCP")
 		} else if (process.platform === "darwin") {
-			// macOS: ~/Documents/Cline/MCP
-			mcpServersDir = path.join(os.homedir(), "Documents", "Cline", "MCP")
+			// macOS: ~/Documents/Butterfly/MCP
+			mcpServersDir = path.join(os.homedir(), "Documents", "Butterfly", "MCP")
 		} else {
-			// Linux: ~/.local/share/Cline/MCP
-			mcpServersDir = path.join(os.homedir(), ".local", "share", "Roo-Code", "MCP")
+			// Linux: ~/.local/share/Butterfly/MCP
+			mcpServersDir = path.join(os.homedir(), ".local", "share", "Butterfly", "MCP")
 		}
 
 		try {
 			await fs.mkdir(mcpServersDir, { recursive: true })
 		} catch (error) {
 			// Fallback to a relative path if directory creation fails
-			return path.join(os.homedir(), ".rencode-code", "mcp")
+			return path.join(os.homedir(), ".butterfly", "mcp")
 		}
 		return mcpServersDir
 	}
@@ -1816,7 +1816,7 @@ export class ClineProvider
 				}
 				// Activate only if zoo-gateway was the active provider (shouldn't happen if
 				// no profiles exist, but defensive).
-				await this.upsertProviderProfile("Zoo Gateway", newConfiguration, isZooGatewayActive)
+				await this.upsertProviderProfile("Butterfly Gateway", newConfiguration, isZooGatewayActive)
 			} else {
 				// Update every existing zoo-gateway profile with the new token and the
 				// derived base URL so that environment-specific routing stays consistent.

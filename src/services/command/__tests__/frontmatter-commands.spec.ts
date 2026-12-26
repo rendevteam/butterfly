@@ -6,8 +6,8 @@ import { getCommand, getCommands } from "../commands"
 // Mock fs and path modules
 vi.mock("fs/promises")
 vi.mock("../roo-config", () => ({
-	getGlobalRooDirectory: vi.fn(() => "/mock/global/.rencode"),
-	getProjectRooDirectoryForCwd: vi.fn(() => "/mock/project/.rencode"),
+	getGlobalRooDirectory: vi.fn(() => "/mock/global/.butterfly"),
+	getProjectRooDirectoryForCwd: vi.fn(() => "/mock/project/.butterfly"),
 }))
 vi.mock("../built-in-commands", () => ({
 	getBuiltInCommands: vi.fn(() => Promise.resolve([])),
@@ -46,7 +46,7 @@ npm run build
 				name: "setup",
 				content: "# Setup Command\n\nRun the following commands:\n```bash\nnpm install\nnpm run build\n```",
 				source: "project",
-				filePath: path.join("/test/cwd", ".rencode", "commands", "setup.md"),
+				filePath: path.join("/test/cwd", ".butterfly", "commands", "setup.md"),
 				description: "Sets up the development environment",
 				argumentHint: undefined,
 				mode: undefined,
@@ -71,7 +71,7 @@ npm run build
 				name: "setup",
 				content: "# Setup Command\n\nRun the following commands:\n```bash\nnpm install\nnpm run build\n```",
 				source: "project",
-				filePath: path.join("/test/cwd", ".rencode", "commands", "setup.md"),
+				filePath: path.join("/test/cwd", ".butterfly", "commands", "setup.md"),
 				description: undefined,
 				argumentHint: undefined,
 				mode: undefined,
@@ -115,7 +115,7 @@ Command content here.`
 				name: "setup",
 				content: commandContent.trim(),
 				source: "project",
-				filePath: path.join("/test/cwd", ".rencode", "commands", "setup.md"),
+				filePath: path.join("/test/cwd", ".butterfly", "commands", "setup.md"),
 				description: undefined,
 				argumentHint: undefined,
 				mode: undefined,
@@ -151,7 +151,7 @@ Global setup instructions.`
 				name: "setup",
 				content: "# Project Setup\n\nProject-specific setup instructions.",
 				source: "project",
-				filePath: path.join("/test/cwd", ".rencode", "commands", "setup.md"),
+				filePath: path.join("/test/cwd", ".butterfly", "commands", "setup.md"),
 				description: "Project-specific setup",
 				argumentHint: undefined,
 				mode: undefined,
@@ -171,6 +171,7 @@ Global setup instructions.`
 			mockFs.readFile = vi
 				.fn()
 				.mockRejectedValueOnce(new Error("File not found")) // Project command doesn't exist
+				.mockRejectedValueOnce(new Error("File not found")) // nor in the legacy project folder
 				.mockResolvedValueOnce(globalCommandContent) // Global command exists
 
 			const result = await getCommand("/test/cwd", "setup")
@@ -179,7 +180,7 @@ Global setup instructions.`
 				name: "setup",
 				content: "# Global Setup\n\nGlobal setup instructions.",
 				source: "global",
-				filePath: expect.stringContaining(path.join(".rencode", "commands", "setup.md")),
+				filePath: expect.stringContaining(path.join(".butterfly", "commands", "setup.md")),
 				description: "Global setup command",
 				argumentHint: undefined,
 				mode: undefined,
@@ -207,7 +208,7 @@ Create a new release.`
 				name: "release",
 				content: "# Release Command\n\nCreate a new release.",
 				source: "project",
-				filePath: path.join("/test/cwd", ".rencode", "commands", "release.md"),
+				filePath: path.join("/test/cwd", ".butterfly", "commands", "release.md"),
 				description: "Create a new release of the Butterfly extension",
 				argumentHint: "patch | minor | major",
 				mode: undefined,
@@ -234,7 +235,7 @@ Deploy the application.`
 				name: "deploy",
 				content: "# Deploy Command\n\nDeploy the application.",
 				source: "project",
-				filePath: path.join("/test/cwd", ".rencode", "commands", "deploy.md"),
+				filePath: path.join("/test/cwd", ".butterfly", "commands", "deploy.md"),
 				description: "Deploy application to environment",
 				argumentHint: "staging | production",
 				mode: undefined,
@@ -314,7 +315,7 @@ Start debugging.`
 				name: "debug-app",
 				content: "# Debug Command\n\nStart debugging.",
 				source: "project",
-				filePath: path.join("/test/cwd", ".rencode", "commands", "debug-app.md"),
+				filePath: path.join("/test/cwd", ".butterfly", "commands", "debug-app.md"),
 				description: "Debug the application",
 				argumentHint: undefined,
 				mode: "debug",
@@ -359,7 +360,7 @@ Deploy the application.`
 				name: "deploy",
 				content: "# Deploy Command\n\nDeploy the application.",
 				source: "project",
-				filePath: path.join("/test/cwd", ".rencode", "commands", "deploy.md"),
+				filePath: path.join("/test/cwd", ".butterfly", "commands", "deploy.md"),
 				description: "Deploy to environment",
 				argumentHint: "staging | production",
 				mode: "code",

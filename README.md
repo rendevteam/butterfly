@@ -65,8 +65,8 @@ Además de leer, editar y ejecutar, Butterfly suma sus propias [herramientas](ht
 
 ### En tu proyecto
 
-- **Reglas.** El agente sigue las instrucciones de `AGENTS.md` y de la carpeta `.rencode/rules`. El comando `/init` analiza el proyecto y crea un `AGENTS.md` por ti.
-- **Archivos reservados.** En `.rooignore` indicas qué archivos no debe leer.
+- **Reglas.** El agente sigue las instrucciones de `AGENTS.md` y de la carpeta `.butterfly/rules`. El comando `/init` analiza el proyecto y crea un `AGENTS.md` por ti.
+- **Archivos reservados.** En `.butterflyignore` indicas qué archivos no debe leer.
 - **Skills y comandos.** Guarda procedimientos y peticiones frecuentes para reutilizarlos.
 - **Varias ramas a la vez.** Con los worktrees de Git, cada rama tiene su propia carpeta y su propia ventana de VS Code.
 

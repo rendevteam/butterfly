@@ -47,15 +47,16 @@ vi.mock("../../../../services/roo-config", () => ({
 	getAllRooDirectoriesForCwd: mockGetAllRooDirectoriesForCwd,
 	getAgentsDirectoriesForCwd: mockGetAgentsDirectoriesForCwd,
 	getGlobalRooDirectory: mockGetGlobalRooDirectory,
+	isReplacedByCurrentConfig: () => false,
 }))
 
 import { loadRuleFiles, addCustomInstructions } from "../custom-instructions"
 
-describe("custom-instructions global .rencode support", () => {
+describe("custom-instructions global .butterfly support", () => {
 	const mockCwd = "/mock/project"
 	const mockHomeDir = "/mock/home"
-	const globalRooDir = path.join(mockHomeDir, ".rencode")
-	const projectRooDir = path.join(mockCwd, ".rencode")
+	const globalRooDir = path.join(mockHomeDir, ".butterfly")
+	const projectRooDir = path.join(mockCwd, ".butterfly")
 
 	beforeEach(() => {
 		vi.resetAllMocks()
@@ -63,7 +64,7 @@ describe("custom-instructions global .rencode support", () => {
 		mockGetRooDirectoriesForCwd.mockReturnValue([globalRooDir, projectRooDir])
 		// getAllRooDirectoriesForCwd is now async and returns the same directories by default
 		mockGetAllRooDirectoriesForCwd.mockResolvedValue([globalRooDir, projectRooDir])
-		// getAgentsDirectoriesForCwd returns parent directories (without .rencode)
+		// getAgentsDirectoriesForCwd returns parent directories (without .butterfly)
 		mockGetAgentsDirectoriesForCwd.mockResolvedValue([mockCwd])
 		mockGetGlobalRooDirectory.mockReturnValue(globalRooDir)
 		// Default lstat to reject (file not found)
@@ -173,7 +174,7 @@ describe("custom-instructions global .rencode support", () => {
 			expect(globalIndex).toBeLessThan(projectIndex)
 		})
 
-		it("should fall back to legacy .roorules file when no .rencode/rules directories exist", async () => {
+		it("should fall back to legacy .roorules file when no .butterfly/rules directories exist", async () => {
 			// Mock directory existence - neither exist
 			mockStat
 				.mockRejectedValueOnce(new Error("ENOENT")) // global rules dir doesn't exist

@@ -4,12 +4,12 @@ describe("custom-instructions path detection", () => {
 	it("should use exact path comparison instead of string includes", () => {
 		// Test the logic that our fix implements
 		const fakeHomeDir = "/Users/john.rencode.smith"
-		const globalRooDir = path.join(fakeHomeDir, ".rencode") // "/Users/john.rencode.smith/.rencode"
-		const projectRooDir = "/projects/my-project/.rencode"
+		const globalRooDir = path.join(fakeHomeDir, ".butterfly") // "/Users/john.rencode.smith/.butterfly"
+		const projectRooDir = "/projects/my-project/.butterfly"
 
 		// Old implementation (fragile):
-		// const isGlobal = rooDir.includes(path.join(os.homedir(), ".rencode"))
-		// This could fail if the home directory path contains ".rencode" elsewhere
+		// const isGlobal = rooDir.includes(path.join(os.homedir(), ".butterfly"))
+		// This could fail if the home directory path contains ".butterfly" elsewhere
 
 		// New implementation (robust):
 		// const isGlobal = path.resolve(rooDir) === path.resolve(getGlobalRooDirectory())
@@ -22,14 +22,14 @@ describe("custom-instructions path detection", () => {
 		expect(isGlobalForProjectDir).toBe(false)
 
 		// Verify that the old implementation would have been problematic
-		// if the home directory contained ".rencode" in the path
-		const oldLogicGlobal = globalRooDir.includes(path.join(fakeHomeDir, ".rencode"))
-		const oldLogicProject = projectRooDir.includes(path.join(fakeHomeDir, ".rencode"))
+		// if the home directory contained ".butterfly" in the path
+		const oldLogicGlobal = globalRooDir.includes(path.join(fakeHomeDir, ".butterfly"))
+		const oldLogicProject = projectRooDir.includes(path.join(fakeHomeDir, ".butterfly"))
 
 		expect(oldLogicGlobal).toBe(true) // This works
 		expect(oldLogicProject).toBe(false) // This also works, but is fragile
 
-		// The issue was that if the home directory path itself contained ".rencode",
+		// The issue was that if the home directory path itself contained ".butterfly",
 		// the includes() check could produce false positives in edge cases
 	})
 
@@ -37,18 +37,18 @@ describe("custom-instructions path detection", () => {
 		// Test various edge cases that exact path comparison handles better
 		const testCases = [
 			{
-				global: "/Users/test/.rencode",
-				project: "/Users/test/project/.rencode",
+				global: "/Users/test/.butterfly",
+				project: "/Users/test/project/.butterfly",
 				expected: { global: true, project: false },
 			},
 			{
-				global: "/home/user/.rencode",
-				project: "/home/user/.rencode", // Same directory
+				global: "/home/user/.butterfly",
+				project: "/home/user/.butterfly", // Same directory
 				expected: { global: true, project: true },
 			},
 			{
-				global: "/Users/john.rencode.smith/.rencode",
-				project: "/projects/app/.rencode",
+				global: "/Users/john.rencode.smith/.butterfly",
+				project: "/projects/app/.butterfly",
 				expected: { global: true, project: false },
 			},
 		]

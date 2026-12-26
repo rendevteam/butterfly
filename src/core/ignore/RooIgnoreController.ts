@@ -5,24 +5,40 @@ import fsSync from "fs"
 import ignore, { Ignore } from "ignore"
 import * as vscode from "vscode"
 
+import { IGNORE_FILE_NAME, LEGACY_IGNORE_FILE_NAME } from "../../shared/configNames"
+
 export const LOCK_TEXT_SYMBOL = "\u{1F512}"
+
+const IGNORE_FILE_NAMES = [IGNORE_FILE_NAME, LEGACY_IGNORE_FILE_NAME]
+
+interface IgnoreSource {
+	fileName: string
+	content: string
+	matcher: Ignore
+}
 
 /**
  * Controls LLM access to files by enforcing ignore patterns.
  * Designed to be instantiated once in Cline.ts and passed to file manipulation services.
- * Uses the 'ignore' library to support standard .gitignore syntax in .rooignore files.
+ * Uses the 'ignore' library to support standard .gitignore syntax.
+ *
+ * C39.02: reads `.butterflyignore` and the legacy `.rooignore`. If both exist, both apply, each
+ * with its own rules: an exception (`!file`) in one never opens what the other one blocks.
  */
 export class RooIgnoreController {
 	private cwd: string
-	private ignoreInstance: Ignore
+	private sources: IgnoreSource[] = []
+	private loadId = 0
 	private disposables: vscode.Disposable[] = []
-	rooIgnoreContent: string | undefined
+
+	/** Content of the files in use, or undefined if there are no rules. */
+	get rooIgnoreContent(): string | undefined {
+		return this.sources.length > 0 ? this.sources.map(({ content }) => content).join("\n") : undefined
+	}
 
 	constructor(cwd: string) {
 		this.cwd = cwd
-		this.ignoreInstance = ignore()
-		this.rooIgnoreContent = undefined
-		// Set up file watcher for .rooignore
+		// Set up file watcher for the ignore files
 		this.setupFileWatcher()
 	}
 
@@ -35,23 +51,18 @@ export class RooIgnoreController {
 	}
 
 	/**
-	 * Set up the file watcher for .rooignore changes
+	 * Set up the file watcher for changes in the ignore files
 	 */
 	private setupFileWatcher(): void {
-		const rooignorePattern = new vscode.RelativePattern(this.cwd, ".rooignore")
-		const fileWatcher = vscode.workspace.createFileSystemWatcher(rooignorePattern)
+		const ignorePattern = new vscode.RelativePattern(this.cwd, `{${IGNORE_FILE_NAMES.join(",")}}`)
+		const fileWatcher = vscode.workspace.createFileSystemWatcher(ignorePattern)
 
 		// Watch for changes and updates
+		const reload = () => this.loadRooIgnore()
 		this.disposables.push(
-			fileWatcher.onDidChange(() => {
-				this.loadRooIgnore()
-			}),
-			fileWatcher.onDidCreate(() => {
-				this.loadRooIgnore()
-			}),
-			fileWatcher.onDidDelete(() => {
-				this.loadRooIgnore()
-			}),
+			fileWatcher.onDidChange(reload),
+			fileWatcher.onDidCreate(reload),
+			fileWatcher.onDidDelete(reload),
 		)
 
 		// Add fileWatcher itself to disposables
@@ -59,24 +70,33 @@ export class RooIgnoreController {
 	}
 
 	/**
-	 * Load custom patterns from .rooignore if it exists
+	 * Load custom patterns from the ignore files that exist.
+	 * The rules in use are replaced only once the new ones are complete, so there is no
+	 * moment without protection, and a failed read keeps the previous ones.
 	 */
 	private async loadRooIgnore(): Promise<void> {
+		const loadId = ++this.loadId
+
 		try {
-			// Reset ignore instance to prevent duplicate patterns
-			this.ignoreInstance = ignore()
-			const ignorePath = path.join(this.cwd, ".rooignore")
-			if (await fileExistsAtPath(ignorePath)) {
-				const content = await fs.readFile(ignorePath, "utf8")
-				this.rooIgnoreContent = content
-				this.ignoreInstance.add(content)
-				this.ignoreInstance.add(".rooignore")
-			} else {
-				this.rooIgnoreContent = undefined
+			const sources: IgnoreSource[] = []
+
+			for (const fileName of IGNORE_FILE_NAMES) {
+				const ignorePath = path.join(this.cwd, fileName)
+				if (await fileExistsAtPath(ignorePath)) {
+					const content = await fs.readFile(ignorePath, "utf8")
+					if (content) {
+						sources.push({ fileName, content, matcher: ignore().add(content).add(fileName) })
+					}
+				}
+			}
+
+			// A newer load has already started: its result is the valid one
+			if (loadId === this.loadId) {
+				this.sources = sources
 			}
 		} catch (error) {
 			// Should never happen: reading file failed even though it exists
-			console.error("Unexpected error loading .rooignore:", error)
+			console.error("Unexpected error loading ignore files:", error)
 		}
 	}
 
@@ -87,8 +107,8 @@ export class RooIgnoreController {
 	 * @returns true if file is accessible, false if ignored
 	 */
 	validateAccess(filePath: string): boolean {
-		// Always allow access if .rooignore does not exist
-		if (!this.rooIgnoreContent) {
+		// Always allow access if there are no rules
+		if (this.sources.length === 0) {
 			return true
 		}
 		try {
@@ -104,11 +124,11 @@ export class RooIgnoreController {
 				realPath = absolutePath
 			}
 
-			// Convert real path to relative for .rooignore checking
+			// Convert real path to relative to check it against the rules
 			const relativePath = path.relative(this.cwd, realPath).toPosix()
 
 			// Check if the real path is ignored
-			return !this.ignoreInstance.ignores(relativePath)
+			return !this.sources.some(({ matcher }) => matcher.ignores(relativePath))
 		} catch (error) {
 			// Allow access to files outside cwd or on errors (backward compatibility)
 			return true
@@ -121,8 +141,8 @@ export class RooIgnoreController {
 	 * @returns path of file that is being accessed if it is being accessed, undefined if command is allowed
 	 */
 	validateCommand(command: string): string | undefined {
-		// Always allow if no .rooignore exists
-		if (!this.rooIgnoreContent) {
+		// Always allow if there are no rules
+		if (this.sources.length === 0) {
 			return undefined
 		}
 
@@ -200,14 +220,19 @@ export class RooIgnoreController {
 	}
 
 	/**
-	 * Get formatted instructions about the .rooignore file for the LLM
-	 * @returns Formatted instructions or undefined if .rooignore doesn't exist
+	 * Get formatted instructions about the ignore files for the LLM
+	 * @returns Formatted instructions or undefined if there are no rules
 	 */
 	getInstructions(): string | undefined {
-		if (!this.rooIgnoreContent) {
+		if (this.sources.length === 0) {
 			return undefined
 		}
 
-		return `# .rooignore\n\n(The following is provided by a root-level .rooignore file where the user has specified files and directories that should not be accessed. When using list_files, you'll notice a ${LOCK_TEXT_SYMBOL} next to files that are blocked. Attempting to access the file's contents e.g. through read_file will result in an error.)\n\n${this.rooIgnoreContent}\n.rooignore`
+		return this.sources
+			.map(
+				({ fileName, content }) =>
+					`# ${fileName}\n\n(The following is provided by a root-level ${fileName} file where the user has specified files and directories that should not be accessed. When using list_files, you'll notice a ${LOCK_TEXT_SYMBOL} next to files that are blocked. Attempting to access the file's contents e.g. through read_file will result in an error.)\n\n${content}\n${fileName}`,
+			)
+			.join("\n\n")
 	}
 }

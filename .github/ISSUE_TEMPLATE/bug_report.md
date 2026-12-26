@@ -27,8 +27,8 @@ If applicable, add screenshots to help explain your problem.
 **Video**
 Add a video of the incident happening, it will help us debug
 
-**What version of zoo are you running**
-i.e. 3.55
+**What version of Butterfly are you running**
+i.e. 0.0.76
 
 **Additional context**
 Add any other context about the problem here.

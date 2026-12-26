@@ -50,6 +50,7 @@ logs
 .idea/
 .qodo/
 .vercel
+.butterfly/mcp.json
 .rencode/mcp.json
 
 # Qdrant

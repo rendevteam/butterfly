@@ -33,6 +33,8 @@ import { t } from "../../i18n"
 import { ClineProvider } from "../../core/webview/ClineProvider"
 
 import { GlobalFileNames } from "../../shared/globalFileNames"
+import { CONFIG_DIR_NAME, LEGACY_CONFIG_DIR_NAME } from "../../shared/configNames"
+import { getProjectRooDirectoriesForCwd } from "../roo-config"
 import { UnauthorizedError } from "@modelcontextprotocol/sdk/client/auth.js"
 
 import { fileExistsAtPath } from "../../utils/fs"
@@ -385,24 +387,37 @@ export class McpHub {
 		}
 
 		const workspaceFolder = this.providerRef.deref()?.cwd ?? getWorkspacePath()
-		const projectMcpPattern = new vscode.RelativePattern(workspaceFolder, ".rencode/mcp.json")
+		const projectMcpPattern = new vscode.RelativePattern(
+			workspaceFolder,
+			`{${CONFIG_DIR_NAME},${LEGACY_CONFIG_DIR_NAME}}/mcp.json`,
+		)
 
 		// Create a file system watcher for the project MCP file pattern
 		this.projectMcpWatcher = vscode.workspace.createFileSystemWatcher(projectMcpPattern)
 
+		// There may be a legacy file next to the current one, so the event only tells that
+		// something changed: the file in use is always looked up again.
+		const reload = async () => {
+			const projectMcpPath = await this.getProjectMcpPath()
+			if (projectMcpPath) {
+				this.debounceConfigChange(projectMcpPath, "project")
+			}
+			return projectMcpPath
+		}
+
 		// Watch for file changes
-		const changeDisposable = this.projectMcpWatcher.onDidChange((uri) => {
-			this.debounceConfigChange(uri.fsPath, "project")
-		})
+		const changeDisposable = this.projectMcpWatcher.onDidChange(reload)
 
 		// Watch for file creation
-		const createDisposable = this.projectMcpWatcher.onDidCreate((uri) => {
-			this.debounceConfigChange(uri.fsPath, "project")
-		})
+		const createDisposable = this.projectMcpWatcher.onDidCreate(reload)
 
 		// Watch for file deletion
 		const deleteDisposable = this.projectMcpWatcher.onDidDelete(async () => {
-			// Clean up all project MCP servers when the file is deleted
+			if (await reload()) {
+				return
+			}
+
+			// Clean up all project MCP servers when no file is left
 			await this.cleanupProjectMcpServers()
 			await this.notifyWebviewOfServerChanges()
 			vscode.window.showInformationMessage(t("mcp:info.project_config_deleted"))
@@ -599,18 +614,22 @@ export class McpHub {
 		await this.initializeMcpServers("global")
 	}
 
-	// Get project-level MCP configuration path
+	// Get project-level MCP configuration path: the current file, or the legacy one if it is the only one
 	private async getProjectMcpPath(): Promise<string | null> {
 		const workspacePath = this.providerRef.deref()?.cwd ?? getWorkspacePath()
-		const projectMcpDir = path.join(workspacePath, ".rencode")
-		const projectMcpPath = path.join(projectMcpDir, "mcp.json")
 
-		try {
-			await fs.access(projectMcpPath)
-			return projectMcpPath
-		} catch {
-			return null
+		for (const projectMcpDir of getProjectRooDirectoriesForCwd(workspacePath).reverse()) {
+			const projectMcpPath = path.join(projectMcpDir, "mcp.json")
+
+			try {
+				await fs.access(projectMcpPath)
+				return projectMcpPath
+			} catch {
+				// Try the next one
+			}
 		}
+
+		return null
 	}
 
 	// Initialize project-level MCP servers

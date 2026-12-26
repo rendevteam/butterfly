@@ -142,7 +142,7 @@ export const ResetScreen: React.FC<Props> = ({ accent, onCancel, onDone }) => {
 
 					{sharedSelected && (
 						<Text wrap="wrap">
-							{paint(PALETTE.amber, "ⓘ Los comandos, skills, reglas y resúmenes de ~/.rencode también los usa la extensión de VS Code.")}
+							{paint(PALETTE.amber, "ⓘ Los comandos, skills, reglas y resúmenes de ~/.butterfly también los usa la extensión de VS Code.")}
 						</Text>
 					)}
 

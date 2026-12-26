@@ -4,7 +4,14 @@ import * as vscode from "vscode"
 import matter from "gray-matter"
 
 import type { ClineProvider } from "../../core/webview/ClineProvider"
-import { getGlobalRooDirectory, getGlobalAgentsDirectory, getProjectAgentsDirectoryForCwd } from "../roo-config"
+import {
+	getGlobalRooDirectory,
+	getGlobalAgentsDirectory,
+	getProjectAgentsDirectoryForCwd,
+	getProjectRooDirectoriesForCwd,
+	getProjectRooDirectoryForCwd,
+	resolveProjectConfigPath,
+} from "../roo-config"
 import { directoryExists, fileExists } from "../roo-config"
 import { SkillMetadata, SkillContent } from "../../shared/skills"
 import { modes, getAllModes } from "../../shared/modes"
@@ -37,8 +44,8 @@ export class SkillsManager {
 	 * Discover all skills from global and project directories.
 	 * Supports both generic skills (skills/) and mode-specific skills (skills-{mode}/).
 	 * Also supports symlinks:
-	 * - .rencode/skills can be a symlink to a directory containing skill subdirectories
-	 * - .rencode/skills/[dirname] can be a symlink to a skill directory
+	 * - .butterfly/skills can be a symlink to a directory containing skill subdirectories
+	 * - .butterfly/skills/[dirname] can be a symlink to a skill directory
 	 */
 	async discoverSkills(): Promise<void> {
 		this.skills.clear()
@@ -372,7 +379,13 @@ export class SkillsManager {
 			if (!provider?.cwd) {
 				throw new Error(t("skills:errors.no_workspace"))
 			}
-			baseDir = path.join(provider.cwd, ".rencode")
+			baseDir = getProjectRooDirectoryForCwd(provider.cwd)
+
+			// The same skill may still be in the legacy folder of the project
+			const existingPath = resolveProjectConfigPath(provider.cwd, path.join("skills", name, "SKILL.md"))
+			if (await fileExists(existingPath)) {
+				throw new Error(t("skills:errors.already_exists", { name, path: existingPath }))
+			}
 		}
 
 		// Always use the generic skills directory (mode info stored in frontmatter now)
@@ -481,7 +494,10 @@ Add your skill instructions here.
 			if (!provider?.cwd) {
 				throw new Error(t("skills:errors.no_workspace"))
 			}
-			baseDir = path.join(provider.cwd, ".rencode")
+			// Move it inside the folder where it is, current or legacy
+			const currentDirName = currentMode ? `skills-${currentMode}` : "skills"
+			const skillDir = resolveProjectConfigPath(provider.cwd, path.join(currentDirName, name))
+			baseDir = path.dirname(path.dirname(skillDir))
 		}
 
 		// Determine source and destination directories
@@ -575,7 +591,7 @@ Add your skill instructions here.
 		const globalRooDir = getGlobalRooDirectory()
 		const globalAgentsDir = getGlobalAgentsDirectory()
 		const provider = this.providerRef.deref()
-		const projectRooDir = provider?.cwd ? path.join(provider.cwd, ".rencode") : null
+		const projectRooDirs = provider?.cwd ? getProjectRooDirectoriesForCwd(provider.cwd) : []
 		const projectAgentsDir = provider?.cwd ? getProjectAgentsDirectoryForCwd(provider.cwd) : null
 
 		// Get list of modes to check for mode-specific skills
@@ -587,8 +603,8 @@ Add your skill instructions here.
 		//    (via Map.set replacement during discovery - same source+mode+name key gets replaced)
 		//
 		// Processing order (later directories override earlier ones at the same source level):
-		// - Global: .agents/skills first, then .rencode/skills (so .rencode wins)
-		// - Project: .agents/skills first, then .rencode/skills (so .rencode wins)
+		// - Global: .agents/skills first, then .butterfly/skills (so .butterfly wins)
+		// - Project: .agents/skills first, then .butterfly/skills (so .butterfly wins)
 
 		// Global .agents directories (lowest priority - shared across agents)
 		dirs.push({ dir: path.join(globalAgentsDir, "skills"), source: "global" })
@@ -604,14 +620,14 @@ Add your skill instructions here.
 			}
 		}
 
-		// Global .rencode directories (Roo-specific, higher priority than .agents)
+		// Global .butterfly directories (Butterfly-specific, higher priority than .agents)
 		dirs.push({ dir: path.join(globalRooDir, "skills"), source: "global" })
 		for (const mode of modesList) {
 			dirs.push({ dir: path.join(globalRooDir, `skills-${mode}`), source: "global", mode })
 		}
 
-		// Project .rencode directories (highest priority)
-		if (projectRooDir) {
+		// Project configuration directories (highest priority): legacy first, so the current one wins
+		for (const projectRooDir of projectRooDirs) {
 			dirs.push({ dir: path.join(projectRooDir, "skills"), source: "project" })
 			for (const mode of modesList) {
 				dirs.push({ dir: path.join(projectRooDir, `skills-${mode}`), source: "project", mode })
@@ -657,17 +673,19 @@ Add your skill instructions here.
 		// Watch for changes in skills directories
 		const globalRooDir = getGlobalRooDirectory()
 		const globalAgentsDir = getGlobalAgentsDirectory()
-		const projectRooDir = path.join(provider.cwd, ".rencode")
+		const projectRooDirs = getProjectRooDirectoriesForCwd(provider.cwd)
 		const projectAgentsDir = getProjectAgentsDirectoryForCwd(provider.cwd)
 
-		// Watch global .rencode skills directory
+		// Watch global .butterfly skills directory
 		this.watchDirectory(path.join(globalRooDir, "skills"))
 
 		// Watch global .agents skills directory
 		this.watchDirectory(path.join(globalAgentsDir, "skills"))
 
-		// Watch project .rencode skills directory
-		this.watchDirectory(path.join(projectRooDir, "skills"))
+		// Watch project skills directories (legacy and current)
+		for (const projectRooDir of projectRooDirs) {
+			this.watchDirectory(path.join(projectRooDir, "skills"))
+		}
 
 		// Watch project .agents skills directory
 		this.watchDirectory(path.join(projectAgentsDir, "skills"))
@@ -675,9 +693,11 @@ Add your skill instructions here.
 		// Watch mode-specific directories for all available modes
 		const modesList = await this.getAvailableModes()
 		for (const mode of modesList) {
-			// .rencode mode-specific
+			// .butterfly mode-specific
 			this.watchDirectory(path.join(globalRooDir, `skills-${mode}`))
-			this.watchDirectory(path.join(projectRooDir, `skills-${mode}`))
+			for (const projectRooDir of projectRooDirs) {
+				this.watchDirectory(path.join(projectRooDir, `skills-${mode}`))
+			}
 			// .agents mode-specific
 			this.watchDirectory(path.join(globalAgentsDir, `skills-${mode}`))
 			this.watchDirectory(path.join(projectAgentsDir, `skills-${mode}`))

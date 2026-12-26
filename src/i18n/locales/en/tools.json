@@ -8,6 +8,8 @@
 	},
 	"toolRepetitionLimitReached": "{{agentName}} appears to be stuck in a loop, attempting the same action ({{toolName}}) repeatedly. This might indicate a problem with its current strategy. Consider rephrasing the task, providing more specific instructions, or guiding it towards a different approach.",
 	"unknownToolError": "{{agentName}} tried to use an unknown tool: \"{{toolName}}\". Retrying...",
+	"missingParameter": "{{agentName}} tried to use {{toolName}} without a value for the required parameter '{{paramName}}'. Retrying...",
+	"missingParameterForPath": "{{agentName}} tried to use {{toolName}} for '{{path}}' without a value for the required parameter '{{paramName}}'. Retrying...",
 	"codebaseSearch": {
 		"approval": "Searching for '{{query}}' in codebase..."
 	},

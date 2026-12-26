@@ -2320,7 +2320,7 @@ describe("Project MCP Settings", () => {
 			type: "openProjectMcpSettings",
 		})
 
-		const expectedRooDir = path.join("/test/workspace", ".rencode")
+		const expectedRooDir = path.join("/test/workspace", ".butterfly")
 		const expectedMcpPath = path.join(expectedRooDir, "mcp.json")
 
 		// Check that fs.mkdir was called with the correct path
@@ -3790,7 +3790,7 @@ describe("ClineProvider - Comprehensive Edit/Delete Edge Cases", () => {
 		})
 
 		describe("handleZooCodeCallback", () => {
-			it("creates a Zoo Gateway profile when none exists", async () => {
+			it("creates a Butterfly Gateway profile when none exists", async () => {
 				vi.spyOn(provider, "getState").mockResolvedValue({
 					apiConfiguration: { zooGatewayModelId: "anthropic/claude-sonnet-4" },
 				} as any)
@@ -3811,7 +3811,7 @@ describe("ClineProvider - Comprehensive Edit/Delete Edge Cases", () => {
 
 				expect(postMessageSpy).toHaveBeenCalledWith({ type: "zooGatewayCredentialsReady" })
 				expect(upsertSpy).toHaveBeenCalledWith(
-					"Zoo Gateway",
+					"Butterfly Gateway",
 					expect.objectContaining({
 						apiProvider: "zoo-gateway",
 						zooSessionToken: "zoo_ext_token",
@@ -3829,14 +3829,14 @@ describe("ClineProvider - Comprehensive Edit/Delete Edge Cases", () => {
 					apiProvider: "zoo-gateway",
 				} as any)
 				vi.spyOn(provider.contextProxy, "getValues").mockReturnValue({
-					currentApiConfigName: "Zoo Gateway",
+					currentApiConfigName: "Butterfly Gateway",
 				} as any)
 				const upsertSpy = vi.spyOn(provider, "upsertProviderProfile").mockResolvedValue("profile-id")
 				const saveConfig = vi.fn().mockResolvedValue(undefined)
 				vi.spyOn(provider, "postStateToWebview").mockResolvedValue(undefined)
 				;(provider as any).providerSettingsManager = {
 					listConfig: vi.fn().mockResolvedValue([
-						{ name: "Zoo Gateway", apiProvider: "zoo-gateway" },
+						{ name: "Butterfly Gateway", apiProvider: "zoo-gateway" },
 						{ name: "Backup Zoo", apiProvider: "zoo-gateway" },
 					]),
 					getProfile: vi
@@ -3856,7 +3856,7 @@ describe("ClineProvider - Comprehensive Edit/Delete Edge Cases", () => {
 				await provider.handleZooCodeCallback("new-token")
 
 				expect(upsertSpy).toHaveBeenCalledWith(
-					"Zoo Gateway",
+					"Butterfly Gateway",
 					expect.objectContaining({
 						zooSessionToken: "new-token",
 						zooGatewayBaseUrl: "https://butterfly.rendev.cl/api/gateway/v1",
@@ -3909,7 +3909,7 @@ describe("ClineProvider - Comprehensive Edit/Delete Edge Cases", () => {
 				const postMessageSpy = vi.spyOn(provider, "postMessageToWebview").mockResolvedValue(undefined)
 
 				;(provider as any).providerSettingsManager = {
-					listConfig: vi.fn().mockResolvedValue([{ name: "Zoo Gateway", apiProvider: "zoo-gateway" }]),
+					listConfig: vi.fn().mockResolvedValue([{ name: "Butterfly Gateway", apiProvider: "zoo-gateway" }]),
 					getProfile: vi.fn().mockResolvedValue({
 						zooSessionToken: "current-token",
 						zooGatewayBaseUrl: "https://butterfly.rendev.cl/api/gateway/v1",
@@ -3928,7 +3928,7 @@ describe("ClineProvider - Comprehensive Edit/Delete Edge Cases", () => {
 				const handleSpy = vi.spyOn(provider, "handleZooCodeCallback").mockResolvedValue(undefined)
 
 				;(provider as any).providerSettingsManager = {
-					listConfig: vi.fn().mockResolvedValue([{ name: "Zoo Gateway", apiProvider: "zoo-gateway" }]),
+					listConfig: vi.fn().mockResolvedValue([{ name: "Butterfly Gateway", apiProvider: "zoo-gateway" }]),
 					getProfile: vi.fn().mockResolvedValue({
 						zooSessionToken: "stale-token",
 						zooGatewayBaseUrl: "https://butterfly.rendev.cl/api/gateway/v1",
@@ -3946,7 +3946,7 @@ describe("ClineProvider - Comprehensive Edit/Delete Edge Cases", () => {
 				const handleSpy = vi.spyOn(provider, "handleZooCodeCallback").mockResolvedValue(undefined)
 
 				;(provider as any).providerSettingsManager = {
-					listConfig: vi.fn().mockResolvedValue([{ name: "Zoo Gateway", apiProvider: "zoo-gateway" }]),
+					listConfig: vi.fn().mockResolvedValue([{ name: "Butterfly Gateway", apiProvider: "zoo-gateway" }]),
 					getProfile: vi.fn().mockResolvedValue({
 						zooSessionToken: "current-token",
 						zooGatewayBaseUrl: "https://staging.example.com/api/gateway/v1",

@@ -1,5 +1,5 @@
 /**
- * Builds the Zod schema for .roomodes configuration files and converts it
+ * Builds the Zod schema for .butterflymodes configuration files and converts it
  * to JSON Schema (draft-07). This module is the single source of truth for
  * both the generator script (scripts/generate-roomodes-schema.ts) and the
  * drift-detection test.
@@ -41,7 +41,7 @@ const roomodesZodSchema = z
 	.strict()
 
 /**
- * Generates the JSON Schema object for .roomodes configuration files.
+ * Generates the JSON Schema object for .butterflymodes configuration files.
  * Includes metadata fields ($id, title, description).
  */
 export function generateRoomodesJsonSchema(): Record<string, unknown> {
@@ -50,9 +50,10 @@ export function generateRoomodesJsonSchema(): Record<string, unknown> {
 		target: "jsonSchema7",
 	}) as Record<string, unknown>
 
-	jsonSchema["$id"] = "https://github.com/RooCodeInc/Roo-Code/blob/main/schemas/roomodes.json"
+	jsonSchema["$id"] = "https://github.com/rendevteam/butterfly/blob/main/schemas/roomodes.json"
 	jsonSchema["title"] = "Butterfly Custom Modes"
-	jsonSchema["description"] = "Schema for .roomodes configuration files used by Butterfly to define custom modes."
+	jsonSchema["description"] =
+		"Schema for .butterflymodes configuration files used by Butterfly to define custom modes."
 
 	return jsonSchema
 }

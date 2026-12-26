@@ -4,7 +4,7 @@
  * Única lista de comandos: de aquí salen el menú, /help y `--help`. Para añadir uno:
  * una entrada en COMMANDS y su `case` en app.tsx.
  *
- * C35.04: "//" ofrece los comandos de barra de Butterfly (~/.rencode/commands, los del
+ * C35.04: "//" ofrece los comandos de barra de Butterfly (~/.butterfly/commands, los del
  * proyecto y los integrados). Los descubre y expande el motor, igual que en VS Code: el CLI
  * solo los lista y le entrega "/nombre".
  */

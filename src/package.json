@@ -3,7 +3,7 @@
 	"displayName": "Butterfly",
 	"description": "Tu IA agéntica, más fácil",
 	"publisher": "rendevteam",
-	"version": "0.0.75",
+	"version": "0.0.76",
 	"icon": "assets/icons/icon.png",
 	"galleryBanner": {
 		"color": "#617A91",
@@ -31,8 +31,6 @@
 	],
 	"keywords": [
 		"cline",
-		"roocode",
-		"zoocode",
 		"claude",
 		"dev",
 		"mcp",

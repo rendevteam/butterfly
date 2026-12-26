@@ -42,6 +42,7 @@ import { CliTaskHost, buildCliApiConfiguration, getStoragePath } from "./cli-tas
 import { delegationBlock } from "./history"
 import { getConfig, isConfigured, reloadConfig } from "./config"
 import { Root } from "./tui/root"
+import { migrateGlobalConfigDirectory } from "../services/roo-config/migrateGlobalConfig"
 import { installKeyboard } from "./tui/keyboard"
 import { toRow, parseFollowup } from "./tui/rows"
 import { currentIdentity } from "./tui/identity"
@@ -340,6 +341,8 @@ async function runPipelineTurn(host: CliTaskHost, prompt: string, verbose: boole
 async function main(): Promise<void> {
 	const args = parseArgs(process.argv.slice(2))
 	setAgentNameResolver(() => getConfig().agent.name)
+	// C39.01: antes de leer comandos, reglas, skills o resúmenes. Si falla, se sigue usando ~/.rencode.
+	await migrateGlobalConfigDirectory()
 
 	// Si no hay prompt ni flag interactivo y stdin NO es TTY → leer de pipe.
 	if (args.continueLast || args.resumeId !== undefined) args.interactive ||= !!process.stdin.isTTY

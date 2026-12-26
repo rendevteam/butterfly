@@ -5,6 +5,8 @@ import * as yaml from "yaml"
 import type { MarketplaceItem, MarketplaceItemType, InstallMarketplaceItemOptions, McpParameter } from "@ren-code/types"
 import { GlobalFileNames } from "../../shared/globalFileNames"
 import { ensureSettingsDirectoryExists } from "../../utils/globalContext"
+import { PROJECT_MODES_FILE_NAME, LEGACY_PROJECT_MODES_FILE_NAME } from "../../shared/configNames"
+import { resolveProjectConfigPath } from "../roo-config"
 import type { CustomModesManager } from "../../core/config/CustomModesManager"
 
 export interface InstallOptions extends InstallMarketplaceItemOptions {
@@ -60,7 +62,7 @@ export class SimpleInstaller {
 			}
 
 			// Return the file path and line number for VS Code to open
-			const filePath = await this.getModeFilePath(target)
+			const filePath = await this.getModeFilePath(target, importData.customModes[0]?.slug)
 
 			// Try to find the line number where the mode was added
 			let line: number | undefined
@@ -86,8 +88,8 @@ export class SimpleInstaller {
 		}
 
 		// Fallback to original implementation if CustomModesManager is not available
-		const filePath = await this.getModeFilePath(target)
 		const modeData = yaml.parse(item.content)
+		const filePath = await this.getModeFilePath(target, modeData?.slug)
 
 		// Read existing file or create new structure
 		let existingData: any = { customModes: [] }
@@ -102,7 +104,7 @@ export class SimpleInstaller {
 				existingData = { customModes: [] }
 			} else if (error.name === "YAMLParseError" || error.message?.includes("YAML")) {
 				// YAML parsing error - don't overwrite the file!
-				const fileName = target === "project" ? ".roomodes" : "custom-modes.yaml"
+				const fileName = target === "project" ? path.basename(filePath) : "custom-modes.yaml"
 				throw new Error(
 					`Cannot install mode: The ${fileName} file contains invalid YAML. ` +
 						`Please fix the syntax errors in the file before installing new modes.`,
@@ -237,7 +239,8 @@ export class SimpleInstaller {
 				existingData = { mcpServers: {} }
 			} else if (error instanceof SyntaxError) {
 				// JSON parsing error - don't overwrite the file!
-				const fileName = target === "project" ? ".rencode/mcp.json" : "mcp-settings.json"
+				const fileName =
+					target === "project" ? `${path.basename(path.dirname(filePath))}/mcp.json` : "mcp-settings.json"
 				throw new Error(
 					`Cannot install MCP server: The ${fileName} file contains invalid JSON. ` +
 						`Please fix the syntax errors in the file before installing new servers.`,
@@ -356,16 +359,32 @@ export class SimpleInstaller {
 		}
 	}
 
-	private async getModeFilePath(target: "project" | "global"): Promise<string> {
+	/**
+	 * @param slug - Mode to look for: a project may still define it in the legacy file
+	 */
+	private async getModeFilePath(target: "project" | "global", slug?: string): Promise<string> {
 		if (target === "project") {
 			const workspaceFolder = vscode.workspace.workspaceFolders?.[0]
 			if (!workspaceFolder) {
 				throw new Error("No workspace folder found")
 			}
-			return path.join(workspaceFolder.uri.fsPath, ".roomodes")
+			const currentPath = path.join(workspaceFolder.uri.fsPath, PROJECT_MODES_FILE_NAME)
+			const legacyPath = path.join(workspaceFolder.uri.fsPath, LEGACY_PROJECT_MODES_FILE_NAME)
+			const isOnlyInLegacy =
+				!!slug && !(await this.definesMode(currentPath, slug)) && (await this.definesMode(legacyPath, slug))
+			return isOnlyInLegacy ? legacyPath : currentPath
 		} else {
 			const globalSettingsPath = await ensureSettingsDirectoryExists(this.context)
 			return path.join(globalSettingsPath, GlobalFileNames.customModes)
+		}
+	}
+
+	private async definesMode(filePath: string, slug: string): Promise<boolean> {
+		try {
+			const data = yaml.parse(await fs.readFile(filePath, "utf-8"))
+			return Array.isArray(data?.customModes) && data.customModes.some((mode: any) => mode?.slug === slug)
+		} catch {
+			return false
 		}
 	}
 
@@ -375,7 +394,7 @@ export class SimpleInstaller {
 			if (!workspaceFolder) {
 				throw new Error("No workspace folder found")
 			}
-			return path.join(workspaceFolder.uri.fsPath, ".rencode", "mcp.json")
+			return resolveProjectConfigPath(workspaceFolder.uri.fsPath, "mcp.json")
 		} else {
 			const globalSettingsPath = await ensureSettingsDirectoryExists(this.context)
 			return path.join(globalSettingsPath, GlobalFileNames.mcpSettings)

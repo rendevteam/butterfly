@@ -104,7 +104,7 @@ export async function handleOpenRulesDirectory(
 ): Promise<void> {
 	try {
 		const values = message.values ?? {}
-		const directoryPath = getRulesDirectoryPath(cwd, {
+		const directoryPath = await getRulesDirectoryPath(cwd, {
 			scope: values.scope,
 			kind: values.kind,
 			modeSlug: values.modeSlug,

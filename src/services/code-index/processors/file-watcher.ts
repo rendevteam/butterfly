@@ -223,7 +223,6 @@ export class FileWatcher implements IFileWatcher {
 				const errorStatus = error?.status || error?.response?.status || error?.statusCode
 				const errorMessage = error instanceof Error ? error.message : String(error)
 
-
 				// Mark all paths as error
 				overallBatchError = error as Error
 				for (const path of pathsToExplicitlyDelete) {
@@ -506,7 +505,7 @@ export class FileWatcher implements IFileWatcher {
 				return {
 					path: filePath,
 					status: "skipped" as const,
-					reason: "File is ignored by .rooignore or .gitignore",
+					reason: "File is ignored by .butterflyignore, .rooignore or .gitignore",
 				}
 			}
 

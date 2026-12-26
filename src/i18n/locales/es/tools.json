@@ -8,6 +8,8 @@
 	},
 	"toolRepetitionLimitReached": "{{agentName}} parece estar atrapado en un bucle, intentando la misma acción ({{toolName}}) repetidamente. Esto podría indicar un problema con su estrategia actual. Considera reformular la tarea, proporcionar instrucciones más específicas o guiarlo hacia un enfoque diferente.",
 	"unknownToolError": "{{agentName}} intentó usar una herramienta desconocida: \"{{toolName}}\". Reintentando...",
+	"missingParameter": "{{agentName}} intentó usar {{toolName}} sin indicar el parámetro obligatorio «{{paramName}}». Reintentando...",
+	"missingParameterForPath": "{{agentName}} intentó usar {{toolName}} en «{{path}}» sin indicar el parámetro obligatorio «{{paramName}}». Reintentando...",
 	"codebaseSearch": {
 		"approval": "Buscando '{{query}}' en la base de código..."
 	},

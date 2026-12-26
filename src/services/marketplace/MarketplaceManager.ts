@@ -7,7 +7,9 @@ import * as yaml from "yaml"
 import type { MarketplaceItem, MarketplaceItemType } from "@ren-code/types"
 
 import { GlobalFileNames } from "../../shared/globalFileNames"
+import { PROJECT_MODES_FILE_NAME, LEGACY_PROJECT_MODES_FILE_NAME } from "../../shared/configNames"
 import { ensureSettingsDirectoryExists } from "../../utils/globalContext"
+import { resolveProjectConfigPath } from "../roo-config"
 import { t } from "../../i18n"
 import type { CustomModesManager } from "../../core/config/CustomModesManager"
 
@@ -189,26 +191,28 @@ export class MarketplaceManager {
 				return // No workspace, no project installations
 			}
 
-			// Check modes in .roomodes
-			const projectModesPath = path.join(workspaceFolder.uri.fsPath, ".roomodes")
-			try {
-				const content = await fs.readFile(projectModesPath, "utf-8")
-				const data = yaml.parse(content)
-				if (data?.customModes && Array.isArray(data.customModes)) {
-					for (const mode of data.customModes) {
-						if (mode.slug) {
-							metadata[mode.slug] = {
-								type: "mode",
+			// Check modes in the current and legacy project files
+			for (const fileName of [PROJECT_MODES_FILE_NAME, LEGACY_PROJECT_MODES_FILE_NAME]) {
+				const projectModesPath = path.join(workspaceFolder.uri.fsPath, fileName)
+				try {
+					const content = await fs.readFile(projectModesPath, "utf-8")
+					const data = yaml.parse(content)
+					if (data?.customModes && Array.isArray(data.customModes)) {
+						for (const mode of data.customModes) {
+							if (mode.slug) {
+								metadata[mode.slug] = {
+									type: "mode",
+								}
 							}
 						}
 					}
+				} catch (error) {
+					// File doesn't exist or can't be read, skip
 				}
-			} catch (error) {
-				// File doesn't exist or can't be read, skip
 			}
 
-			// Check MCPs in .rencode/mcp.json
-			const projectMcpPath = path.join(workspaceFolder.uri.fsPath, ".rencode", "mcp.json")
+			// Check MCPs in the mcp.json of the project
+			const projectMcpPath = resolveProjectConfigPath(workspaceFolder.uri.fsPath, "mcp.json")
 			try {
 				const content = await fs.readFile(projectMcpPath, "utf-8")
 				const data = JSON.parse(content)

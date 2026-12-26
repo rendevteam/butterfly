@@ -332,7 +332,7 @@ export const globalSettingsSchema = z.object({
 	buildSummary: z
 		.object({
 			enabled: z.boolean().default(false),
-			/** Base directory for summary artifacts. Default: ~/.rencode/summaries/ */
+			/** Base directory for summary artifacts. Default: ~/.butterfly/summaries/ */
 			baseDir: z.string().nullish(),
 			/** Level of detail: concise (one phrase per event) or detailed (includes reasoning). */
 			detail: z.enum(["concise", "detailed"]).optional(),

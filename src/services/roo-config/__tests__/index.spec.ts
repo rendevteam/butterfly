@@ -52,15 +52,15 @@ describe("RooConfigService", () => {
 	})
 
 	describe("getGlobalRooDirectory", () => {
-		it("should return correct path for global .rencode directory", () => {
+		it("should return correct path for global .butterfly directory", () => {
 			const result = getGlobalRooDirectory()
-			expect(result).toBe(path.join("/mock/home", ".rencode"))
+			expect(result).toBe(path.join("/mock/home", ".butterfly"))
 		})
 
 		it("should handle different home directories", () => {
 			mockHomedir.mockReturnValue("/different/home")
 			const result = getGlobalRooDirectory()
-			expect(result).toBe(path.join("/different/home", ".rencode"))
+			expect(result).toBe(path.join("/different/home", ".butterfly"))
 		})
 	})
 
@@ -68,7 +68,7 @@ describe("RooConfigService", () => {
 		it("should return correct path for given cwd", () => {
 			const cwd = "/custom/project/path"
 			const result = getProjectRooDirectoryForCwd(cwd)
-			expect(result).toBe(path.join(cwd, ".rencode"))
+			expect(result).toBe(path.join(cwd, ".butterfly"))
 		})
 	})
 
@@ -242,7 +242,11 @@ describe("RooConfigService", () => {
 
 			const result = getRooDirectoriesForCwd(cwd)
 
-			expect(result).toEqual([path.join("/mock/home", ".rencode"), path.join(cwd, ".rencode")])
+			expect(result).toEqual([
+				path.join("/mock/home", ".butterfly"),
+				path.join(cwd, ".rencode"),
+				path.join(cwd, ".butterfly"),
+			])
 		})
 	})
 
@@ -325,13 +329,16 @@ describe("RooConfigService", () => {
 
 			await loadConfiguration("rules/rules.md", "/project/path")
 
-			expect(mockReadFile).toHaveBeenCalledWith(path.join("/mock/home", ".rencode", "rules/rules.md"), "utf-8")
-			expect(mockReadFile).toHaveBeenCalledWith(path.join("/project/path", ".rencode", "rules/rules.md"), "utf-8")
+			expect(mockReadFile).toHaveBeenCalledWith(path.join("/mock/home", ".butterfly", "rules/rules.md"), "utf-8")
+			expect(mockReadFile).toHaveBeenCalledWith(
+				path.join("/project/path", ".butterfly", "rules/rules.md"),
+				"utf-8",
+			)
 		})
 	})
 
 	describe("discoverSubfolderRooDirectories", () => {
-		it("should return empty array when no subfolder .rencode directories found", async () => {
+		it("should return empty array when no subfolder .butterfly directories found", async () => {
 			mockExecuteRipgrep.mockResolvedValue([])
 
 			const result = await discoverSubfolderRooDirectories("/project/path")
@@ -339,61 +346,61 @@ describe("RooConfigService", () => {
 			expect(result).toEqual([])
 		})
 
-		it("should discover .rencode directories from subfolders", async () => {
-			// Find any file inside .rencode directories
+		it("should discover .butterfly directories from subfolders", async () => {
+			// Find any file inside .butterfly directories
 			mockExecuteRipgrep.mockResolvedValueOnce([
-				{ path: "package-a/.rencode/rules/rule.md", type: "file" },
-				{ path: "package-b/.rencode/rules-code/rule.md", type: "file" },
+				{ path: "package-a/.butterfly/rules/rule.md", type: "file" },
+				{ path: "package-b/.butterfly/rules-code/rule.md", type: "file" },
 			])
 
 			const result = await discoverSubfolderRooDirectories("/project/path")
 
 			expect(result).toEqual([
-				path.join("/project/path", "package-a", ".rencode"),
-				path.join("/project/path", "package-b", ".rencode"),
+				path.join("/project/path", "package-a", ".butterfly"),
+				path.join("/project/path", "package-b", ".butterfly"),
 			])
 		})
 
 		it("should sort discovered directories alphabetically", async () => {
 			mockExecuteRipgrep.mockResolvedValueOnce([
-				{ path: "zebra/.rencode/rules/rule.md", type: "file" },
-				{ path: "apple/.rencode/rules/rule.md", type: "file" },
-				{ path: "mango/.rencode/rules/rule.md", type: "file" },
+				{ path: "zebra/.butterfly/rules/rule.md", type: "file" },
+				{ path: "apple/.butterfly/rules/rule.md", type: "file" },
+				{ path: "mango/.butterfly/rules/rule.md", type: "file" },
 			])
 
 			const result = await discoverSubfolderRooDirectories("/project/path")
 
 			expect(result).toEqual([
-				path.join("/project/path", "apple", ".rencode"),
-				path.join("/project/path", "mango", ".rencode"),
-				path.join("/project/path", "zebra", ".rencode"),
+				path.join("/project/path", "apple", ".butterfly"),
+				path.join("/project/path", "mango", ".butterfly"),
+				path.join("/project/path", "zebra", ".butterfly"),
 			])
 		})
 
-		it("should exclude root .rencode directory", async () => {
-			// This would match the root .rencode, which should be excluded
+		it("should exclude root .butterfly directory", async () => {
+			// This would match the root .butterfly, which should be excluded
 			mockExecuteRipgrep.mockResolvedValueOnce([
-				{ path: ".rencode/rules/rule.md", type: "file" }, // This is root - should be excluded
-				{ path: "subfolder/.rencode/rules/rule.md", type: "file" },
+				{ path: ".butterfly/rules/rule.md", type: "file" }, // This is root - should be excluded
+				{ path: "subfolder/.butterfly/rules/rule.md", type: "file" },
 			])
 
 			const result = await discoverSubfolderRooDirectories("/project/path")
 
 			// Should only include subfolder, not root
-			expect(result).toEqual([path.join("/project/path", "subfolder", ".rencode")])
+			expect(result).toEqual([path.join("/project/path", "subfolder", ".butterfly")])
 		})
 
 		it("should handle nested subdirectories", async () => {
 			mockExecuteRipgrep.mockResolvedValueOnce([
-				{ path: "packages/core/.rencode/rules/rule.md", type: "file" },
-				{ path: "packages/utils/.rencode/rules-code/rule.md", type: "file" },
+				{ path: "packages/core/.butterfly/rules/rule.md", type: "file" },
+				{ path: "packages/utils/.butterfly/rules-code/rule.md", type: "file" },
 			])
 
 			const result = await discoverSubfolderRooDirectories("/project/path")
 
 			expect(result).toEqual([
-				path.join("/project/path", "packages/core", ".rencode"),
-				path.join("/project/path", "packages/utils", ".rencode"),
+				path.join("/project/path", "packages/core", ".butterfly"),
+				path.join("/project/path", "packages/utils", ".butterfly"),
 			])
 		})
 
@@ -405,49 +412,50 @@ describe("RooConfigService", () => {
 			expect(result).toEqual([])
 		})
 
-		it("should deduplicate .rencode directories from multiple files", async () => {
+		it("should deduplicate .butterfly directories from multiple files", async () => {
 			mockExecuteRipgrep.mockResolvedValueOnce([
-				{ path: "package-a/.rencode/rules/rule1.md", type: "file" },
-				{ path: "package-a/.rencode/rules/rule2.md", type: "file" },
-				{ path: "package-a/.rencode/rules-code/rule3.md", type: "file" },
+				{ path: "package-a/.butterfly/rules/rule1.md", type: "file" },
+				{ path: "package-a/.butterfly/rules/rule2.md", type: "file" },
+				{ path: "package-a/.butterfly/rules-code/rule3.md", type: "file" },
 			])
 
 			const result = await discoverSubfolderRooDirectories("/project/path")
 
-			// Should only include package-a/.rencode once
-			expect(result).toEqual([path.join("/project/path", "package-a", ".rencode")])
+			// Should only include package-a/.butterfly once
+			expect(result).toEqual([path.join("/project/path", "package-a", ".butterfly")])
 		})
 
-		it("should discover .rencode directories with any content", async () => {
-			// Should find .rencode directories regardless of what's inside them
+		it("should discover .butterfly directories with any content", async () => {
+			// Should find .butterfly directories regardless of what's inside them
 			mockExecuteRipgrep.mockResolvedValueOnce([
-				{ path: "package-a/.rencode/rules/rule.md", type: "file" },
-				{ path: "package-b/.rencode/rules-code/code-rule.md", type: "file" },
-				{ path: "package-c/.rencode/rules-architect/arch-rule.md", type: "file" },
-				{ path: "package-d/.rencode/config/settings.json", type: "file" },
+				{ path: "package-a/.butterfly/rules/rule.md", type: "file" },
+				{ path: "package-b/.butterfly/rules-code/code-rule.md", type: "file" },
+				{ path: "package-c/.butterfly/rules-architect/arch-rule.md", type: "file" },
+				{ path: "package-d/.butterfly/config/settings.json", type: "file" },
 			])
 
 			const result = await discoverSubfolderRooDirectories("/project/path")
 
 			expect(result).toEqual([
-				path.join("/project/path", "package-a", ".rencode"),
-				path.join("/project/path", "package-b", ".rencode"),
-				path.join("/project/path", "package-c", ".rencode"),
-				path.join("/project/path", "package-d", ".rencode"),
+				path.join("/project/path", "package-a", ".butterfly"),
+				path.join("/project/path", "package-b", ".butterfly"),
+				path.join("/project/path", "package-c", ".butterfly"),
+				path.join("/project/path", "package-d", ".butterfly"),
 			])
 		})
 	})
 
 	describe("getAllRooDirectoriesForCwd", () => {
 		it("should return global, project, and subfolder directories", async () => {
-			mockExecuteRipgrep.mockResolvedValueOnce([{ path: "subfolder/.rencode/rules/rule.md", type: "file" }])
+			mockExecuteRipgrep.mockResolvedValueOnce([{ path: "subfolder/.butterfly/rules/rule.md", type: "file" }])
 
 			const result = await getAllRooDirectoriesForCwd("/project/path")
 
 			expect(result).toEqual([
-				path.join("/mock/home", ".rencode"), // global
-				path.join("/project/path", ".rencode"), // project
-				path.join("/project/path", "subfolder", ".rencode"), // subfolder
+				path.join("/mock/home", ".butterfly"), // global
+				path.join("/project/path", ".rencode"), // project, legacy
+				path.join("/project/path", ".butterfly"), // project
+				path.join("/project/path", "subfolder", ".butterfly"), // subfolder
 			])
 		})
 
@@ -456,35 +464,40 @@ describe("RooConfigService", () => {
 
 			const result = await getAllRooDirectoriesForCwd("/project/path")
 
-			expect(result).toEqual([path.join("/mock/home", ".rencode"), path.join("/project/path", ".rencode")])
+			expect(result).toEqual([
+				path.join("/mock/home", ".butterfly"),
+				path.join("/project/path", ".rencode"),
+				path.join("/project/path", ".butterfly"),
+			])
 		})
 
 		it("should maintain order: global, project, subfolders (alphabetically)", async () => {
 			mockExecuteRipgrep.mockResolvedValueOnce([
-				{ path: "zebra/.rencode/rules/rule.md", type: "file" },
-				{ path: "apple/.rencode/rules/rule.md", type: "file" },
+				{ path: "zebra/.butterfly/rules/rule.md", type: "file" },
+				{ path: "apple/.butterfly/rules/rule.md", type: "file" },
 			])
 
 			const result = await getAllRooDirectoriesForCwd("/project/path")
 
 			expect(result).toEqual([
-				path.join("/mock/home", ".rencode"), // global first
-				path.join("/project/path", ".rencode"), // project second
-				path.join("/project/path", "apple", ".rencode"), // subfolders alphabetically
-				path.join("/project/path", "zebra", ".rencode"),
+				path.join("/mock/home", ".butterfly"), // global first
+				path.join("/project/path", ".rencode"), // project second, legacy first
+				path.join("/project/path", ".butterfly"),
+				path.join("/project/path", "apple", ".butterfly"), // subfolders alphabetically
+				path.join("/project/path", "zebra", ".butterfly"),
 			])
 		})
 	})
 
 	describe("getAgentsDirectoriesForCwd", () => {
-		it("should return root directory and parent directories of subfolder .rencode dirs", async () => {
-			mockExecuteRipgrep.mockResolvedValueOnce([{ path: "package-a/.rencode/rules/rule.md", type: "file" }])
+		it("should return root directory and parent directories of subfolder .butterfly dirs", async () => {
+			mockExecuteRipgrep.mockResolvedValueOnce([{ path: "package-a/.butterfly/rules/rule.md", type: "file" }])
 
 			const result = await getAgentsDirectoriesForCwd("/project/path")
 
 			expect(result).toEqual([
 				"/project/path", // root
-				path.join("/project/path", "package-a"), // parent of .rencode
+				path.join("/project/path", "package-a"), // parent of .butterfly
 			])
 		})
 
@@ -498,9 +511,9 @@ describe("RooConfigService", () => {
 
 		it("should include multiple subfolder parent directories", async () => {
 			mockExecuteRipgrep.mockResolvedValueOnce([
-				{ path: "package-a/.rencode/rules/rule.md", type: "file" },
-				{ path: "package-b/.rencode/rules-code/rule.md", type: "file" },
-				{ path: "packages/core/.rencode/rules/rule.md", type: "file" },
+				{ path: "package-a/.butterfly/rules/rule.md", type: "file" },
+				{ path: "package-b/.butterfly/rules-code/rule.md", type: "file" },
+				{ path: "packages/core/.butterfly/rules/rule.md", type: "file" },
 			])
 
 			const result = await getAgentsDirectoriesForCwd("/project/path")

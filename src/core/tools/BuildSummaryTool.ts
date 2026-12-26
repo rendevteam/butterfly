@@ -1,7 +1,7 @@
 // C20.01 (2026-10-27): build_summary — "Resumen Dinámico".
 // Append-only writer of a per-session markdown "continuity artifact". The model
 // calls it when a relevant event happens; we stamp [HH:MM:SS] and append. No LLM
-// call, no read of the artifact. The artifact (under ~/.rencode/summaries/ by
+// call, no read of the artifact. The artifact (under ~/.butterfly/summaries/ by
 // default) is what a future session reads to re-anchor the task.
 import * as os from "os"
 import * as path from "path"

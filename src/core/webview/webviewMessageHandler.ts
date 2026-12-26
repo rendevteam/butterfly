@@ -2,7 +2,15 @@ import { safeWriteJson } from "../../utils/safeWriteJson"
 import * as path from "path"
 import * as os from "os"
 import * as fs from "fs/promises"
-import { getRooDirectoriesForCwd } from "../../services/roo-config/index.js"
+import {
+	getGlobalRooDirectory,
+	getModeRulesDirectories,
+	getProjectRooDirectoriesForCwd,
+	getProjectRooDirectoryForCwd,
+	getRooDirectoriesForCwd,
+	resolveProjectConfigPath,
+	resolveProjectFile,
+} from "../../services/roo-config/index.js"
 import pWaitFor from "p-wait-for"
 import * as vscode from "vscode"
 
@@ -1483,7 +1491,7 @@ export const webviewMessageHandler = async (
 		case "openFile":
 			let filePath: string = message.text!
 			if (!path.isAbsolute(filePath)) {
-				filePath = path.join(getCurrentCwd(), filePath)
+				filePath = resolveProjectFile(getCurrentCwd(), filePath)
 			}
 			openFile(filePath, message.values as { create?: boolean; content?: string; line?: number })
 			break
@@ -1695,11 +1703,10 @@ export const webviewMessageHandler = async (
 			}
 
 			const workspaceFolder = getCurrentCwd()
-			const rooDir = path.join(workspaceFolder, ".rencode")
-			const mcpPath = path.join(rooDir, "mcp.json")
+			const mcpPath = resolveProjectConfigPath(workspaceFolder, "mcp.json")
 
 			try {
-				await fs.mkdir(rooDir, { recursive: true })
+				await fs.mkdir(path.dirname(mcpPath), { recursive: true })
 				const exists = await fileExistsAtPath(mcpPath)
 
 				if (!exists) {
@@ -2347,30 +2354,20 @@ export const webviewMessageHandler = async (
 				// Determine the scope based on source (project or global)
 				const scope = modeToDelete.source || "global"
 
-				// Determine the rules folder path
-				let rulesFolderPath: string
-				if (scope === "project") {
-					const workspacePath = getWorkspacePath()
-					if (workspacePath) {
-						rulesFolderPath = path.join(workspacePath, ".rencode", `rules-${message.slug}`)
-					} else {
-						rulesFolderPath = path.join(".rencode", `rules-${message.slug}`)
+				// Determine the rules folders: a project may have a legacy one next to the current one
+				const rulesFolderPaths: string[] = []
+				for (const candidate of getModeRulesDirectories(scope, message.slug, getWorkspacePath())) {
+					if (await fileExistsAtPath(candidate)) {
+						rulesFolderPaths.push(candidate)
 					}
-				} else {
-					// Global scope - use OS home directory
-					const homeDir = os.homedir()
-					rulesFolderPath = path.join(homeDir, ".rencode", `rules-${message.slug}`)
 				}
-
-				// Check if the rules folder exists
-				const rulesFolderExists = await fileExistsAtPath(rulesFolderPath)
 
 				// If this is a check request, send back the folder info
 				if (message.checkOnly) {
 					await provider.postMessageToWebview({
 						type: "deleteCustomModeCheck",
 						slug: message.slug,
-						rulesFolderPath: rulesFolderExists ? rulesFolderPath : undefined,
+						rulesFolderPath: rulesFolderPaths.length > 0 ? rulesFolderPaths.join(", ") : undefined,
 					})
 					break
 				}
@@ -2378,8 +2375,8 @@ export const webviewMessageHandler = async (
 				// Delete the mode
 				await provider.customModesManager.deleteCustomMode(message.slug)
 
-				// Delete the rules folder if it exists
-				if (rulesFolderExists) {
+				// Delete the rules folders that exist
+				for (const rulesFolderPath of rulesFolderPaths) {
 					try {
 						await fs.rm(rulesFolderPath, { recursive: true, force: true })
 						provider.log(`Deleted rules folder for mode ${message.slug}: ${rulesFolderPath}`)
@@ -3315,9 +3312,11 @@ export const webviewMessageHandler = async (
 
 				// Determine the commands directory based on source
 				let commandsDir: string
+				// Folders where the name may already be taken: a project can have a legacy one
+				let existingDirs: string[]
 				if (source === "global") {
-					const globalConfigDir = path.join(os.homedir(), ".rencode")
-					commandsDir = path.join(globalConfigDir, "commands")
+					commandsDir = path.join(getGlobalRooDirectory(), "commands")
+					existingDirs = [commandsDir]
 				} else {
 					if (!vscode.workspace.workspaceFolders?.length) {
 						vscode.window.showErrorMessage(t("common:errors.no_workspace"))
@@ -3329,11 +3328,26 @@ export const webviewMessageHandler = async (
 						vscode.window.showErrorMessage(t("common:errors.no_workspace_for_project_command"))
 						break
 					}
-					commandsDir = path.join(workspaceRoot, ".rencode", "commands")
+					commandsDir = path.join(getProjectRooDirectoryForCwd(workspaceRoot), "commands")
+					existingDirs = getProjectRooDirectoriesForCwd(workspaceRoot).map((dir) => path.join(dir, "commands"))
 				}
 
 				// Ensure the commands directory exists
 				await fs.mkdir(commandsDir, { recursive: true })
+
+				const commandExists = async (name: string) => {
+					for (const dir of existingDirs) {
+						if (
+							await fs
+								.access(path.join(dir, `${name}.md`))
+								.then(() => true)
+								.catch(() => false)
+						) {
+							return true
+						}
+					}
+					return false
+				}
 
 				// Use provided filename or generate a unique one
 				let commandName: string
@@ -3366,16 +3380,9 @@ export const webviewMessageHandler = async (
 					// Generate a unique command name
 					commandName = "new-command"
 					let counter = 1
-					let filePath = path.join(commandsDir, `${commandName}.md`)
 
-					while (
-						await fs
-							.access(filePath)
-							.then(() => true)
-							.catch(() => false)
-					) {
+					while (await commandExists(commandName)) {
 						commandName = `new-command-${counter}`
-						filePath = path.join(commandsDir, `${commandName}.md`)
 						counter++
 					}
 				}
@@ -3383,12 +3390,7 @@ export const webviewMessageHandler = async (
 				const filePath = path.join(commandsDir, `${commandName}.md`)
 
 				// Check if file already exists
-				if (
-					await fs
-						.access(filePath)
-						.then(() => true)
-						.catch(() => false)
-				) {
+				if (await commandExists(commandName)) {
 					vscode.window.showErrorMessage(t("common:errors.command_already_exists", { commandName }))
 					break
 				}
@@ -3497,7 +3499,7 @@ export const webviewMessageHandler = async (
 				try {
 					const tmpDir = os.tmpdir()
 					const timestamp = Date.now()
-					const tempFileName = `roo-preview-${timestamp}.md`
+					const tempFileName = `butterfly-preview-${timestamp}.md`
 					const tempFilePath = path.join(tmpDir, tempFileName)
 
 					await fs.writeFile(tempFilePath, message.text, "utf8")
@@ -3585,7 +3587,7 @@ export const webviewMessageHandler = async (
 				// Create a temporary file
 				const tmpDir = os.tmpdir()
 				const timestamp = Date.now()
-				const tempFileName = `roo-debug-${message.type === "openDebugApiHistory" ? "api" : "ui"}-${currentTask.taskId.slice(0, 8)}-${timestamp}.json`
+				const tempFileName = `butterfly-debug-${message.type === "openDebugApiHistory" ? "api" : "ui"}-${currentTask.taskId.slice(0, 8)}-${timestamp}.json`
 				const tempFilePath = path.join(tmpDir, tempFileName)
 
 				await fs.writeFile(tempFilePath, prettifiedContent, "utf8")

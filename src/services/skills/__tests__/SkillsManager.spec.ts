@@ -81,7 +81,7 @@ vi.mock("vscode", () => ({
 }))
 
 // Global roo directory - computed once
-const GLOBAL_ROO_DIR = p(HOME_DIR, ".rencode")
+const GLOBAL_ROO_DIR = p(HOME_DIR, ".butterfly")
 const GLOBAL_AGENTS_DIR = p(HOME_DIR, ".agents")
 
 // Mock roo-config
@@ -89,6 +89,9 @@ vi.mock("../../roo-config", () => ({
 	getGlobalRooDirectory: () => GLOBAL_ROO_DIR,
 	getGlobalAgentsDirectory: () => GLOBAL_AGENTS_DIR,
 	getProjectAgentsDirectoryForCwd: (cwd: string) => p(cwd, ".agents"),
+	getProjectRooDirectoryForCwd: (cwd: string) => p(cwd, ".butterfly"),
+	getProjectRooDirectoriesForCwd: (cwd: string) => [p(cwd, ".rencode"), p(cwd, ".butterfly")],
+	resolveProjectConfigPath: (cwd: string, relativePath: string) => p(cwd, ".butterfly", relativePath),
 	directoryExists: mockDirectoryExists,
 	fileExists: mockFileExists,
 }))
@@ -120,7 +123,7 @@ describe("SkillsManager", () => {
 	const globalSkillsDir = p(GLOBAL_ROO_DIR, "skills")
 	const globalSkillsCodeDir = p(GLOBAL_ROO_DIR, "skills-code")
 	const globalSkillsArchitectDir = p(GLOBAL_ROO_DIR, "skills-architect")
-	const projectRooDir = p(PROJECT_DIR, ".rencode")
+	const projectRooDir = p(PROJECT_DIR, ".butterfly")
 	const projectSkillsDir = p(projectRooDir, "skills")
 	// .agents directory paths
 	const globalAgentsSkillsDir = p(GLOBAL_AGENTS_DIR, "skills")
@@ -510,7 +513,7 @@ description: ${longDescription}
 			const sharedSkillDir = p(SHARED_DIR, "shared-skill")
 			const sharedSkillMd = p(sharedSkillDir, "SKILL.md")
 
-			// Simulate .rencode/skills being a symlink to /shared/skills
+			// Simulate .butterfly/skills being a symlink to /shared/skills
 			mockDirectoryExists.mockImplementation(async (dir: string) => {
 				return dir === globalSkillsDir
 			})
@@ -567,7 +570,7 @@ Instructions here...`
 			const myAliasDir = p(globalSkillsDir, "my-alias")
 			const myAliasMd = p(myAliasDir, "SKILL.md")
 
-			// Simulate .rencode/skills/my-alias being a symlink to /external/actual-skill
+			// Simulate .butterfly/skills/my-alias being a symlink to /external/actual-skill
 			mockDirectoryExists.mockImplementation(async (dir: string) => {
 				return dir === globalSkillsDir
 			})
@@ -717,7 +720,7 @@ Instructions here...`
 			expect(skills[0].source).toBe("project")
 		})
 
-		it("should prioritize .rencode skills over .agents skills with same name", async () => {
+		it("should prioritize .butterfly skills over .agents skills with same name", async () => {
 			const agentSkillDir = p(globalAgentsSkillsDir, "common-skill")
 			const agentSkillMd = p(agentSkillDir, "SKILL.md")
 			const rooSkillDir = p(globalSkillsDir, "common-skill")
@@ -772,7 +775,7 @@ description: Roo version (should take priority)
 			const skills = skillsManager.getSkillsForMode("code")
 			const commonSkill = skills.find((s) => s.name === "common-skill")
 			expect(commonSkill).toBeDefined()
-			// .rencode should override .agents
+			// .butterfly should override .agents
 			expect(commonSkill?.description).toBe("Roo version (should take priority)")
 		})
 
@@ -1243,7 +1246,7 @@ Instructions`)
 
 			const createdPath = await skillsManager.createSkill("project-skill", "project", "A project skill")
 
-			expect(createdPath).toBe(p(PROJECT_DIR, ".rencode", "skills", "project-skill", "SKILL.md"))
+			expect(createdPath).toBe(p(PROJECT_DIR, ".butterfly", "skills", "project-skill", "SKILL.md"))
 		})
 
 		it("should throw error for invalid skill name", async () => {

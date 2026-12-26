@@ -134,7 +134,7 @@ describe("RooProtectedController", () => {
 	describe("getProtectionMessage", () => {
 		it("should return appropriate protection message", () => {
 			const message = controller.getProtectionMessage()
-			expect(message).toBe("This is a Roo configuration file and requires approval for modifications")
+			expect(message).toBe("This is a Butterfly configuration file and requires approval for modifications")
 		})
 	})
 
@@ -155,6 +155,9 @@ describe("RooProtectedController", () => {
 			const patterns = RooProtectedController.getProtectedPatterns()
 
 			expect(patterns).toEqual([
+				".butterflyignore",
+				".butterflymodes",
+				".butterfly/**",
 				".rooignore",
 				".roomodes",
 				".roorules*",

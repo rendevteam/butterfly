@@ -19,6 +19,7 @@ import { RooIgnoreController } from "../ignore/RooIgnoreController"
 import { getCommand, type Command } from "../../services/command/commands"
 import { buildSkillResult, resolveSkillContentForMode, type SkillLookup } from "../../services/skills/skillInvocation"
 import type { SkillContent } from "../../shared/skills"
+import { IGNORE_FILE_NAME, LEGACY_IGNORE_FILE_NAME } from "../../shared/configNames"
 
 export async function openMention(cwd: string, mention?: string): Promise<void> {
 	if (!mention) {
@@ -291,7 +292,7 @@ async function getFileOrFolderContentWithMetadata(
 				return {
 					type: "file",
 					path: mentionPath,
-					content: `[read_file for '${mentionPath}']\nNote: File is ignored by .rooignore.`,
+					content: `[read_file for '${mentionPath}']\nNote: File is ignored by ${IGNORE_FILE_NAME} (or ${LEGACY_IGNORE_FILE_NAME}).`,
 				}
 			}
 			try {

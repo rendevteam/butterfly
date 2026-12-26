@@ -232,7 +232,7 @@ export class LiteLLMHandler extends RouterProvider implements SingleCompletionHa
 		// GitHub Copilot (x-copilot-session-id).
 		const requestHeaders: Record<string, string> = {}
 		if (metadata?.taskId) {
-			requestHeaders["X-Zoo-Session-ID"] = metadata.taskId
+			requestHeaders["X-Butterfly-Session-ID"] = metadata.taskId
 		}
 
 		try {

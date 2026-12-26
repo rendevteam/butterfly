@@ -1,6 +1,6 @@
 // C32.01 (2026-12-23): Reset desde 0 — inventario y borrado de la configuración
 // basada en archivos. Solo rutas GLOBALES: los archivos de cada proyecto
-// (.rencode/, .roomodes, AGENTS.md) pertenecen al repo, y ~/.agents lo comparten
+// (.butterfly/, .butterflymodes, AGENTS.md) pertenecen al repo, y ~/.agents lo comparten
 // otras herramientas de IA, así que nunca se tocan.
 
 import * as path from "path"
@@ -38,7 +38,7 @@ async function countEntries(dir: string): Promise<number> {
 	}
 }
 
-/** Carpetas `<prefijo>` y `<prefijo>-<modo>` dentro de ~/.rencode. */
+/** Carpetas `<prefijo>` y `<prefijo>-<modo>` dentro de ~/.butterfly. */
 async function prefixedDirs(base: string, prefix: string): Promise<string[]> {
 	try {
 		const entries = await fs.readdir(base, { withFileTypes: true })

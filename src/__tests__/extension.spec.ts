@@ -109,6 +109,10 @@ vi.mock("../services/mdm/MdmService", () => ({
 	},
 }))
 
+vi.mock("../services/roo-config/migrateGlobalConfig", () => ({
+	migrateGlobalConfigDirectory: vi.fn().mockResolvedValue("not-needed"),
+}))
+
 vi.mock("../utils/migrateSettings", () => ({
 	migrateSettings: vi.fn().mockResolvedValue(undefined),
 }))

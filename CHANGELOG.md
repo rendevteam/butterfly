@@ -1,5 +1,24 @@
 # CHANGELOG
 
+## [0.0.76] — 26/12/2026
+
+### 🦋 Los archivos y carpetas llevan el nombre de Butterfly (C39)
+
+**C39.01 — La carpeta de configuración ahora es `.butterfly`.** Comandos de barra, skills, reglas, herramientas personalizadas, resúmenes y worktrees nuevos usan `~/.butterfly`, y cada proyecto usa su propia carpeta `.butterfly/`. Vale para la extensión y para Butterfly CLI.
+
+- **Tu carpeta personal se copia sola.** La primera vez que se abre esta versión, el contenido de `~/.rencode` se copia a `~/.butterfly`. La carpeta anterior no se modifica, y desde entonces ya no se lee: puedes borrarla cuando quieras. Los worktrees que ya tenías se quedan donde están. Si la copia falla, se sigue usando la anterior.
+- **Los proyectos siguen funcionando sin cambios.** También se lee `.rencode/`; si un archivo está en ambas carpetas, vale el de `.butterfly/`. Lo nuevo se crea en `.butterfly/`, salvo los servidores MCP, que se agregan al `mcp.json` que el proyecto ya tenga.
+
+**C39.02 — `.butterflyignore` y `.butterflymodes`.** Reemplazan a `.rooignore` y `.roomodes`, que se siguen leyendo.
+
+- **Archivos reservados:** si existen los dos, se aplican ambos, y una excepción en uno no abre lo que el otro bloquea. Además, al recargarlos ya no hay un instante sin protección.
+- **Modos del proyecto:** si un modo está en ambos, vale el de `.butterflymodes`. Cada modo se edita en el archivo donde está, los nuevos se guardan en `.butterflymodes`, y al eliminar uno se quita de los dos.
+- El agente sigue pidiendo aprobación para modificar cualquiera de estos archivos, con el nombre nuevo o el anterior.
+
+**C39.03 — Menciones a proyectos anteriores.** Dos avisos que aparecían en inglés y con otro nombre (falta un parámetro, proveedor retirado) ahora están traducidos. También se actualizaron el catálogo de modos, los archivos temporales, la rama sugerida para un worktree y las palabras clave del Marketplace. Ante OpenAI (con clave API), Unbound y Qdrant, la extensión se identifica como Butterfly. En LiteLLM, la cabecera `X-Zoo-Session-ID` pasa a ser `X-Butterfly-Session-ID`: si filtras tus registros por ella, actualiza el filtro.
+
+**Archivos:** `src/shared/configNames.ts` (nuevo), `src/services/roo-config/index.ts`, `src/services/roo-config/migrateGlobalConfig.ts` (nuevo), `src/extension.ts`, `src/cli/index.ts`, `src/services/command/commands.ts`, `src/services/rules/rules.ts`, `src/services/skills/SkillsManager.ts`, `src/services/mcp/McpHub.ts`, `src/services/marketplace/SimpleInstaller.ts`, `src/services/marketplace/MarketplaceManager.ts`, `src/core/config/CustomModesManager.ts`, `src/core/ignore/RooIgnoreController.ts`, `src/core/protect/RooProtectedController.ts`, `src/core/prompts/sections/custom-instructions.ts`, `src/core/webview/webviewMessageHandler.ts`, `src/assets/marketplace/modes.yml`, textos ES y EN.
+
 ## [0.0.75] — 26/12/2026
 
 ### ✂️ Truncar y condensar a mano (C38)

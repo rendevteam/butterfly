@@ -12,7 +12,12 @@ import type {
 } from "@ren-code/types"
 import { DEFAULT_MODES, type ModeConfig } from "@ren-code/types"
 
-import { getGlobalRooDirectory, getProjectRooDirectoryForCwd } from "../roo-config"
+import {
+	getGlobalRooDirectory,
+	getProjectRooDirectoriesForCwd,
+	getProjectRooDirectoryForCwd,
+	directoryExists,
+} from "../roo-config"
 
 const MAX_DEPTH = 5
 const VALID_RULE_FILENAME_PATTERN = /^[a-z0-9_-]+(?:\.md)?$/
@@ -94,6 +99,11 @@ export async function createRule(cwd: string, input: CreateRuleInput): Promise<s
 
 	assertPathInsideDirectory(filePath, directoryPath)
 
+	// The same rule may still be in the legacy folder of the project
+	if (await resolveRuleFile(cwd, { ...input, relativePath: fileName })) {
+		throw new Error(`Rule file already exists: ${fileName}`)
+	}
+
 	try {
 		await fs.mkdir(directoryPath, { recursive: true })
 		await fs.writeFile(filePath, createRuleTemplate(fileName, input), { encoding: "utf-8", flag: "wx" })
@@ -117,8 +127,19 @@ export async function deleteRule(cwd: string, input: DeleteRuleInput): Promise<v
 }
 
 export async function resolveRuleFile(cwd: string, input: RuleLookupInput): Promise<string | undefined> {
-	const directoryPath = getTargetRuleDirectory(cwd, input)
 	const relativePath = normalizeRelativeRulePath(input.relativePath)
+
+	for (const directoryPath of getCandidateRuleDirectories(cwd, input)) {
+		const filePath = await findRuleFile(directoryPath, relativePath)
+		if (filePath) {
+			return filePath
+		}
+	}
+
+	return undefined
+}
+
+async function findRuleFile(directoryPath: string, relativePath: string): Promise<string | undefined> {
 	const filePath = path.resolve(directoryPath, relativePath)
 
 	assertPathInsideDirectory(filePath, directoryPath)
@@ -140,19 +161,45 @@ export async function resolveRuleFile(cwd: string, input: RuleLookupInput): Prom
 	return undefined
 }
 
-export function getRulesDirectoryPath(
+/** The folder to open: the one with the rules, or the current one if there are none yet. */
+export async function getRulesDirectoryPath(
 	cwd: string,
 	input: Pick<CreateRuleInput, "scope" | "kind" | "modeSlug">,
-): string {
-	return getTargetRuleDirectory(cwd, input)
+): Promise<string> {
+	const candidates = getCandidateRuleDirectories(cwd, input)
+
+	for (const directoryPath of candidates) {
+		if (await directoryExists(directoryPath)) {
+			return directoryPath
+		}
+	}
+
+	return candidates[0]
+}
+
+/** Folders that may hold a rule, highest priority first. Validates the input. */
+function getCandidateRuleDirectories(
+	cwd: string,
+	input: Pick<CreateRuleInput, "scope" | "kind" | "modeSlug">,
+): string[] {
+	const target = getTargetRuleDirectory(cwd, input)
+	if (input.scope === "global") {
+		return [target]
+	}
+
+	return getProjectRooDirectoriesForCwd(cwd)
+		.map((basePath) => path.join(basePath, path.basename(target)))
+		.reverse()
 }
 
 function getRuleDirectories(cwd: string, modes: readonly RulesMode[] = DEFAULT_MODES): RuleDirectoryInfo[] {
 	const globalRooDirectory = getGlobalRooDirectory()
-	const projectRooDirectory = getProjectRooDirectoryForCwd(cwd)
 	const bases: Array<{ scope: RuleScope; basePath: string }> = [{ scope: "global", basePath: globalRooDirectory }]
 	if (cwd) {
-		bases.push({ scope: "project", basePath: projectRooDirectory })
+		// Legacy folder first: a rule with the same path in the current one replaces it
+		for (const basePath of getProjectRooDirectoriesForCwd(cwd)) {
+			bases.push({ scope: "project", basePath })
+		}
 	}
 
 	return bases.flatMap(({ scope, basePath }) => [

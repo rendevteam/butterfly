@@ -34,6 +34,7 @@ import { openAiCodexOAuthManager } from "./integrations/openai-codex/oauth"
 import { McpServerManager } from "./services/mcp/McpServerManager"
 import { CodeIndexManager } from "./services/code-index/manager"
 import { migrateSettings } from "./utils/migrateSettings"
+import { migrateGlobalConfigDirectory } from "./services/roo-config/migrateGlobalConfig"
 import { autoImportSettings } from "./utils/autoImportSettings"
 import { API } from "./extension/api"
 import {
@@ -119,6 +120,9 @@ export async function activate(context: vscode.ExtensionContext) {
 	outputChannel = vscode.window.createOutputChannel(Package.outputChannel)
 	context.subscriptions.push(outputChannel)
 	outputChannel.appendLine(`${Package.name} extension activated - ${JSON.stringify(Package)}`)
+
+	// C39.01: before anything reads commands, rules, skills or summaries of the user.
+	await migrateGlobalConfigDirectory((message) => outputChannel.appendLine(message))
 
 	// Initialize network proxy configuration early, before any network requests.
 	// When proxyUrl is configured, all HTTP/HTTPS traffic will be routed through it.
@@ -258,7 +262,9 @@ export async function activate(context: vscode.ExtensionContext) {
 	context.subscriptions.push(autocompleteService)
 	provider.setAutocompleteService(autocompleteService)
 	// Config inicial (persistida) → aplica antes de que el usuario escriba.
-	autocompleteService.setSettings(contextProxy.getValue("autocompleteSettings") as Record<string, unknown> | undefined)
+	autocompleteService.setSettings(
+		contextProxy.getValue("autocompleteSettings") as Record<string, unknown> | undefined,
+	)
 
 	registerCodeActions(context)
 	registerTerminalActions(context)

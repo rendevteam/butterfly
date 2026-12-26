@@ -22,7 +22,7 @@ type DynamicSummarySettingsProps = HTMLAttributes<HTMLDivElement> & {
 
 /**
  * C20.01 (2026-10-27): Dynamic Summary (Resumen Dinámico) settings.
- * Toggle (opt-in), base directory (default ~/.rencode/summaries/), and detail
+ * Toggle (opt-in), base directory (default ~/.butterfly/summaries/), and detail
  * level (concise | detailed). Persists via updateSettings + local cached state.
  */
 export const DynamicSummarySettings = ({ buildSummary, setCachedStateField, className, ...props }: DynamicSummarySettingsProps) => {
@@ -71,7 +71,7 @@ export const DynamicSummarySettings = ({ buildSummary, setCachedStateField, clas
 					<div className="flex flex-col gap-1.5 px-2">
 						<label>{t("settings:buildSummary.baseDir")}</label>
 						<span className="text-xs opacity-70">{t("settings:buildSummary.baseDirHint")}</span>
-						<Input value={current.baseDir ?? ""} onChange={onBaseDirChange} placeholder="~/.rencode/summaries" />
+						<Input value={current.baseDir ?? ""} onChange={onBaseDirChange} placeholder="~/.butterfly/summaries" />
 					</div>
 
 					<div className="flex items-center justify-between gap-4 px-2">

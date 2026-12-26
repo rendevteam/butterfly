@@ -2,6 +2,7 @@ import { Anthropic } from "@anthropic-ai/sdk"
 import * as path from "path"
 import * as diff from "diff"
 import { RooIgnoreController, LOCK_TEXT_SYMBOL } from "../ignore/RooIgnoreController"
+import { IGNORE_FILE_NAME, LEGACY_IGNORE_FILE_NAME } from "../../shared/configNames"
 import { RooProtectedController } from "../protect/RooProtectedController"
 
 export const formatResponse = {
@@ -33,9 +34,9 @@ export const formatResponse = {
 		JSON.stringify({
 			status: "error",
 			type: "access_denied",
-			message: "Access blocked by .rooignore",
+			message: `Access blocked by ${IGNORE_FILE_NAME} (or ${LEGACY_IGNORE_FILE_NAME})`,
 			path,
-			suggestion: "Try to continue without this file, or ask the user to update the .rooignore file",
+			suggestion: "Try to continue without this file, or ask the user to update that file",
 		}),
 
 	noToolsUsed: () =>

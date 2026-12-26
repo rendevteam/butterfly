@@ -2,7 +2,7 @@ import fs from "fs/promises"
 import * as path from "path"
 import { Dirent } from "fs"
 import matter from "gray-matter"
-import { getGlobalRooDirectory, getProjectRooDirectoryForCwd } from "../roo-config"
+import { getGlobalRooDirectory, getProjectRooDirectoriesForCwd } from "../roo-config"
 import { getBuiltInCommands, getBuiltInCommand } from "./built-in-commands"
 
 /**
@@ -138,8 +138,10 @@ export async function getCommands(cwd: string): Promise<Command[]> {
 	await scanCommandDirectory(globalDir, "global", commands)
 
 	// Scan project commands (highest priority - override both global and built-in)
-	const projectDir = path.join(getProjectRooDirectoryForCwd(cwd), "commands")
-	await scanCommandDirectory(projectDir, "project", commands)
+	// The legacy folder goes first, so a command in the current one replaces it.
+	for (const projectRooDir of getProjectRooDirectoriesForCwd(cwd)) {
+		await scanCommandDirectory(path.join(projectRooDir, "commands"), "project", commands)
+	}
 
 	return Array.from(commands.values())
 }
@@ -150,13 +152,15 @@ export async function getCommands(cwd: string): Promise<Command[]> {
  */
 export async function getCommand(cwd: string, name: string): Promise<Command | undefined> {
 	// Try to find the command directly without scanning all commands
-	const projectDir = path.join(getProjectRooDirectoryForCwd(cwd), "commands")
+	const projectDirs = getProjectRooDirectoriesForCwd(cwd).map((dir) => path.join(dir, "commands"))
 	const globalDir = path.join(getGlobalRooDirectory(), "commands")
 
-	// Check project directory first (highest priority)
-	const projectCommand = await tryLoadCommand(projectDir, name, "project")
-	if (projectCommand) {
-		return projectCommand
+	// Check project directories first (highest priority), the current one before the legacy one
+	for (const projectDir of projectDirs.reverse()) {
+		const projectCommand = await tryLoadCommand(projectDir, name, "project")
+		if (projectCommand) {
+			return projectCommand
+		}
 	}
 
 	// Check global directory if not found in project

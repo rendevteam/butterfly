@@ -80,7 +80,7 @@ describe("SimpleInstaller", () => {
 
 			const result = await installer.installItem(mockModeItem, { target: "project" })
 
-			expect(result.filePath).toBe(path.join("/test/workspace", ".roomodes"))
+			expect(result.filePath).toBe(path.join("/test/workspace", ".butterflymodes"))
 			expect(mockCustomModesManager.importModeWithRules).toHaveBeenCalled()
 
 			// Verify the import was called with correct YAML structure
@@ -128,12 +128,12 @@ describe("SimpleInstaller", () => {
 			// Mock file not found
 			const notFoundError = new Error("File not found") as any
 			notFoundError.code = "ENOENT"
-			mockFs.readFile.mockRejectedValueOnce(notFoundError)
+			mockFs.readFile.mockRejectedValue(notFoundError)
 			mockFs.writeFile.mockResolvedValueOnce(undefined as any)
 
 			const result = await installerWithoutManager.installItem(mockModeItem, { target: "project" })
 
-			expect(result.filePath).toBe(path.join("/test/workspace", ".roomodes"))
+			expect(result.filePath).toBe(path.join("/test/workspace", ".butterflymodes"))
 			expect(mockFs.writeFile).toHaveBeenCalled()
 		})
 	})
@@ -159,7 +159,7 @@ describe("SimpleInstaller", () => {
 
 			const result = await installer.installItem(mockMcpItem, { target: "project" })
 
-			expect(result.filePath).toBe(path.join("/test/workspace", ".rencode", "mcp.json"))
+			expect(result.filePath).toBe(path.join("/test/workspace", ".butterfly", "mcp.json"))
 			expect(mockFs.writeFile).toHaveBeenCalled()
 
 			// Verify the written content contains the new server
@@ -174,7 +174,7 @@ describe("SimpleInstaller", () => {
 			mockFs.readFile.mockResolvedValueOnce(invalidJson)
 
 			await expect(installer.installItem(mockMcpItem, { target: "project" })).rejects.toThrow(
-				"Cannot install MCP server: The .rencode/mcp.json file contains invalid JSON",
+				"Cannot install MCP server: The .butterfly/mcp.json file contains invalid JSON",
 			)
 
 			// Should NOT write to file

@@ -99,7 +99,7 @@ Todas las contribuciones comienzan con una incidencia de GitHub utilizando nuest
 1. **Bifurcar y clonar:**
 
 ```
-git clone https://github.com/YOUR_USERNAME/Zoo-Code.git
+git clone https://github.com/YOUR_USERNAME/butterfly.git
 ```
 
 2. **Instalar dependencias:**

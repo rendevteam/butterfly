@@ -1,31 +1,55 @@
 import * as path from "path"
 import * as os from "os"
 import fs from "fs/promises"
+import { existsSync } from "fs"
+
+import {
+	CONFIG_DIR_NAME,
+	LEGACY_CONFIG_DIR_NAME,
+	LEGACY_PROJECT_MODES_FILE_NAME,
+	PROJECT_MODES_FILE_NAME,
+} from "../../shared/configNames"
+
+/** Written in the global folder once the legacy one has been copied (see migrateGlobalConfig.ts). */
+export const GLOBAL_MIGRATION_MARKER = ".migrated-from-rencode"
 
 /**
- * Gets the global .rencode directory path based on the current platform
+ * Gets the global .butterfly directory path based on the current platform
  *
- * @returns The absolute path to the global .rencode directory
+ * @returns The absolute path to the global .butterfly directory
  *
  * @example Platform-specific paths:
  * ```
- * // macOS/Linux: ~/.rencode/
- * // Example: /Users/john/.rencode
+ * // macOS/Linux: ~/.butterfly/
+ * // Example: /Users/john/.butterfly
  *
- * // Windows: %USERPROFILE%\.rencode\
- * // Example: C:\Users\john\.rencode
+ * // Windows: %USERPROFILE%\.butterfly\
+ * // Example: C:\Users\john\.butterfly
  * ```
  *
  * @example Usage:
  * ```typescript
  * const globalDir = getGlobalRooDirectory()
- * // Returns: "/Users/john/.rencode" (on macOS/Linux)
- * // Returns: "C:\\Users\\john\\.rencode" (on Windows)
+ * // Returns: "/Users/john/.butterfly" (on macOS/Linux)
+ * // Returns: "C:\\Users\\john\\.butterfly" (on Windows)
  * ```
  */
 export function getGlobalRooDirectory(): string {
-	const homeDir = os.homedir()
-	return path.join(homeDir, ".rencode")
+	const current = path.join(os.homedir(), CONFIG_DIR_NAME)
+	const legacy = getLegacyGlobalRooDirectory()
+
+	// C39.01: until the legacy folder has been copied completely, it is the one in use.
+	// Otherwise a failed copy would make the user's commands and rules disappear.
+	if (!existsSync(path.join(current, GLOBAL_MIGRATION_MARKER)) && existsSync(legacy)) {
+		return legacy
+	}
+
+	return current
+}
+
+/** The global folder used before C39.01. Only the migration should need it. */
+export function getLegacyGlobalRooDirectory(): string {
+	return path.join(os.homedir(), LEGACY_CONFIG_DIR_NAME)
 }
 
 /**
@@ -73,24 +97,24 @@ export function getProjectAgentsDirectoryForCwd(cwd: string): string {
 }
 
 /**
- * Gets the project-local .rencode directory path for a given cwd
+ * Gets the project-local .butterfly directory path for a given cwd
  *
  * @param cwd - Current working directory (project path)
- * @returns The absolute path to the project-local .rencode directory
+ * @returns The absolute path to the project-local .butterfly directory
  *
  * @example
  * ```typescript
  * const projectDir = getProjectRooDirectoryForCwd('/Users/john/my-project')
- * // Returns: "/Users/john/my-project/.rencode"
+ * // Returns: "/Users/john/my-project/.butterfly"
  *
  * const windowsProjectDir = getProjectRooDirectoryForCwd('C:\\Users\\john\\my-project')
- * // Returns: "C:\\Users\\john\\my-project\\.rencode"
+ * // Returns: "C:\\Users\\john\\my-project\\.butterfly"
  * ```
  *
  * @example Directory structure:
  * ```
  * /Users/john/my-project/
- * ├── .rencode/                    # Project-local configuration directory
+ * ├── .butterfly/                    # Project-local configuration directory
  * │   ├── rules/
  * │   │   └── rules.md
  * │   ├── custom-instructions.md
@@ -102,7 +126,84 @@ export function getProjectAgentsDirectoryForCwd(cwd: string): string {
  * ```
  */
 export function getProjectRooDirectoryForCwd(cwd: string): string {
-	return path.join(cwd, ".rencode")
+	return path.join(cwd, CONFIG_DIR_NAME)
+}
+
+/**
+ * Every configuration folder a project may have, lowest priority first:
+ * the legacy `.rencode` and the current `.butterfly`. Neither has to exist.
+ *
+ * With the home folder open as the project, the legacy one is left out: it is the
+ * old global folder, already copied, and reading it would bring back deleted items.
+ */
+export function getProjectRooDirectoriesForCwd(cwd: string): string[] {
+	const current = getProjectRooDirectoryForCwd(cwd)
+	const legacy = path.join(cwd, LEGACY_CONFIG_DIR_NAME)
+	const isLegacyGlobal = path.resolve(legacy) === path.resolve(getLegacyGlobalRooDirectory())
+
+	return isLegacyGlobal ? [current] : [legacy, current]
+}
+
+/**
+ * Finds a single project configuration file or folder (for example `mcp.json`):
+ * the current location if it exists, otherwise the legacy one if it exists,
+ * otherwise the current location, which is where it should be created.
+ */
+export function resolveProjectConfigPath(cwd: string, relativePath: string): string {
+	const candidates = getProjectRooDirectoriesForCwd(cwd)
+		.map((dir) => path.join(dir, relativePath))
+		.reverse()
+
+	return candidates.find((candidate) => existsSync(candidate)) ?? candidates[0]
+}
+
+/**
+ * Resolves a path the interface asks to open. If it names a current configuration file that
+ * the project only has under its legacy name, returns the legacy one instead of an empty new file.
+ */
+export function resolveProjectFile(cwd: string, relativePath: string): string {
+	const target = path.join(cwd, relativePath)
+	const normalized = path.normalize(relativePath)
+
+	if (existsSync(target)) {
+		return target
+	}
+
+	if (normalized.startsWith(CONFIG_DIR_NAME + path.sep)) {
+		return resolveProjectConfigPath(cwd, normalized.slice(CONFIG_DIR_NAME.length + 1))
+	}
+
+	if (normalized === PROJECT_MODES_FILE_NAME) {
+		const legacy = path.join(cwd, LEGACY_PROJECT_MODES_FILE_NAME)
+		return existsSync(legacy) ? legacy : target
+	}
+
+	return target
+}
+
+/**
+ * Folders that may hold the rules of a mode (`rules-<slug>`), lowest priority first.
+ */
+export function getModeRulesDirectories(scope: "global" | "project", slug: string, cwd: string): string[] {
+	const bases = scope === "global" ? [getGlobalRooDirectory()] : getProjectRooDirectoriesForCwd(cwd)
+	return bases.map((base) => path.join(base, `rules-${slug}`))
+}
+
+/**
+ * True when `filePath`, inside the legacy folder of a project, has a counterpart in the
+ * current one. The current file replaces it, so both are not sent to the model.
+ */
+export function isReplacedByCurrentConfig(filePath: string, rooDir: string): boolean {
+	if (path.basename(rooDir) !== LEGACY_CONFIG_DIR_NAME || rooDir === getLegacyGlobalRooDirectory()) {
+		return false
+	}
+
+	const relativePath = path.relative(rooDir, filePath)
+	if (relativePath.startsWith("..") || path.isAbsolute(relativePath)) {
+		return false
+	}
+
+	return existsSync(path.join(path.dirname(rooDir), CONFIG_DIR_NAME, relativePath))
 }
 
 /**
@@ -156,36 +257,36 @@ export async function readFileIfExists(filePath: string): Promise<string | null>
 }
 
 /**
- * Discovers all .rencode directories in subdirectories of the workspace
+ * Discovers all .butterfly directories in subdirectories of the workspace
  *
  * @param cwd - Current working directory (workspace root)
- * @returns Array of absolute paths to .rencode directories found in subdirectories,
- *          sorted alphabetically. Does not include the root .rencode directory.
+ * @returns Array of absolute paths to .butterfly directories found in subdirectories,
+ *          sorted alphabetically. Does not include the root .butterfly directory.
  *
  * @example
  * ```typescript
  * const subfolderRoos = await discoverSubfolderRooDirectories('/Users/john/monorepo')
  * // Returns:
  * // [
- * //   '/Users/john/monorepo/package-a/.rencode',
- * //   '/Users/john/monorepo/package-b/.rencode',
- * //   '/Users/john/monorepo/packages/shared/.rencode'
+ * //   '/Users/john/monorepo/package-a/.butterfly',
+ * //   '/Users/john/monorepo/package-b/.butterfly',
+ * //   '/Users/john/monorepo/packages/shared/.butterfly'
  * // ]
  * ```
  *
  * @example Directory structure:
  * ```
  * /Users/john/monorepo/
- * ├── .rencode/                    # Root .rencode (NOT included - use getProjectRooDirectoryForCwd)
+ * ├── .butterfly/                    # Root .butterfly (NOT included - use getProjectRooDirectoryForCwd)
  * ├── package-a/
- * │   └── .rencode/                # Included
+ * │   └── .butterfly/                # Included
  * │       └── rules/
  * ├── package-b/
- * │   └── .rencode/                # Included
+ * │   └── .butterfly/                # Included
  * │       └── rules-code/
  * └── packages/
  *     └── shared/
- *         └── .rencode/            # Included (nested)
+ *         └── .butterfly/            # Included (nested)
  *             └── rules/
  * ```
  */
@@ -196,14 +297,16 @@ export async function discoverSubfolderRooDirectories(cwd: string): Promise<stri
 		// available in the webview context
 		const { executeRipgrep } = await import("../search/file-search")
 
-		// Use ripgrep to find any file inside any .rencode directory
-		// This efficiently discovers all .rencode folders regardless of their content
+		// Use ripgrep to find any file inside any .butterfly directory
+		// This efficiently discovers all .butterfly folders regardless of their content
 		const args = [
 			"--files",
 			"--hidden",
 			"--follow",
 			"-g",
-			"**/.rencode/**",
+			`**/${CONFIG_DIR_NAME}/**`,
+			"-g",
+			`**/${LEGACY_CONFIG_DIR_NAME}/**`,
 			"-g",
 			"!node_modules/**",
 			"-g",
@@ -213,25 +316,30 @@ export async function discoverSubfolderRooDirectories(cwd: string): Promise<stri
 
 		const results = await executeRipgrep({ args, workspacePath: cwd })
 
-		// Extract unique .rencode directory paths
+		// Extract unique configuration directory paths
 		const rooDirs = new Set<string>()
-		const rootRooDir = path.join(cwd, ".rencode")
+		const rootRooDirs = new Set([path.join(cwd, CONFIG_DIR_NAME), path.join(cwd, LEGACY_CONFIG_DIR_NAME)])
 
 		for (const result of results) {
-			// Match paths like "subfolder/.rencode/anything" or "subfolder/nested/.rencode/anything"
+			// Match paths like "subfolder/.butterfly/anything" or "subfolder/nested/.rencode/anything"
 			// Handle both forward slashes (Unix) and backslashes (Windows)
-			const match = result.path.match(/^(.+?)[/\\]\.rencode[/\\]/)
+			const match = result.path.match(/^(.+?)[/\\](\.butterfly|\.rencode)[/\\]/)
 			if (match) {
-				const rooDir = path.join(cwd, match[1], ".rencode")
-				// Exclude the root .rencode directory (already handled by getProjectRooDirectoryForCwd)
-				if (rooDir !== rootRooDir) {
+				const rooDir = path.join(cwd, match[1], match[2])
+				// Exclude the root directories (already handled by getProjectRooDirectoriesForCwd)
+				if (!rootRooDirs.has(rooDir)) {
 					rooDirs.add(rooDir)
 				}
 			}
 		}
 
-		// Return sorted alphabetically
-		return Array.from(rooDirs).sort()
+		// Alphabetically by folder; in the same folder, legacy first (lowest priority)
+		const isCurrent = (dir: string) => Number(path.basename(dir) === CONFIG_DIR_NAME)
+		return Array.from(rooDirs).sort((a, b) => {
+			const parentA = path.dirname(a)
+			const parentB = path.dirname(b)
+			return parentA === parentB ? isCurrent(a) - isCurrent(b) : parentA < parentB ? -1 : 1
+		})
 	} catch (error) {
 		// If discovery fails (e.g., ripgrep not available), return empty array
 		return []
@@ -239,7 +347,7 @@ export async function discoverSubfolderRooDirectories(cwd: string): Promise<stri
 }
 
 /**
- * Gets the ordered list of .rencode directories to check (global first, then project-local)
+ * Gets the ordered list of .butterfly directories to check (global first, then project-local)
  *
  * @param cwd - Current working directory (project path)
  * @returns Array of directory paths to check in order [global, project-local]
@@ -250,20 +358,20 @@ export async function discoverSubfolderRooDirectories(cwd: string): Promise<stri
  * const directories = getRooDirectoriesForCwd('/Users/john/my-project')
  * // Returns:
  * // [
- * //   '/Users/john/.rencode',           // Global directory
- * //   '/Users/john/my-project/.rencode' // Project-local directory
+ * //   '/Users/john/.butterfly',           // Global directory
+ * //   '/Users/john/my-project/.butterfly' // Project-local directory
  * // ]
  * ```
  *
  * @example Directory structure:
  * ```
  * /Users/john/
- * ├── .rencode/                    # Global configuration
+ * ├── .butterfly/                    # Global configuration
  * │   ├── rules/
  * │   │   └── rules.md
  * │   └── custom-instructions.md
  * └── my-project/
- *     ├── .rencode/                # Project-specific configuration
+ *     ├── .butterfly/                # Project-specific configuration
  *     │   ├── rules/
  *     │   │   └── rules.md     # Overrides global rules
  *     │   └── project-notes.md
@@ -277,28 +385,28 @@ export function getRooDirectoriesForCwd(cwd: string): string[] {
 	// Add global directory first
 	directories.push(getGlobalRooDirectory())
 
-	// Add project-local directory second
-	directories.push(getProjectRooDirectoryForCwd(cwd))
+	// Add project-local directories second (legacy, then current)
+	directories.push(...getProjectRooDirectoriesForCwd(cwd))
 
 	return directories
 }
 
 /**
- * Gets the ordered list of all .rencode directories including subdirectories
+ * Gets the ordered list of all .butterfly directories including subdirectories
  *
  * @param cwd - Current working directory (project path)
  * @returns Array of directory paths in order: [global, project-local, ...subfolders (alphabetically)]
  *
  * @example
  * ```typescript
- * // For a monorepo at /Users/john/monorepo with .rencode in subfolders
+ * // For a monorepo at /Users/john/monorepo with .butterfly in subfolders
  * const directories = await getAllRooDirectoriesForCwd('/Users/john/monorepo')
  * // Returns:
  * // [
- * //   '/Users/john/.rencode',                    // Global directory
- * //   '/Users/john/monorepo/.rencode',           // Project-local directory
- * //   '/Users/john/monorepo/package-a/.rencode', // Subfolder (alphabetical)
- * //   '/Users/john/monorepo/package-b/.rencode'  // Subfolder (alphabetical)
+ * //   '/Users/john/.butterfly',                    // Global directory
+ * //   '/Users/john/monorepo/.butterfly',           // Project-local directory
+ * //   '/Users/john/monorepo/package-a/.butterfly', // Subfolder (alphabetical)
+ * //   '/Users/john/monorepo/package-b/.butterfly'  // Subfolder (alphabetical)
  * // ]
  * ```
  */
@@ -308,10 +416,10 @@ export async function getAllRooDirectoriesForCwd(cwd: string): Promise<string[]>
 	// Add global directory first
 	directories.push(getGlobalRooDirectory())
 
-	// Add project-local directory second
-	directories.push(getProjectRooDirectoryForCwd(cwd))
+	// Add project-local directories second (legacy, then current)
+	directories.push(...getProjectRooDirectoriesForCwd(cwd))
 
-	// Discover and add subfolder .rencode directories
+	// Discover and add subfolder .butterfly directories
 	const subfolderDirs = await discoverSubfolderRooDirectories(cwd)
 	directories.push(...subfolderDirs)
 
@@ -319,10 +427,10 @@ export async function getAllRooDirectoriesForCwd(cwd: string): Promise<string[]>
 }
 
 /**
- * Gets parent directories containing .rencode folders, in order from root to subfolders
+ * Gets parent directories containing .butterfly folders, in order from root to subfolders
  *
  * @param cwd - Current working directory (project path)
- * @returns Array of parent directory paths (not .rencode paths) containing AGENTS.md or .rencode
+ * @returns Array of parent directory paths (not .butterfly paths) containing AGENTS.md or .butterfly
  *
  * @example
  * ```typescript
@@ -336,22 +444,24 @@ export async function getAgentsDirectoriesForCwd(cwd: string): Promise<string[]>
 	// Always include the root directory
 	directories.push(cwd)
 
-	// Get all subfolder .rencode directories
+	// Get all subfolder .butterfly directories
 	const subfolderRooDirs = await discoverSubfolderRooDirectories(cwd)
 
-	// Extract parent directories (remove .rencode from path)
+	// Extract parent directories (remove .butterfly from path)
 	for (const rooDir of subfolderRooDirs) {
 		const parentDir = path.dirname(rooDir)
-		directories.push(parentDir)
+		if (!directories.includes(parentDir)) {
+			directories.push(parentDir)
+		}
 	}
 
 	return directories
 }
 
 /**
- * Loads configuration from multiple .rencode directories with project overriding global
+ * Loads configuration from multiple .butterfly directories with project overriding global
  *
- * @param relativePath - The relative path within each .rencode directory (e.g., 'rules/rules.md')
+ * @param relativePath - The relative path within each .butterfly directory (e.g., 'rules/rules.md')
  * @param cwd - Current working directory (project path)
  * @returns Object with global and project content, plus merged content
  *
@@ -362,8 +472,8 @@ export async function getAgentsDirectoriesForCwd(cwd: string): Promise<string[]>
  *
  * // Returns:
  * // {
- * //   global: "Global rules content...",     // From ~/.rencode/rules/rules.md
- * //   project: "Project rules content...",   // From /Users/john/my-project/.rencode/rules/rules.md
+ * //   global: "Global rules content...",     // From ~/.butterfly/rules/rules.md
+ * //   project: "Project rules content...",   // From /Users/john/my-project/.butterfly/rules/rules.md
  * //   merged: "Global rules content...\n\n# Project-specific rules (override global):\n\nProject rules content..."
  * // }
  * ```
@@ -374,8 +484,8 @@ export async function getAgentsDirectoriesForCwd(cwd: string): Promise<string[]>
  * cwd: '/Users/john/my-project'
  *
  * Reads from:
- * - Global: /Users/john/.rencode/rules/rules.md
- * - Project: /Users/john/my-project/.rencode/rules/rules.md
+ * - Global: /Users/john/.butterfly/rules/rules.md
+ * - Project: /Users/john/my-project/.butterfly/rules/rules.md
  *
  * Other common relativePath examples:
  * - 'custom-instructions.md'
@@ -408,10 +518,9 @@ export async function loadConfiguration(
 	merged: string
 }> {
 	const globalDir = getGlobalRooDirectory()
-	const projectDir = getProjectRooDirectoryForCwd(cwd)
 
 	const globalFilePath = path.join(globalDir, relativePath)
-	const projectFilePath = path.join(projectDir, relativePath)
+	const projectFilePath = resolveProjectConfigPath(cwd, relativePath)
 
 	// Read global configuration
 	const globalContent = await readFileIfExists(globalFilePath)

@@ -6,7 +6,7 @@
  *     proveedor y API key; last-state.json legacy; settings/). Borrado
  *     definitivo, como los secretos en la extensión: la API key no va a la papelera.
  *   - Se PREGUNTA por cada categoría de archivos: comandos, skills, reglas y
- *     resúmenes (~/.rencode, COMPARTIDOS con la extensión) y el historial de
+ *     resúmenes (~/.butterfly, COMPARTIDOS con la extensión) y el historial de
  *     tareas del CLI (~/.rencli/tasks).
  *   - Papelera (freedesktop, solo Linux) o borrado definitivo. Si la papelera
  *     falla, la ruta queda intacta y se informa.
@@ -27,7 +27,7 @@ import { INSTRUCTIONS_FILE, reloadConfig } from "./config"
 /** Categorías que ofrece el CLI (sin MCP: el CLI no lo usa). */
 export const CLI_RESET_CATEGORIES: ResetCategory[] = ["commands", "skills", "rules", "summaries", "taskHistory"]
 
-/** Categorías compartidas con la extensión de VS Code (~/.rencode). */
+/** Categorías compartidas con la extensión de VS Code (~/.butterfly). */
 export const SHARED_CATEGORIES: ResetCategory[] = ["commands", "skills", "rules", "summaries"]
 
 export const CATEGORY_LABELS: Record<ResetCategory, string> = {

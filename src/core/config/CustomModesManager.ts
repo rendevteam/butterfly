@@ -1,7 +1,6 @@
 import * as vscode from "vscode"
 import * as path from "path"
 import * as fs from "fs/promises"
-import * as os from "os"
 
 import * as yaml from "yaml"
 import stripBom from "strip-bom"
@@ -10,13 +9,20 @@ import { type ModeConfig, type PromptComponent, customModesSettingsSchema, modeC
 
 import { fileExistsAtPath } from "../../utils/fs"
 import { getWorkspacePath } from "../../utils/path"
-import { getGlobalRooDirectory } from "../../services/roo-config"
+import { getModeRulesDirectories } from "../../services/roo-config"
+import { LEGACY_PROJECT_MODES_FILE_NAME, PROJECT_MODES_FILE_NAME } from "../../shared/configNames"
 import { logger } from "../../utils/logging"
 import { GlobalFileNames } from "../../shared/globalFileNames"
 import { ensureSettingsDirectoryExists } from "../../utils/globalContext"
 import { t } from "../../i18n"
 
-const ROOMODES_FILENAME = ".roomodes"
+/**
+ * C39.02: files with the modes of a project, highest priority first. New modes are written
+ * to the first one; a mode that only exists in the legacy file is edited there.
+ */
+const PROJECT_MODES_FILE_NAMES = [PROJECT_MODES_FILE_NAME, LEGACY_PROJECT_MODES_FILE_NAME]
+
+const isProjectModesFile = (filePath: string) => PROJECT_MODES_FILE_NAMES.includes(path.basename(filePath))
 
 // Type definitions for import/export functionality
 interface RuleFile {
@@ -90,17 +96,39 @@ export class CustomModesManager {
 		}
 	}
 
-	private async getWorkspaceRoomodes(): Promise<string | undefined> {
+	/** Existing files with modes of the project, highest priority first. */
+	private async getWorkspaceModesFiles(): Promise<string[]> {
 		const workspaceFolders = vscode.workspace.workspaceFolders
 
 		if (!workspaceFolders || workspaceFolders.length === 0) {
-			return undefined
+			return []
 		}
 
 		const workspaceRoot = getWorkspacePath()
-		const roomodesPath = path.join(workspaceRoot, ROOMODES_FILENAME)
-		const exists = await fileExistsAtPath(roomodesPath)
-		return exists ? roomodesPath : undefined
+		const existing: string[] = []
+
+		for (const fileName of PROJECT_MODES_FILE_NAMES) {
+			const filePath = path.join(workspaceRoot, fileName)
+			if (await fileExistsAtPath(filePath)) {
+				existing.push(filePath)
+			}
+		}
+
+		return existing
+	}
+
+	/** Modes of the project. If both files define one, the current file wins. */
+	private async loadProjectModes(): Promise<ModeConfig[]> {
+		const modes: ModeConfig[] = []
+		const slugs = new Set<string>()
+
+		for (const filePath of await this.getWorkspaceModesFiles()) {
+			const fileModes = await this.loadModesFromFile(filePath)
+			modes.push(...fileModes.filter((mode) => !slugs.has(mode.slug)))
+			fileModes.forEach((mode) => slugs.add(mode.slug))
+		}
+
+		return modes
 	}
 
 	/**
@@ -154,8 +182,8 @@ export class CustomModesManager {
 			// Ensure we never return null or undefined
 			return parsed ?? {}
 		} catch (yamlError) {
-			// For .roomodes files, try JSON as fallback
-			if (filePath.endsWith(ROOMODES_FILENAME)) {
+			// For project modes files, try JSON as fallback
+			if (isProjectModesFile(filePath)) {
 				try {
 					// Try parsing the original content as JSON (not the cleaned content)
 					return JSON.parse(content)
@@ -166,14 +194,16 @@ export class CustomModesManager {
 
 					const lineMatch = errorMsg.match(/at line (\d+)/)
 					const line = lineMatch ? lineMatch[1] : "unknown"
-					vscode.window.showErrorMessage(t("common:customModes.errors.yamlParseError", { line }))
+					vscode.window.showErrorMessage(
+						t("common:customModes.errors.yamlParseError", { line, file: path.basename(filePath) }),
+					)
 
 					// Return empty object to prevent duplicate error handling
 					return {}
 				}
 			}
 
-			// For non-.roomodes files, just log and return empty object
+			// For any other file, just log and return empty object
 			const errorMsg = yamlError instanceof Error ? yamlError.message : String(yamlError)
 			console.error(`[CustomModesManager] Failed to parse YAML from ${filePath}:`, errorMsg)
 			return {}
@@ -195,21 +225,22 @@ export class CustomModesManager {
 			if (!result.success) {
 				console.error(`[CustomModesManager] Schema validation failed for ${filePath}:`, result.error)
 
-				// Show user-friendly error for .roomodes files
-				if (filePath.endsWith(ROOMODES_FILENAME)) {
+				// Show user-friendly error for project modes files
+				if (isProjectModesFile(filePath)) {
 					const issues = result.error.issues
 						.map((issue) => `• ${issue.path.join(".")}: ${issue.message}`)
 						.join("\n")
 
-					vscode.window.showErrorMessage(t("common:customModes.errors.schemaValidationError", { issues }))
+					vscode.window.showErrorMessage(
+						t("common:customModes.errors.schemaValidationError", { issues, file: path.basename(filePath) }),
+					)
 				}
 
 				return []
 			}
 
 			// Determine source based on file path
-			const isRoomodes = filePath.endsWith(ROOMODES_FILENAME)
-			const source = isRoomodes ? ("project" as const) : ("global" as const)
+			const source = isProjectModesFile(filePath) ? ("project" as const) : ("global" as const)
 
 			// Add source to each mode
 			return result.data.customModes.map((mode) => ({ ...mode, source }))
@@ -294,12 +325,9 @@ export class CustomModesManager {
 					return
 				}
 
-				// Get modes from .roomodes if it exists (takes precedence)
-				const roomodesPath = await this.getWorkspaceRoomodes()
-				const roomodesModes = roomodesPath ? await this.loadModesFromFile(roomodesPath) : []
-
-				// Merge modes from both sources (.roomodes takes precedence)
-				const mergedModes = await this.mergeCustomModes(roomodesModes, result.data.customModes)
+				// Merge modes from both sources (project modes take precedence)
+				const projectModes = await this.loadProjectModes()
+				const mergedModes = await this.mergeCustomModes(projectModes, result.data.customModes)
 				await this.context.globalState.update("customModes", mergedModes)
 				this.clearCache()
 				await this.onUpdate()
@@ -313,43 +341,33 @@ export class CustomModesManager {
 		this.disposables.push(settingsWatcher.onDidDelete(handleSettingsChange))
 		this.disposables.push(settingsWatcher)
 
-		// Watch .roomodes file - watch the path even if it doesn't exist yet
+		// Watch the project modes files - watch the paths even if they don't exist yet
 		const workspaceFolders = vscode.workspace.workspaceFolders
 		if (workspaceFolders && workspaceFolders.length > 0) {
 			const workspaceRoot = getWorkspacePath()
-			const roomodesPath = path.join(workspaceRoot, ROOMODES_FILENAME)
-			const roomodesWatcher = vscode.workspace.createFileSystemWatcher(roomodesPath)
 
-			const handleRoomodesChange = async () => {
+			// Also handles deletion: only the files that still exist are read
+			const handleProjectModesChange = async () => {
 				try {
 					const settingsModes = await this.loadModesFromFile(settingsPath)
-					const roomodesModes = await this.loadModesFromFile(roomodesPath)
-					// .roomodes takes precedence
-					const mergedModes = await this.mergeCustomModes(roomodesModes, settingsModes)
+					const projectModes = await this.loadProjectModes()
+					// Project modes take precedence
+					const mergedModes = await this.mergeCustomModes(projectModes, settingsModes)
 					await this.context.globalState.update("customModes", mergedModes)
 					this.clearCache()
 					await this.onUpdate()
 				} catch (error) {
-					console.error(`[CustomModesManager] Error handling .roomodes file change:`, error)
+					console.error(`[CustomModesManager] Error handling project modes file change:`, error)
 				}
 			}
 
-			this.disposables.push(roomodesWatcher.onDidChange(handleRoomodesChange))
-			this.disposables.push(roomodesWatcher.onDidCreate(handleRoomodesChange))
-			this.disposables.push(
-				roomodesWatcher.onDidDelete(async () => {
-					// When .roomodes is deleted, refresh with only settings modes
-					try {
-						const settingsModes = await this.loadModesFromFile(settingsPath)
-						await this.context.globalState.update("customModes", settingsModes)
-						this.clearCache()
-						await this.onUpdate()
-					} catch (error) {
-						console.error(`[CustomModesManager] Error handling .roomodes file deletion:`, error)
-					}
-				}),
-			)
-			this.disposables.push(roomodesWatcher)
+			for (const fileName of PROJECT_MODES_FILE_NAMES) {
+				const watcher = vscode.workspace.createFileSystemWatcher(path.join(workspaceRoot, fileName))
+				this.disposables.push(watcher.onDidChange(handleProjectModesChange))
+				this.disposables.push(watcher.onDidCreate(handleProjectModesChange))
+				this.disposables.push(watcher.onDidDelete(handleProjectModesChange))
+				this.disposables.push(watcher)
+			}
 		}
 	}
 
@@ -365,9 +383,8 @@ export class CustomModesManager {
 		const settingsPath = await this.getCustomModesFilePath()
 		const settingsModes = await this.loadModesFromFile(settingsPath)
 
-		// Get modes from .roomodes if it exists.
-		const roomodesPath = await this.getWorkspaceRoomodes()
-		const roomodesModes = roomodesPath ? await this.loadModesFromFile(roomodesPath) : []
+		// Get the modes of the project, if any.
+		const roomodesModes = await this.loadProjectModes()
 
 		// Create maps to store modes by source.
 		const projectModes = new Map<string, ModeConfig>()
@@ -427,10 +444,10 @@ export class CustomModesManager {
 				}
 
 				const workspaceRoot = getWorkspacePath()
-				targetPath = path.join(workspaceRoot, ROOMODES_FILENAME)
+				targetPath = await this.getProjectModesFileFor(slug, workspaceRoot)
 				const exists = await fileExistsAtPath(targetPath)
 
-				logger.info(`${exists ? "Updating" : "Creating"} project mode in ${ROOMODES_FILENAME}`, {
+				logger.info(`${exists ? "Updating" : "Creating"} project mode in ${path.basename(targetPath)}`, {
 					slug,
 					workspace: workspaceRoot,
 				})
@@ -460,6 +477,17 @@ export class CustomModesManager {
 			vscode.window.showErrorMessage(t("common:customModes.errors.updateFailed", { error: errorMessage }))
 			throw error
 		}
+	}
+
+	/** Where to save a project mode: the file that defines it, or the current one if it is new. */
+	private async getProjectModesFileFor(slug: string, workspaceRoot: string): Promise<string> {
+		for (const filePath of await this.getWorkspaceModesFiles()) {
+			if ((await this.loadModesFromFile(filePath)).some((mode) => mode.slug === slug)) {
+				return filePath
+			}
+		}
+
+		return path.join(workspaceRoot, PROJECT_MODES_FILE_NAME)
 	}
 
 	private async updateModesInFile(filePath: string, operation: (modes: ModeConfig[]) => ModeConfig[]): Promise<void> {
@@ -495,11 +523,10 @@ export class CustomModesManager {
 
 	private async refreshMergedState(): Promise<void> {
 		const settingsPath = await this.getCustomModesFilePath()
-		const roomodesPath = await this.getWorkspaceRoomodes()
 
 		const settingsModes = await this.loadModesFromFile(settingsPath)
-		const roomodesModes = roomodesPath ? await this.loadModesFromFile(roomodesPath) : []
-		const mergedModes = await this.mergeCustomModes(roomodesModes, settingsModes)
+		const projectModes = await this.loadProjectModes()
+		const mergedModes = await this.mergeCustomModes(projectModes, settingsModes)
 
 		await this.context.globalState.update("customModes", mergedModes)
 
@@ -511,13 +538,20 @@ export class CustomModesManager {
 	public async deleteCustomMode(slug: string, fromMarketplace = false): Promise<void> {
 		try {
 			const settingsPath = await this.getCustomModesFilePath()
-			const roomodesPath = await this.getWorkspaceRoomodes()
 
 			const settingsModes = await this.loadModesFromFile(settingsPath)
-			const roomodesModes = roomodesPath ? await this.loadModesFromFile(roomodesPath) : []
 
-			// Find the mode in either file
-			const projectMode = roomodesModes.find((m) => m.slug === slug)
+			// Find the mode in every file that defines it: deleting it from the current
+			// project file only would bring back the one in the legacy file
+			let projectMode: ModeConfig | undefined
+			const projectFilesWithMode: string[] = []
+			for (const filePath of await this.getWorkspaceModesFiles()) {
+				const found = (await this.loadModesFromFile(filePath)).find((m) => m.slug === slug)
+				if (found) {
+					projectMode ??= found
+					projectFilesWithMode.push(filePath)
+				}
+			}
 			const globalMode = settingsModes.find((m) => m.slug === slug)
 
 			if (!projectMode && !globalMode) {
@@ -529,8 +563,8 @@ export class CustomModesManager {
 
 			await this.queueWrite(async () => {
 				// Delete from project first if it exists there
-				if (projectMode && roomodesPath) {
-					await this.updateModesInFile(roomodesPath, (modes) => modes.filter((m) => m.slug !== slug))
+				for (const filePath of projectFilesWithMode) {
+					await this.updateModesInFile(filePath, (modes) => modes.filter((m) => m.slug !== slug))
 				}
 
 				// Delete from global settings if it exists there
@@ -563,24 +597,17 @@ export class CustomModesManager {
 			// Determine the scope based on source (project or global)
 			const scope = mode.source || "global"
 
-			// Determine the rules folder path
-			let rulesFolderPath: string
-			if (scope === "project") {
-				const workspacePath = getWorkspacePath()
-				if (workspacePath) {
-					rulesFolderPath = path.join(workspacePath, ".rencode", `rules-${slug}`)
-				} else {
-					return // No workspace, can't delete project rules
-				}
-			} else {
-				// Global scope - use OS home directory
-				const homeDir = os.homedir()
-				rulesFolderPath = path.join(homeDir, ".rencode", `rules-${slug}`)
+			const workspacePath = getWorkspacePath()
+			if (scope === "project" && !workspacePath) {
+				return // No workspace, can't delete project rules
 			}
 
-			// Check if the rules folder exists and delete it
-			const rulesFolderExists = await fileExistsAtPath(rulesFolderPath)
-			if (rulesFolderExists) {
+			// Check which rules folders exist (a project may have a legacy one) and delete them
+			for (const rulesFolderPath of getModeRulesDirectories(scope, slug, workspacePath)) {
+				if (!(await fileExistsAtPath(rulesFolderPath))) {
+					continue
+				}
+
 				try {
 					await fs.rm(rulesFolderPath, { recursive: true, force: true })
 					logger.info(`Deleted rules folder for mode ${slug}: ${rulesFolderPath}`)
@@ -614,8 +641,66 @@ export class CustomModesManager {
 		}
 	}
 
+	/** Looks for a mode directly in the project files, without validating the rest of their content. */
+	private async findModeInWorkspaceFiles(slug: string): Promise<ModeConfig | undefined> {
+		for (const fileName of PROJECT_MODES_FILE_NAMES) {
+			const filePath = path.join(getWorkspacePath(), fileName)
+			try {
+				if (await fileExistsAtPath(filePath)) {
+					const data = yaml.parse(await fs.readFile(filePath, "utf-8"))
+					const mode = (data?.customModes || []).find((m: any) => m.slug === slug)
+					if (mode) {
+						return mode
+					}
+				}
+			} catch (error) {
+				// Cannot read this file; the other one may still define the mode
+			}
+		}
+
+		return undefined
+	}
+
 	/**
-	 * Checks if a mode has associated rules files in the .rencode/rules-{slug}/ directory
+	 * Rules files of a mode that have content. In a project they may be split between the
+	 * legacy and the current folder; for the same name, the current one is used.
+	 */
+	private async readModeRulesFiles(
+		slug: string,
+		scope: "global" | "project",
+		workspacePath: string,
+	): Promise<RuleFile[]> {
+		const files = new Map<string, RuleFile>()
+
+		for (const modeRulesDir of getModeRulesDirectories(scope, slug, workspacePath)) {
+			try {
+				const stats = await fs.stat(modeRulesDir)
+				if (!stats.isDirectory()) {
+					continue
+				}
+
+				for (const entry of await fs.readdir(modeRulesDir, { withFileTypes: true })) {
+					if (entry.isFile()) {
+						const content = (await fs.readFile(path.join(modeRulesDir, entry.name), "utf-8")).trim()
+						if (content) {
+							// The path excludes the rules-{slug} folder
+							files.set(entry.name, { relativePath: entry.name, content })
+						} else {
+							// Emptied on purpose in the current folder
+							files.delete(entry.name)
+						}
+					}
+				}
+			} catch (error) {
+				// Directory doesn't exist, which is fine - mode might not have rules
+			}
+		}
+
+		return Array.from(files.values())
+	}
+
+	/**
+	 * Checks if a mode has associated rules files in the .butterfly/rules-{slug}/ directory
 	 * @param slug - The mode identifier to check
 	 * @returns True if the mode has rules files with content, false otherwise
 	 */
@@ -626,78 +711,21 @@ export class CustomModesManager {
 			const mode = allModes.find((m) => m.slug === slug)
 
 			if (!mode) {
-				// If not in custom modes, check if it's in .roomodes (project-specific)
-				const workspacePath = getWorkspacePath()
-				if (!workspacePath) {
+				// If not in custom modes, look for it in the project files
+				if (!getWorkspacePath() || !(await this.findModeInWorkspaceFiles(slug))) {
 					return false
-				}
-
-				const roomodesPath = path.join(workspacePath, ROOMODES_FILENAME)
-				try {
-					const roomodesExists = await fileExistsAtPath(roomodesPath)
-					if (roomodesExists) {
-						const roomodesContent = await fs.readFile(roomodesPath, "utf-8")
-						const roomodesData = yaml.parse(roomodesContent)
-						const roomodesModes = roomodesData?.customModes || []
-
-						// Check if this specific mode exists in .roomodes
-						const modeInRoomodes = roomodesModes.find((m: any) => m.slug === slug)
-						if (!modeInRoomodes) {
-							return false // Mode not found anywhere
-						}
-					} else {
-						return false // No .roomodes file and not in custom modes
-					}
-				} catch (error) {
-					return false // Cannot read .roomodes and not in custom modes
 				}
 			}
 
-			// Determine the correct rules directory based on mode source
-			let modeRulesDir: string
+			// Determine the correct rules directories based on mode source
 			const isGlobalMode = mode?.source === "global"
-
-			if (isGlobalMode) {
-				// For global modes, check in global .rencode directory
-				const globalRooDir = getGlobalRooDirectory()
-				modeRulesDir = path.join(globalRooDir, `rules-${slug}`)
-			} else {
-				// For project modes, check in workspace .rencode directory
-				const workspacePath = getWorkspacePath()
-				if (!workspacePath) {
-					return false
-				}
-				modeRulesDir = path.join(workspacePath, ".rencode", `rules-${slug}`)
-			}
-
-			try {
-				const stats = await fs.stat(modeRulesDir)
-				if (!stats.isDirectory()) {
-					return false
-				}
-			} catch (error) {
+			const workspacePath = getWorkspacePath()
+			if (!isGlobalMode && !workspacePath) {
 				return false
 			}
 
-			// Check if directory has any content files
-			try {
-				const entries = await fs.readdir(modeRulesDir, { withFileTypes: true })
-
-				for (const entry of entries) {
-					if (entry.isFile()) {
-						// Use path.join with modeRulesDir and entry.name for compatibility
-						const filePath = path.join(modeRulesDir, entry.name)
-						const content = await fs.readFile(filePath, "utf-8")
-						if (content.trim()) {
-							return true // Found at least one file with content
-						}
-					}
-				}
-
-				return false // No files with content found
-			} catch (error) {
-				return false
-			}
+			const rulesFiles = await this.readModeRulesFiles(slug, isGlobalMode ? "global" : "project", workspacePath)
+			return rulesFiles.length > 0
 		} catch (error) {
 			logger.error("Failed to check rules directory for mode", {
 				slug,
@@ -725,22 +753,8 @@ export class CustomModesManager {
 			// If mode not found in custom modes, check if it's a built-in mode that has been customized
 			if (!mode) {
 				// Only check workspace-based modes if workspace is available
-				const workspacePath = getWorkspacePath()
-				if (workspacePath) {
-					const roomodesPath = path.join(workspacePath, ROOMODES_FILENAME)
-					try {
-						const roomodesExists = await fileExistsAtPath(roomodesPath)
-						if (roomodesExists) {
-							const roomodesContent = await fs.readFile(roomodesPath, "utf-8")
-							const roomodesData = yaml.parse(roomodesContent)
-							const roomodesModes = roomodesData?.customModes || []
-
-							// Find the mode in .roomodes
-							mode = roomodesModes.find((m: any) => m.slug === slug)
-						}
-					} catch (error) {
-						// Continue to check built-in modes
-					}
+				if (getWorkspacePath()) {
+					mode = await this.findModeInWorkspaceFiles(slug)
 				}
 
 				// If still not found, check if it's a built-in mode
@@ -755,52 +769,14 @@ export class CustomModesManager {
 				}
 			}
 
-			// Determine the base directory based on mode source
+			// Determine where the rules are, based on mode source
 			const isGlobalMode = mode.source === "global"
-			let baseDir: string
-			if (isGlobalMode) {
-				// For global modes, use the global .rencode directory
-				baseDir = getGlobalRooDirectory()
-			} else {
-				// For project modes, use the workspace directory
-				const workspacePath = getWorkspacePath()
-				if (!workspacePath) {
-					return { success: false, error: "No workspace found" }
-				}
-				baseDir = workspacePath
+			const workspacePath = getWorkspacePath()
+			if (!isGlobalMode && !workspacePath) {
+				return { success: false, error: "No workspace found" }
 			}
 
-			// Check for .rencode/rules-{slug}/ directory (or rules-{slug}/ for global)
-			const modeRulesDir = isGlobalMode
-				? path.join(baseDir, `rules-${slug}`)
-				: path.join(baseDir, ".rencode", `rules-${slug}`)
-
-			const rulesFiles: RuleFile[] = []
-			try {
-				const stats = await fs.stat(modeRulesDir)
-				if (stats.isDirectory()) {
-					// Extract content specific to this mode by looking for the mode-specific rules
-					const entries = await fs.readdir(modeRulesDir, { withFileTypes: true })
-
-					for (const entry of entries) {
-						if (entry.isFile()) {
-							// Use path.join with modeRulesDir and entry.name for compatibility
-							const filePath = path.join(modeRulesDir, entry.name)
-							const content = await fs.readFile(filePath, "utf-8")
-							if (content.trim()) {
-								// Calculate relative path from within the rules directory
-								// This excludes the rules-{slug} folder from the path
-								const relativePath = path.relative(modeRulesDir, filePath)
-								// Normalize path to use forward slashes for cross-platform compatibility
-								const normalizedRelativePath = relativePath.replace(/\\/g, "/")
-								rulesFiles.push({ relativePath: normalizedRelativePath, content: content.trim() })
-							}
-						}
-					}
-				}
-			} catch (error) {
-				// Directory doesn't exist, which is fine - mode might not have rules
-			}
+			const rulesFiles = await this.readModeRulesFiles(slug, isGlobalMode ? "global" : "project", workspacePath)
 
 			// Create an export mode with rules files preserved
 			const exportMode: ExportedModeConfig = {
@@ -848,27 +824,20 @@ export class CustomModesManager {
 		rulesFiles: RuleFile[],
 		source: "global" | "project",
 	): Promise<void> {
-		// Determine base directory and rules folder path based on source
-		let baseDir: string
-		let rulesFolderPath: string
+		// Folders this mode may have, and the one to write to (the last one has the highest priority)
+		const rulesFolderPaths = getModeRulesDirectories(source, importMode.slug, getWorkspacePath())
+		const rulesFolderPath = rulesFolderPaths[rulesFolderPaths.length - 1]
 
-		if (source === "global") {
-			baseDir = getGlobalRooDirectory()
-			rulesFolderPath = path.join(baseDir, `rules-${importMode.slug}`)
-		} else {
-			const workspacePath = getWorkspacePath()
-			baseDir = path.join(workspacePath, ".rencode")
-			rulesFolderPath = path.join(baseDir, `rules-${importMode.slug}`)
-		}
-
-		// Always remove the existing rules folder for this mode if it exists
+		// Always remove the existing rules folders for this mode if they exist
 		// This ensures that if the imported mode has no rules, the folder is cleaned up
-		try {
-			await fs.rm(rulesFolderPath, { recursive: true, force: true })
-			logger.info(`Removed existing ${source} rules folder for mode ${importMode.slug}`)
-		} catch (error) {
-			// It's okay if the folder doesn't exist
-			logger.debug(`No existing ${source} rules folder to remove for mode ${importMode.slug}`)
+		for (const existingPath of rulesFolderPaths) {
+			try {
+				await fs.rm(existingPath, { recursive: true, force: true })
+				logger.info(`Removed existing ${source} rules folder for mode ${importMode.slug}`)
+			} catch (error) {
+				// It's okay if the folder doesn't exist
+				logger.debug(`No existing ${source} rules folder to remove for mode ${importMode.slug}`)
+			}
 		}
 
 		// Only proceed with file creation if there are rules files to import
