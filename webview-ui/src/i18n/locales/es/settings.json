@@ -150,7 +150,7 @@
 		"apiKeyEmptyNote": "Déjalo vacío si el servicio no requiere autenticación.",
 		"pollMsLabel": "Intervalo de polling (ms)",
 		"pollMsHint": "Frecuencia con la que el monitor consulta el servicio.",
-		"pollMsEmptyNote": "Mínimo 100. Vacío = 500ms (default).",
+		"pollMsEmptyNote": "Mínimo 100. Vacío = 100ms (default).",
 		"testButton": "Probar conexión",
 		"testTimeout": "Tiempo de espera agotado (5s). Verifica que el servicio esté accesible."
 	},

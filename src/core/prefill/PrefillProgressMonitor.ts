@@ -22,7 +22,7 @@ export interface PrefillMonitorOptions {
 	apiKey?: string
 	/** Callback con el estado parseado (ya deduplicado). */
 	onProgress: (state: PrefillProgress) => void
-	/** Intervalo de polling en ms (default 500). */
+	/** Intervalo de polling en ms (default 100). */
 	pollMs?: number
 	/** Timeout de la request HTTP en ms (default 3000). */
 	timeoutMs?: number
@@ -42,7 +42,7 @@ export class PrefillProgressMonitor {
 		this.url = options.url.replace(/\/+$/, "")
 		this.apiKey = options.apiKey
 		this.onProgress = options.onProgress
-		this.pollMs = options.pollMs ?? 500
+		this.pollMs = options.pollMs ?? 100
 		this.timeoutMs = options.timeoutMs ?? 3000
 	}
 

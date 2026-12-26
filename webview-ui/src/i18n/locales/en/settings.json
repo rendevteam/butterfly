@@ -150,7 +150,7 @@
 		"apiKeyEmptyNote": "Leave empty if the service does not require authentication.",
 		"pollMsLabel": "Polling interval (ms)",
 		"pollMsHint": "Frequency at which the monitor queries the service.",
-		"pollMsEmptyNote": "Min 100. Empty = 500ms (default).",
+		"pollMsEmptyNote": "Min 100. Empty = 100ms (default).",
 		"testButton": "Test Connection",
 		"testTimeout": "Request timed out (5s). Check that the service is reachable."
 	},

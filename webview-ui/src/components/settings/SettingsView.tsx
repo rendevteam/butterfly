@@ -493,7 +493,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 					// C22.02 (2026-10-29): persist servicio prefill-monitor ("" → default)
 					prefillServiceUrl: prefillServiceUrl ?? null,
 					prefillServiceApiKey: prefillServiceApiKey ?? null,
-					// C22.04 (2026-10-29): persist intervalo de polling ("" → 500ms)
+					// C22.04 (2026-10-29): persist intervalo de polling ("" → 100ms)
 					prefillPollMs: prefillPollMs ?? null,
 					profileThresholds,
 					imageGenerationProvider,

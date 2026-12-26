@@ -170,6 +170,57 @@ export const OpenAICompatible = ({
 				errorMessage={modelValidationError}
 				simplifySettings={simplifySettings}
 			/>
+			{/* C38.07 (2026-12-26): next to the model it belongs to, instead of below the output tokens. */}
+			<div>
+				<VSCodeTextField
+					value={
+						apiConfiguration?.openAiCustomModelInfo?.contextWindow?.toString() ||
+						openAiModelInfoSaneDefaults.contextWindow?.toString() ||
+						""
+					}
+					type="text"
+					style={{
+						borderColor: (() => {
+							const value = apiConfiguration?.openAiCustomModelInfo?.contextWindow
+
+							if (!value) {
+								return "var(--vscode-input-border)"
+							}
+
+							return value > 0 ? "var(--vscode-charts-green)" : "var(--vscode-errorForeground)"
+						})(),
+					}}
+					onInput={handleInputChange("openAiCustomModelInfo", (e) => {
+						const value = (e.target as HTMLInputElement).value
+						const parsed = parseInt(value)
+
+						return {
+							...(apiConfiguration?.openAiCustomModelInfo || openAiModelInfoSaneDefaults),
+							contextWindow: isNaN(parsed) ? openAiModelInfoSaneDefaults.contextWindow : parsed,
+						}
+					})}
+					placeholder={t("settings:placeholders.numbers.contextWindow")}
+					className="w-full">
+					<label className="block font-medium mb-1">
+						{t("settings:providers.customModel.contextWindow.label")}
+					</label>
+				</VSCodeTextField>
+				<ContextWindowChips
+					value={
+						apiConfiguration?.openAiCustomModelInfo?.contextWindow ??
+						openAiModelInfoSaneDefaults.contextWindow
+					}
+					onSelect={(contextWindow) =>
+						setApiConfigurationField("openAiCustomModelInfo", {
+							...(apiConfiguration?.openAiCustomModelInfo || openAiModelInfoSaneDefaults),
+							contextWindow,
+						})
+					}
+				/>
+				<div className="text-sm text-vscode-descriptionForeground">
+					{t("settings:providers.customModel.contextWindow.description")}
+				</div>
+			</div>
 			<R1FormatSetting
 				onChange={handleInputChange("openAiR1FormatEnabled", noTransform)}
 				openAiR1FormatEnabled={apiConfiguration?.openAiR1FormatEnabled ?? false}
@@ -339,57 +390,6 @@ export const OpenAICompatible = ({
 					</VSCodeTextField>
 					<div className="text-sm text-vscode-descriptionForeground">
 						{t("settings:providers.customModel.maxTokens.description")}
-					</div>
-				</div>
-
-				<div>
-					<VSCodeTextField
-						value={
-							apiConfiguration?.openAiCustomModelInfo?.contextWindow?.toString() ||
-							openAiModelInfoSaneDefaults.contextWindow?.toString() ||
-							""
-						}
-						type="text"
-						style={{
-							borderColor: (() => {
-								const value = apiConfiguration?.openAiCustomModelInfo?.contextWindow
-
-								if (!value) {
-									return "var(--vscode-input-border)"
-								}
-
-								return value > 0 ? "var(--vscode-charts-green)" : "var(--vscode-errorForeground)"
-							})(),
-						}}
-						onInput={handleInputChange("openAiCustomModelInfo", (e) => {
-							const value = (e.target as HTMLInputElement).value
-							const parsed = parseInt(value)
-
-							return {
-								...(apiConfiguration?.openAiCustomModelInfo || openAiModelInfoSaneDefaults),
-								contextWindow: isNaN(parsed) ? openAiModelInfoSaneDefaults.contextWindow : parsed,
-							}
-						})}
-						placeholder={t("settings:placeholders.numbers.contextWindow")}
-						className="w-full">
-						<label className="block font-medium mb-1">
-							{t("settings:providers.customModel.contextWindow.label")}
-						</label>
-					</VSCodeTextField>
-					<ContextWindowChips
-						value={
-							apiConfiguration?.openAiCustomModelInfo?.contextWindow ??
-							openAiModelInfoSaneDefaults.contextWindow
-						}
-						onSelect={(contextWindow) =>
-							setApiConfigurationField("openAiCustomModelInfo", {
-								...(apiConfiguration?.openAiCustomModelInfo || openAiModelInfoSaneDefaults),
-								contextWindow,
-							})
-						}
-					/>
-					<div className="text-sm text-vscode-descriptionForeground">
-						{t("settings:providers.customModel.contextWindow.description")}
 					</div>
 				</div>
 

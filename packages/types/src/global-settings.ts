@@ -415,7 +415,7 @@ export const globalSettingsSchema = z.object({
 
 	/**
 	 * C22.04 (2026-10-29): Intervalo de polling del monitor de prefill (ms).
-	 * @default undefined (usa 500ms)
+	 * @default undefined (usa 100ms)
 	 */
 	prefillPollMs: z.number().nullish(),
 

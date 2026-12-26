@@ -153,8 +153,7 @@ export const PrefillSettings = ({
 							type="number"
 							min={100}
 							max={5000}
-							step={100}
-							value={prefillPollMs ?? 500}
+							value={prefillPollMs ?? 100}
 							onChange={(e) => {
 								const v = parseInt(e.target.value, 10)
 								setCachedStateField("prefillPollMs", Number.isFinite(v) && v >= 100 ? v : undefined)

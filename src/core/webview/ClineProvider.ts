@@ -3105,10 +3105,10 @@ export class ClineProvider
 			return {
 				url: state?.prefillServiceUrl?.trim() || undefined,
 				apiKey: state?.prefillServiceApiKey?.trim() || undefined,
-				pollMs: state?.prefillPollMs ?? 500,
+				pollMs: state?.prefillPollMs ?? 100,
 			}
 		} catch {
-			return { pollMs: 500 }
+			return { pollMs: 100 }
 		}
 	}
 

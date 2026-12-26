@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## [0.0.75] — 25/12/2026
+## [0.0.75] — 26/12/2026
 
 ### ✂️ Truncar y condensar a mano (C38)
 
@@ -11,6 +11,12 @@
 **C38.06 — Los botones explican por qué no están disponibles.** Truncar y condensar a mano quedan en gris mientras se use el 10 % de la ventana de contexto o menos, y también si no habría nada que quitar o que resumir. Al pasar el cursor se muestra el motivo, incluso mientras el agente trabaja. El desglose de contexto sigue la misma regla; antes pedía un 5 %. El modo automático y la curva inteligente no cambian.
 
 **Archivos:** `TaskHeader.tsx`, `LucideIconButton.tsx`, `ContextBreakdownPopover.tsx`, `ChatView.tsx`, `ChatRow.tsx`, `TruncationSkippedRow.tsx` (nuevo), `TruncationResultRow.tsx`, `src/core/context-management/index.ts`, `src/core/task/Task.ts`, `src/core/webview/ClineProvider.ts`, `webviewMessageHandler.ts`, `packages/types/src/context-management.ts`, `packages/types/src/vscode-extension-host.ts`, `src/cli/tui/rows.ts`, textos ES y EN.
+
+### ⚙️ Configuración de OpenAI Compatible (C38)
+
+**C38.07 — La ventana de contexto, junto al modelo.** «Tamaño de ventana de contexto» y sus valores rápidos aparecen justo debajo de la descripción del modelo; antes estaban casi al final, después de los tokens máximos de salida.
+
+**Archivos:** `OpenAICompatible.tsx`.
 
 ### 🔧 Aviso de tarea terminada (C38)
 
@@ -453,7 +459,7 @@ El monitor de prefill migra de *tail directo del log* (extension host) a un **se
 
 - Nuevo campo `prefillPollMs` en Settings → Prefill (default: 500ms, rango: 100–5000ms).
 - Controla la frecuencia con la que el monitor consulta el servicio.
-- Valores: `100` (máxima fluidez, 10 req/s) → `500` (default, 2 req/s) → `5000` (ahorro, 1 req/5s).
+- Valores: `100` (máxima fluidez, 10 req/s; default desde 2026-12-26, antes `500`) → `5000` (ahorro, 1 req/5s).
 
 ### 📂 Archivos
 
