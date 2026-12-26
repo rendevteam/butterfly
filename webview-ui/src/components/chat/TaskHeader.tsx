@@ -1,10 +1,10 @@
-import { memo, useCallback, useRef, useState, useMemo } from "react"
+import { memo, useCallback, useEffect, useRef, useState, useMemo } from "react"
 import { useTranslation } from "react-i18next"
 // C15.01 (2026-10-22): BarChart3 — trigger for the context breakdown popover
-import { ChevronUp, ChevronDown, HardDriveDownload, HardDriveUpload, FoldVertical, ArrowLeft, Pencil, Check, X, BarChart3 } from "lucide-react"
+import { ChevronUp, ChevronDown, HardDriveDownload, HardDriveUpload, FoldVertical, ArrowLeft, Pencil, Check, X, BarChart3, Scissors } from "lucide-react"
 import prettyBytes from "pretty-bytes"
 
-import type { ClineMessage } from "@ren-code/types"
+import { type ClineMessage, type ContextActions, type ContextStrategy, MIN_USE_FOR_MANUAL_CONTEXT_ACTIONS } from "@ren-code/types"
 
 import { getModelMaxOutputTokens } from "@roo/api"
 
@@ -40,7 +40,7 @@ export interface TaskHeaderProps {
 	costBreakdown?: string
 	contextTokens: number
 	buttonsDisabled: boolean
-	handleCondenseContext: (taskId: string) => void
+	handleCondenseContext: (taskId: string, strategy?: ContextStrategy) => void
 	todos?: any[]
 	isCondensing?: boolean
 }
@@ -64,7 +64,9 @@ const TaskHeader = ({
 	isCondensing,
 }: TaskHeaderProps) => {
 	const { t } = useTranslation()
-	const { apiConfiguration, currentTaskItem } = useExtensionState()
+	const { apiConfiguration, currentTaskItem, contextStrategy, truncateKeepMode, truncateKeepPercent } =
+		useExtensionState()
+	const truncates = contextStrategy === "truncate"
 	const { id: modelId, info: model } = useSelectedModel(apiConfiguration)
 	const [isTaskExpanded, setIsTaskExpanded] = useState(false)
 	// C15.01 (2026-10-22): popover open state
@@ -114,12 +116,50 @@ const TaskHeader = ({
 	// vscode-lm reports maxTokens: -1 (unlimited); a negative reserve must not distort the window math.
 	const reservedForOutput = maxTokens && maxTokens > 0 ? maxTokens : 0
 
+	// C38.06 (2026-12-25): the engine knows whether truncating or condensing is worth it. Until it answers, both
+	// stay enabled.
+	const [contextActions, setContextActions] = useState<ContextActions>()
+	const taskId = currentTaskItem?.id
+	useEffect(() => {
+		if (!isTaskExpanded || buttonsDisabled) return
+		const onMessage = (event: MessageEvent) => {
+			if (event.data?.type === "contextActionsResponse") setContextActions(event.data.contextActions)
+		}
+		window.addEventListener("message", onMessage)
+		vscode.postMessage({ type: "getContextActions" })
+		return () => window.removeEventListener("message", onMessage)
+	}, [isTaskExpanded, buttonsDisabled, contextTokens, taskId, truncateKeepMode, truncateKeepPercent])
+
+	const commonReason = isCondensing
+		? t("chat:contextManagement.unavailable.inProgress")
+		: buttonsDisabled
+			? t("chat:contextManagement.unavailable.working")
+			: (contextTokens || 0) <= contextWindow * MIN_USE_FOR_MANUAL_CONTEXT_ACTIONS
+				? t("chat:contextManagement.unavailable.lowUse", { percent: MIN_USE_FOR_MANUAL_CONTEXT_ACTIONS * 100 })
+				: undefined
+	const truncateReason =
+		commonReason ?? (contextActions?.canTruncate === false ? t("chat:contextManagement.unavailable.truncate") : undefined)
+	const condenseReason =
+		commonReason ?? (contextActions?.canCondense === false ? t("chat:contextManagement.unavailable.condense") : undefined)
+
+	// C38.03 (2026-12-25): both actions are always available, whatever the strategy chosen in Settings.
+	const truncateButton = (
+		<LucideIconButton
+			title={t("chat:contextManagement.truncation.action")}
+			icon={Scissors}
+			disabled={!!truncateReason}
+			disabledReason={truncateReason}
+			onClick={() => currentTaskItem && handleCondenseContext(currentTaskItem.id, "truncate")}
+		/>
+	)
+
 	const condenseButton = (
 		<LucideIconButton
 			title={t("chat:task.condenseContext")}
 			icon={FoldVertical}
-			disabled={buttonsDisabled}
-			onClick={() => currentTaskItem && handleCondenseContext(currentTaskItem.id)}
+			disabled={!!condenseReason}
+			disabledReason={condenseReason}
+			onClick={() => currentTaskItem && handleCondenseContext(currentTaskItem.id, "condense")}
 		/>
 	)
 
@@ -131,6 +171,7 @@ const TaskHeader = ({
 			contextWindow={contextWindow}
 			contextTokens={contextTokens || 0}
 			onCondense={() => currentTaskItem && handleCondenseContext(currentTaskItem.id)}
+			truncates={truncates}
 			isCondensing={isCondensing}
 			buttonsDisabled={buttonsDisabled}
 		/>
@@ -396,6 +437,7 @@ const TaskHeader = ({
 														contextTokens={contextTokens || 0}
 														maxTokens={maxTokens || undefined}
 													/>
+													{truncateButton}
 													{condenseButton}
 													{/* C15.01 (2026-10-22): context breakdown popover */}
 													{breakdownButton}

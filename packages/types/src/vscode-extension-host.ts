@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import type { GlobalSettings, RooCodeSettings } from "./global-settings.js"
+import type { ContextStrategy, GlobalSettings, RooCodeSettings } from "./global-settings.js"
 import type { ProviderSettings, ProviderSettingsEntry } from "./provider-settings.js"
 import type { HistoryItem } from "./history.js"
 import type { ModeConfig, PromptComponent } from "./mode.js"
@@ -17,7 +17,7 @@ import type { OpenAiCodexRateLimitInfo } from "./providers/openai-codex-rate-lim
 import type { SkillMetadata } from "./skills.js"
 import type { RuleMetadata } from "./rules.js"
 import type { WorktreeIncludeStatus } from "./worktree.js"
-import type { ContextBreakdown } from "./context-management.js"
+import type { ContextActions, ContextBreakdown } from "./context-management.js"
 
 /**
  * ExtensionMessage
@@ -73,6 +73,7 @@ export interface ExtensionMessage {
 		| "condenseTaskContextResponse"
 		// C15.01 (2026-10-22): Context Breakdown — response al request del popover
 		| "contextBreakdownResponse"
+		| "contextActionsResponse"
 		// C22.03 (2026-10-29): Prefill — response del test de conexión
 		| "prefillTestResponse"
 		| "singleRouterModelFetchResponse"
@@ -162,6 +163,8 @@ export interface ExtensionMessage {
 	autocompleteModels?: string[]
 	// C15.01 (2026-10-22): Context Breakdown — desglose del contexto por categoría
 	contextBreakdown?: ContextBreakdown
+	/** C38.06: whether truncating or condensing now is worth it (response to getContextActions) */
+	contextActions?: ContextActions
 	// C22.01 (2026-10-28): Prefill progress — estado en vivo del prefill del llama-server
 	prefillProgress?: PrefillProgress
 	// C22.03 (2026-10-29): Prefill — resultado del test de conexión
@@ -374,6 +377,9 @@ export type ExtensionState = Pick<
 	| "groupByToolCalls"
 	// C16.01 (2026-10-24): Context Budget Awareness
 	| "contextBudget"
+	| "contextStrategy"
+	| "truncateKeepMode"
+	| "truncateKeepPercent"
 	// C17.01 (2026-10-25): Asistencia en paralelo (delegación a modelo secundario)
 	| "assistance"
 	// C20.01 (2026-10-27): Dynamic Summary (resumen dinámico progresivo)
@@ -616,6 +622,7 @@ export interface WebviewMessage {
 		| "condenseTaskContextRequest"
 		// C15.01 (2026-10-22): Context Breakdown — request desde el popover
 		| "getContextBreakdown"
+		| "getContextActions"
 		// C22.03 (2026-10-29): Prefill — test connection desde Settings
 		| "testPrefillConnection"
 		| "requestIndexingStatus"
@@ -747,6 +754,8 @@ export interface WebviewMessage {
 	ids?: string[]
 	terminalOperation?: "continue" | "abort"
 	messageTs?: number
+	/** For condenseTaskContextRequest. Without it, the strategy chosen in Settings is used. */
+	contextStrategy?: ContextStrategy
 	restoreCheckpoint?: boolean
 	historyPreviewCollapsed?: boolean
 	filters?: { type?: string; search?: string; tags?: string[] }

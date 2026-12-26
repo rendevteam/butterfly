@@ -18,6 +18,8 @@ interface ContextWarningBannerProps {
 	contextWindow: number
 	/** Callback to trigger the existing condense flow */
 	onCondense: () => void
+	/** C38.01: the button truncates instead of condensing */
+	truncates?: boolean
 	/** Whether condense is currently in progress */
 	isCondensing?: boolean
 	/** Dismiss the banner */
@@ -27,7 +29,7 @@ interface ContextWarningBannerProps {
 const CONTEXT_WARNING_THRESHOLD = 0.8 // 80% — hardcodeado en v1 (ver §25.7 decisión #9)
 
 export const ContextWarningBanner = memo(
-	({ contextTokens, contextWindow, onCondense, isCondensing = false, onDismiss }: ContextWarningBannerProps) => {
+	({ contextTokens, contextWindow, onCondense, truncates = false, isCondensing = false, onDismiss }: ContextWarningBannerProps) => {
 		const { t } = useTranslation()
 
 		// Show only when context exceeds the threshold and contextWindow is valid
@@ -50,7 +52,11 @@ export const ContextWarningBanner = memo(
 					className="h-6 shrink-0 px-2 text-xs"
 					disabled={isCondensing}
 					onClick={onCondense}>
-					{isCondensing ? t("chat:contextBreakdown.condensing") : t("chat:contextWarning.condenseNow")}
+					{truncates
+						? t("chat:contextManagement.truncation.actionShort")
+						: isCondensing
+							? t("chat:contextBreakdown.condensing")
+							: t("chat:contextWarning.condenseNow")}
 				</Button>
 				<button
 					className="shrink-0 text-xs text-vscode-descriptionForeground transition-colors hover:text-vscode-foreground"

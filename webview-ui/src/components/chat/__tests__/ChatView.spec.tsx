@@ -1176,6 +1176,58 @@ describe("ChatView - Follow-up Suggestions", () => {
 		})
 	})
 
+	describe("choosing an option with something written (C37.01)", () => {
+		async function ask(draft: string) {
+			const view = renderChatView()
+			mockPostMessage({
+				clineMessages: [
+					{ type: "say", say: "task", ts: Date.now() - 1000, text: "Initial task" },
+					{
+						type: "ask",
+						ask: "followup",
+						ts: Date.now(),
+						text: JSON.stringify({ question: "How?", suggest: [{ answer: "Add them" }] }),
+						partial: false,
+					},
+				],
+			})
+			const option = await waitFor(() => view.getByRole("button", { name: "Add them" }))
+			const input = view.getByTestId("chat-textarea").querySelector("input")!
+			if (draft) fireEvent.change(input, { target: { value: draft } })
+			await waitFor(() => expect(input.value).toBe(draft))
+			vi.mocked(vscode.postMessage).mockClear()
+			return { option, input }
+		}
+		const answers = () =>
+			vi.mocked(vscode.postMessage).mock.calls.map(([m]) => m).filter((m) => m.type === "askResponse")
+
+		it("sends the option and the text together, and empties the box", async () => {
+			const { option, input } = await ask("  only five  ")
+			fireEvent.click(option)
+			await waitFor(() => expect(answers()).toHaveLength(1))
+			expect(answers()[0]).toMatchObject({
+				askResponse: "messageResponse",
+				text: "Add them\n\nchat:followUpSuggest.note: only five",
+			})
+			await waitFor(() => expect(input.value).toBe(""))
+		})
+
+		it("sends only the option when nothing was written", async () => {
+			const { option } = await ask("")
+			fireEvent.click(option)
+			await waitFor(() => expect(answers()).toHaveLength(1))
+			expect(answers()[0]).toMatchObject({ text: "Add them" })
+		})
+
+		it("still copies the option to the box with shift, without sending", async () => {
+			const { option, input } = await ask("only five")
+			fireEvent.click(option, { shiftKey: true })
+			await waitFor(() => expect(input.value).toContain("Add them"))
+			expect(input.value).toContain("only five")
+			expect(answers()).toHaveLength(0)
+		})
+	})
+
 	it("does not switch modes for an unknown malformed object mode suggestion", async () => {
 		const { getByRole } = renderChatView()
 

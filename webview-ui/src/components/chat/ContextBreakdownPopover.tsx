@@ -1,7 +1,7 @@
 import { memo, useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { BarChart3, FoldVertical } from "lucide-react"
-import type { ContextBreakdown, ContextBreakdownItem } from "@ren-code/types"
+import { type ContextBreakdown, type ContextBreakdownItem, MIN_USE_FOR_MANUAL_CONTEXT_ACTIONS } from "@ren-code/types"
 
 import { Popover, PopoverContent, PopoverTrigger, Button, StandardTooltip } from "@/components/ui"
 import { LucideIconButton } from "./LucideIconButton"
@@ -46,6 +46,8 @@ interface ContextBreakdownPopoverProps {
 	contextTokens: number
 	/** Callback to trigger the existing condense flow (handleCondenseContext) */
 	onCondense: () => void
+	/** C38.01: the user prefers truncating: the same button removes the oldest messages. */
+	truncates?: boolean
 	/** Whether a condense operation is currently in progress */
 	isCondensing?: boolean
 	/** Whether the condense button should be disabled */
@@ -59,6 +61,7 @@ export const ContextBreakdownPopover = memo(
 		contextWindow,
 		contextTokens,
 		onCondense,
+		truncates = false,
 		isCondensing = false,
 		buttonsDisabled = false,
 	}: ContextBreakdownPopoverProps) => {
@@ -129,8 +132,8 @@ export const ContextBreakdownPopover = memo(
 			displayItems.sort((a, b) => b.tokens - a.tokens)
 		}
 
-		// C15.02 (2026-10-22): disable condense when the context is under 5% of the window
-		const isOptimized = realTotal > 0 ? realTotal < contextWindow * 0.05 : false
+		// C15.02 (2026-10-22): disable condense with little use of the window (C38.06: 10%, like the header)
+		const isOptimized = realTotal > 0 ? realTotal <= contextWindow * MIN_USE_FOR_MANUAL_CONTEXT_ACTIONS : false
 		const condenseDisabled = buttonsDisabled || isCondensing || isOptimized
 
 		const visibleItems = displayItems.filter((item) => item.tokens > 0)
@@ -217,11 +220,17 @@ export const ContextBreakdownPopover = memo(
 									disabled={condenseDisabled}
 									onClick={onCondense}>
 									<FoldVertical className="size-3.5 mr-1.5" />
-									{isCondensing ? t("chat:contextBreakdown.condensing") : t("chat:contextBreakdown.condenseHint")}
+									{truncates
+										? t("chat:contextManagement.truncation.action")
+										: isCondensing
+											? t("chat:contextBreakdown.condensing")
+											: t("chat:contextBreakdown.condenseHint")}
 								</Button>
 								{isOptimized && !isCondensing && (
 									<p className="m-0 mt-2 text-center text-[11px] text-vscode-descriptionForeground">
-										{t("chat:contextBreakdown.alreadyOptimized")}
+										{t("chat:contextManagement.unavailable.lowUse", {
+											percent: MIN_USE_FOR_MANUAL_CONTEXT_ACTIONS * 100,
+										})}
 									</p>
 								)}
 							</div>

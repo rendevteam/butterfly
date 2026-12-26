@@ -147,9 +147,9 @@ const PromptEvolutionCard = memo(({ messageText, ts, resolved, onApprove, onReje
 							<button
 								onClick={approve}
 								style={{
-									background: "var(--rencode-button-secondary-background, transparent)",
-									border: "1px solid var(--rencode-button-secondary-border, transparent)",
-									color: "var(--rencode-button-foreground)",
+									background: "var(--rencode-btn-primary-bg)",
+									border: "1px solid transparent",
+									color: "var(--rencode-btn-primary-fg)",
 									borderRadius: "4px",
 									padding: "2px 10px",
 									fontSize: "12px",
@@ -161,9 +161,9 @@ const PromptEvolutionCard = memo(({ messageText, ts, resolved, onApprove, onReje
 							<button
 								onClick={reject}
 								style={{
-									background: "var(--rencode-button-secondary-background, transparent)",
-									border: "1px solid var(--rencode-button-secondary-border, transparent)",
-									color: "var(--rencode-button-foreground)",
+									background: "transparent",
+									border: "1px solid var(--rencode-surface-border)",
+									color: "var(--vscode-foreground)",
 									borderRadius: "4px",
 									padding: "2px 10px",
 									fontSize: "12px",

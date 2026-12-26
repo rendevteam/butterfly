@@ -226,7 +226,7 @@ export const ModeSelector = ({
 							: "opacity-90 hover:opacity-100 hover:bg-[var(--rencode-surface-hover)] cursor-pointer",
 						triggerClassName,
 						!disabled && !hasOpenedModeSelector
-							? "bg-[color-mix(in_srgb,var(--rencode-color-ren)_14%,transparent)] opacity-100"
+							? "bg-[color-mix(in_srgb,var(--rencode-chatrow-accent)_14%,transparent)] opacity-100"
 							: null,
 					)}>
 					<span className="truncate">{selectedMode?.name || ""}</span>

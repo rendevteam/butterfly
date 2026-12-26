@@ -321,6 +321,13 @@
 		"seconds": "{{count}}s"
 	},
 	"contextManagement": {
+		"unavailable": {
+			"lowUse": "Available when more than {{percent}}% of the context window is in use.",
+			"inProgress": "Wait for the current context operation to finish.",
+			"working": "Not available while the agent is working.",
+			"truncate": "Truncating now would free almost no space: there is very little conversation to remove.",
+			"condense": "The conversation is too short: a summary would take almost the same space."
+		},
 		"tokens": "tokens",
 		"condensation": {
 			"title": "Context Condensed",
@@ -328,6 +335,8 @@
 			"errorHeader": "Failed to condense context"
 		},
 		"truncation": {
+			"action": "Truncate context",
+			"actionShort": "Truncate",
 			"title": "Context Truncated",
 			"inProgress": "Truncating context...",
 			"messagesRemoved": "{{count}} message removed",
@@ -340,6 +349,7 @@
 		"didLoad": "{{agentName}} loaded a skill"
 	},
 	"followUpSuggest": {
+		"note": "Note",
 		"copyToInput": "Copy to input (or Shift + click)",
 		"timerPrefix": "Auto-approve enabled. Selecting in {{seconds}}s…"
 	},
@@ -552,8 +562,7 @@
 		"estimateNote": "The total matches the context bar. Categories are an estimate (*charCount/4); \"Other\" groups tool definitions and the difference vs. the real token count.",
 		"empty": "No context yet.",
 		"condenseHint": "Condense context (~75%)",
-		"condensing": "Condensing...",
-		"alreadyOptimized": "Context is already optimized"
+		"condensing": "Condensing..."
 	},
 	"contextWarning": {
 		"message": "Context is at {{percent}}%. Consider condensing to maintain quality.",

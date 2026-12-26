@@ -2791,6 +2791,26 @@ describe("Queued message processing after condense", () => {
 		expect(task.messageQueueService.isEmpty()).toBe(true)
 	})
 
+	// C38.03 (2026-12-25): the scissors and condense buttons do not depend on the strategy in Settings
+	it.each([
+		["truncate", "condense", 1],
+		["condense", "truncate", 0],
+		[undefined, "truncate", 1],
+		[undefined, "condense", 0],
+	] as const)("button %s with setting %s truncates %i times", async (strategy, contextStrategy, times) => {
+		const provider = createProvider()
+		const state = await provider.getState()
+		vi.spyOn(provider, "getState").mockResolvedValue({ ...state, contextStrategy })
+		const task = new Task({ provider, apiConfiguration: apiConfig, task: "initial task", startTask: false })
+		vi.spyOn(task as any, "getSystemPrompt").mockResolvedValue("system")
+		vi.spyOn(task, "say").mockResolvedValue(undefined)
+		const truncate = vi.spyOn(task as any, "truncateContextNow").mockResolvedValue(undefined)
+
+		await task.condenseContext(strategy)
+
+		expect(truncate).toHaveBeenCalledTimes(times)
+	})
+
 	it("does not cross-drain queues between separate tasks", async () => {
 		const providerA = createProvider()
 		const providerB = createProvider()

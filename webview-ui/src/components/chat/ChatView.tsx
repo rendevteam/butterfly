@@ -11,7 +11,7 @@ import { appendImages } from "@src/utils/imageUtils"
 import { getCostBreakdownIfNeeded } from "@src/utils/costFormatting"
 import { batchConsecutive } from "@src/utils/batchConsecutive"
 
-import type { ClineAsk, ClineSayTool, ClineMessage, ExtensionMessage, AudioType, SuggestionItem } from "@ren-code/types"
+import type { ClineAsk, ClineSayTool, ClineMessage, ContextStrategy, ExtensionMessage, AudioType, SuggestionItem } from "@ren-code/types"
 import { getCompletionCheckpoint, getSuggestionMode, isRetiredProvider } from "@ren-code/types"
 
 import { findLast } from "@roo/array"
@@ -102,6 +102,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		showWorktreesInHomeScreen,
 		// groupByToolCalls (2026-10-19): Compact display of consecutive tool calls
 		groupByToolCalls,
+		contextStrategy,
 	} = useExtensionState()
 
 	// Show a WarningRow when the user sends a message with a retired provider.
@@ -247,6 +248,8 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		{ type: "WAIT_TIMEOUT" | "INIT_TIMEOUT"; timeout: number } | undefined
 	>(undefined)
 	const [isCondensing, setIsCondensing] = useState<boolean>(false)
+	// C38.03: what the pressed button does, when it is not the strategy chosen in Settings
+	const [requestedStrategy, setRequestedStrategy] = useState<ContextStrategy>()
 	// C17.02 (2026-10-25): Pending assistance approvals (background/ghost task write/exec).
 	const [assistanceApprovals, setAssistanceApprovals] = useState<AssistanceApprovalData[]>([])
 	// C17.04 (2026-10-25): Live progress of background (ghost) assistance tasks — one entry
@@ -579,6 +582,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		everVisibleMessagesTsRef.current.clear()
 		setCurrentFollowUpTs(null)
 		setIsCondensing(false)
+		setRequestedStrategy(undefined)
 
 		if (autoApproveTimeoutRef.current) {
 			clearTimeout(autoApproveTimeoutRef.current)
@@ -1034,6 +1038,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 							setSendingDisabled(false)
 						}
 						setIsCondensing(false)
+						setRequestedStrategy(undefined)
 					}
 					break
 				case "checkpointInitWarning":
@@ -1408,13 +1413,13 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		if (isCondensing) {
 			result.push({
 				type: "say",
-				say: "condense_context",
+				say: (requestedStrategy ?? contextStrategy) === "truncate" ? "sliding_window_truncation" : "condense_context",
 				ts: Date.now(),
 				partial: true,
 			} as ClineMessage)
 		}
 		return result
-	}, [isCondensing, visibleMessages])
+	}, [isCondensing, visibleMessages, contextStrategy, requestedStrategy])
 
 	const checkpointIndices = useMemo(() => {
 		const indices: number[] = []
@@ -1548,6 +1553,18 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 				setInputValue((currentValue: string) => {
 					return currentValue !== "" ? `${currentValue} \n${suggestion.answer}` : suggestion.answer
 				})
+			} else if (
+				event &&
+				clineAsk === "followup" &&
+				(inputValueRef.current.trim() || selectedImages.length > 0)
+			) {
+				// C37.01 (2026-12-25): what the user wrote goes with the chosen option, as a note about it.
+				// Labelled, so that the model tells the option from the note.
+				const note = inputValueRef.current.trim()
+				handleSendMessage(
+					note ? `${suggestion.answer}\n\n${t("chat:followUpSuggest.note")}: ${note}` : suggestion.answer,
+					selectedImages,
+				)
 			} else {
 				// Don't clear the input value when sending a follow-up choice
 				// The message should be sent but the text area should preserve what the user typed
@@ -1557,7 +1574,16 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 				setInputValue(preservedInput)
 			}
 		},
-		[handleSendMessage, setInputValue, switchToMode, alwaysAllowModeSwitch, clineAsk, markFollowUpAsAnswered],
+		[
+			handleSendMessage,
+			setInputValue,
+			switchToMode,
+			alwaysAllowModeSwitch,
+			clineAsk,
+			markFollowUpAsAnswered,
+			selectedImages,
+			t,
+		],
 	)
 
 	const handleBatchFileResponse = useCallback((response: { [key: string]: boolean }) => {
@@ -1747,13 +1773,14 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		},
 	}))
 
-	const handleCondenseContext = (taskId: string) => {
+	const handleCondenseContext = (taskId: string, strategy?: ContextStrategy) => {
 		if (isCondensing || sendingDisabled) {
 			return
 		}
 		setIsCondensing(true)
+		setRequestedStrategy(strategy)
 		setSendingDisabled(true)
-		vscode.postMessage({ type: "condenseTaskContextRequest", text: taskId })
+		vscode.postMessage({ type: "condenseTaskContextRequest", text: taskId, contextStrategy: strategy })
 	}
 
 	const areButtonsVisible = showScrollToBottom || primaryButtonText || secondaryButtonText
@@ -1978,6 +2005,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 					contextTokens={apiMetrics.contextTokens || 0}
 					contextWindow={contextWindow}
 					onCondense={() => currentTaskItem && handleCondenseContext(currentTaskItem.id)}
+					truncates={contextStrategy === "truncate"}
 					isCondensing={isCondensing}
 					onDismiss={() => setContextWarningDismissed(true)}
 				/>

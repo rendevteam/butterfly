@@ -958,6 +958,18 @@ export async function presentAssistantMessage(cline: Task) {
 		}
 	}
 
+	// C36.01 (2026-12-25): a finished tool never leaves its diff view open. If it does, the edit was
+	// shown while streaming but not executed (malformed or rejected call): restore the file, or the
+	// next edit of this same response would be written over it.
+	if (block.type === "tool_use" && !block.partial && cline.diffViewProvider?.isEditing) {
+		try {
+			await cline.diffViewProvider.revertChanges()
+			await cline.diffViewProvider.reset()
+		} catch (error) {
+			console.error("[presentAssistantMessage] Failed to restore the previewed file:", error)
+		}
+	}
+
 	// Seeing out of bounds is fine, it means that the next too call is being
 	// built up and ready to add to assistantMessageContent to present.
 	// When you see the UI inactive during this, it means that a tool is

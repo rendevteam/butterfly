@@ -38,7 +38,10 @@ export const TranslationProvider: React.FC<{ children: ReactNode }> = ({ childre
 	// resolve globally in the chat strings (es/en chat.json) without having to
 	// pass the value at each call site. Falls back to "Ren" when unset.
 	// C19.02 (2026-10-26): agentEmoji removed (replaced by agentIcon, rendered in ChatRow).
-	useEffect(() => {
+	// C37.03 (2026-12-25): set while rendering, not in an effect: children translate in this same
+	// render, and with an effect they kept showing the previous name until something else changed.
+	const agentName = extensionState.agentName?.trim() || DEFAULT_AGENT_NAME
+	if (i18n.options?.interpolation?.defaultVariables?.agentName !== agentName) {
 		// Defensive: some test mocks provide an i18next instance without `options`.
 		if (!i18n.options) {
 			;(i18n as unknown as { options: unknown }).options = { interpolation: {} }
@@ -46,10 +49,8 @@ export const TranslationProvider: React.FC<{ children: ReactNode }> = ({ childre
 		if (!i18n.options.interpolation) {
 			i18n.options.interpolation = { escapeValue: false }
 		}
-		i18n.options.interpolation.defaultVariables = {
-			agentName: extensionState.agentName?.trim() || DEFAULT_AGENT_NAME,
-		}
-	}, [i18n, extensionState.agentName])
+		i18n.options.interpolation.defaultVariables = { agentName }
+	}
 
 	// Memoize the translation function to prevent unnecessary re-renders
 	const translate = useCallback(

@@ -67,7 +67,7 @@
 	--rencode-btn-primary-fg: #f5f6fb;
 	--rencode-btn-primary-hover: #485892;
 	--rencode-btn-primary-active: #31406f;
-	--rencode-btn-primary-shadow: 0 1px 2px color-mix(in srgb, var(--rencode-rennavy) 20%, transparent);
+	--rencode-btn-primary-shadow: 0 1px 2px color-mix(in srgb, var(--rencode-btn-primary-bg) 20%, transparent);
 	/* Secundario: neutro, delegado al tema de VS Code */
 	--rencode-btn-secondary-bg: var(--vscode-button-secondaryBackground);
 	--rencode-btn-secondary-fg: var(--vscode-button-secondaryForeground);
@@ -80,8 +80,9 @@
 	--rencode-surface-chip-bg: color-mix(in srgb, var(--vscode-foreground) 4%, transparent);
 
 	/* --- 5. Indicadores y acentos --- */
-	--rencode-color-settings-tab-active: var(--rencode-renmint);
-	--rencode-color-settings-icon: var(--rencode-rencyan);
+	/* C37.06 (2026-12-25): siguen el acento del usuario (antes, menta y cian fijos). */
+	--rencode-color-settings-tab-active: var(--rencode-chatrow-accent);
+	--rencode-color-settings-icon: var(--rencode-chatrow-accent);
 
 	/* C8.01 (2026-08-16): Stop — rojo desaturado, sobrio */
 	--rencode-color-stop: #e5484d;
@@ -171,9 +172,7 @@
 		--rencode-btn-primary-fg: #f4f6fb;
 		--rencode-btn-primary-hover: #5466b4;
 		--rencode-btn-primary-active: #3a4885;
-		--rencode-btn-primary-shadow: 0 1px 3px color-mix(in srgb, var(--rencode-rennavy) 40%, transparent);
-		--rencode-color-settings-tab-active: var(--rencode-renmint-dark);
-		--rencode-color-settings-icon: var(--rencode-rencyan-dark);
+		--rencode-btn-primary-shadow: 0 1px 3px color-mix(in srgb, var(--rencode-btn-primary-bg) 40%, transparent);
 		--rencode-color-success: var(--rencode-renmint-dark);
 		/* (2026-10-24): safe hereda el acento del usuario (dark); warning mantiene rojo */
 		--rencode-color-context-safe: var(--rencode-chatrow-accent);
@@ -181,6 +180,18 @@
 		/* C9.03b (2026-08-19): Default navy en dark */
 		--rencode-chatrow-accent: #7d97f5;
 	}
+}
+
+/* C37.06 (2026-12-25): el botón principal de VS Code (azul en la mayoría de los temas) pasa a ser el
+	 de Butterfly, que sigue el acento del usuario. Se redefine la variable, y no cada componente, para
+	 que diálogos, interruptores y controles del toolkit coincidan siempre con «Guardar».
+	 !important: VS Code escribe sus variables en el atributo style de <html>.
+	 No se tocan enlaces ni el borde de foco: son del tema, y el foco importa para la accesibilidad. */
+:root {
+	--vscode-button-background: var(--rencode-btn-primary-bg) !important;
+	--vscode-button-foreground: var(--rencode-btn-primary-fg) !important;
+	--vscode-button-hoverBackground: var(--rencode-btn-primary-hover) !important;
+	--vscode-progressBar-background: var(--rencode-chatrow-accent) !important;
 }
 
 /* C9.03b (2026-08-19): Acento del chat — selección de color vía data attribute.
@@ -669,6 +680,45 @@ body.vscode-light .rencode-hero-logo {
 	.rencode-path-chip {
 		background: color-mix(in srgb, var(--rencode-color-human) 12%, var(--rencode-surface-chip-bg));
 		border: 1px solid color-mix(in srgb, var(--rencode-color-human) 26%, var(--rencode-surface-border));
+	}
+
+	/* C37.02 (2026-12-25): etiqueta de la acotación que acompaña a una opción elegida. Mismo esqueleto
+	   que los chips de comando y ruta, con la tipografía de la interfaz (es una etiqueta, no código)
+	   y el acento que eligió el usuario, como el icono y la línea de la fila. */
+	.rencode-note-chip {
+		display: inline-block;
+		margin-right: 8px;
+		padding: 1px 6px;
+		border-radius: var(--rencode-radius-input);
+		font-size: 0.85em;
+		font-weight: 600;
+		color: var(--rencode-chatrow-accent);
+		background: color-mix(in srgb, var(--rencode-chatrow-accent) 12%, var(--rencode-surface-chip-bg));
+		border: 1px solid color-mix(in srgb, var(--rencode-chatrow-accent) 26%, var(--rencode-surface-border));
+	}
+
+	/* C37.09 (2026-12-25): opción rápida que se pulsa (p. ej. tamaños de contexto). La elegida usa el
+	   acento del usuario, como la etiqueta de acotación. */
+	.rencode-choice-chip {
+		cursor: pointer;
+		padding: 2px 10px;
+		border-radius: var(--rencode-radius-input);
+		font-size: 0.9em;
+		color: var(--vscode-foreground);
+		background: var(--rencode-surface-chip-bg);
+		border: 1px solid var(--rencode-surface-border);
+	}
+	.rencode-choice-chip:hover {
+		background: var(--rencode-surface-hover);
+	}
+	.rencode-choice-chip:focus-visible {
+		outline: 1px solid var(--vscode-focusBorder);
+		outline-offset: 1px;
+	}
+	.rencode-choice-chip[aria-pressed="true"] {
+		color: var(--rencode-chatrow-accent);
+		background: color-mix(in srgb, var(--rencode-chatrow-accent) 12%, var(--rencode-surface-chip-bg));
+		border-color: color-mix(in srgb, var(--rencode-chatrow-accent) 45%, var(--rencode-surface-border));
 	}
 
 	/* C18.13 (2026-10-27): Fila de contexto (context_status) como metadata informacional —

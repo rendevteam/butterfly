@@ -3,7 +3,20 @@ import React from "react"
 import { useAppTranslation } from "@/i18n/TranslationContext"
 import { VSCodeCheckbox, VSCodeTextArea } from "@vscode/webview-ui-toolkit/react"
 import { FoldVertical } from "lucide-react"
-import { DEFAULT_DIFF_FUZZY_THRESHOLD, DEFAULT_CONTEXT_BUDGET } from "@ren-code/types"
+import {
+	type ContextStrategy,
+	type TruncateKeepMode,
+	CONTEXT_STRATEGIES,
+	DEFAULT_CONTEXT_BUDGET,
+	DEFAULT_CONTEXT_STRATEGY,
+	DEFAULT_DIFF_FUZZY_THRESHOLD,
+	DEFAULT_TRUNCATE_KEEP_MODE,
+	DEFAULT_TRUNCATE_KEEP_PERCENT,
+	MAX_TRUNCATE_KEEP_PERCENT,
+	MIN_TRUNCATE_KEEP_PERCENT,
+	smartKeepPercent,
+	TRUNCATE_KEEP_MODES,
+} from "@ren-code/types"
 
 import { supportPrompt } from "@roo/support-prompt"
 
@@ -29,6 +42,10 @@ import { vscode } from "@/utils/vscode"
 type ContextManagementSettingsProps = HTMLAttributes<HTMLDivElement> & {
 	autoCondenseContext: boolean
 	autoCondenseContextPercent: number
+	// C38.01 (2026-12-25): condense or truncate
+	contextStrategy?: ContextStrategy
+	truncateKeepMode?: TruncateKeepMode
+	truncateKeepPercent?: number
 	listApiConfigMeta: any[]
 	maxOpenTabsContext: number
 	maxWorkspaceFiles: number
@@ -74,6 +91,9 @@ type ContextManagementSettingsProps = HTMLAttributes<HTMLDivElement> & {
 		| "includeCurrentCost"
 		| "maxGitStatusFiles"
 		| "contextBudget"
+		| "contextStrategy"
+		| "truncateKeepMode"
+		| "truncateKeepPercent"
 	>
 }
 
@@ -99,6 +119,9 @@ export const ContextManagementSettings = ({
 	customSupportPrompts,
 	setCustomSupportPrompts,
 	contextBudget,
+	contextStrategy = DEFAULT_CONTEXT_STRATEGY,
+	truncateKeepMode = DEFAULT_TRUNCATE_KEEP_MODE,
+	truncateKeepPercent = DEFAULT_TRUNCATE_KEEP_PERCENT,
 	className,
 	...props
 }: ContextManagementSettingsProps) => {
@@ -533,6 +556,74 @@ export const ContextManagementSettings = ({
 
 				{/* Auto Condense Context */}
 				<SearchableSetting
+					settingId="context-strategy"
+					section="contextManagement"
+					label={t("settings:contextManagement.strategy.label")}>
+					<span className="block font-medium mb-1">{t("settings:contextManagement.strategy.label")}</span>
+					<Select
+						value={contextStrategy}
+						onValueChange={(value) => setCachedStateField("contextStrategy", value as ContextStrategy)}>
+						<SelectTrigger className="w-full" data-testid="context-strategy-select">
+							<SelectValue />
+						</SelectTrigger>
+						<SelectContent>
+							{CONTEXT_STRATEGIES.map((strategy) => (
+								<SelectItem key={strategy} value={strategy}>
+									{t(`settings:contextManagement.strategy.${strategy}.name`)}
+								</SelectItem>
+							))}
+						</SelectContent>
+					</Select>
+					<div className="text-vscode-descriptionForeground text-sm mt-1">
+						{t(`settings:contextManagement.strategy.${contextStrategy}.description`)}
+					</div>
+				</SearchableSetting>
+				{contextStrategy === "truncate" && (
+					<SearchableSetting
+						settingId="context-truncate-keep"
+						section="contextManagement"
+						label={t("settings:contextManagement.truncateKeep.label")}
+						className="pl-3 rencode-border-l">
+						<span className="block font-medium mb-1">
+							{t("settings:contextManagement.truncateKeep.label")}
+						</span>
+						<Select
+							value={truncateKeepMode}
+							onValueChange={(value) => setCachedStateField("truncateKeepMode", value as TruncateKeepMode)}>
+							<SelectTrigger className="w-full" data-testid="truncate-keep-mode-select">
+								<SelectValue />
+							</SelectTrigger>
+							<SelectContent>
+								{TRUNCATE_KEEP_MODES.map((mode) => (
+									<SelectItem key={mode} value={mode}>
+										{t(`settings:contextManagement.truncateKeep.${mode}.name`)}
+									</SelectItem>
+								))}
+							</SelectContent>
+						</Select>
+						{truncateKeepMode === "fixed" && (
+							<div className="flex items-center gap-2 mt-2">
+								<Slider
+									min={MIN_TRUNCATE_KEEP_PERCENT}
+									max={MAX_TRUNCATE_KEEP_PERCENT}
+									step={5}
+									value={[truncateKeepPercent]}
+									onValueChange={([value]) => setCachedStateField("truncateKeepPercent", value)}
+									data-testid="truncate-keep-slider"
+								/>
+								<span className="w-10">{truncateKeepPercent}%</span>
+							</div>
+						)}
+						<div className="text-vscode-descriptionForeground text-sm mt-1" data-testid="truncate-keep-description">
+							{t(`settings:contextManagement.truncateKeep.${truncateKeepMode}.description`, {
+								low: Math.round(smartKeepPercent(0.25)),
+								mid: Math.round(smartKeepPercent(0.5)),
+								high: Math.round(smartKeepPercent(0.99)),
+							})}
+						</div>
+					</SearchableSetting>
+				)}
+				<SearchableSetting
 					settingId="context-auto-condense"
 					section="contextManagement"
 					label={t("settings:contextManagement.autoCondenseContext.name")}>
@@ -540,14 +631,22 @@ export const ContextManagementSettings = ({
 						checked={autoCondenseContext}
 						onChange={(e: any) => setCachedStateField("autoCondenseContext", e.target.checked)}
 						data-testid="auto-condense-context-checkbox">
-						<span className="font-medium">{t("settings:contextManagement.autoCondenseContext.name")}</span>
+						<span className="font-medium">
+							{contextStrategy === "truncate"
+								? t("settings:contextManagement.autoTruncate")
+								: t("settings:contextManagement.autoCondenseContext.name")}
+						</span>
 					</VSCodeCheckbox>
 				</SearchableSetting>
 				{autoCondenseContext && (
 					<div className="flex flex-col gap-3 pl-3 rencode-border-l">
 						<div className="rencode-settings-subtitle flex items-center" style={{ gap: "var(--rencode-settings-subtitle-gap)" }}>
 							<FoldVertical size={16} />
-							<div>{t("settings:contextManagement.condensingThreshold.label")}</div>
+							<div>
+								{contextStrategy === "truncate"
+									? t("settings:contextManagement.truncateThreshold")
+									: t("settings:contextManagement.condensingThreshold.label")}
+							</div>
 						</div>
 						<div>
 							<Select

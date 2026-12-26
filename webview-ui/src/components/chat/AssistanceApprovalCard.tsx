@@ -39,13 +39,13 @@ export const AssistanceApprovalCard = memo(({ approval, onApprove, onDeny }: Ass
 			data-testid="assistance-approval-card"
 			className="mx-3 mb-1 flex items-start gap-2 rounded-md border px-3 py-1.5"
 			style={{
-				borderColor: "color-mix(in srgb, var(--rencode-renavy) 45%, transparent)",
-				background: "color-mix(in srgb, var(--rencode-renavy) 10%, transparent)",
+				borderColor: "color-mix(in srgb, var(--rencode-chatrow-accent) 45%, transparent)",
+				background: "color-mix(in srgb, var(--rencode-chatrow-accent) 10%, transparent)",
 				minHeight: 40,
 			}}>
-			<ShieldQuestion className="mt-0.5 size-4 shrink-0" style={{ color: "var(--rencode-renavy)" }} />
+			<ShieldQuestion className="mt-0.5 size-4 shrink-0" style={{ color: "var(--rencode-chatrow-accent)" }} />
 			<div className="flex-1 min-w-0">
-				<div className="text-xs font-medium" style={{ color: "var(--rencode-renavy)" }}>
+				<div className="text-xs font-medium" style={{ color: "var(--rencode-chatrow-accent)" }}>
 					{t("chat:assistanceApproval.title")}
 					{/* C18.02 (2026-10-25): show profile so the user knows which ghost is asking */}
 					{profile && (

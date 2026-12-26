@@ -10,6 +10,7 @@
 		"permanent": "permanente"
 	},
 	"common": {
+		"clear": "Vaciar",
 		"save": "Guardar",
 		"done": "Hecho",
 		"cancel": "Cancelar",
@@ -301,7 +302,7 @@
 		"footer": "Las reglas cargan las instrucciones específicas de modo antes que las generales. Las reglas globales se cargan antes que las del espacio de trabajo."
 	},
 	"prompts": {
-		"description": "Configura indicaciones de soporte que se utilizan para acciones rápidas como mejorar indicaciones, explicar código y solucionar problemas. Estas indicaciones ayudan a Ren a brindar mejor asistencia para tareas comunes de desarrollo."
+		"description": "Configura indicaciones de soporte que se utilizan para acciones rápidas como mejorar indicaciones, explicar código y solucionar problemas. Estas indicaciones ayudan a {{agentName}} a brindar mejor asistencia para tareas comunes de desarrollo."
 	},
 	"codeIndex": {
 		"title": "Indexación de código",
@@ -419,16 +420,16 @@
 	},
 	"autoApprove": {
 		"toggleShortcut": "Puedes configurar un atajo global para esta configuración <SettingsLink>en las preferencias de tu IDE</SettingsLink>.",
-		"description": "Permitir que Ren realice operaciones automáticamente sin requerir aprobación. Habilite esta configuración solo si confía plenamente en la IA y comprende los riesgos de seguridad asociados.",
+		"description": "Permitir que {{agentName}} realice operaciones automáticamente sin requerir aprobación. Habilite esta configuración solo si confía plenamente en la IA y comprende los riesgos de seguridad asociados.",
 		"enabled": "Auto-aprobación habilitada",
 		"toggleAriaLabel": "Alternar aprobación automática",
 		"disabledAriaLabel": "Aprobación automática desactivada: seleccione primero las opciones",
 		"readOnly": {
 			"label": "Lectura",
-			"description": "Cuando está habilitado, Ren verá automáticamente el contenido del directorio y leerá archivos sin que necesite hacer clic en el botón Aprobar.",
+			"description": "Cuando está habilitado, {{agentName}} verá automáticamente el contenido del directorio y leerá archivos sin que necesite hacer clic en el botón Aprobar.",
 			"outsideWorkspace": {
 				"label": "Incluir archivos fuera del espacio de trabajo",
-				"description": "Permitir a Ren leer archivos fuera del espacio de trabajo actual sin requerir aprobación."
+				"description": "Permitir a {{agentName}} leer archivos fuera del espacio de trabajo actual sin requerir aprobación."
 			}
 		},
 		"write": {
@@ -437,11 +438,11 @@
 			"delayLabel": "Retraso después de escritura para permitir que los diagnósticos detecten posibles problemas",
 			"outsideWorkspace": {
 				"label": "Incluir archivos fuera del espacio de trabajo",
-				"description": "Permitir a Ren crear y editar archivos fuera del espacio de trabajo actual sin requerir aprobación."
+				"description": "Permitir a {{agentName}} crear y editar archivos fuera del espacio de trabajo actual sin requerir aprobación."
 			},
 			"protected": {
 				"label": "Incluir archivos protegidos",
-				"description": "Permitir a Ren crear y editar archivos protegidos (como .rooignore y archivos de configuración .rencode/) sin requerir aprobación."
+				"description": "Permitir a {{agentName}} crear y editar archivos protegidos (como .rooignore y archivos de configuración .rencode/) sin requerir aprobación."
 			}
 		},
 		"mcp": {
@@ -743,7 +744,7 @@
 		},
 		"consecutiveMistakeLimit": {
 			"label": "Límite de errores y repeticiones",
-			"description": "Número de errores consecutivos o acciones repetidas antes de mostrar el diálogo 'Ren está teniendo problemas'. Establecer en 0 para desactivar este mecanismo de seguridad (nunca se activará).",
+			"description": "Número de errores consecutivos o acciones repetidas antes de mostrar el diálogo '{{agentName}} está teniendo problemas'. Establecer en 0 para desactivar este mecanismo de seguridad (nunca se activará).",
 			"unlimitedDescription": "Reintentos ilimitados habilitados (proceder automáticamente). El diálogo nunca aparecerá.",
 			"warning": "⚠️ Establecer en 0 permite reintentos ilimitados que pueden consumir un uso significativo de la API"
 		},
@@ -787,18 +788,18 @@
 		},
 		"enable": {
 			"label": "Habilitar puntos de control automáticos",
-			"description": "Cuando está habilitado, Ren creará automáticamente puntos de control durante la ejecución de tareas, facilitando la revisión de cambios o la reversión a estados anteriores. <0>Más información</0>"
+			"description": "Cuando está habilitado, {{agentName}} creará automáticamente puntos de control durante la ejecución de tareas, facilitando la revisión de cambios o la reversión a estados anteriores. <0>Más información</0>"
 		}
 	},
 	"notifications": {
 		"sound": {
 			"label": "Habilitar efectos de sonido",
-			"description": "Cuando está habilitado, Ren reproducirá efectos de sonido para notificaciones y eventos.",
+			"description": "Cuando está habilitado, {{agentName}} reproducirá efectos de sonido para notificaciones y eventos.",
 			"volumeLabel": "Volumen"
 		},
 		"tts": {
 			"label": "Habilitar texto a voz",
-			"description": "Cuando está habilitado, Ren leerá en voz alta sus respuestas usando texto a voz.",
+			"description": "Cuando está habilitado, {{agentName}} leerá en voz alta sus respuestas usando texto a voz.",
 			"speedLabel": "Velocidad"
 		}
 	},
@@ -825,10 +826,34 @@
 		"remove": "Eliminar"
 	},
 	"contextManagement": {
+		"strategy": {
+			"label": "Cuando el contexto se llena",
+			"condense": {
+				"name": "Condensar: resumir la conversación",
+				"description": "El modelo resume toda la conversación y continúa solo con ese resumen. Conserva la idea general, pero tarda y pierde los detalles, también los recientes."
+			},
+			"truncate": {
+				"name": "Truncar: conservar lo más reciente",
+				"description": "Quita los mensajes más antiguos y deja los últimos intactos. Es inmediato y no usa el modelo. Las instrucciones de {{agentName}} y tu última petición se conservan siempre."
+			}
+		},
+		"truncateKeep": {
+			"label": "Conversación que se conserva",
+			"smart": {
+				"name": "Inteligente: según el uso",
+				"description": "Con poco uso recorta poco; cerca del límite libera más. Con 25 % de uso conserva {{low}} %; con 50 %, {{mid}} %; con 99 %, {{high}} %. Al truncar automáticamente deja como máximo la mitad del umbral, para no repetirlo a cada rato."
+			},
+			"fixed": {
+				"name": "Porcentaje fijo",
+				"description": "Siempre conserva la misma parte de la conversación, medida en tokens. Con un porcentaje alto se recuerda más, pero hay que truncar más seguido."
+			}
+		},
+		"autoTruncate": "Truncar automáticamente al llegar al umbral",
+		"truncateThreshold": "Umbral de truncamiento",
 		"description": "Controle qué información se incluye en la ventana de contexto de la IA, afectando el uso de token y la calidad de respuesta",
 		"autoCondenseContextPercent": {
 			"label": "Umbral para activar la condensación inteligente de contexto",
-			"description": "Cuando la ventana de contexto alcanza este umbral, Ren la condensará automáticamente."
+			"description": "Cuando la ventana de contexto alcanza este umbral, {{agentName}} la condensará automáticamente."
 		},
 		"condensingApiConfiguration": {
 			"label": "Configuración de API para condensación de contexto",
@@ -844,7 +869,7 @@
 		},
 		"autoCondenseContext": {
 			"name": "Activar automáticamente la condensación inteligente de contexto",
-			"description": "Cuando está habilitado, Ren condensará automáticamente el contexto cuando se alcance el umbral. Cuando está deshabilitado, aún puedes activar manualmente la condensación de contexto."
+			"description": "Cuando está habilitado, {{agentName}} condensará automáticamente el contexto cuando se alcance el umbral. Cuando está deshabilitado, aún puedes activar manualmente la condensación de contexto."
 		},
 		"openTabs": {
 			"label": "Límite de contexto de pestañas abiertas",
@@ -860,7 +885,7 @@
 		},
 		"maxReadFile": {
 			"label": "Umbral de auto-truncado de lectura de archivos",
-			"description": "Ren lee este número de líneas cuando el modelo omite valores de inicio/fin. Si este número es menor que el total del archivo, Ren genera un índice de números de línea de las definiciones de código. Casos especiales: -1 indica a Ren que lea el archivo completo (sin indexación), y 0 indica que no lea líneas y proporcione solo índices de línea para un contexto mínimo. Valores más bajos minimizan el uso inicial de contexto, permitiendo lecturas posteriores de rangos de líneas precisos. Las solicitudes con inicio/fin explícitos no están limitadas por esta configuración.",
+			"description": "{{agentName}} lee este número de líneas cuando el modelo omite valores de inicio/fin. Si este número es menor que el total del archivo, {{agentName}} genera un índice de números de línea de las definiciones de código. Casos especiales: -1 indica a {{agentName}} que lea el archivo completo (sin indexación), y 0 indica que no lea líneas y proporcione solo índices de línea para un contexto mínimo. Valores más bajos minimizan el uso inicial de contexto, permitiendo lecturas posteriores de rangos de líneas precisos. Las solicitudes con inicio/fin explícitos no están limitadas por esta configuración.",
 			"lines": "líneas",
 			"always_full_read": "Siempre leer el archivo completo"
 		},
@@ -952,15 +977,15 @@
 		},
 		"outputLineLimit": {
 			"label": "Límite de salida del terminal",
-			"description": "Mantiene las primeras y últimas líneas y descarta las intermedias para mantenerse bajo el límite. Reduce para ahorrar tokens; aumenta para dar a Ren más detalles intermedios. Ren ve un marcador donde se omite el contenido.<0>Más información</0>"
+			"description": "Mantiene las primeras y últimas líneas y descarta las intermedias para mantenerse bajo el límite. Reduce para ahorrar tokens; aumenta para dar a {{agentName}} más detalles intermedios. {{agentName}} ve un marcador donde se omite el contenido.<0>Más información</0>"
 		},
 		"outputCharacterLimit": {
 			"label": "Límite de caracteres del terminal",
-			"description": "Anula el límite de líneas para evitar problemas de memoria imponiendo un límite estricto al tamaño de salida. Si se excede, mantiene el inicio y el final y muestra un marcador a Ren donde se omite el contenido. <0>Más información</0>"
+			"description": "Anula el límite de líneas para evitar problemas de memoria imponiendo un límite estricto al tamaño de salida. Si se excede, mantiene el inicio y el final y muestra un marcador a {{agentName}} donde se omite el contenido. <0>Más información</0>"
 		},
 		"outputPreviewSize": {
 			"label": "Tamaño de vista previa de salida de comandos",
-			"description": "Controla cuánta salida de comandos ve Ren directamente. La salida completa siempre se guarda y es accesible cuando sea necesario.",
+			"description": "Controla cuánta salida de comandos ve {{agentName}} directamente. La salida completa siempre se guarda y es accesible cuando sea necesario.",
 			"options": {
 				"small": "Pequeño (5KB)",
 				"medium": "Mediano (10KB)",
@@ -973,7 +998,7 @@
 		},
 		"shellIntegrationDisabled": {
 			"label": "Usar terminal en línea (recomendado)",
-			"description": "Ejecuta comandos en el terminal en línea (chat) para evitar perfiles/integración del shell para ejecuciones más rápidas y confiables. Cuando está desactivado, Ren usa el terminal de VS Code con tu perfil de shell, prompts y plugins. <0>Más información</0>"
+			"description": "Ejecuta comandos en el terminal en línea (chat) para evitar perfiles/integración del shell para ejecuciones más rápidas y confiables. Cuando está desactivado, {{agentName}} usa el terminal de VS Code con tu perfil de shell, prompts y plugins. <0>Más información</0>"
 		},
 		"commandDelay": {
 			"label": "Retraso de comando del terminal",
@@ -1017,7 +1042,7 @@
 	"advanced": {
 		"diff": {
 			"label": "Habilitar edición a través de diffs",
-			"description": "Cuando está habilitado, Ren podrá editar archivos más rápidamente y rechazará automáticamente escrituras completas de archivos truncados",
+			"description": "Cuando está habilitado, {{agentName}} podrá editar archivos más rápidamente y rechazará automáticamente escrituras completas de archivos truncados",
 			"strategy": {
 				"label": "Estrategia de diff",
 				"options": {
@@ -1034,11 +1059,11 @@
 		},
 		"todoList": {
 			"label": "Habilitar herramienta de lista de tareas",
-			"description": "Cuando está habilitado, Ren puede crear y gestionar listas de tareas para hacer seguimiento del progreso. Esto ayuda a organizar tareas complejas en pasos manejables."
+			"description": "Cuando está habilitado, {{agentName}} puede crear y gestionar listas de tareas para hacer seguimiento del progreso. Esto ayuda a organizar tareas complejas en pasos manejables."
 		},
 		"webSearch": {
 			"label": "Búsqueda y fetch web",
-			"description": "Habilita las herramientas de búsqueda web (search_web) y fetch de URLs (fetch_url). Cuando está deshabilitado, Ren no tiene acceso a estas herramientas."
+			"description": "Habilita las herramientas de búsqueda web (search_web) y fetch de URLs (fetch_url). Cuando está deshabilitado, {{agentName}} no tiene acceso a estas herramientas."
 		}
 	},
 	"experimental": {
@@ -1048,15 +1073,15 @@
 		},
 		"INSERT_BLOCK": {
 			"name": "Usar herramienta experimental de inserción de contenido",
-			"description": "Habilitar la herramienta experimental de inserción de contenido, permitiendo a Ren insertar contenido en números de línea específicos sin necesidad de crear un diff."
+			"description": "Habilitar la herramienta experimental de inserción de contenido, permitiendo a {{agentName}} insertar contenido en números de línea específicos sin necesidad de crear un diff."
 		},
 		"MULTI_SEARCH_AND_REPLACE": {
 			"name": "Usar herramienta experimental de diff de bloques múltiples",
-			"description": "Cuando está habilitado, Ren usará la herramienta de diff de bloques múltiples. Esto intentará actualizar múltiples bloques de código en el archivo en una sola solicitud."
+			"description": "Cuando está habilitado, {{agentName}} usará la herramienta de diff de bloques múltiples. Esto intentará actualizar múltiples bloques de código en el archivo en una sola solicitud."
 		},
 		"CONCURRENT_FILE_READS": {
 			"name": "Habilitar lectura concurrente de archivos",
-			"description": "Cuando está habilitado, Ren puede leer múltiples archivos en una sola solicitud. Cuando está deshabilitado, Ren debe leer archivos uno a la vez. Deshabilitarlo puede ayudar cuando se trabaja con modelos menos capaces o cuando deseas más control sobre el acceso a archivos."
+			"description": "Cuando está habilitado, {{agentName}} puede leer múltiples archivos en una sola solicitud. Cuando está deshabilitado, {{agentName}} debe leer archivos uno a la vez. Deshabilitarlo puede ayudar cuando se trabaja con modelos menos capaces o cuando deseas más control sobre el acceso a archivos."
 		},
 		"MARKETPLACE": {
 			"name": "Habilitar Marketplace",
@@ -1064,7 +1089,7 @@
 		},
 		"PREVENT_FOCUS_DISRUPTION": {
 			"name": "Edición en segundo plano",
-			"description": "Previene la interrupción del foco del editor cuando está habilitado. Las ediciones de archivos ocurren en segundo plano sin abrir vistas de diferencias o robar el foco. Puedes continuar trabajando sin interrupciones mientras Ren realiza cambios. Los archivos pueden abrirse sin foco para capturar diagnósticos o mantenerse completamente cerrados."
+			"description": "Previene la interrupción del foco del editor cuando está habilitado. Las ediciones de archivos ocurren en segundo plano sin abrir vistas de diferencias o robar el foco. Puedes continuar trabajando sin interrupciones mientras {{agentName}} realiza cambios. Los archivos pueden abrirse sin foco para capturar diagnósticos o mantenerse completamente cerrados."
 		},
 		"ASSISTANT_MESSAGE_PARSER": {
 			"name": "Usar el nuevo analizador de mensajes",
@@ -1078,7 +1103,7 @@
 			"name": "Habilitar generación de imágenes con IA",
 			"providerLabel": "Proveedor",
 			"providerDescription": "Selecciona el proveedor para la generación de imágenes.",
-			"description": "Cuando esté habilitado, Ren puede generar imágenes a partir de prompts de texto usando los modelos de generación de imágenes de OpenRouter. Requiere que se configure una clave de API de OpenRouter.",
+			"description": "Cuando esté habilitado, {{agentName}} puede generar imágenes a partir de prompts de texto usando los modelos de generación de imágenes de OpenRouter. Requiere que se configure una clave de API de OpenRouter.",
 			"openRouterApiKeyLabel": "Clave API de OpenRouter",
 			"openRouterApiKeyPlaceholder": "Introduce tu clave API de OpenRouter",
 			"getApiKeyText": "Obtén tu clave API de",
@@ -1089,11 +1114,11 @@
 		},
 		"RUN_SLASH_COMMAND": {
 			"name": "Habilitar comandos slash iniciados por el modelo",
-			"description": "Cuando está habilitado, Ren puede ejecutar tus comandos slash para ejecutar flujos de trabajo."
+			"description": "Cuando está habilitado, {{agentName}} puede ejecutar tus comandos slash para ejecutar flujos de trabajo."
 		},
 		"CUSTOM_TOOLS": {
 			"name": "Habilitar herramientas personalizadas",
-			"description": "Cuando está habilitado, Ren puede cargar y usar herramientas TypeScript/JavaScript personalizadas desde el directorio .rencode/tools de tu proyecto o ~/.rencode/tools para herramientas globales. Nota: estas herramientas se aprobarán automáticamente.",
+			"description": "Cuando está habilitado, {{agentName}} puede cargar y usar herramientas TypeScript/JavaScript personalizadas desde el directorio .rencode/tools de tu proyecto o ~/.rencode/tools para herramientas globales. Nota: estas herramientas se aprobarán automáticamente.",
 			"toolsHeader": "Herramientas personalizadas disponibles",
 			"noTools": "No hay herramientas personalizadas cargadas. Añade archivos .ts o .js al directorio .rencode/tools de tu proyecto o ~/.rencode/tools para herramientas globales.",
 			"refreshButton": "Actualizar",
@@ -1105,7 +1130,7 @@
 	},
 	"promptCaching": {
 		"label": "Desactivar caché de prompts",
-		"description": "Cuando está marcado, Ren no utilizará el caché de prompts para este modelo."
+		"description": "Cuando está marcado, {{agentName}} no utilizará el caché de prompts para este modelo."
 	},
 	"temperature": {
 		"useCustom": "Usar temperatura personalizada",
@@ -1262,24 +1287,24 @@
 			"reset": "Usar el valor predeterminado de VS Code"
 		},
 		"autoCloseZooOpenedFiles": {
-			"label": "Cerrar automaticamente los archivos abiertos por Ren",
-			"description": "Cuando esta opcion esta activada, las pestanas del editor que Ren abrio temporalmente para un diff se cierran automaticamente despues de aceptar o rechazar la modificacion. Las pestanas que el usuario ya tenia abiertas antes de la edicion nunca se cierran automaticamente."
+			"label": "Cerrar automáticamente los archivos abiertos por {{agentName}}",
+			"description": "Cuando esta opción está activada, las pestañas del editor que {{agentName}} abrió temporalmente para un diff se cierran automáticamente después de aceptar o rechazar la modificación. Las pestañas que el usuario ya tenía abiertas antes de la edición nunca se cierran automáticamente."
 		},
 		"autoCloseZooOpenedFilesAfterUserEdited": {
-			"label": "Cerrar automaticamente incluso tras interaccion del usuario",
-			"description": "Cuando esta opcion esta activada, las pestanas abiertas por Ren se cierran incluso si el usuario hizo clic o escribio en el archivo o el diff durante la sesion de edicion. No tiene efecto si 'Cerrar automaticamente los archivos abiertos por Ren' esta desactivado."
+			"label": "Cerrar automáticamente incluso tras interacción del usuario",
+			"description": "Cuando esta opción está activada, las pestañas abiertas por {{agentName}} se cierran incluso si el usuario hizo clic o escribió en el archivo o el diff durante la sesión de edición. No tiene efecto si 'Cerrar automáticamente los archivos abiertos por {{agentName}}' está desactivado."
 		},
 		"autoCloseZooOpenedNewFiles": {
-			"label": "Cerrar automaticamente los archivos nuevos creados",
-			"description": "Cuando esta opcion esta activada, las pestanas de archivos que Ren ha creado (en lugar de modificar) tambien se cierran automaticamente despues de aceptar la modificacion."
+			"label": "Cerrar automáticamente los archivos nuevos creados",
+			"description": "Cuando esta opción está activada, las pestañas de archivos que {{agentName}} ha creado (en lugar de modificar) también se cierran automáticamente después de aceptar la modificación."
 		},
 		"autoOpenFiles": {
-			"label": "Abrir archivos automaticamente en pestanas",
-			"description": "Cuando esta opcion esta activada, los archivos que el agente lee o modifica se abriran automaticamente como pestanas en el editor, permitiendote monitorear el trabajo del agente en tiempo real."
+			"label": "Abrir archivos automáticamente en pestañas",
+			"description": "Cuando esta opción está activada, los archivos que el agente lee o modifica se abrirán automáticamente como pestañas en el editor, permitiendote monitorear el trabajo del agente en tiempo real."
 		},
 		"groupByToolCalls": {
 			"label": "Agrupar llamadas a herramientas",
-			"description": "Cuando esta opcion esta activada, las secuencias de herramientas consecutivas se muestran en formato compacto (una linea por herramienta) con un resumen. Haz clic para expandir el detalle."
+			"description": "Cuando esta opción está activada, las secuencias de herramientas consecutivas se muestran en formato compacto (una línea por herramienta) con un resumen. Haz clic para expandir el detalle."
 		}
 	},
 	"skills": {

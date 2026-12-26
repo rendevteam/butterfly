@@ -131,7 +131,7 @@ export const PromptEvolutionSettings = ({ promptEvolution, setCachedStateField, 
 											style={{
 												background: "var(--rencode-button-secondary-background, transparent)",
 												border: "1px solid var(--rencode-button-secondary-border, transparent)",
-												color: "var(--rencode-button-foreground)",
+												color: "var(--vscode-foreground)",
 												borderRadius: "4px",
 												padding: "1px 6px",
 											}}

@@ -846,7 +846,7 @@ export const webviewMessageHandler = async (
 			provider.showTaskWithId(message.text!)
 			break
 		case "condenseTaskContextRequest":
-			provider.condenseTaskContext(message.text!)
+			provider.condenseTaskContext(message.text!, message.contextStrategy)
 			break
 		// C15.01 (2026-10-22): Context Breakdown — on-demand request from the popover
 		case "getContextBreakdown": {
@@ -856,6 +856,11 @@ export const webviewMessageHandler = async (
 				type: "contextBreakdownResponse",
 				contextBreakdown: breakdown,
 			})
+			break
+		}
+		case "getContextActions": {
+			const contextActions = await provider.getCurrentTask()?.getContextActions()
+			await provider.postMessageToWebview({ type: "contextActionsResponse", contextActions })
 			break
 		}
 		// C22.03 (2026-10-29): Prefill — test connection desde Settings (Node.js, sin CSP)

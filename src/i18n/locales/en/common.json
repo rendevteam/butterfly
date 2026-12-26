@@ -59,6 +59,7 @@
 		"mistake_limit_guidance": "This may indicate a failure in the model's thought process or inability to use a tool properly, which can be mitigated with some user guidance (e.g. \"Try breaking down the task into smaller steps\").",
 		"violated_organization_allowlist": "Failed to run task: the current profile isn't compatible with your organization settings",
 		"condense_failed": "Failed to condense context",
+		"truncate_nothing_to_remove": "Truncating now would not free any space: there is too little earlier conversation to remove. Nothing was changed.",
 		"condense_not_enough_messages": "Not enough messages to condense context",
 		"condensed_recently": "Context was condensed recently; skipping this attempt",
 		"condense_handler_invalid": "API handler for condensing context is invalid",
@@ -207,7 +208,7 @@
 		"enter_valid_path": "Please enter a valid path"
 	},
 	"input": {
-		"task_prompt": "What should Ren do?",
+		"task_prompt": "What should {{agentName}} do?",
 		"task_placeholder": "Type your task here"
 	},
 	"customModes": {

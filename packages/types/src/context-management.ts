@@ -76,3 +76,12 @@ export interface ContextBreakdown {
 	/** Timestamp of the calculation (ms) */
 	ts: number
 }
+
+/** C38.06 (2026-12-25): what the user can usefully do by hand with the current conversation. */
+export interface ContextActions {
+	canTruncate: boolean
+	canCondense: boolean
+}
+
+/** With this share of the context window in use, or less, truncating or condensing by hand is not offered. */
+export const MIN_USE_FOR_MANUAL_CONTEXT_ACTIONS = 0.1

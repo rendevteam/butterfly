@@ -345,6 +345,45 @@ export class MultiSearchReplaceDiffStrategy implements DiffStrategy {
 		return repaired || diffContent
 	}
 
+	/**
+	 * C36.02 (2026-12-25): some models close the REPLACE section with an extra "=======" right
+	 * before ">>>>>>> REPLACE". Rejecting the diff for that line threw away the whole edit.
+	 *
+	 * Only used on diffs that validation already rejected, so a valid one is never touched. The line
+	 * is dropped when nothing suggests it is content: the file has no such line (it could be an
+	 * unescaped one from the SEARCH section) and it does not look like the underline of a heading,
+	 * i.e. the two lines before it are both text.
+	 */
+	private dropStraySeparators(originalContent: string, diffContent: string): string {
+		const isSeparator = (line: string) => line.trim() === "======="
+		if (originalContent.split("\n").some(isSeparator)) {
+			return diffContent
+		}
+
+		const output: string[] = []
+		let replaceStart = -1
+		for (const line of diffContent.split("\n")) {
+			const marker = line.trim()
+			if (/^<<<<<<< SEARCH>?$/.test(marker)) {
+				replaceStart = -1
+			} else if (replaceStart === -1 && isSeparator(line)) {
+				output.push(line)
+				replaceStart = output.length
+				continue
+			} else if (marker === ">>>>>>> REPLACE" && replaceStart !== -1) {
+				let last = output.length - 1
+				while (last >= replaceStart && output[last].trim() === "") last--
+				const isText = (i: number) => i >= replaceStart && output[i].trim() !== ""
+				if (last >= 0 && isSeparator(output[last]) && isText(last - 1) && isText(last - 2)) {
+					output.length = last
+				}
+				replaceStart = -1
+			}
+			output.push(line)
+		}
+		return output.join("\n")
+	}
+
 	async applyDiff(
 		originalContent: string,
 		diffContent: string,
@@ -353,9 +392,16 @@ export class MultiSearchReplaceDiffStrategy implements DiffStrategy {
 	): Promise<DiffResult> {
 		// Repair truncated diffs before validation (common with Grok and other models
 		// whose output gets cut off mid-stream, leaving missing ======= and >>>>>>> REPLACE markers)
-		const repairedDiff = this.repairTruncatedDiff(diffContent)
-
-		const validseq = this.validateMarkerSequencing(repairedDiff)
+		const completeDiff = this.repairTruncatedDiff(diffContent)
+		let repairedDiff = completeDiff
+		let validseq = this.validateMarkerSequencing(completeDiff)
+		// Not on a truncated diff: its closing marker was added by us, not written by the model.
+		if (!validseq.success && completeDiff === diffContent) {
+			repairedDiff = this.dropStraySeparators(originalContent, completeDiff)
+			if (repairedDiff !== completeDiff && this.validateMarkerSequencing(repairedDiff).success) {
+				validseq = { success: true }
+			}
+		}
 		if (!validseq.success) {
 			return {
 				success: false,
@@ -641,7 +687,63 @@ export class MultiSearchReplaceDiffStrategy implements DiffStrategy {
 			success: true,
 			content: finalContent,
 			failParts: diffResults,
+			...(repairedDiff !== completeDiff && {
+				notice: "An extra '=======' line right before '>>>>>>> REPLACE' was ignored. Use a single '=======' per block; if that line was file content, escape it as '\\=======' and add it with another diff.",
+			}),
 		}
+	}
+
+	/**
+	 * C36.01 (2026-12-25): preview of a diff that is still being streamed.
+	 *
+	 * Turns the partial text into a valid diff and applies it with applyDiff(), so the
+	 * preview locates blocks exactly like the final edit. Only complete lines count: a
+	 * half-received line could be a marker. A block still in its SEARCH section is left out;
+	 * one in its REPLACE section keeps the original lines not reached yet, as write_to_file does.
+	 */
+	async applyPartialDiff(
+		originalContent: string,
+		partialDiff: string,
+	): Promise<{ content: string; blocks: number } | undefined> {
+		const lines = partialDiff.split("\n").slice(0, -1)
+		const output: string[] = []
+		let section: "outside" | "search" | "replace" = "outside"
+		let block: string[] = []
+		let search: string[] = []
+		let replaced = 0
+		let blocks = 0
+
+		for (const line of lines) {
+			const marker = line.trim()
+			if (section === "outside") {
+				if (!/^<<<<<<< SEARCH>?$/.test(marker)) continue
+				section = "search"
+				block = [line]
+				search = []
+				replaced = 0
+			} else if (section === "search") {
+				block.push(line)
+				if (marker === "=======") section = "replace"
+				else if (search.length > 0 || !/^(:start_line:\s*\d+|:end_line:\s*\d+|-------)$/.test(marker))
+					search.push(line)
+			} else {
+				if (replaced === 0) blocks++
+				block.push(line)
+				replaced++
+				if (marker === ">>>>>>> REPLACE") {
+					output.push(...block)
+					section = "outside"
+				}
+			}
+		}
+
+		if (section === "replace" && replaced > 0) {
+			output.push(...block, ...search.slice(replaced), ">>>>>>> REPLACE")
+		}
+		if (output.length === 0) return undefined
+
+		const result = await this.applyDiff(originalContent, output.join("\n"))
+		return result.success && result.content !== undefined ? { content: result.content, blocks } : undefined
 	}
 
 	getProgressStatus(toolUse: ToolUse, result?: DiffResult): ToolProgressStatus {

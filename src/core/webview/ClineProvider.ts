@@ -102,7 +102,7 @@ import { CustomModesManager } from "../config/CustomModesManager"
 import { Task } from "../task/Task"
 
 import { webviewMessageHandler } from "./webviewMessageHandler"
-import type { ClineMessage, TodoItem } from "@ren-code/types"
+import type { ClineMessage, ContextStrategy, TodoItem } from "@ren-code/types"
 import {
 	readApiMessages,
 	saveApiMessages,
@@ -1982,7 +1982,7 @@ export class ClineProvider
 	}
 
 	/* Condenses a task's message history to use fewer tokens. */
-	async condenseTaskContext(taskId: string) {
+	async condenseTaskContext(taskId: string, strategy?: ContextStrategy) {
 		let task: Task | undefined
 		for (let i = this.clineStack.length - 1; i >= 0; i--) {
 			if (this.clineStack[i].taskId === taskId) {
@@ -1993,7 +1993,7 @@ export class ClineProvider
 		if (!task) {
 			throw new Error(`Task with id ${taskId} not found in stack`)
 		}
-		await task.condenseContext()
+		await task.condenseContext(strategy)
 		await this.postMessageToWebview({ type: "condenseTaskContextResponse", text: taskId })
 	}
 
@@ -2318,6 +2318,9 @@ export class ClineProvider
 			groupByToolCalls,
 			// C16.01 (2026-10-24): Context Budget Awareness
 			contextBudget,
+			contextStrategy,
+			truncateKeepMode,
+			truncateKeepPercent,
 			// C17.01 (2026-10-25): Parallel assistance
 			assistance,
 			chatFontSize,
@@ -2426,8 +2429,9 @@ export class ClineProvider
 			alwaysAllowSearchWeb: alwaysAllowSearchWeb ?? false,
 			allowedMaxRequests,
 			allowedMaxCost,
-			autoCondenseContext: autoCondenseContext ?? true,
-			autoCondenseContextPercent: autoCondenseContextPercent ?? 100,
+			// C38.01: same defaults as getState(). They said "on" while the engine had it off.
+			autoCondenseContext: autoCondenseContext ?? false,
+			autoCondenseContextPercent: autoCondenseContextPercent ?? 95,
 			uriScheme: vscode.env.uriScheme,
 			currentTaskId: currentTask?.taskId,
 			currentTaskItem: currentTask?.taskId ? this.taskHistoryStore.get(currentTask.taskId) : undefined,
@@ -2487,6 +2491,9 @@ export class ClineProvider
 			groupByToolCalls: groupByToolCalls ?? true,
 			// C16.01 (2026-10-24): Context Budget Awareness config
 			contextBudget,
+			contextStrategy,
+			truncateKeepMode,
+			truncateKeepPercent,
 			// C17.01 (2026-10-25): Parallel assistance config
 			assistance,
 			chatFontSize,
@@ -2681,6 +2688,9 @@ export class ClineProvider
 			groupByToolCalls: stateValues.groupByToolCalls ?? true,
 			// C16.01 (2026-10-24): Context Budget Awareness
 			contextBudget: stateValues.contextBudget,
+			contextStrategy: stateValues.contextStrategy,
+			truncateKeepMode: stateValues.truncateKeepMode,
+			truncateKeepPercent: stateValues.truncateKeepPercent,
 			// C17.01 (2026-10-25): Parallel assistance
 			assistance: stateValues.assistance,
 			// Iteration 17 (2026-07-10): Auto-open files in editor tabs — disabled by default

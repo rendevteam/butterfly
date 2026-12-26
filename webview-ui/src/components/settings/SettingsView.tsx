@@ -24,6 +24,7 @@ import {
 } from "@ren-code/types"
 
 import { vscode } from "@src/utils/vscode"
+import { useAccentPreview } from "@src/utils/accentColor"
 import { cn } from "@src/lib/utils"
 import { useAppTranslation } from "@src/i18n/TranslationContext"
 import { ExtensionStateContextType, useExtensionState } from "@src/context/ExtensionStateContext"
@@ -93,7 +94,7 @@ export const settingsTabsContainer = "flex flex-1 overflow-hidden [&.narrow_.tab
 export const settingsTabList =
 	"w-48 data-[compact=true]:w-12 flex-shrink-0 flex flex-1 flex-col overflow-y-auto overflow-x-hidden border-r border-vscode-sideBar-background"
 export const settingsTabTrigger =
-	"whitespace-nowrap overflow-hidden min-w-0 h-12 px-4 py-3 box-border flex items-center border-l-2 border-transparent text-vscode-foreground opacity-70 hover:bg-vscode-list-hoverBackground data-[compact=true]:w-12 data-[compact=true]:p-4"
+	"whitespace-nowrap overflow-hidden min-w-0 h-12 px-4 py-3 box-border flex items-center border-l-2 border-transparent text-vscode-foreground opacity-70 hover:bg-vscode-list-hoverBackground data-[compact=true]:w-full data-[compact=true]:justify-center data-[compact=true]:py-4 data-[compact=true]:pl-0 data-[compact=true]:pr-0.5"
 // Iteration 11 (2026-07-10): Active tab border color is applied via inline style in JSX
 export const settingsTabTriggerActive = "opacity-100 bg-vscode-list-activeSelectionBackground"
 
@@ -145,6 +146,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 	const confirmDialogHandler = useRef<() => void>()
 
 	const [cachedState, setCachedState] = useState(() => extensionState)
+	useAccentPreview(cachedState.agentColor, extensionState.agentColor)
 
 	const {
 		alwaysAllowReadOnly,
@@ -205,6 +207,9 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		groupByToolCalls,
 		// C16.01 (2026-10-24): Context Budget Awareness
 		contextBudget,
+		contextStrategy,
+		truncateKeepMode,
+		truncateKeepPercent,
 		// C20.01 (2026-10-27): Dynamic Summary
 		buildSummary,
 		// C25.01 (2026-11-07): Agent Evolution
@@ -452,6 +457,9 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 					// C16.01 (2026-10-24): persist Context Budget Awareness config
 					// (.optional() → tipo | undefined, no | null; undefined se descarta en JSON)
 					contextBudget: contextBudget ?? undefined,
+					contextStrategy,
+					truncateKeepMode,
+		truncateKeepPercent,
 					// C20.01 (2026-10-27): persist Dynamic Summary config
 					buildSummary: buildSummary ?? undefined,
 					// C25.01 (2026-11-07): persist Agent Evolution config (blob)
@@ -795,7 +803,9 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 				<TabList
 					value={activeTab}
 					onValueChange={(value) => handleTabChange(value as SectionName)}
-					className={cn(settingsTabList)}
+					// C37.04 (2026-12-25): in compact mode the scrollbar took a third of the bar. It still
+					// scrolls with the wheel, touchpad and keyboard, and the active tab is kept in view.
+					className={cn(settingsTabList, isCompactMode && "scrollbar-hide")}
 					data-compact={isCompactMode}
 					data-testid="settings-tab-list">
 					{visibleSectionGroups.map((group, groupIdx) => {
@@ -1013,6 +1023,9 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 								customSupportPrompts={customSupportPrompts || {}}
 								setCustomSupportPrompts={setCustomSupportPromptsField}
 								contextBudget={contextBudget}
+								contextStrategy={contextStrategy}
+								truncateKeepMode={truncateKeepMode}
+								truncateKeepPercent={truncateKeepPercent}
 								setCachedStateField={setCachedStateField}
 							/>
 						)}

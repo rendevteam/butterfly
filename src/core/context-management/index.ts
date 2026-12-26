@@ -1,12 +1,16 @@
 import { Anthropic } from "@anthropic-ai/sdk"
-import crypto from "crypto"
-
-
 import { ApiHandler, ApiHandlerCreateMessageMetadata } from "../../api"
-import { MAX_CONDENSE_THRESHOLD, MIN_CONDENSE_THRESHOLD, summarizeConversation, SummarizeResponse } from "../condense"
+import {
+	MAX_CONDENSE_THRESHOLD,
+	MIN_CONDENSE_THRESHOLD,
+	getMessagesSinceLastSummary,
+	summarizeConversation,
+	SummarizeResponse,
+} from "../condense"
 import { ApiMessage } from "../task-persistence/apiMessages"
-import { ANTHROPIC_DEFAULT_MAX_TOKENS } from "@ren-code/types"
+import { ANTHROPIC_DEFAULT_MAX_TOKENS, smartKeepPercent, type ContextActions, type ContextStrategy } from "@ren-code/types"
 import { RooIgnoreController } from "../ignore/RooIgnoreController"
+import { truncateHistory, visibleIndices } from "./truncateHistory"
 
 /**
  * Context Management
@@ -23,6 +27,29 @@ import { RooIgnoreController } from "../ignore/RooIgnoreController"
  * Used by Context Management to determine when to trigger condensation or (fallback) sliding window truncation.
  */
 export const TOKEN_BUFFER_PERCENTAGE = 0.1
+
+/**
+ * C38.02: limits of the automatic truncation in smart mode. They come from measurements (see
+ * ciclo38/c38.02 in the documentation), not from taste:
+ *
+ * - A local server reads again everything that is kept, because the beginning changed. Truncating often
+ *   is what costs time, so each cut leaves at most half of the point that triggered it.
+ * - What helps is the amount of recent tokens, not the percentage: the last 128K covered 95% of the
+ *   times that a long session went back to a file. Keeping more in huge windows is mostly waiting.
+ */
+const SMART_MAX_REFILL = 0.5
+const SMART_MAX_KEPT_TOKENS = 128_000
+/** In fixed mode the user decides: only enough margin not to run again at once. */
+const FIXED_MAX_REFILL = 0.9
+
+/**
+ * Space for the answer when the model does not declare it. C38.02: at most 20% of the window, as for the
+ * models that do; 8192 tokens were half of a 16K window, which then was always full.
+ */
+function getReservedTokens(maxTokens: number | null | undefined, contextWindow: number): number {
+	// vscode-lm reports maxTokens: -1 (unlimited); a negative reserve must not distort the window math.
+	return maxTokens && maxTokens > 0 ? maxTokens : Math.min(ANTHROPIC_DEFAULT_MAX_TOKENS, contextWindow * 0.2)
+}
 
 /**
  * Counts tokens for user content using the provider's token counting implementation.
@@ -63,99 +90,6 @@ function computeContextPercent({
 	const reservedForOutput = maxTokens && maxTokens > 0 ? maxTokens : 0
 	const availableInputTokens = contextWindow - reservedForOutput
 	return availableInputTokens > 0 ? (100 * prevContextTokens) / availableInputTokens : 100
-}
-
-/**
- * Result of truncation operation, includes the truncation ID for UI events.
- */
-export type TruncationResult = {
-	messages: ApiMessage[]
-	truncationId: string
-	messagesRemoved: number
-}
-
-/**
- * Truncates a conversation by tagging messages as hidden instead of removing them.
- *
- * The first message is always retained, and a specified fraction (rounded to an even number)
- * of messages from the beginning (excluding the first) is tagged with truncationParent.
- * A truncation marker is inserted to track where truncation occurred.
- *
- * This implements non-destructive sliding window truncation, allowing messages to be
- * restored if the user rewinds past the truncation point.
- *
- * @param {ApiMessage[]} messages - The conversation messages.
- * @param {number} fracToRemove - The fraction (between 0 and 1) of messages (excluding the first) to hide.
- * @param {string} taskId - The task ID for the conversation
- * @returns {TruncationResult} Object containing the tagged messages, truncation ID, and count of messages removed.
- */
-export function truncateConversation(messages: ApiMessage[], fracToRemove: number, taskId: string): TruncationResult {
-
-	const truncationId = crypto.randomUUID()
-
-	// Filter to only visible messages (those not already truncated)
-	// We need to track original indices to correctly tag messages in the full array
-	const visibleIndices: number[] = []
-	messages.forEach((msg, index) => {
-		if (!msg.truncationParent && !msg.isTruncationMarker) {
-			visibleIndices.push(index)
-		}
-	})
-
-	// Calculate how many visible messages to truncate (excluding first visible message)
-	const visibleCount = visibleIndices.length
-	const rawMessagesToRemove = Math.floor((visibleCount - 1) * fracToRemove)
-	const messagesToRemove = rawMessagesToRemove - (rawMessagesToRemove % 2)
-
-	if (messagesToRemove <= 0) {
-		// Nothing to truncate
-		return {
-			messages,
-			truncationId,
-			messagesRemoved: 0,
-		}
-	}
-
-	// Get the indices of visible messages to truncate (skip first visible, take next N)
-	const indicesToTruncate = new Set(visibleIndices.slice(1, messagesToRemove + 1))
-
-	// Tag messages that are being "truncated" (hidden from API calls)
-	const taggedMessages = messages.map((msg, index) => {
-		if (indicesToTruncate.has(index)) {
-			return { ...msg, truncationParent: truncationId }
-		}
-		return msg
-	})
-
-	// Find the actual boundary - the index right after the last truncated message
-	const lastTruncatedVisibleIndex = visibleIndices[messagesToRemove] // Last visible message being truncated
-	// If all visible messages except the first are truncated, insert marker at the end
-	const firstKeptVisibleIndex = visibleIndices[messagesToRemove + 1] ?? taggedMessages.length
-
-	// Insert truncation marker at the actual boundary (between last truncated and first kept)
-	const firstKeptTs = messages[firstKeptVisibleIndex]?.ts ?? Date.now()
-	const truncationMarker: ApiMessage = {
-		role: "user",
-		content: `[Sliding window truncation: ${messagesToRemove} messages hidden to reduce context]`,
-		ts: firstKeptTs - 1,
-		isTruncationMarker: true,
-		truncationId,
-	}
-
-	// Insert marker at the boundary position
-	// Find where to insert: right before the first kept visible message
-	const insertPosition = firstKeptVisibleIndex
-	const result = [
-		...taggedMessages.slice(0, insertPosition),
-		truncationMarker,
-		...taggedMessages.slice(insertPosition),
-	]
-
-	return {
-		messages: result,
-		truncationId,
-		messagesRemoved: messagesToRemove,
-	}
 }
 
 /**
@@ -200,15 +134,13 @@ export function willManageContext({
 }: WillManageContextOptions): boolean {
 	if (!autoCondenseContext) {
 		// When auto-condense is disabled, only truncation can occur
-		// vscode-lm reports maxTokens: -1 (unlimited); a negative reserve must not distort the window math.
-		const reservedTokens = maxTokens && maxTokens > 0 ? maxTokens : ANTHROPIC_DEFAULT_MAX_TOKENS
+		const reservedTokens = getReservedTokens(maxTokens, contextWindow)
 		const prevContextTokens = totalTokens + lastMessageTokens
 		const allowedTokens = contextWindow * (1 - TOKEN_BUFFER_PERCENTAGE) - reservedTokens
 		return prevContextTokens > allowedTokens
 	}
 
-	// vscode-lm reports maxTokens: -1 (unlimited); a negative reserve must not distort the window math.
-	const reservedTokens = maxTokens && maxTokens > 0 ? maxTokens : ANTHROPIC_DEFAULT_MAX_TOKENS
+	const reservedTokens = getReservedTokens(maxTokens, contextWindow)
 	const prevContextTokens = totalTokens + lastMessageTokens
 	const allowedTokens = contextWindow * (1 - TOKEN_BUFFER_PERCENTAGE) - reservedTokens
 
@@ -271,6 +203,15 @@ export type ContextManagementOptions = {
 	 * (contextWindow - reserved output) instead of the full window. Others leave it undefined.
 	 */
 	useAvailableInputForContextPercent?: boolean
+	/** C38.01: what to do when the threshold is reached. Truncation is also the fallback of condensing. */
+	strategy?: ContextStrategy
+	/** C38.01: fixed part of the conversation to keep, in % of its tokens. Without it, smartKeepPercent(). */
+	truncateKeepPercent?: number
+	/**
+	 * C38.01: reduce the context even if it seems to fit. The server rejected the request: the real
+	 * window is smaller than the configured one.
+	 */
+	force?: boolean
 }
 
 export type ContextManagementResult = SummarizeResponse & {
@@ -305,13 +246,15 @@ export async function manageContext({
 	cwd,
 	rooIgnoreController,
 	useAvailableInputForContextPercent,
+	strategy = "condense",
+	truncateKeepPercent,
+	force = false,
 }: ContextManagementOptions): Promise<ContextManagementResult> {
 	let error: string | undefined
 	let errorDetails: string | undefined
 	let cost = 0
 	// Calculate the maximum tokens reserved for response
-	// vscode-lm reports maxTokens: -1 (unlimited); a negative reserve must not distort the window math.
-	const reservedTokens = maxTokens && maxTokens > 0 ? maxTokens : ANTHROPIC_DEFAULT_MAX_TOKENS
+	const reservedTokens = getReservedTokens(maxTokens, contextWindow)
 
 	// Estimate tokens for the last message (which is always a user message)
 	const lastMessage = messages[messages.length - 1]
@@ -347,79 +290,173 @@ export async function manageContext({
 	}
 	// If no specific threshold is found for the profile, fall back to global setting
 
-	if (autoCondenseContext) {
-		const contextPercent = computeContextPercent({
-			prevContextTokens,
-			contextWindow,
-			maxTokens,
-			useAvailableInputForContextPercent,
+	const contextPercent = computeContextPercent({
+		prevContextTokens,
+		contextWindow,
+		maxTokens,
+		useAvailableInputForContextPercent,
+	})
+	const isFull = force || prevContextTokens > allowedTokens
+	const reachedThreshold = autoCondenseContext && contextPercent >= effectiveThreshold
+
+	if (!isFull && !reachedThreshold) {
+		return { messages, summary: "", cost, prevContextTokens, error, errorDetails }
+	}
+
+	if (autoCondenseContext && strategy === "condense") {
+		// Attempt to intelligently condense the context
+		const result = await summarizeConversation({
+			messages,
+			apiHandler,
+			systemPrompt,
+			taskId,
+			isAutomaticTrigger: true,
+			customCondensingPrompt,
+			metadata,
+			environmentDetails,
+			filesReadByRoo,
+			cwd,
+			rooIgnoreController,
 		})
-		if (contextPercent >= effectiveThreshold || prevContextTokens > allowedTokens) {
-			// Attempt to intelligently condense the context
-			const result = await summarizeConversation({
-				messages,
-				apiHandler,
-				systemPrompt,
-				taskId,
-				isAutomaticTrigger: true,
-				customCondensingPrompt,
-				metadata,
-				environmentDetails,
-				filesReadByRoo,
-				cwd,
-				rooIgnoreController,
-			})
-			if (result.error) {
-				error = result.error
-				errorDetails = result.errorDetails
-				cost = result.cost
-			} else {
-				return { ...result, prevContextTokens }
-			}
+		if (!result.error) {
+			return { ...result, prevContextTokens }
+		}
+		error = result.error
+		errorDetails = result.errorDetails
+		cost = result.cost
+		// There is still room: keep the whole conversation and try again on the next request.
+		if (!isFull) {
+			return { messages, summary: "", cost, prevContextTokens, error, errorDetails }
 		}
 	}
 
-	// Fall back to sliding window truncation if needed
-	if (prevContextTokens > allowedTokens) {
-		const truncationResult = truncateConversation(messages, 0.5, taskId)
+	// The result must fall below the point that triggered this, or it would run again at once.
+	const triggerTokens = autoCondenseContext
+		? Math.min(allowedTokens, (contextWindow * effectiveThreshold) / 100)
+		: allowedTokens
+	const truncated = await truncateContext({
+		messages,
+		apiHandler,
+		systemPrompt,
+		metadata,
+		prevContextTokens,
+		// If the server says it is full, it is, whatever the configured window.
+		keepPercent: truncateKeepPercent ?? smartKeepPercent(force ? 1 : prevContextTokens / contextWindow),
+		maxContextTokens: force
+			? undefined
+			: truncateKeepPercent === undefined
+				? Math.min(triggerTokens * SMART_MAX_REFILL, SMART_MAX_KEPT_TOKENS)
+				: triggerTokens * FIXED_MAX_REFILL,
+	})
+	return { ...truncated, prevContextTokens, summary: "", cost, error, errorDetails }
+}
 
-		// Calculate new context tokens after truncation by counting non-truncated messages
-		// Messages with truncationParent are hidden, so we count only those without it
-		const effectiveMessages = truncationResult.messages.filter(
-			(msg) => !msg.truncationParent && !msg.isTruncationMarker,
-		)
-
-		// Include system prompt tokens so this value matches what we send to the API.
-		// Note: `prevContextTokens` is computed locally here (totalTokens + lastMessageTokens).
-		let newContextTokensAfterTruncation = await estimateTokenCount(
-			[{ type: "text", text: systemPrompt }],
+/**
+ * C38.01 (2026-12-25): keeps the system prompt (which is never part of the history) and the most
+ * recent part of the conversation. It does not call the model, so it is immediate.
+ */
+export async function truncateContext({
+	messages,
+	apiHandler,
+	systemPrompt,
+	metadata,
+	prevContextTokens,
+	keepPercent,
+	maxContextTokens,
+}: {
+	messages: ApiMessage[]
+	apiHandler: ApiHandler
+	systemPrompt: string
+	metadata?: ApiHandlerCreateMessageMetadata
+	/** Size reported by the server. Local counts only provide proportions: they differ between models. */
+	prevContextTokens: number
+	keepPercent: number
+	maxContextTokens?: number
+}): Promise<
+	Pick<ContextManagementResult, "messages" | "truncationId" | "messagesRemoved" | "newContextTokensAfterTruncation"> & {
+		freedTokens?: number
+	}
+> {
+	const count = (content: ApiMessage["content"] | undefined) =>
+		estimateTokenCount(
+			typeof content === "string" ? [{ type: "text", text: content }] : (content ?? []),
 			apiHandler,
 		)
-
-		for (const msg of effectiveMessages) {
-			const content = msg.content
-			if (Array.isArray(content)) {
-				newContextTokensAfterTruncation += await estimateTokenCount(content, apiHandler)
-			} else if (typeof content === "string") {
-				newContextTokensAfterTruncation += await estimateTokenCount(
-					[{ type: "text", text: content }],
-					apiHandler,
-				)
-			}
-		}
-
-		return {
-			messages: truncationResult.messages,
-			prevContextTokens,
-			summary: "",
-			cost,
-			error,
-			errorDetails,
-			truncationId: truncationResult.truncationId,
-			messagesRemoved: truncationResult.messagesRemoved,
-			newContextTokensAfterTruncation,
-		}
+	const tokens: number[] = messages.map(() => 0)
+	for (const index of visibleIndices(messages)) {
+		tokens[index] = await count(messages[index].content)
 	}
-	// No truncation or condensation needed
-	return { messages, summary: "", cost, prevContextTokens, error, errorDetails }
+
+	const fixed = (await count(systemPrompt)) + (metadata?.tools?.length ? await count(JSON.stringify(metadata.tools)) : 0)
+	const conversation = tokens.reduce((sum, value) => sum + value, 0)
+	const total = fixed + conversation
+	const scale = prevContextTokens > 0 && total > 0 ? prevContextTokens / total : 1
+
+	let keepTokens = (conversation * keepPercent) / 100
+	if (maxContextTokens !== undefined) {
+		keepTokens = Math.min(keepTokens, Math.max(0, maxContextTokens / scale - fixed))
+	}
+
+	const result = truncateHistory(messages, tokens, keepTokens)
+	if (result.messagesRemoved === 0) {
+		return { messages }
+	}
+
+	const [marker, ...recent] = result.kept
+	let kept = fixed
+	for (const message of recent) {
+		kept += await count(message.content)
+	}
+	// C38.05 (2026-12-25): in a short conversation the notice can weigh more than what it replaces.
+	const freed = Math.round((total - kept) * scale) - (await count(marker.content))
+	if (freed <= 0) {
+		return { messages }
+	}
+	return {
+		messages: result.messages,
+		truncationId: result.truncationId,
+		messagesRemoved: result.messagesRemoved,
+		freedTokens: freed,
+		newContextTokensAfterTruncation: Math.round(kept * scale) + (await count(marker.content)),
+	}
+}
+
+/** A summary takes about this much: condensing less would not save anything. */
+const MIN_TOKENS_TO_CONDENSE = 2_000
+const IMAGE_TOKENS = 1_000
+
+/**
+ * C38.06 (2026-12-25): whether truncating or condensing by hand would do something now. The
+ * minimum use of the window (MIN_USE_FOR_MANUAL_CONTEXT_ACTIONS) is checked by the interface. It runs every time the
+ * header of the task is shown, so it estimates by length: some providers count tokens over the network.
+ */
+export async function getContextActions(
+	messages: ApiMessage[],
+	keepPercent: number,
+): Promise<ContextActions> {
+	const countTokens: ApiHandler["countTokens"] = async (content) =>
+		content.reduce(
+			(sum, block) => sum + (block.type === "image" ? IMAGE_TOKENS : Math.ceil(JSON.stringify(block).length / 4)),
+			0,
+		)
+	const apiHandler = { countTokens } as ApiHandler
+
+	const { freedTokens = 0 } = await truncateContext({
+		messages,
+		apiHandler,
+		systemPrompt: "",
+		prevContextTokens: 0, // no scale: only the size of the conversation matters here
+		keepPercent,
+	})
+	let conversation = 0
+	for (const index of visibleIndices(messages)) {
+		const { content } = messages[index]
+		conversation += await countTokens(typeof content === "string" ? [{ type: "text", text: content }] : content)
+	}
+	const pending = getMessagesSinceLastSummary(messages)
+	const justCondensed = pending.length <= 2 && pending.some((message) => message.isSummary)
+	return {
+		canTruncate: freedTokens > 0,
+		canCondense: pending.length > 1 && !justCondensed && conversation >= MIN_TOKENS_TO_CONDENSE,
+	}
 }

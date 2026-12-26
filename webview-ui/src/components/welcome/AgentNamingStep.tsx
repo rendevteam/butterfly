@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { ArrowLeft, Sparkles } from "lucide-react"
 
 import { DEFAULT_AGENT_NAME, AGENT_BORDER_COLORS, type AgentBorderColor } from "@ren-code/types"
@@ -6,6 +6,7 @@ import { AGENT_ICON_PALETTE, AgentIcon, type AgentIconName } from "../chat/Agent
 
 import { useAppTranslation } from "@src/i18n/TranslationContext"
 import { Button, Input } from "@src/components/ui"
+import { applyAccentColor } from "@src/utils/accentColor"
 
 /**
  * C9.01 (2026-08-18): Agent naming — onboarding step.
@@ -47,14 +48,29 @@ export const AgentNamingStep = ({ initialName, initialIcon, initialColor, onBack
 	// C9.03 (2026-08-19): Color del hilo conductor
 	const [color, setColor] = useState<AgentBorderColor>((initialColor as AgentBorderColor) ?? "navy")
 
+	// C37.05 (2026-12-25): the interface shows the chosen color at once. It is only saved on
+	// "continue": leaving the step in any other way brings back the saved one.
+	const savedColor = useRef(initialColor)
+	savedColor.current = initialColor
+	const isConfirmed = useRef(false)
+	useEffect(() => applyAccentColor(color), [color])
+	useEffect(
+		() => () => {
+			if (!isConfirmed.current) applyAccentColor(savedColor.current)
+		},
+		[],
+	)
+
 	const effectiveName = useMemo(() => name.trim() || DEFAULT_AGENT_NAME, [name])
 	const effectiveIcon = icon || "bot"
 
 	const handleContinue = () => {
+		isConfirmed.current = true
 		onContinue({
 			agentName: name.trim() || undefined,
 			agentIcon: effectiveIcon === "bot" ? undefined : effectiveIcon,
-			agentColor: color === "navy" ? undefined : color,
+			// The default color is only sent when it replaces another one already saved.
+			agentColor: color === (initialColor ?? "navy") ? undefined : color,
 		})
 	}
 
@@ -67,7 +83,7 @@ export const AgentNamingStep = ({ initialName, initialIcon, initialColor, onBack
 	return (
 		<div className="flex flex-col gap-5">
 			<div className="flex items-center gap-2">
-				<Sparkles className="size-8 text-[var(--rencode-color-ren)]" strokeWidth={1.5} />
+				<Sparkles className="size-8 text-[var(--rencode-chatrow-accent)]" strokeWidth={1.5} />
 				<h2 className="mt-0 mb-0 text-xl">{t("welcome:agentNaming.heading")}</h2>
 			</div>
 
@@ -102,7 +118,7 @@ export const AgentNamingStep = ({ initialName, initialIcon, initialColor, onBack
 							onClick={() => setIcon(iconName)}
 							className={`cursor-pointer rounded-md p-2 transition-colors border ${
 								icon === iconName
-									? "border-[var(--rencode-color-ren)] bg-[var(--vscode-button-background)]/20"
+									? "border-[var(--rencode-chatrow-accent)] bg-[var(--vscode-button-background)]/20"
 									: "border-transparent hover:bg-[var(--vscode-button-background)]/20"
 							}`}>
 							<AgentIcon name={iconName} className="size-5" />
@@ -132,7 +148,7 @@ export const AgentNamingStep = ({ initialName, initialIcon, initialColor, onBack
 							onClick={() => setColor(c)}
 							className={`cursor-pointer flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs transition-colors border ${
 								color === c
-									? "border-[var(--rencode-color-ren)] bg-[var(--vscode-button-background)]/20"
+									? "border-[var(--rencode-chatrow-accent)] bg-[var(--vscode-button-background)]/20"
 									: "border-transparent hover:bg-[var(--vscode-button-background)]/20"
 							}`}>
 							<span
@@ -153,7 +169,7 @@ export const AgentNamingStep = ({ initialName, initialIcon, initialColor, onBack
 						type="button"
 						data-testid="agent-naming-preview-toggle"
 						onClick={() => setShowPreview((v) => !v)}
-						className="cursor-pointer bg-transparent border-none p-0 text-xs text-[var(--rencode-color-ren)] hover:underline">
+						className="cursor-pointer bg-transparent border-none p-0 text-xs text-[var(--rencode-chatrow-accent)] hover:underline">
 						{t("welcome:agentNaming.previewToggle")}
 					</button>
 				</div>

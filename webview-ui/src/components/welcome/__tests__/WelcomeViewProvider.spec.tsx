@@ -187,7 +187,7 @@ describe("WelcomeViewProvider", () => {
 		fireEvent.click(screen.getByTestId("button-primary")) // landing → naming
 		fireEvent.click(screen.getByTestId("button-primary")) // naming → provider
 
-		expect(screen.getByTestId("api-options")).toHaveAttribute("data-provider", "openrouter")
+		expect(screen.getByTestId("api-options")).toHaveAttribute("data-provider", "openai")
 		expect(screen.getByTestId("api-options")).toHaveAttribute("data-model", openRouterDefaultModelId)
 		expect(setApiConfiguration).toHaveBeenCalledWith({
 			apiProvider: "openrouter",

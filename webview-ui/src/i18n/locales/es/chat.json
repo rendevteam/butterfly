@@ -321,6 +321,13 @@
 		"seconds": "{{count}}s"
 	},
 	"contextManagement": {
+		"unavailable": {
+			"lowUse": "Disponible cuando se use más del {{percent}} % de la ventana de contexto.",
+			"inProgress": "Espera a que termine la operación de contexto en curso.",
+			"working": "No disponible mientras el agente está trabajando.",
+			"truncate": "Truncar ahora casi no liberaría espacio: hay muy poca conversación que quitar.",
+			"condense": "La conversación es muy corta: un resumen ocuparía casi lo mismo."
+		},
 		"tokens": "tokens",
 		"condensation": {
 			"title": "Contexto condensado",
@@ -328,6 +335,8 @@
 			"errorHeader": "Error al condensar el contexto"
 		},
 		"truncation": {
+			"action": "Truncar contexto",
+			"actionShort": "Truncar",
 			"title": "Contexto truncado",
 			"inProgress": "Truncando contexto...",
 			"messagesRemoved": "{{count}} mensaje eliminado",
@@ -340,6 +349,7 @@
 		"didLoad": "{{agentName}} cargó una habilidad"
 	},
 	"followUpSuggest": {
+		"note": "Acotación",
 		"copyToInput": "Copiar a la entrada (o Shift + clic)",
 		"timerPrefix": "Aprobación automática habilitada. Seleccionando en {{seconds}}s…"
 	},
@@ -552,8 +562,7 @@
 		"estimateNote": "El total coincide con la barra de contexto. Las categorías son una estimación (*charCount/4); «Otros» agrupa las definiciones de tools y la diferencia con el conteo real.",
 		"empty": "Sin contexto aún.",
 		"condenseHint": "Condensar contexto (~75%)",
-		"condensing": "Condensando...",
-		"alreadyOptimized": "El contexto ya está optimizado"
+		"condensing": "Condensando..."
 	},
 	"contextWarning": {
 		"message": "El contexto está al {{percent}}%. Considera condensar para mantener la calidad.",

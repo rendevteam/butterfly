@@ -1,4 +1,14 @@
+import { DEFAULT_AGENT_NAME } from "@ren-code/types"
+
 import i18next from "./setup"
+
+// C37.03 (2026-12-25): name the user gave to the agent, available as {{agentName}} in every text.
+// Read on each call, so it is always the current one (settings, import or reset).
+let resolveAgentName: () => string | null | undefined = () => undefined
+
+export function setAgentNameResolver(resolver: () => string | null | undefined): void {
+	resolveAgentName = resolver
+}
 
 /**
  * Initialize i18next with the specified language
@@ -35,7 +45,7 @@ export function changeLanguage(language: string): void {
  * @returns The translated string
  */
 export function t(key: string, options?: Record<string, any>): string {
-	return i18next.t(key, options)
+	return i18next.t(key, { agentName: resolveAgentName()?.trim() || DEFAULT_AGENT_NAME, ...options })
 }
 
 export default i18next

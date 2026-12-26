@@ -1079,7 +1079,7 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 										? /* C8.03b (2026-08-17): sin outline ni borde — el outline generaba arcos en las esquinas */
 											""
 										: isDraggingOver
-											? "border-2 border-dashed border-[var(--rencode-color-human)]"
+											? "border-2 border-dashed border-[var(--rencode-chatrow-accent)]"
 											: "",
 									"pl-2",
 									"py-2",
@@ -1144,11 +1144,11 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 										? /* C8.03 (2026-08-17): sin borde — diferenciación por background */
 											""
 										: isDraggingOver
-											? "border-2 border-dashed border-[var(--rencode-color-human)]"
+											? "border-2 border-dashed border-[var(--rencode-chatrow-accent)]"
 											: /* C8.03 (2026-08-17): sin borde en reposo */
 												"",
 									isDraggingOver
-										? "bg-[color-mix(in_srgb,var(--vscode-input-background)_95%,var(--rencode-color-human))]"
+										? "bg-[color-mix(in_srgb,var(--vscode-input-background)_95%,var(--rencode-chatrow-accent))]"
 										: /* C8.03c (2026-08-17): background ligeramente más oscuro (88%) para diferenciación sin bordes */
 											"bg-[color-mix(in_srgb,var(--vscode-input-background)_88%,var(--vscode-foreground))]",
 									"transition-background-color duration-150 ease-in-out",
@@ -1329,8 +1329,8 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 											// Iteration 12 (2026-07-10): Use --rencode-color-stop variable for stop icon color
 											isStreaming
 												? "text-[var(--rencode-color-stop)] hover:text-vscode-foreground"
-												: /* C8.04g (2026-08-17): ícono de enviar verde completion (RENMINT) para mejor legibilidad */
-													"text-[var(--rencode-color-success)] hover:text-vscode-foreground",
+												: /* C37.06 (2026-12-25): el ícono de enviar sigue el acento del usuario */
+													"text-[var(--rencode-chatrow-accent)] hover:text-vscode-foreground",
 										)}>
 										{isStreaming ? (
 											// C8.01d (2026-08-17): size-4 para igualar con el ícono de enviar

@@ -159,7 +159,50 @@ describe("TaskHeader", () => {
 		const condenseButton = buttons.find((button) => button.querySelector("svg.lucide-fold-vertical"))
 		expect(condenseButton).toBeDefined()
 		fireEvent.click(condenseButton!)
-		expect(handleCondenseContext).toHaveBeenCalledWith("test-task-id")
+		expect(handleCondenseContext).toHaveBeenCalledWith("test-task-id", "condense")
+	})
+
+	it("should truncate with the scissors button, placed before the condense button", () => {
+		const handleCondenseContext = vi.fn()
+		renderTaskHeader({ handleCondenseContext })
+		fireEvent.click(screen.getByText("Test task"))
+
+		const buttons = screen.getAllByRole("button")
+		const truncate = buttons.findIndex((button) => button.querySelector("svg.lucide-scissors"))
+		const condense = buttons.findIndex((button) => button.querySelector("svg.lucide-fold-vertical"))
+		expect(truncate).toBeGreaterThan(-1)
+		expect(condense).toBe(truncate + 1)
+
+		fireEvent.click(buttons[truncate])
+		expect(handleCondenseContext.mock.calls).toEqual([["test-task-id", "truncate"]])
+	})
+
+	it("should disable each context button for its own reason, once the engine answers", async () => {
+		const handleCondenseContext = vi.fn()
+		renderTaskHeader({ handleCondenseContext })
+		fireEvent.click(screen.getByText("Test task"))
+		expect(mockPostMessage).toHaveBeenCalledWith({ type: "getContextActions" })
+
+		const contextActions = { canTruncate: false, canCondense: true }
+		fireEvent(window, new MessageEvent("message", { data: { type: "contextActionsResponse", contextActions } }))
+
+		const truncate = screen.getByRole("button", { name: /unavailable\.truncate/ })
+		expect(truncate).toBeDisabled()
+		expect(screen.getByRole("button", { name: "chat:task.condenseContext" })).toBeEnabled()
+	})
+
+	it.each([
+		[100, true],
+		[101, false],
+	])("with %i of 1000 tokens in use, both context buttons disabled: %s", (contextTokens, disabled) => {
+		mockModelInfo = { contextWindow: 1000, maxTokens: 200 }
+		renderTaskHeader({ contextTokens })
+		fireEvent.click(screen.getByText("Test task"))
+		for (const icon of ["scissors", "fold-vertical"]) {
+			const button = screen.getAllByRole("button").find((item) => item.querySelector(`svg.lucide-${icon}`))
+			expect(button).toHaveProperty("disabled", disabled)
+		}
+		mockModelInfo = undefined
 	})
 
 	it("should disable the condense context button when buttonsDisabled is true", () => {

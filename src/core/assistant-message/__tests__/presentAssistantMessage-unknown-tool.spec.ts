@@ -103,6 +103,25 @@ describe("presentAssistantMessage - Unknown Tool Handling", () => {
 		expect(mockTask.say).toHaveBeenCalledWith("error", "unknownToolError")
 	})
 
+	it("restores the file when a previewed edit ends without being executed", async () => {
+		const diffViewProvider: any = {
+			isEditing: true,
+			revertChanges: vi.fn(async () => void (diffViewProvider.isEditing = false)),
+			reset: vi.fn(),
+		}
+		mockTask.diffViewProvider = diffViewProvider
+		const block = { type: "tool_use", id: "cut", name: "apply_diff", params: { path: "a.md" } }
+
+		mockTask.assistantMessageContent = [{ ...block, partial: true }]
+		await presentAssistantMessage(mockTask)
+		expect(diffViewProvider.revertChanges).not.toHaveBeenCalled()
+
+		// Malformed arguments: the parser leaves the block without nativeArgs.
+		mockTask.assistantMessageContent = [{ ...block, partial: false }]
+		await presentAssistantMessage(mockTask)
+		expect(diffViewProvider.revertChanges).toHaveBeenCalledTimes(1)
+	})
+
 	it("should fail fast when tool_use is missing id (legacy/XML-style tool call)", async () => {
 		// tool_use without an id is treated as legacy/XML-style tool call and must be rejected.
 		mockTask.assistantMessageContent = [

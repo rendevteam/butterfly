@@ -57,7 +57,13 @@ import {
 	type ContextBreakdownItem,
 	type ContextCategory,
 	type ContextBudgetLevel,
+	type ContextActions,
+	type ContextStrategy,
 	DEFAULT_CONTEXT_BUDGET,
+	DEFAULT_CONTEXT_STRATEGY,
+	DEFAULT_TRUNCATE_KEEP_PERCENT,
+	smartKeepPercent,
+	type ExtensionState,
 	CONTEXT_BUDGET_THRESHOLDS,
 } from "@ren-code/types"
 
@@ -108,7 +114,7 @@ import { RooIgnoreController } from "../ignore/RooIgnoreController"
 import { RooProtectedController } from "../protect/RooProtectedController"
 import { type AssistantMessageContent, presentAssistantMessage } from "../assistant-message"
 import { NativeToolCallParser } from "../assistant-message/NativeToolCallParser"
-import { manageContext, willManageContext } from "../context-management"
+import { getContextActions, manageContext, truncateContext, willManageContext } from "../context-management"
 import { ClineProvider } from "../webview/ClineProvider"
 import { MultiSearchReplaceDiffStrategy } from "../diff/strategies/multi-search-replace"
 import {
@@ -1687,7 +1693,22 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 		}
 	}
 
-	public async condenseContext(): Promise<void> {
+	/** Share of the conversation kept when truncating by hand. */
+	private getManualKeepPercent(state: Partial<ExtensionState> | undefined, contextTokens: number): number {
+		const { contextWindow } = this.api.getModel().info
+		return this.getFixedKeepPercent(state) ?? smartKeepPercent(contextTokens / (contextWindow || Infinity))
+	}
+
+	/** C38.06: whether the truncate and condense buttons are useful now. */
+	public async getContextActions(): Promise<ContextActions> {
+		const state = await this.providerRef.deref()?.getState()
+		const { contextTokens } = this.getTokenUsage()
+		const keepPercent = this.getManualKeepPercent(state, contextTokens)
+		return getContextActions(this.apiConversationHistory, keepPercent)
+	}
+
+	/** @param strategy C38.03: what the pressed button does. By default, the strategy chosen in Settings. */
+	public async condenseContext(strategy?: ContextStrategy): Promise<void> {
 		// CRITICAL: Flush any pending tool results before condensing
 		// to ensure tool_use/tool_result pairs are complete in history
 		await this.flushPendingToolResultsToHistory()
@@ -1737,6 +1758,13 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 					}
 				: {}),
 		}
+		if ((strategy ?? state?.contextStrategy) === "truncate") {
+			const keepPercent = this.getManualKeepPercent(state, prevContextTokens)
+			await this.truncateContextNow(systemPrompt, metadata, prevContextTokens, keepPercent)
+			this.processQueuedMessages()
+			return
+		}
+
 		// Generate environment details to include in the condensed summary
 		const environmentDetails = await getEnvironmentDetails(this, true)
 
@@ -4000,6 +4028,53 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 		return { totalTokens, contextWindow, items, ts: Date.now() }
 	}
 
+	/** C38.02: share to keep when truncating, only if the user prefers a fixed one. */
+	private getFixedKeepPercent(state: Partial<ExtensionState> | undefined): number | undefined {
+		return state?.truncateKeepMode === "fixed"
+			? (state.truncateKeepPercent ?? DEFAULT_TRUNCATE_KEEP_PERCENT)
+			: undefined
+	}
+
+	/** C38.01 (2026-12-25): the condense button, when the user prefers truncating. */
+	private async truncateContextNow(
+		systemPrompt: string,
+		metadata: ApiHandlerCreateMessageMetadata,
+		prevContextTokens: number,
+		keepPercent: number,
+	): Promise<void> {
+		const { messages, truncationId, messagesRemoved, newContextTokensAfterTruncation } = await truncateContext({
+			messages: this.apiConversationHistory,
+			apiHandler: this.api,
+			systemPrompt,
+			metadata,
+			prevContextTokens,
+			keepPercent,
+		})
+		const options = { isNonInteractive: true }
+		if (!truncationId) {
+			const text = t("common:errors.truncate_nothing_to_remove")
+			await this.say("sliding_window_truncation", text, undefined, false, undefined, undefined, options)
+			return
+		}
+		await this.overwriteApiConversationHistory(messages)
+		await this.say(
+			"sliding_window_truncation",
+			undefined /* text */,
+			undefined /* images */,
+			false /* partial */,
+			undefined /* checkpoint */,
+			undefined /* progressStatus */,
+			options,
+			undefined /* contextCondense */,
+			{
+				truncationId,
+				messagesRemoved: messagesRemoved ?? 0,
+				prevContextTokens,
+				newContextTokens: newContextTokensAfterTruncation ?? 0,
+			},
+		)
+	}
+
 	private getCurrentProfileId(state: any): string {
 		return (
 			state?.listApiConfigMeta?.find((profile: any) => profile.name === state?.currentApiConfigName)?.id ??
@@ -4009,7 +4084,14 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 
 	private async handleContextWindowExceededError(): Promise<void> {
 		const state = await this.providerRef.deref()?.getState()
-		const { profileThresholds = {}, mode, apiConfiguration } = state ?? {}
+		const {
+			profileThresholds = {},
+			mode,
+			apiConfiguration,
+			autoCondenseContext = true,
+			contextStrategy = DEFAULT_CONTEXT_STRATEGY,
+		} = state ?? {}
+		const truncateKeepPercent = this.getFixedKeepPercent(state)
 
 		const { contextTokens } = this.getTokenUsage()
 		const modelInfo = this.api.getModel().info
@@ -4077,14 +4159,15 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 			// Generate environment details to include in the condensed summary
 			const environmentDetails = await getEnvironmentDetails(this, true)
 
-			// Force aggressive truncation by keeping only 75% of the conversation history
+			// C38.01: `force`, because the server says it does not fit whatever we calculate. Condensing
+			// is only tried if the user has it on, and falls back to truncation when it fails.
 			const truncateResult = await manageContext({
 				messages: this.apiConversationHistory,
 				totalTokens: contextTokens || 0,
 				maxTokens,
 				contextWindow,
 				apiHandler: this.api,
-				autoCondenseContext: true,
+				autoCondenseContext,
 				autoCondenseContextPercent: FORCED_CONTEXT_REDUCTION_PERCENT,
 				systemPrompt: await this.getSystemPrompt(),
 				taskId: this.taskId,
@@ -4093,6 +4176,9 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 				metadata,
 				environmentDetails,
 				useAvailableInputForContextPercent,
+				strategy: contextStrategy,
+				truncateKeepPercent,
+				force: true,
 			})
 
 			if (truncateResult.messages !== this.apiConversationHistory) {
@@ -4190,7 +4276,11 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 			autoCondenseContext = true,
 			autoCondenseContextPercent = 100,
 			profileThresholds = {},
+			contextStrategy = DEFAULT_CONTEXT_STRATEGY,
 		} = state ?? {}
+		const truncateKeepPercent = this.getFixedKeepPercent(state)
+		// Truncating is immediate and needs neither the model nor the indicator.
+		const willCondense = autoCondenseContext && contextStrategy === "condense"
 
 		// Get condensing configuration for automatic triggers.
 		const customCondensingPrompt = state?.customSupportPrompts?.CONDENSE
@@ -4254,7 +4344,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 			// Send condenseTaskContextStarted BEFORE manageContext to show in-progress indicator
 			// This notification must be sent here (not earlier) because the early check uses stale token count
 			// (before user message is added to history), which could incorrectly skip showing the indicator
-			if (contextManagementWillRun && autoCondenseContext) {
+			if (contextManagementWillRun && willCondense) {
 				await this.providerRef
 					.deref()
 					?.postMessageToWebview({ type: "condenseTaskContextStarted", text: this.taskId })
@@ -4302,13 +4392,13 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 			// Only generate environment details when context management will actually run.
 			// getEnvironmentDetails(this, true) triggers a recursive workspace listing which
 			// adds overhead - avoid this for the common case where context is below threshold.
-			const contextMgmtEnvironmentDetails = contextManagementWillRun
+			const contextMgmtEnvironmentDetails = contextManagementWillRun && willCondense
 				? await getEnvironmentDetails(this, true)
 				: undefined
 
 			// Get files read by Roo for code folding - only when context management will run
 			const contextMgmtFilesReadByRoo =
-				contextManagementWillRun && autoCondenseContext
+				contextManagementWillRun && willCondense
 					? await this.getFilesReadByRooSafely("attemptApiRequest")
 					: undefined
 
@@ -4332,6 +4422,8 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 					cwd: this.cwd,
 					rooIgnoreController: this.rooIgnoreController,
 					useAvailableInputForContextPercent,
+					strategy: contextStrategy,
+					truncateKeepPercent,
 				})
 				if (truncateResult.messages !== this.apiConversationHistory) {
 					await this.overwriteApiConversationHistory(truncateResult.messages)
@@ -4382,7 +4474,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 				// Notify webview that context management is complete (sets isCondensing = false)
 				// This removes the in-progress spinner and allows the completed result to show
 				// IMPORTANT: Must always be sent to dismiss the spinner, even on error
-				if (contextManagementWillRun && autoCondenseContext) {
+				if (contextManagementWillRun && willCondense) {
 					await this.providerRef
 						.deref()
 						?.postMessageToWebview({ type: "condenseTaskContextResponse", text: this.taskId })

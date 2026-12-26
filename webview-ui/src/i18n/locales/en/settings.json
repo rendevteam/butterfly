@@ -10,6 +10,7 @@
 		"permanent": "permanent"
 	},
 	"common": {
+		"clear": "Clear",
 		"save": "Save",
 		"done": "Done",
 		"cancel": "Cancel",
@@ -368,16 +369,16 @@
 			"reset": "Use VS Code default"
 		},
 		"autoCloseZooOpenedFiles": {
-			"label": "Auto-close files Ren opened",
-			"description": "When enabled, editor tabs that Ren opened transiently for a diff will be closed automatically after the edit is accepted or rejected. Tabs the user already had open before the edit are never auto-closed."
+			"label": "Auto-close files {{agentName}} opened",
+			"description": "When enabled, editor tabs that {{agentName}} opened transiently for a diff will be closed automatically after the edit is accepted or rejected. Tabs the user already had open before the edit are never auto-closed."
 		},
 		"autoCloseZooOpenedFilesAfterUserEdited": {
 			"label": "Auto-close even after user interaction",
-			"description": "When enabled, Ren-opened tabs are closed even if the user clicked or typed inside the file or diff during the edit session. Has no effect when 'Auto-close files Ren opened' is disabled."
+			"description": "When enabled, {{agentName}}-opened tabs are closed even if the user clicked or typed inside the file or diff during the edit session. Has no effect when 'Auto-close files {{agentName}} opened' is disabled."
 		},
 		"autoCloseZooOpenedNewFiles": {
 			"label": "Auto-close newly created files",
-			"description": "When enabled, tabs for files that Ren created (rather than modified) will also be closed automatically after the edit is accepted."
+			"description": "When enabled, tabs for files that {{agentName}} created (rather than modified) will also be closed automatically after the edit is accepted."
 		},
 		"autoOpenFiles": {
 			"label": "Auto-open files in tabs",
@@ -389,7 +390,7 @@
 		}
 	},
 	"prompts": {
-		"description": "Configure support prompts that are used for quick actions like enhancing prompts, explaining code, and fixing issues. These prompts help Ren provide better assistance for common development tasks."
+		"description": "Configure support prompts that are used for quick actions like enhancing prompts, explaining code, and fixing issues. These prompts help {{agentName}} provide better assistance for common development tasks."
 	},
 	"codeIndex": {
 		"title": "Codebase Indexing",
@@ -511,10 +512,10 @@
 		"enabled": "Auto-Approve Enabled",
 		"readOnly": {
 			"label": "Read",
-			"description": "When enabled, Ren will automatically view directory contents and read files without requiring you to click the Approve button.",
+			"description": "When enabled, {{agentName}} will automatically view directory contents and read files without requiring you to click the Approve button.",
 			"outsideWorkspace": {
 				"label": "Include files outside workspace",
-				"description": "Allow Ren to read files outside the current workspace without requiring approval."
+				"description": "Allow {{agentName}} to read files outside the current workspace without requiring approval."
 			}
 		},
 		"write": {
@@ -523,11 +524,11 @@
 			"delayLabel": "Delay after writes to allow diagnostics to detect potential problems",
 			"outsideWorkspace": {
 				"label": "Include files outside workspace",
-				"description": "Allow Ren to create and edit files outside the current workspace without requiring approval."
+				"description": "Allow {{agentName}} to create and edit files outside the current workspace without requiring approval."
 			},
 			"protected": {
 				"label": "Include protected files",
-				"description": "Allow Ren to create and edit protected files (like .rooignore and .rencode/ configuration files) without requiring approval."
+				"description": "Allow {{agentName}} to create and edit protected files (like .rooignore and .rencode/ configuration files) without requiring approval."
 			}
 		},
 		"mcp": {
@@ -838,7 +839,7 @@
 		},
 		"consecutiveMistakeLimit": {
 			"label": "Error & Repetition Limit",
-			"description": "Number of consecutive errors or repeated actions before showing 'Ren is having trouble' dialog. Set to 0 to disable this safety mechanism (it will never trigger).",
+			"description": "Number of consecutive errors or repeated actions before showing '{{agentName}} is having trouble' dialog. Set to 0 to disable this safety mechanism (it will never trigger).",
 			"unlimitedDescription": "Unlimited retries enabled (auto-proceed). The dialog will never appear.",
 			"warning": "⚠️ Setting to 0 allows unlimited retries which may consume significant API usage"
 		},
@@ -875,18 +876,18 @@
 		},
 		"enable": {
 			"label": "Enable automatic checkpoints",
-			"description": "When enabled, Ren will automatically create checkpoints during task execution, making it easy to review changes or revert to earlier states. <0>Learn more</0>"
+			"description": "When enabled, {{agentName}} will automatically create checkpoints during task execution, making it easy to review changes or revert to earlier states. <0>Learn more</0>"
 		}
 	},
 	"notifications": {
 		"sound": {
 			"label": "Enable sound effects",
-			"description": "When enabled, Ren will play sound effects for notifications and events.",
+			"description": "When enabled, {{agentName}} will play sound effects for notifications and events.",
 			"volumeLabel": "Volume"
 		},
 		"tts": {
 			"label": "Enable text-to-speech",
-			"description": "When enabled, Ren will read aloud its responses using text-to-speech.",
+			"description": "When enabled, {{agentName}} will read aloud its responses using text-to-speech.",
 			"speedLabel": "Speed"
 		}
 	},
@@ -913,10 +914,34 @@
 		"remove": "Remove"
 	},
 	"contextManagement": {
+		"strategy": {
+			"label": "When the context is full",
+			"condense": {
+				"name": "Condense: summarize the conversation",
+				"description": "The model summarizes the whole conversation and continues with that summary only. It keeps the general idea, but it takes time and loses details, recent ones included."
+			},
+			"truncate": {
+				"name": "Truncate: keep the most recent part",
+				"description": "Removes the oldest messages and leaves the latest ones intact. It is immediate and does not use the model. The instructions of {{agentName}} and your latest request are always kept."
+			}
+		},
+		"truncateKeep": {
+			"label": "Conversation to keep",
+			"smart": {
+				"name": "Smart: depends on usage",
+				"description": "With low usage it trims little; near the limit it frees more. At 25% usage it keeps {{low}}%; at 50%, {{mid}}%; at 99%, {{high}}%. When truncating automatically it leaves at most half of the threshold, so that it does not happen all the time."
+			},
+			"fixed": {
+				"name": "Fixed percentage",
+				"description": "Always keeps the same share of the conversation, measured in tokens. A high percentage remembers more, but truncates more often."
+			}
+		},
+		"autoTruncate": "Truncate automatically at the threshold",
+		"truncateThreshold": "Truncation threshold",
 		"description": "Control what information is included in the AI's context window, affecting token usage and response quality",
 		"autoCondenseContextPercent": {
 			"label": "Threshold to trigger intelligent context condensing",
-			"description": "When the context window reaches this threshold, Ren will automatically condense it."
+			"description": "When the context window reaches this threshold, {{agentName}} will automatically condense it."
 		},
 		"condensingApiConfiguration": {
 			"label": "API Configuration for Context Condensing",
@@ -932,7 +957,7 @@
 		},
 		"autoCondenseContext": {
 			"name": "Automatically trigger intelligent context condensing",
-			"description": "When enabled, Ren will automatically condense the context when the threshold is reached. When disabled, you can still manually trigger context condensing."
+			"description": "When enabled, {{agentName}} will automatically condense the context when the threshold is reached. When disabled, you can still manually trigger context condensing."
 		},
 		"openTabs": {
 			"label": "Open tabs context limit",
@@ -952,7 +977,7 @@
 		},
 		"maxReadFile": {
 			"label": "File read auto-truncate threshold",
-			"description": "Ren reads this number of lines when the model omits start/end values. If this number is less than the file's total, Ren generates a line number index of code definitions. Special cases: -1 instructs Ren to read the entire file (without indexing), and 0 instructs it to read no lines and provides line indexes only for minimal context. Lower values minimize initial context usage, enabling precise subsequent line-range reads. Explicit start/end requests are not limited by this setting.",
+			"description": "{{agentName}} reads this number of lines when the model omits start/end values. If this number is less than the file's total, {{agentName}} generates a line number index of code definitions. Special cases: -1 instructs {{agentName}} to read the entire file (without indexing), and 0 instructs it to read no lines and provides line indexes only for minimal context. Lower values minimize initial context usage, enabling precise subsequent line-range reads. Explicit start/end requests are not limited by this setting.",
 			"lines": "lines",
 			"always_full_read": "Always read entire file"
 		},
@@ -1040,15 +1065,15 @@
 		},
 		"outputLineLimit": {
 			"label": "Terminal output limit",
-			"description": "Keeps the first and last lines and drops the middle to stay under the limit. Lower to save tokens; raise to give Ren more middle detail. Ren sees a placeholder where the content is skipped.<0>Learn more</0>"
+			"description": "Keeps the first and last lines and drops the middle to stay under the limit. Lower to save tokens; raise to give {{agentName}} more middle detail. {{agentName}} sees a placeholder where the content is skipped.<0>Learn more</0>"
 		},
 		"outputCharacterLimit": {
 			"label": "Terminal character limit",
-			"description": "Overrides the line limit to prevent memory issues by enforcing a hard cap on output size. If exceeded, keeps the beginning and end and shows a placeholder to Ren where content is skipped. <0>Learn more</0>"
+			"description": "Overrides the line limit to prevent memory issues by enforcing a hard cap on output size. If exceeded, keeps the beginning and end and shows a placeholder to {{agentName}} where content is skipped. <0>Learn more</0>"
 		},
 		"outputPreviewSize": {
 			"label": "Command output preview size",
-			"description": "Controls how much command output Ren sees directly. Full output is always saved and accessible when needed.",
+			"description": "Controls how much command output {{agentName}} sees directly. Full output is always saved and accessible when needed.",
 			"options": {
 				"small": "Small (5KB)",
 				"medium": "Medium (10KB)",
@@ -1061,7 +1086,7 @@
 		},
 		"shellIntegrationDisabled": {
 			"label": "Use Inline Terminal (recommended)",
-			"description": "Run commands in the Inline Terminal (chat) to bypass shell profiles/integration for faster, more reliable runs. When disabled Ren uses the VS Code terminal with your shell profile, prompts, and plugins. <0>Learn more</0>"
+			"description": "Run commands in the Inline Terminal (chat) to bypass shell profiles/integration for faster, more reliable runs. When disabled {{agentName}} uses the VS Code terminal with your shell profile, prompts, and plugins. <0>Learn more</0>"
 		},
 		"commandDelay": {
 			"label": "Terminal command delay",
@@ -1105,7 +1130,7 @@
 	"advanced": {
 		"diff": {
 			"label": "Enable editing through diffs",
-			"description": "When enabled, Ren will be able to edit files more quickly and will automatically reject truncated full-file writes",
+			"description": "When enabled, {{agentName}} will be able to edit files more quickly and will automatically reject truncated full-file writes",
 			"strategy": {
 				"label": "Diff strategy",
 				"options": {
@@ -1122,11 +1147,11 @@
 		},
 		"todoList": {
 			"label": "Enable todo list tool",
-			"description": "When enabled, Ren can create and manage todo lists to track task progress. This helps organize complex tasks into manageable steps."
+			"description": "When enabled, {{agentName}} can create and manage todo lists to track task progress. This helps organize complex tasks into manageable steps."
 		},
 		"webSearch": {
 			"label": "Web Search & Fetch",
-			"description": "Enables the web search (search_web) and URL fetch (fetch_url) tools. When disabled, Ren has no access to these tools."
+			"description": "Enables the web search (search_web) and URL fetch (fetch_url) tools. When disabled, {{agentName}} has no access to these tools."
 		}
 	},
 	"experimental": {
@@ -1136,15 +1161,15 @@
 		},
 		"INSERT_BLOCK": {
 			"name": "Use experimental insert content tool",
-			"description": "Enable the experimental insert content tool, allowing Ren to insert content at specific line numbers without needing to create a diff."
+			"description": "Enable the experimental insert content tool, allowing {{agentName}} to insert content at specific line numbers without needing to create a diff."
 		},
 		"CONCURRENT_FILE_READS": {
 			"name": "Enable concurrent file reads",
-			"description": "When enabled, Ren can read multiple files in a single request. When disabled, Ren must read files one at a time. Disabling this can help when working with less capable models or when you want more control over file access."
+			"description": "When enabled, {{agentName}} can read multiple files in a single request. When disabled, {{agentName}} must read files one at a time. Disabling this can help when working with less capable models or when you want more control over file access."
 		},
 		"MULTI_SEARCH_AND_REPLACE": {
 			"name": "Use experimental multi block diff tool",
-			"description": "When enabled, Ren will use multi block diff tool. This will try to update multiple code blocks in the file in one request."
+			"description": "When enabled, {{agentName}} will use multi block diff tool. This will try to update multiple code blocks in the file in one request."
 		},
 		"MARKETPLACE": {
 			"name": "Enable Marketplace",
@@ -1152,7 +1177,7 @@
 		},
 		"PREVENT_FOCUS_DISRUPTION": {
 			"name": "Background editing",
-			"description": "Prevent editor focus disruption when enabled. File edits happen in the background without opening diff views or stealing focus. You can continue working uninterrupted while Ren makes changes. Files can be opened without focus to capture diagnostics or kept closed entirely."
+			"description": "Prevent editor focus disruption when enabled. File edits happen in the background without opening diff views or stealing focus. You can continue working uninterrupted while {{agentName}} makes changes. Files can be opened without focus to capture diagnostics or kept closed entirely."
 		},
 		"ASSISTANT_MESSAGE_PARSER": {
 			"name": "Use new message parser",
@@ -1164,7 +1189,7 @@
 		},
 		"IMAGE_GENERATION": {
 			"name": "Enable AI image generation",
-			"description": "When enabled, Ren can generate images from text prompts using image generation models.",
+			"description": "When enabled, {{agentName}} can generate images from text prompts using image generation models.",
 			"providerLabel": "Provider",
 			"providerDescription": "Select which provider to use for image generation.",
 			"openRouterApiKeyLabel": "OpenRouter API Key",
@@ -1177,11 +1202,11 @@
 		},
 		"RUN_SLASH_COMMAND": {
 			"name": "Enable model-initiated slash commands",
-			"description": "When enabled, Ren can run your slash commands to execute workflows."
+			"description": "When enabled, {{agentName}} can run your slash commands to execute workflows."
 		},
 		"CUSTOM_TOOLS": {
 			"name": "Enable custom tools",
-			"description": "When enabled, Ren can load and use custom TypeScript/JavaScript tools from your project's .rencode/tools directory or ~/.rencode/tools for global tools. Note: these tools will automatically be auto-approved.",
+			"description": "When enabled, {{agentName}} can load and use custom TypeScript/JavaScript tools from your project's .rencode/tools directory or ~/.rencode/tools for global tools. Note: these tools will automatically be auto-approved.",
 			"toolsHeader": "Available Custom Tools",
 			"noTools": "No custom tools loaded. Add .ts or .js files to your project's .rencode/tools directory or ~/.rencode/tools for global tools.",
 			"refreshButton": "Refresh",
@@ -1193,7 +1218,7 @@
 	},
 	"promptCaching": {
 		"label": "Disable prompt caching",
-		"description": "When checked, Ren will not use prompt caching for this model."
+		"description": "When checked, {{agentName}} will not use prompt caching for this model."
 	},
 	"temperature": {
 		"useCustom": "Use custom temperature",

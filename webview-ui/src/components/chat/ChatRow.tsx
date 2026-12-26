@@ -42,7 +42,7 @@ import McpResourceRow from "../mcp/McpResourceRow"
 
 // C24.01 (2026-10-30) + C26.01 (2026-11-03): texto de usuario con chips sutiles
 // para tokens /comando (1 segmento) y rutas absolutas /a/b (2+ segmentos)
-import { CommandMentionText } from "./CommandMentionText"
+import { UserFeedbackText } from "./UserFeedbackText"
 import { CheckpointSaved } from "./checkpoints/CheckpointSaved"
 import { FollowUpSuggest } from "./FollowUpSuggest"
 import { BatchFilePermission } from "./BatchFilePermission"
@@ -51,10 +51,11 @@ import { ProgressIndicator } from "./ProgressIndicator"
 import { Markdown } from "./Markdown"
 import { CommandExecution } from "./CommandExecution"
 // Iteration 8 (2026-07-09): Animated ellipsis for "..." patterns during streaming
+import { WebLink } from "./WebLink"
 import { AnimatedEllipsis } from "./AnimatedEllipsis"
 import { CommandExecutionError } from "./CommandExecutionError"
 import { AutoApprovedRequestLimitWarning } from "./AutoApprovedRequestLimitWarning"
-import { InProgressRow, CondensationResultRow, CondensationErrorRow, TruncationResultRow } from "./context-management"
+import { InProgressRow, CondensationResultRow, CondensationErrorRow, TruncationResultRow, TruncationSkippedRow } from "./context-management"
 import CodebaseSearchResultsDisplay from "./CodebaseSearchResultsDisplay"
 // C4.03 (2026-08-12): Visual search results panel
 import SearchResultsPanel from "./SearchResultsPanel"
@@ -1050,20 +1051,23 @@ export const ChatRowContent = ({
 					</div>
 				)
 			// C6.01 (2026-08-15): fetch_url native tool feedback
-			case "fetchUrl":
+			case "fetchUrl": {
+				// C36.03 (2026-12-25): the address is a link. The marker locates it in the translated text.
+				const [before, after = ""] = t(
+					message.type === "ask" ? "chat:fetchUrl.inProgress" : "chat:fetchUrl.didComplete",
+					{ url: "\u0000" },
+				).split("\u0000")
 				return (
 					<div style={headerStyle}>
 						<Link className="rencode-chatrow-icon" />
-						<AnimatedEllipsis
-							text={
-								message.type === "ask"
-									? t("chat:fetchUrl.inProgress", { url: tool.url })
-									: t("chat:fetchUrl.didComplete", { url: tool.url })
-							}
-							animate={isLast}
-						/>
+						<span>
+							{before}
+							<WebLink url={tool.url ?? ""} className="text-vscode-textLink-foreground" />
+							<AnimatedEllipsis text={after} animate={isLast} />
+						</span>
 					</div>
 				)
+			}
 			default:
 				return null
 		}
@@ -1268,7 +1272,7 @@ export const ChatRowContent = ({
 					// chip sutil SOLO sobre el token /comando (1 segmento) o la ruta absoluta
 					// /a/b (2+ segmentos); el resto = prosa. CommandMentionText segmenta con
 					// commandRegexGlobal + pathRegexGlobal (criterio compartido con el backend).
-					const renderedUserText = <CommandMentionText text={message.text} />
+					const renderedUserText = <UserFeedbackText text={message.text} />
 					return (
 						<div className="group">
 							<div style={headerStyle}>
@@ -1436,7 +1440,8 @@ export const ChatRowContent = ({
 					if (message.contextTruncation) {
 						return <TruncationResultRow data={message.contextTruncation} />
 					}
-					return null
+					// C38.05: truncating would not free any space, so nothing was changed
+					return message.text ? <TruncationSkippedRow text={message.text} /> : null
 				case "codebase_search_result":
 					let parsed: {
 						content: {

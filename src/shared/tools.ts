@@ -399,7 +399,7 @@ export const TOOL_ALIASES: Record<string, ToolName> = {
 } as const
 
 export type DiffResult =
-	| { success: true; content: string; failParts?: DiffResult[] }
+	| { success: true; content: string; notice?: string; failParts?: DiffResult[] }
 	| ({
 			success: false
 			error?: string
@@ -441,4 +441,14 @@ export interface DiffStrategy {
 	): Promise<DiffResult>
 
 	getProgressStatus?(toolUse: ToolUse, result?: any): ToolProgressStatus
+
+	/**
+	 * C36.01 (2026-12-25): result of applying a diff that is still being streamed, for
+	 * preview only. `blocks` counts the blocks reached so far. Undefined when there is
+	 * nothing to show yet.
+	 */
+	applyPartialDiff?(
+		originalContent: string,
+		partialDiff: string,
+	): Promise<{ content: string; blocks: number } | undefined>
 }

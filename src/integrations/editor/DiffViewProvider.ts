@@ -47,6 +47,8 @@ export class DiffViewProvider {
 	private fadedOverlayController?: DecorationController
 	private activeLineController?: DecorationController
 	private streamedLines: string[] = []
+	// C36.01: last line shown by updatePreview(), to know whether the user is following it.
+	private previewLine: number | undefined
 	private preDiagnostics: [vscode.Uri, vscode.Diagnostic[]][] = []
 	private preEditScrollLine: number | undefined
 	// Tracks whether the user activated the target file's editor tab during the
@@ -324,6 +326,62 @@ export class DiffViewProvider {
 			this.fadedOverlayController.clear()
 			this.activeLineController.clear()
 		}
+	}
+
+	/** C36.01 (2026-12-25): the diff view of this file is open, with an edit still being streamed. */
+	hasPreview(relPath: string): boolean {
+		return this.isEditing && this.relPath === relPath && !!this.activeDiffEditor
+	}
+
+	/**
+	 * C36.01 (2026-12-25): shows an intermediate version of the whole file. update() streams a
+	 * file from top to bottom; here only the lines that changed are replaced, wherever they are.
+	 *
+	 * @param reveal scroll to the change even if the user is looking elsewhere (a new block)
+	 */
+	async updatePreview(content: string, reveal: boolean): Promise<void> {
+		const editor = this.activeDiffEditor
+		if (!editor) {
+			throw new Error("User closed text editor, unable to preview file...")
+		}
+
+		const document = editor.document
+		const before = document.getText().split(/\r?\n/)
+		const after = this.stripAllBOMs(content).split(/\r?\n/)
+		const shortest = Math.min(before.length, after.length)
+
+		let suffix = 0
+		while (suffix < shortest && before[before.length - 1 - suffix] === after[after.length - 1 - suffix]) suffix++
+		if (suffix === before.length && suffix === after.length) return
+		// Without common lines at the end, the last line is always part of the range.
+		const limit = suffix > 0 ? shortest - suffix : shortest - 1
+		let prefix = 0
+		while (prefix < limit && before[prefix] === after[prefix]) prefix++
+
+		const changed = after.slice(prefix, after.length - suffix)
+		const edit = new vscode.WorkspaceEdit()
+		if (suffix > 0) {
+			const range = new vscode.Range(prefix, 0, before.length - suffix, 0)
+			edit.replace(document.uri, range, changed.map((line) => `${line}\n`).join(""))
+		} else {
+			const last = before.length - 1
+			edit.replace(document.uri, new vscode.Range(prefix, 0, last, before[last].length), changed.join("\n"))
+		}
+		await vscode.workspace.applyEdit(edit)
+
+		const line = Math.max(prefix, prefix + changed.length - 1)
+		this.fadedOverlayController?.clear()
+		this.activeLineController?.setActiveLine(line)
+
+		const live = this.resolveLiveEditor(editor)
+		const previous = this.previewLine
+		const following =
+			previous === undefined ||
+			live.visibleRanges.some((range) => range.start.line <= previous && previous <= range.end.line)
+		if (reveal || following) {
+			live.revealRange(new vscode.Range(line, 0, line, 0), vscode.TextEditorRevealType.InCenterIfOutsideViewport)
+		}
+		this.previewLine = line
 	}
 
 	async saveChanges(
@@ -1122,6 +1180,7 @@ export class DiffViewProvider {
 		this.fadedOverlayController = undefined
 		this.activeLineController = undefined
 		this.streamedLines = []
+		this.previewLine = undefined
 		this.preDiagnostics = []
 		this.preEditScrollLine = undefined
 		this.diffScrollLine = undefined

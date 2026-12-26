@@ -352,6 +352,7 @@ function sayRow(message: any, ctx: RowContext): Row | null {
 			return note(ts, "🗜", partial ? "Condensando contexto…" : `Contexto condensado${detail}`, { streaming: partial })
 		}
 		case "sliding_window_truncation": {
+			if (!message.contextTruncation && text) return note(ts, "✂️", text)
 			const n = message.contextTruncation?.messagesRemoved
 			return note(ts, "✂️", `Contexto truncado${n ? `: ${plural(n, "mensaje eliminado", "mensajes eliminados")}` : ""}`)
 		}

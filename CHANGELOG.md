@@ -1,5 +1,86 @@
 # CHANGELOG
 
+## [0.0.75] — 25/12/2026
+
+### ✂️ Truncar y condensar a mano (C38)
+
+**C38.03 — Truncar a mano.** Al desplegar el encabezado de la tarea hay un botón de tijeras, a la izquierda del de condensar. Cada uno hace siempre lo suyo, sin importar la opción elegida en Configuración; el aviso de contexto casi lleno y el botón del desglose sí la siguen. Truncar conserva lo que indique «Conversación que se conserva».
+
+**C38.05 — Truncar solo cuando sirve.** En una conversación muy corta, el aviso que recibe el modelo podía pesar más que los mensajes quitados, y el contexto crecía (por ejemplo, de 5855 a 5961 tokens). Ahora la conversación queda igual y se avisa que no hay espacio que liberar. El resultado de truncar se muestra con el ícono de tijeras.
+
+**C38.06 — Los botones explican por qué no están disponibles.** Truncar y condensar a mano quedan en gris mientras se use el 10 % de la ventana de contexto o menos, y también si no habría nada que quitar o que resumir. Al pasar el cursor se muestra el motivo, incluso mientras el agente trabaja. El desglose de contexto sigue la misma regla; antes pedía un 5 %. El modo automático y la curva inteligente no cambian.
+
+**Archivos:** `TaskHeader.tsx`, `LucideIconButton.tsx`, `ContextBreakdownPopover.tsx`, `ChatView.tsx`, `ChatRow.tsx`, `TruncationSkippedRow.tsx` (nuevo), `TruncationResultRow.tsx`, `src/core/context-management/index.ts`, `src/core/task/Task.ts`, `src/core/webview/ClineProvider.ts`, `webviewMessageHandler.ts`, `packages/types/src/context-management.ts`, `packages/types/src/vscode-extension-host.ts`, `src/cli/tui/rows.ts`, textos ES y EN.
+
+### 🔧 Aviso de tarea terminada (C38)
+
+**C38.04 — Butterfly vuelve a avisar cuando una tarea termina.** Al aceptar el resultado, el aviso interno fallaba siempre porque faltaba una importación desde que se quitó la telemetría. De él dependen la asistencia en paralelo, para dar por terminado el trabajo del segundo modelo, Butterfly CLI y las integraciones que usan la API.
+
+**Archivos:** `src/core/tools/AttemptCompletionTool.ts`.
+
+## [0.0.74] — 25/12/2026
+
+### 💬 Elegir una opción y añadir algo más (C37)
+
+**C37.01 — La opción elegida viaja con lo que hayas escrito.** Cuando el agente hace una pregunta, puedes escribir una acotación (o adjuntar imágenes) y pulsar una de sus opciones: recibe las dos cosas juntas. Antes solo se enviaba la opción y el texto quedaba en la caja. Mayús + clic sigue copiando la opción a la caja, y la selección automática por tiempo no envía lo que estés escribiendo.
+
+**C37.02 — Distintivo para la acotación.** En «Has dicho», la etiqueta «Acotación» se muestra como un chip con el color de acento elegido en Personalización.
+
+**C37.03 — El nombre que le diste al agente aparece en toda la interfaz.** Configuración, servidores MCP, indicaciones y avisos decían siempre «Ren»; ahora usan el nombre elegido en Personalización, y cambia al momento. También se corrigieron tildes en los ajustes para abrir y cerrar archivos, y un ajuste de VS Code que todavía decía «Zoo».
+
+**C37.04 — Configuración en espacios angostos.** Cuando la barra lateral muestra solo íconos, ya no aparece el deslizador que los tapaba, y los íconos quedan centrados. Se sigue desplazando con la rueda o el panel táctil.
+
+**C37.05 — El color elegido se ve al momento,** en el asistente inicial y en Configuración → Personalización. Al pulsar un color cambian los botones, los íconos y las selecciones. Si sales sin guardar, vuelve el anterior. También se corrigió que elegir «Azul» no reemplazara a otro color ya guardado.
+
+**C37.06 — Más elementos siguen tu color.** Los botones de los diálogos (como «Descartar cambios»), los interruptores, los íconos y la sección activa de Configuración, el botón de enviar y las barras de avance usan el acento elegido; antes mostraban el azul del tema o un verde fijo. También se corrigieron colores que no se aplicaban en la asistencia en paralelo y en las propuestas de evolución del agente.
+
+**C37.07 — El asistente inicial sugiere OpenAI Compatible,** con la URL base `http://127.0.0.1:8080/v1` ya escrita para servidores locales. Volver atrás en el asistente ya no borra los datos de ese proveedor.
+
+**C37.08 — Botón para vaciar la URL base.** Una pequeña ✕ dentro del campo de OpenAI Compatible lo vacía y deja el cursor listo para escribir, en el asistente y en Configuración.
+
+**C37.09 — Ventana de contexto más fácil de elegir.** En OpenAI Compatible hay accesos rápidos de 16K, 32K, 64K, 128K, 192K, 256K, 512K y 1M debajo del campo; se puede seguir escribiendo cualquier otro valor. El asistente inicial propone 262144. Los perfiles existentes no cambian.
+
+**C37.10 — Formulario más corto.** Las dos opciones de Azure de OpenAI Compatible ya no se muestran, salvo en perfiles que ya las usan.
+
+### 🧠 Truncamiento de contexto (C38)
+
+**C38.01 — Una alternativa a condensar.** En Configuración → Contexto puedes elegir qué hacer cuando el contexto se llena: **condensar** (el modelo resume la conversación, como hasta ahora) o **truncar** (se quitan los mensajes más antiguos y los recientes quedan intactos). Truncar es inmediato, no usa el modelo y permite elegir cuánto conservar, de 10 % a 90 %. Las instrucciones del agente no se tocan y tu última petición se conserva siempre. Los botones de condensar pasan a truncar.
+
+**C38.02 — Truncamiento inteligente.** Es el modo inicial al elegir truncar: decide cuánto conservar según lo lleno que esté el contexto. Con 25 % de uso conserva 83 % de la conversación; con 50 %, 60 %; con 99 %, 33 %. Un contexto más lleno nunca termina con menos memoria que uno más vacío. Al truncar solo, deja como máximo la mitad del umbral y no más de 128K tokens, para que los servidores locales no relean de más. También se puede usar un porcentaje fijo.
+
+**Corregido, también para quien sigue condensando:**
+
+- Si el servidor rechazaba una petición por falta de espacio y la ventana configurada era mayor que la real, no se reducía nada y la tarea fallaba. Ahora se reduce siempre.
+- El truncamiento de respaldo quitaba la mitad de los mensajes sin mirar su tamaño, no tenía efecto después de condensar y podía dejar resultados de herramientas sin su llamada, que los proveedores rechazan.
+- Al reintentar una petición se volvía a truncar cada vez.
+- En ventanas pequeñas se reservaban 8192 tokens para la respuesta, la mitad de una de 16K, y el contexto estaba casi siempre lleno. Ahora la reserva es como máximo el 20 %.
+- Configuración mostraba la condensación automática activada al 100 % cuando en realidad estaba desactivada; al guardar cualquier ajuste, se activaba.
+
+**Archivos:** `src/core/context-management/truncateHistory.ts` (nuevo), `src/core/context-management/index.ts`, `src/core/task/Task.ts`, `src/core/webview/ClineProvider.ts`, `packages/types/src/global-settings.ts`, `packages/core/src/message-utils/consolidateTokenUsage.ts`, `ContextManagementSettings.tsx`, `ContextBreakdownPopover.tsx`, `ContextWarningBanner.tsx`, `TaskHeader.tsx`, `ChatView.tsx`.
+
+### 🔧 Ajustes (C36)
+
+**C36.02 — Un separador de más ya no descarta la edición.** Algunos modelos escriben un `=======` extra justo antes de `>>>>>>> REPLACE`, y por esa línea se perdía el cambio completo. Ahora se ignora y se avisa al modelo. Solo se revisan los diffs que la validación ya rechazaba. Si la línea podría ser contenido (el archivo tiene una igual, o parece el subrayado de un título), se rechaza como antes.
+
+**C36.03 — La dirección que consulta `fetch_url` se abre con un clic,** tanto en la fila completa como en la compacta. Solo se enlazan direcciones `https`.
+
+**Archivos:** `webview-ui/src/components/chat/ChatView.tsx`, `UserFeedbackText.tsx` (nuevo), `WebLink.tsx` (nuevo), `ChatRow.tsx`, `CompactToolRow.tsx`, `src/core/diff/strategies/multi-search-replace.ts`, `src/core/tools/ApplyDiffTool.ts`, `src/shared/tools.ts`, `src/i18n/index.ts`, `webview-ui/src/i18n/TranslationContext.tsx`, `SettingsView.tsx`, `AgentNamingStep.tsx`, `webview-ui/src/utils/accentColor.ts` (nuevo), `WelcomeViewProvider.tsx`, `OpenAICompatible.tsx`, `ContextWindowChips.tsx` (nuevo), `webview-ui/src/index.css`, textos ES y EN.
+
+## [0.0.73] — 25/12/2026
+
+### ✏️ Las ediciones se ven avanzar en el editor (C36)
+
+**C36.01 — `apply_diff` muestra el cambio mientras el modelo lo escribe.**
+
+Antes la vista de diferencias se abría con la edición terminada; solo `write_to_file` mostraba su avance. Ahora se abre al llegar la primera línea nueva y el reemplazo aparece línea por línea, en su lugar del archivo. Con varios bloques, el editor se desplaza a cada uno; si te mueves a otra parte, no te arrastra hasta que empiece el siguiente.
+
+- **El resultado no cambia:** al terminar se aplica la edición completa sobre el archivo original y se pide la aprobación de siempre.
+- **Si la edición falla o llega cortada,** el archivo vuelve a su contenido original.
+- **Autoguardado de VS Code:** aunque guarde el avance en el disco, la edición se calcula sobre el original.
+- **Sin vista de diferencias** (edición sin cambiar el foco y Butterfly CLI): todo sigue igual.
+
+**Archivos:** `src/core/tools/ApplyDiffTool.ts`, `src/core/diff/strategies/multi-search-replace.ts`, `src/integrations/editor/DiffViewProvider.ts`, `src/core/assistant-message/presentAssistantMessage.ts`, `src/shared/tools.ts`.
+
 ## [0.0.72] — 23/12/2026
 
 ### 🦋 Producción y beta: mismo código, dos versiones independientes (C34)

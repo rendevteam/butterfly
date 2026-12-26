@@ -3,7 +3,7 @@ import { Trans } from "react-i18next"
 import { ArrowLeft, Brain } from "lucide-react"
 import { VSCodeCheckbox } from "@vscode/webview-ui-toolkit/react"
 
-import { openRouterDefaultModelId, type ProviderSettings } from "@ren-code/types"
+import { openAiModelInfoSaneDefaults, type ProviderSettings } from "@ren-code/types"
 
 import { useExtensionState } from "@src/context/ExtensionStateContext"
 import { validateApiConfiguration } from "@src/utils/validate"
@@ -17,9 +17,17 @@ import { Tab, TabContent } from "../common/Tab"
 import RooHero from "./RooHero"
 import AgentNamingStep from "./AgentNamingStep"
 
+// C37.07 (2026-12-25): suggested provider. OpenAI Compatible covers local servers and most services;
+// the address is the default one of llama.cpp.
+// The context window is only suggested here (C37.09): openAiModelInfoSaneDefaults is shared with other
+// providers and with saved profiles, where a larger one would overflow their models.
+const SUGGESTED_OPENAI_SETTINGS = {
+	openAiBaseUrl: "http://127.0.0.1:8080/v1",
+	openAiCustomModelInfo: { ...openAiModelInfoSaneDefaults, contextWindow: 262_144 },
+} satisfies ProviderSettings
 const DEFAULT_WELCOME_API_CONFIGURATION: ProviderSettings = {
-	apiProvider: "openrouter",
-	openRouterModelId: openRouterDefaultModelId,
+	apiProvider: "openai",
+	...SUGGESTED_OPENAI_SETTINGS,
 }
 
 const getWelcomeApiConfiguration = (
@@ -34,7 +42,10 @@ const getWelcomeApiConfiguration = (
 
 	const validationError = validateApiConfiguration(apiConfiguration, undefined, undefined, zooCodeIsAuthenticated)
 	if (validationError) {
-		return DEFAULT_WELCOME_API_CONFIGURATION
+		// Going back and forth in the wizard must not erase what was already typed.
+		return apiConfiguration.apiProvider === DEFAULT_WELCOME_API_CONFIGURATION.apiProvider
+			? { ...DEFAULT_WELCOME_API_CONFIGURATION, ...apiConfiguration }
+			: DEFAULT_WELCOME_API_CONFIGURATION
 	}
 
 	return apiConfiguration
@@ -67,11 +78,22 @@ const WelcomeViewProvider = () => {
 
 	const setApiConfigurationFieldForApiOptions = useCallback(
 		<K extends keyof ProviderSettings>(field: K, value: ProviderSettings[K]) => {
+			// Also suggest the values when OpenAI Compatible is chosen from the list, if never set.
+			const { openAiBaseUrl, openAiCustomModelInfo } = effectiveApiConfiguration
+			const suggested: ProviderSettings =
+				field === "apiProvider" && value === "openai"
+					? {
+							openAiBaseUrl: openAiBaseUrl ?? SUGGESTED_OPENAI_SETTINGS.openAiBaseUrl,
+							openAiCustomModelInfo:
+								openAiCustomModelInfo ?? SUGGESTED_OPENAI_SETTINGS.openAiCustomModelInfo,
+						}
+					: {}
 			setWelcomeApiConfiguration((current) => ({
 				...(current ?? effectiveApiConfiguration),
+				...suggested,
 				[field]: value,
 			}))
-			setApiConfiguration({ [field]: value })
+			setApiConfiguration({ ...suggested, [field]: value })
 		},
 		[effectiveApiConfiguration, setApiConfiguration],
 	)

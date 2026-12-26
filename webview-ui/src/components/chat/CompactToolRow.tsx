@@ -20,6 +20,8 @@ import {
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
+import { WebLink } from "./WebLink"
+
 /**
  * Compact single-line rendering for tool messages when `groupByToolCalls` is enabled.
  * Shows icon + tool name + status. Click to expand the full ChatRow.
@@ -126,7 +128,10 @@ const CompactToolRow = memo(({ message, isLast, onToggleExpand }: CompactToolRow
 	return (
 		<div
 			className="flex items-center gap-1.5 py-0.5 px-2 text-xs text-vscode-descriptionForeground cursor-pointer rounded-sm hover:bg-vscode-list-hoverBackground select-none"
-			onClick={() => onToggleExpand(message.ts)}
+			onClick={(event) => {
+				// C36.03: the link opens the page; the rest of the row expands it.
+				if (!(event.target as Element).closest("a")) onToggleExpand(message.ts)
+			}}
 			data-testid="compact-tool-row">
 			<ChevronRight
 				size={10}
@@ -140,9 +145,16 @@ const CompactToolRow = memo(({ message, isLast, onToggleExpand }: CompactToolRow
 				)}
 			/>
 			<span className="font-medium truncate">{label}</span>
-			{contextHint && (
-				<span className="truncate opacity-60 font-mono text-[10px] max-w-[200px]">{contextHint}</span>
-			)}
+			{contextHint &&
+				(toolName === "fetchUrl" && tool?.url ? (
+					<WebLink
+						url={tool.url}
+						className="truncate opacity-60 hover:opacity-100 font-mono text-[10px] max-w-[200px] text-inherit">
+						{contextHint}
+					</WebLink>
+				) : (
+					<span className="truncate opacity-60 font-mono text-[10px] max-w-[200px]">{contextHint}</span>
+				))}
 			{!isStreaming && <Check size={10} className="ml-auto shrink-0 opacity-40" />}
 		</div>
 	)

@@ -108,6 +108,35 @@ export const DEFAULT_CHECKPOINT_TIMEOUT_SECONDS = 15
  */
 export const DEFAULT_AGENT_NAME = "Ren"
 
+/** C38.01 (2026-12-25): what to do when the context is full. */
+export const CONTEXT_STRATEGIES = ["condense", "truncate"] as const
+export type ContextStrategy = (typeof CONTEXT_STRATEGIES)[number]
+export const DEFAULT_CONTEXT_STRATEGY: ContextStrategy = "condense"
+export const DEFAULT_TRUNCATE_KEEP_PERCENT = 50
+/** C38.02: decide how much to keep from the use of the context, or always the same share. */
+export const TRUNCATE_KEEP_MODES = ["smart", "fixed"] as const
+export type TruncateKeepMode = (typeof TRUNCATE_KEEP_MODES)[number]
+export const DEFAULT_TRUNCATE_KEEP_MODE: TruncateKeepMode = "smart"
+
+/**
+ * C38.02 (2026-12-25): share of the conversation to keep, in %, for a given use of the window (0 to 1).
+ *
+ * A sigmoid: with room left it trims little, and close to the limit it frees most of the space
+ * (25% used keeps 83%, 50% keeps 60%, 75% keeps 41%, 99% keeps 33%). The parameters were chosen so
+ * that `use * share` never decreases: a fuller context never ends up with less memory than an emptier
+ * one. A steeper curve breaks that; the tests check it.
+ */
+export function smartKeepPercent(use: number): number {
+	const LEAST = 30
+	const MOST = 100
+	const CENTER = 0.45
+	const STEEPNESS = 5.5
+	const bounded = Math.min(1, Math.max(0, use))
+	return LEAST + (MOST - LEAST) / (1 + Math.exp(STEEPNESS * (bounded - CENTER)))
+}
+export const MIN_TRUNCATE_KEEP_PERCENT = 10
+export const MAX_TRUNCATE_KEEP_PERCENT = 90
+
 /**
  * C19.02 (2026-10-26): Default Lucide icon name for the agent.
  * Replaces the former emoji system. The value is a lowercase Lucide icon
@@ -242,6 +271,11 @@ export const globalSettingsSchema = z.object({
 	allowedMaxCost: z.number().nullish(),
 	autoCondenseContext: z.boolean().optional(),
 	autoCondenseContextPercent: z.number().optional(),
+	/** C38.01 (2026-12-25): summarize the conversation, or keep only its most recent part. */
+	contextStrategy: z.enum(CONTEXT_STRATEGIES).optional(),
+	truncateKeepMode: z.enum(TRUNCATE_KEEP_MODES).optional(),
+	/** C38.01: part of the conversation kept in "fixed" mode, in % of its tokens. */
+	truncateKeepPercent: z.number().min(MIN_TRUNCATE_KEEP_PERCENT).max(MAX_TRUNCATE_KEEP_PERCENT).optional(),
 
 	/**
 	 * C16.01 (2026-10-24): Context Budget Awareness — configuración de notificaciones

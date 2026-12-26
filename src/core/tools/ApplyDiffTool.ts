@@ -20,8 +20,29 @@ interface ApplyDiffParams {
 	diff: string
 }
 
+/** C36.01: progress of the preview of one tool call. */
+interface PreviewState {
+	id: string | undefined
+	/** Complete lines already processed. */
+	seen: string
+	/** Blocks already shown: a new one scrolls the editor to it. */
+	blocks: number
+	/** Do not compute again before this time (see PREVIEW_COST_FACTOR). */
+	notBefore: number
+	disabled: boolean
+}
+
+/**
+ * Locating a block can be slow in large files. Waiting ten times what the last preview took
+ * keeps the extra work around 10% of the streaming time.
+ */
+const PREVIEW_COST_FACTOR = 10
+
 export class ApplyDiffTool extends BaseTool<"apply_diff"> {
 	readonly name = "apply_diff" as const
+
+	// The tool is shared by all tasks (also the parallel assistants): state goes per task.
+	private previews = new WeakMap<Task, PreviewState>()
 
 	async execute(params: ApplyDiffParams, task: Task, callbacks: ToolCallbacks): Promise<void> {
 		const { askApproval, handleError, pushToolResult } = callbacks
@@ -67,7 +88,12 @@ export class ApplyDiffTool extends BaseTool<"apply_diff"> {
 				return
 			}
 
-			const originalContent: string = await fs.readFile(absolutePath, "utf-8")
+			// C36.01: with a preview open, the file on disk may already contain part of it (VS Code
+			// auto save). The original is the one read when the diff view was opened.
+			const hasPreview = task.diffViewProvider.hasPreview(relPath)
+			const originalContent: string =
+				(hasPreview ? task.diffViewProvider.originalContent : undefined) ??
+				(await fs.readFile(absolutePath, "utf-8"))
 
 			// Apply the diff to the original content
 			const diffResult = (await task.diffStrategy?.applyDiff(
@@ -80,6 +106,9 @@ export class ApplyDiffTool extends BaseTool<"apply_diff"> {
 			}
 
 			if (!diffResult.success) {
+				if (hasPreview) {
+					await task.diffViewProvider.revertChanges()
+				}
 				task.consecutiveMistakeCount++
 				const currentCount = (task.consecutiveMistakeCountForApplyDiff.get(relPath) || 0) + 1
 				task.consecutiveMistakeCountForApplyDiff.set(relPath, currentCount)
@@ -184,8 +213,11 @@ export class ApplyDiffTool extends BaseTool<"apply_diff"> {
 			} else {
 				// Original behavior with diff view
 				// Show diff view before asking for approval
-				task.diffViewProvider.editType = "modify"
-				await task.diffViewProvider.open(relPath)
+				// (C36.01: it is already open if the edit was previewed while streaming.)
+				if (!hasPreview) {
+					task.diffViewProvider.editType = "modify"
+					await task.diffViewProvider.open(relPath)
+				}
 				await task.diffViewProvider.update(diffResult.content, true)
 				task.diffViewProvider.scrollToFirstDiff()
 
@@ -245,11 +277,9 @@ export class ApplyDiffTool extends BaseTool<"apply_diff"> {
 					? "\n<notice>Making multiple related changes in a single apply_diff is more efficient. If other changes are needed in this file, please include them as additional SEARCH/REPLACE blocks.</notice>"
 					: ""
 
-			if (partFailHint) {
-				pushToolResult(partFailHint + message + singleBlockNotice)
-			} else {
-				pushToolResult(message + singleBlockNotice)
-			}
+			const formatNotice = diffResult.notice ? `\n<notice>${diffResult.notice}</notice>` : ""
+
+			pushToolResult(partFailHint + message + formatNotice + singleBlockNotice)
 
 			await task.diffViewProvider.reset()
 			this.resetPartialState()
@@ -288,11 +318,77 @@ export class ApplyDiffTool extends BaseTool<"apply_diff"> {
 			toolProgressStatus = task.diffStrategy.getProgressStatus(block)
 		}
 
-		if (toolProgressStatus && Object.keys(toolProgressStatus).length === 0) {
+		if (!toolProgressStatus || Object.keys(toolProgressStatus).length > 0) {
+			await task
+				.ask("tool", JSON.stringify(sharedMessageProps), block.partial, toolProgressStatus)
+				.catch(() => {})
+		}
+
+		if (relPath && diffContent) {
+			await this.preview(task, block.id, relPath, diffContent)
+		}
+	}
+
+	/**
+	 * C36.01 (2026-12-25): shows the edit in the diff view while it is being streamed. It is only
+	 * a preview: execute() applies the complete diff and asks for approval as always.
+	 */
+	private async preview(task: Task, id: string | undefined, relPath: string, diffContent: string): Promise<void> {
+		let state = this.previews.get(task)
+		if (!state || state.id !== id) {
+			state = { id, seen: "", blocks: 0, notBefore: 0, disabled: false }
+			this.previews.set(task, state)
+		}
+
+		const complete = diffContent.slice(0, diffContent.lastIndexOf("\n") + 1)
+		if (state.disabled || complete === state.seen || Date.now() < state.notBefore) {
 			return
 		}
 
-		await task.ask("tool", JSON.stringify(sharedMessageProps), block.partial, toolProgressStatus).catch(() => {})
+		try {
+			const partialDiff = task.api.getModel().id.includes("claude") ? complete : unescapeHtmlEntities(complete)
+			const provider = task.diffViewProvider
+
+			if (!provider.hasPreview(relPath)) {
+				const settings = await task.providerRef.deref()?.getState()
+				const absolutePath = path.resolve(task.cwd, relPath)
+				if (
+					!task.diffStrategy?.applyPartialDiff ||
+					experiments.isEnabled(settings?.experiments ?? {}, EXPERIMENT_IDS.PREVENT_FOCUS_DISRUPTION) ||
+					task.rooIgnoreController?.validateAccess(relPath) === false ||
+					!(await fileExistsAtPath(absolutePath))
+				) {
+					state.disabled = true
+					return
+				}
+				// Do not open the view until there is something to show in it.
+				if (!(await this.computePreview(task, state, await fs.readFile(absolutePath, "utf-8"), partialDiff))) {
+					state.seen = complete
+					return
+				}
+				provider.editType = "modify"
+				await provider.open(relPath)
+			}
+
+			const result = await this.computePreview(task, state, provider.originalContent ?? "", partialDiff)
+			state.seen = complete
+			if (result) {
+				await provider.updatePreview(result.content, result.blocks > state.blocks)
+				state.blocks = result.blocks
+			}
+		} catch (error) {
+			// Without preview the edit still works: execute() opens the view at the end.
+			state.disabled = true
+			throw error
+		}
+	}
+
+	private async computePreview(task: Task, state: PreviewState, originalContent: string, partialDiff: string) {
+		const start = Date.now()
+		const result = await task.diffStrategy?.applyPartialDiff?.(originalContent, partialDiff)
+		const end = Date.now()
+		state.notBefore = end + (end - start) * PREVIEW_COST_FACTOR
+		return result
 	}
 }
 

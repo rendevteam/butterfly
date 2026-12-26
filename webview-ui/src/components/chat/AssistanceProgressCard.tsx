@@ -94,10 +94,10 @@ export const AssistanceProgressCard = memo(({ progress, onControl, onDismiss }: 
 	let accentVar: string
 	if (status === "working") {
 		icon = <Loader2 className="size-4 shrink-0 animate-spin" />
-		accentVar = "var(--rencode-renumint)"
+		accentVar = "var(--rencode-chatrow-accent)"
 	} else if (status === "completed" || status === "captured") {
 		icon = <CheckCircle2 className="size-4 shrink-0" />
-		accentVar = "var(--rencode-renumint)"
+		accentVar = "var(--rencode-chatrow-accent)"
 	} else if (status === "timeout") {
 		icon = <TimerOff className="size-4 shrink-0" />
 		accentVar = "var(--rencode-amber, #d9a441)"
@@ -133,7 +133,7 @@ export const AssistanceProgressCard = memo(({ progress, onControl, onDismiss }: 
 			data-testid={`assistance-progress-card-${jobId}`}
 			className="mx-3 mb-1 overflow-hidden rounded-md"
 			style={{
-				background: "var(--rencode-surface)",
+				background: "var(--rencode-surface-chip-bg)",
 				borderLeft: `2px solid ${accentVar}`,
 			}}>
 			{/* Header row */}
@@ -255,7 +255,7 @@ export const AssistanceProgressCard = memo(({ progress, onControl, onDismiss }: 
 							</div>
 							<div
 								ref={listRef}
-								className="max-h-48 overflow-y-auto rounded bg-[var(--rencode-surface)] py-1 pr-2">
+								className="max-h-48 overflow-y-auto rounded bg-[var(--rencode-surface-chip-bg)] py-1 pr-2">
 								{actionList.map((a, i) => (
 									<div key={i} className="flex items-center gap-1.5 px-2 py-0.5 text-xs">
 										<span className="shrink-0 tabular-nums text-vscode-descriptionForeground">{i + 1}.</span>

@@ -19,6 +19,7 @@ import { Button, StandardTooltip } from "@src/components/ui"
 import { convertHeadersToObject } from "../utils/headers"
 import { inputEventTransform, noTransform } from "../transforms"
 import { ModelPicker } from "../ModelPicker"
+import { ContextWindowChips } from "./ContextWindowChips"
 import { R1FormatSetting } from "../R1FormatSetting"
 import { ThinkingBudget } from "../ThinkingBudget"
 
@@ -44,6 +45,7 @@ export const OpenAICompatible = ({
 	const { t } = useAppTranslation()
 
 	const [azureApiVersionSelected, setAzureApiVersionSelected] = useState(!!apiConfiguration?.azureApiVersion)
+	const [showAzure] = useState(!!apiConfiguration?.openAiUseAzure || !!apiConfiguration?.azureApiVersion)
 
 	const [openAiModels, setOpenAiModels] = useState<Record<string, ModelInfo> | null>(null)
 
@@ -132,6 +134,21 @@ export const OpenAICompatible = ({
 				placeholder={t("settings:placeholders.baseUrl")}
 				className="w-full">
 				<label className="block font-medium mb-1">{t("settings:providers.openAiBaseUrl")}</label>
+				{/* C37.08 (2026-12-25): the welcome wizard suggests an address; this empties it at once. */}
+				{apiConfiguration?.openAiBaseUrl && (
+					<button
+						slot="end"
+						type="button"
+						data-testid="clear-base-url"
+						className="input-icon-button codicon codicon-close flex justify-center items-center h-full bg-transparent border-none p-0 text-vscode-input-foreground"
+						title={t("settings:common.clear")}
+						aria-label={t("settings:common.clear")}
+						onClick={(event) => {
+							setApiConfigurationField("openAiBaseUrl", "")
+							event.currentTarget.closest<HTMLElement>("vscode-text-field")?.focus()
+						}}
+					/>
+				)}
 			</VSCodeTextField>
 			<VSCodeTextField
 				value={apiConfiguration?.openAiApiKey || ""}
@@ -172,32 +189,37 @@ export const OpenAICompatible = ({
 					{t("settings:includeMaxOutputTokensDescription")}
 				</div>
 			</div>
-			<Checkbox
-				checked={apiConfiguration?.openAiUseAzure ?? false}
-				onChange={handleInputChange("openAiUseAzure", noTransform)}>
-				{t("settings:modelInfo.useAzure")}
-			</Checkbox>
-			<div>
-				<Checkbox
-					checked={azureApiVersionSelected}
-					onChange={(checked: boolean) => {
-						setAzureApiVersionSelected(checked)
+			{/* C37.10 (2026-12-25): hidden unless this profile already uses them, so nobody gets stuck. */}
+			{showAzure && (
+				<>
+					<Checkbox
+						checked={apiConfiguration?.openAiUseAzure ?? false}
+						onChange={handleInputChange("openAiUseAzure", noTransform)}>
+						{t("settings:modelInfo.useAzure")}
+					</Checkbox>
+					<div>
+						<Checkbox
+							checked={azureApiVersionSelected}
+							onChange={(checked: boolean) => {
+								setAzureApiVersionSelected(checked)
 
-						if (!checked) {
-							setApiConfigurationField("azureApiVersion", "")
-						}
-					}}>
-					{t("settings:modelInfo.azureApiVersion")}
-				</Checkbox>
-				{azureApiVersionSelected && (
-					<VSCodeTextField
-						value={apiConfiguration?.azureApiVersion || ""}
-						onInput={handleInputChange("azureApiVersion")}
-						placeholder={`Default: ${azureOpenAiDefaultApiVersion}`}
-						className="w-full mt-1"
-					/>
-				)}
-			</div>
+								if (!checked) {
+									setApiConfigurationField("azureApiVersion", "")
+								}
+							}}>
+							{t("settings:modelInfo.azureApiVersion")}
+						</Checkbox>
+						{azureApiVersionSelected && (
+							<VSCodeTextField
+								value={apiConfiguration?.azureApiVersion || ""}
+								onInput={handleInputChange("azureApiVersion")}
+								placeholder={`Default: ${azureOpenAiDefaultApiVersion}`}
+								className="w-full mt-1"
+							/>
+						)}
+					</div>
+				</>
+			)}
 
 			{/* Custom Headers UI */}
 			<div className="mb-4">
@@ -354,6 +376,18 @@ export const OpenAICompatible = ({
 							{t("settings:providers.customModel.contextWindow.label")}
 						</label>
 					</VSCodeTextField>
+					<ContextWindowChips
+						value={
+							apiConfiguration?.openAiCustomModelInfo?.contextWindow ??
+							openAiModelInfoSaneDefaults.contextWindow
+						}
+						onSelect={(contextWindow) =>
+							setApiConfigurationField("openAiCustomModelInfo", {
+								...(apiConfiguration?.openAiCustomModelInfo || openAiModelInfoSaneDefaults),
+								contextWindow,
+							})
+						}
+					/>
 					<div className="text-sm text-vscode-descriptionForeground">
 						{t("settings:providers.customModel.contextWindow.description")}
 					</div>

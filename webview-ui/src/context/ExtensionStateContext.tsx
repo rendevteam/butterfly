@@ -30,6 +30,7 @@ import { CustomSupportPrompts } from "@roo/support-prompt"
 import { experimentDefault } from "@roo/experiments"
 
 import { vscode } from "@src/utils/vscode"
+import { applyAccentColor } from "@src/utils/accentColor"
 import { convertTextMateToHljs } from "@src/utils/textMateToHljs"
 // C27.01 (2026-11-11): Modo Lite — catálogo exhaustivo + registro de secciones
 import { sectionNames, SECTION_ADVANCED_CATALOG } from "@src/components/settings/sectionCatalog"
@@ -268,8 +269,8 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 		publicSharingEnabled: false,
 		organizationAllowList: ORGANIZATION_ALLOW_ALL,
 		organizationSettingsVersion: -1,
-		autoCondenseContext: true,
-		autoCondenseContextPercent: 100,
+		autoCondenseContext: false,
+		autoCondenseContextPercent: 95,
 		profileThresholds: {},
 		codebaseIndexConfig: {
 			codebaseIndexEnabled: true,
@@ -531,13 +532,7 @@ export const ExtensionStateContextProvider: React.FC<{ children: React.ReactNode
 	// light/dark variant. When unset/null, the attribute is removed so the
 	// default (navy) from :root applies.
 	useEffect(() => {
-		const root = document.documentElement
-		const color = state.agentColor
-		if (color && color !== "navy") {
-			root.setAttribute("data-border-color", color)
-		} else {
-			root.removeAttribute("data-border-color")
-		}
+		applyAccentColor(state.agentColor)
 	}, [state.agentColor])
 
 	// C21.02 (2026-11-02): Apply the motion preset as a data attribute on <html>.

@@ -75,7 +75,7 @@ describe("mensajes del motor", () => {
 			const row = say(kind, payload)
 			// Prosa y salida de comandos: el texto es del modelo o del comando, tal cual.
 			if (!row || ["text", "reasoning", "completion_result", "command", "command_output", "error", "mistake_limit_reached"].includes(kind)) continue
-			if (["diff_error", "rooignore_error", "condense_context_error", "subtask_result", "mcp_server_response", "api_req_retry_delayed"].includes(kind)) continue
+			if (["diff_error", "rooignore_error", "condense_context_error", "sliding_window_truncation", "subtask_result", "mcp_server_response", "api_req_retry_delayed"].includes(kind)) continue
 			expect(row.title + (row.body ?? ""), kind).not.toMatch(/[{}]|[a-z]_[a-z]/)
 		}
 		for (const ask of clineAsks) {

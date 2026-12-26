@@ -126,7 +126,7 @@ export const PersonalizationSettings = ({
 									onClick={() => handleIconSelect(iconName)}
 									className={`cursor-pointer rounded-md p-2 transition-colors border ${
 										effectiveIcon === iconName
-											? "border-[var(--rencode-color-ren)] bg-[var(--vscode-button-background)]/20"
+											? "border-[var(--rencode-chatrow-accent)] bg-[var(--vscode-button-background)]/20"
 											: "border-transparent hover:bg-[var(--vscode-button-background)]/20"
 									}`}>
 									<AgentIcon name={iconName} className="size-5" />
@@ -150,7 +150,7 @@ export const PersonalizationSettings = ({
 										onClick={() => handleColorSelect(color)}
 										className={`cursor-pointer flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs transition-colors border ${
 											isSelected
-												? "border-[var(--rencode-color-ren)] bg-[var(--vscode-button-background)]/20"
+												? "border-[var(--rencode-chatrow-accent)] bg-[var(--vscode-button-background)]/20"
 												: "border-transparent hover:bg-[var(--vscode-button-background)]/20"
 										}`}>
 										<span
@@ -180,7 +180,7 @@ export const PersonalizationSettings = ({
 										onClick={() => handleMotionSelect(preset)}
 										className={`cursor-pointer flex flex-col items-start gap-0.5 rounded-md px-3 py-2 text-xs transition-colors border ${
 											isSelected
-												? "border-[var(--rencode-color-ren)] bg-[var(--vscode-button-background)]/20"
+												? "border-[var(--rencode-chatrow-accent)] bg-[var(--vscode-button-background)]/20"
 												: "border-transparent hover:bg-[var(--vscode-button-background)]/20"
 										}`}>
 										<span className="font-semibold">{t(labelKey)}</span>

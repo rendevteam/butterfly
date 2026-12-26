@@ -1,433 +1,240 @@
-import { describe, it, expect, beforeEach } from "vitest"
-import { truncateConversation } from "../index"
-import { getEffectiveApiHistory, cleanupAfterTruncation } from "../../condense"
-import { ApiMessage } from "../../task-persistence/apiMessages"
+import type { ApiMessage } from "../../task-persistence/apiMessages"
+import { cleanupAfterTruncation, getEffectiveApiHistory } from "../../condense"
+import { getContextActions, manageContext, truncateContext } from "../index"
+import { truncateHistory } from "../truncateHistory"
 
-describe("Non-Destructive Sliding Window Truncation", () => {
-	let messages: ApiMessage[]
+type Block = { type: string; id?: string; tool_use_id?: string; text?: string; content?: unknown }
+
+/** One step of the agent: a tool call and its result. */
+const step = (n: number, result = `result ${n}`): ApiMessage[] => [
+	{ role: "assistant", ts: n * 10, content: [{ type: "tool_use", id: `t${n}`, name: "read_file", input: {} }] },
+	{ role: "user", ts: n * 10 + 1, content: [{ type: "tool_result", tool_use_id: `t${n}`, content: result }] },
+]
+const steps = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => step(from + i)).flat()
+const request = (text: string, ts = 1): ApiMessage => ({
+	role: "user",
+	ts,
+	content: [{ type: "text", text: `<user_message>\n${text}\n</user_message>` }],
+})
+const blocks = (history: ApiMessage[]) =>
+	history.flatMap((message) => (Array.isArray(message.content) ? (message.content as Block[]) : []))
+const orphans = (history: ApiMessage[]) => {
+	const calls = new Set(blocks(history).flatMap((block) => (block.type === "tool_use" ? [block.id] : [])))
+	return blocks(history).filter((block) => block.type === "tool_result" && !calls.has(block.tool_use_id))
+}
+const one = (messages: ApiMessage[]) => messages.map(() => 1)
+
+describe("truncateHistory", () => {
+	it("keeps the most recent messages, after a notice from the user role", () => {
+		const messages = [request("task"), ...steps(1, 10)]
+		const result = truncateHistory(messages, one(messages), 6)
+		const sent = getEffectiveApiHistory(result.messages)
+		expect(sent).toHaveLength(7)
+		expect(sent[0]).toMatchObject({ role: "user", isTruncationMarker: true })
+		expect(sent.slice(1)).toEqual(steps(8, 10))
+		expect(result.messagesRemoved).toBe(15)
+		expect(messages.every((message) => !message.truncationParent)).toBe(true)
+	})
+
+	it("measures by size, not by number of messages", () => {
+		const messages = [request("task"), ...steps(1, 4)]
+		const tokens = one(messages)
+		tokens[2] = 1000
+		expect(getEffectiveApiHistory(truncateHistory(messages, tokens, 500).messages)).toHaveLength(1 + 6)
+	})
+
+	it("never sends a tool result without its call, whatever the cut", () => {
+		const notice: ApiMessage = { role: "user", ts: 12, content: "<sysmsg>budget</sysmsg>", isContextStatus: true }
+		const messages = [request("task"), ...step(1), notice, ...step(2), notice, notice, ...steps(3, 8)]
+		for (let keep = 0; keep <= messages.length; keep++) {
+			const result = truncateHistory(messages, one(messages), keep)
+			const sent = getEffectiveApiHistory(result.messages)
+			expect(orphans(sent)).toEqual([])
+			expect(sent.at(-1)).toEqual(messages.at(-1))
+			expect(sent[0].role).toBe("user")
+		}
+	})
+
+	it("keeps the last exchange even if it is larger than allowed", () => {
+		const messages = [request("task"), ...steps(1, 3)]
+		expect(getEffectiveApiHistory(truncateHistory(messages, messages.map(() => 900), 10).messages).slice(1)).toEqual(step(3))
+	})
+
+	it("does not separate an answer from its reasoning", () => {
+		const reasoning = { type: "reasoning", role: "assistant", encrypted_content: "x", ts: 29 } as unknown as ApiMessage
+		const messages = [request("task"), ...steps(1, 2), reasoning, ...steps(3, 5)]
+		const sent = getEffectiveApiHistory(truncateHistory(messages, one(messages), 6).messages)
+		expect(sent[1]).not.toEqual(step(3)[0])
+	})
+
+	describe("latest request of the user", () => {
+		const marker = (messages: ApiMessage[]) =>
+			String(truncateHistory(messages, one(messages), 4).messages.find((m) => m.isTruncationMarker)?.content)
+
+		it("is repeated when it was removed, also if it was an answer to the agent", () => {
+			const answer = step(3, "<user_message>\nonly the CSS files\n</user_message>")
+			const messages = [request("first task"), ...steps(1, 2), ...answer, ...steps(4, 9)]
+			expect(marker(messages)).toContain("<user_message>\nonly the CSS files\n</user_message>")
+			expect(marker(messages)).not.toContain("first task")
+		})
+
+		it("is not repeated when it is still there", () => {
+			const answer = step(9, "<user_message>\nonly the CSS files\n</user_message>")
+			expect(marker([request("first task"), ...steps(1, 8), ...answer])).not.toContain("<user_message>")
+		})
+	})
+
+	it("works after condensing: the summary is removed and what is sent really shrinks", () => {
+		const condensed = [request("task"), ...steps(1, 20)].map((message) => ({ ...message, condenseParent: "c" }))
+		const summary: ApiMessage = { role: "user", ts: 900, content: "summary", isSummary: true, condenseId: "c" }
+		const messages = [...condensed, summary, ...steps(100, 109)]
+		const result = truncateHistory(messages, one(messages), 10)
+		expect(getEffectiveApiHistory(result.messages).slice(1)).toEqual(steps(105, 109))
+	})
+
+	it("can be repeated, leaving a single notice", () => {
+		const messages = [request("task"), ...steps(1, 10)]
+		const first = truncateHistory(messages, one(messages), 10).messages
+		const longer = [...first, ...steps(11, 15)]
+		const sent = getEffectiveApiHistory(truncateHistory(longer, one(longer), 8).messages)
+		expect(sent.filter((message) => message.isTruncationMarker)).toHaveLength(1)
+		expect(sent.slice(1)).toEqual(steps(12, 15))
+		expect(String(sent[0].content)).toContain("task")
+	})
+
+	it("brings everything back when the marker is removed by a rewind", () => {
+		const messages = [request("task"), ...steps(1, 10)]
+		const result = truncateHistory(messages, one(messages), 6)
+		const rewound = cleanupAfterTruncation(result.messages.filter((message) => !message.isTruncationMarker))
+		expect(rewound).toEqual(messages)
+	})
+
+	it("does nothing when everything fits", () => {
+		const messages = [request("task"), ...steps(1, 2)]
+		const result = truncateHistory(messages, one(messages), 100)
+		expect(result.messages).toBe(messages)
+		expect(result.messagesRemoved).toBe(0)
+	})
+})
+
+describe("manageContext with truncation", () => {
+	const createMessage = vi.fn()
+	const apiHandler: any = {
+		createMessage,
+		countTokens: async (content: unknown[]) =>
+			content.reduce<number>((sum, block) => sum + Math.ceil(JSON.stringify(block).length / 4), 0),
+		getModel: () => ({ id: "local", info: {} }),
+	}
+	const messages = [request("task"), ...Array.from({ length: 40 }, (_, i) => step(i + 1, "x".repeat(2000))).flat()]
+	const run = (options: object) =>
+		manageContext({
+			messages,
+			totalTokens: 20_000,
+			contextWindow: 100_000,
+			maxTokens: 8_000,
+			apiHandler,
+			autoCondenseContext: true,
+			autoCondenseContextPercent: 75,
+			systemPrompt: "system prompt",
+			taskId: "t",
+			profileThresholds: {},
+			currentProfileId: "default",
+			strategy: "truncate",
+			...options,
+		})
 
 	beforeEach(() => {
-		// Initialize TelemetryService for tests
-
-		// Create a sample conversation with 11 messages (1 initial + 10 conversation messages)
-		messages = [
-			{ role: "user", content: "Initial task", ts: 1000 },
-			{ role: "assistant", content: "Response 1", ts: 1100 },
-			{ role: "user", content: "Message 2", ts: 1200 },
-			{ role: "assistant", content: "Response 2", ts: 1300 },
-			{ role: "user", content: "Message 3", ts: 1400 },
-			{ role: "assistant", content: "Response 3", ts: 1500 },
-			{ role: "user", content: "Message 4", ts: 1600 },
-			{ role: "assistant", content: "Response 4", ts: 1700 },
-			{ role: "user", content: "Message 5", ts: 1800 },
-			{ role: "assistant", content: "Response 5", ts: 1900 },
-			{ role: "user", content: "Message 6", ts: 2000 },
-		]
+		createMessage.mockReset()
 	})
 
-	describe("truncateConversation()", () => {
-		it("should tag messages with truncationParent instead of deleting", () => {
-			const result = truncateConversation(messages, 0.5, "test-task-id")
+	it("keeps the requested share at the threshold, without calling the model", async () => {
+		const result = await run({ totalTokens: 78_000, truncateKeepPercent: 30 })
+		expect(createMessage).not.toHaveBeenCalled()
+		expect(result.newContextTokensAfterTruncation! / result.prevContextTokens).toBeGreaterThan(0.24)
+		expect(result.newContextTokensAfterTruncation! / result.prevContextTokens).toBeLessThan(0.32)
+	})
 
-			// All messages should still be present plus the truncation marker
-			expect(result.messages.length).toBe(messages.length + 1) // +1 for truncation marker
+	describe("smart share", () => {
+		const kept = async (threshold: number, options = {}) => {
+			const totalTokens = threshold * 1000
+			const result = await run({ totalTokens, autoCondenseContextPercent: threshold, ...options })
+			return result.newContextTokensAfterTruncation! / result.prevContextTokens
+		}
 
-			// Calculate expected messages to remove: floor((11-1) * 0.5) = 5, rounded to even = 4
-			const expectedMessagesToRemove = 4
-
-			// Find which messages have truncationParent set
-			const taggedMessages = result.messages.filter((msg) => msg.truncationParent)
-			expect(taggedMessages.length).toBe(expectedMessagesToRemove)
-
-			// All tagged messages should point to the truncationId
-			for (const msg of taggedMessages) {
-				expect(msg.truncationParent).toBe(result.truncationId)
+		it("follows the curve near the limit and never leaves more than half of the threshold", async () => {
+			expect(await kept(80)).toBeLessThan(0.42)
+			for (const threshold of [25, 40, 50, 60]) {
+				expect(await kept(threshold)).toBeLessThanOrEqual(0.51)
 			}
-
-			// First message should not be tagged
-			expect(result.messages[0].truncationParent).toBeUndefined()
-
-			// Marker should not have truncationParent
-			const marker = result.messages.find((msg) => msg.isTruncationMarker)
-			expect(marker?.truncationParent).toBeUndefined()
 		})
 
-		it("should insert truncation marker with truncationId", () => {
-			const result = truncateConversation(messages, 0.5, "test-task-id")
-
-			// Truncation marker should be at the boundary (after truncated messages)
-			// With 4 messages truncated (indices 1-4), marker should be at index 5
-			const marker = result.messages.find((msg) => msg.isTruncationMarker)
-			expect(marker).toBeDefined()
-			expect(marker!.isTruncationMarker).toBe(true)
-			expect(marker!.truncationId).toBeDefined()
-			expect(marker!.truncationId).toBe(result.truncationId)
-			expect(marker!.role).toBe("user")
-			expect(marker!.content).toContain("Sliding window truncation")
+		it("does not keep more than 128K tokens in huge windows", async () => {
+			const huge = { contextWindow: 1_000_000, totalTokens: 850_000, autoCondenseContextPercent: 80 }
+			expect((await run(huge)).newContextTokensAfterTruncation).toBeLessThanOrEqual(129_000)
 		})
 
-		it("should return truncationId and messagesRemoved", () => {
-			const result = truncateConversation(messages, 0.5, "test-task-id")
-
-			expect(result.truncationId).toBeDefined()
-			expect(typeof result.truncationId).toBe("string")
-			expect(result.messagesRemoved).toBe(4) // floor((11-1) * 0.5) rounded to even
+		it("lets small windows be used: the space for the answer is at most 20%", async () => {
+			const small = { contextWindow: 16_384, maxTokens: -1, autoCondenseContext: false }
+			expect((await run({ ...small, totalTokens: 9_500 })).messages).toBe(messages)
+			expect((await run({ ...small, totalTokens: 11_500 })).messagesRemoved).toBeGreaterThan(0)
 		})
 
-		it("should round messagesToRemove to an even number", () => {
-			// Test with 12 messages (1 initial + 11 conversation)
-			const manyMessages: ApiMessage[] = [
-				{ role: "user", content: "Initial", ts: 1000 },
-				...Array.from({ length: 11 }, (_, i) => ({
-					role: (i % 2 === 0 ? "assistant" : "user") as "assistant" | "user",
-					content: `Message ${i + 1}`,
-					ts: 1100 + i * 100,
-				})),
-			]
-
-			// fracToRemove=0.5 -> rawMessagesToRemove = floor(11 * 0.5) = 5
-			// messagesToRemove = 5 - (5 % 2) = 4 (rounded down to even)
-			const result = truncateConversation(manyMessages, 0.5, "test-task-id")
-			expect(result.messagesRemoved).toBe(4)
+		it("considers it full when the server says so", async () => {
+			expect(await kept(25, { force: true })).toBeLessThan(0.4)
 		})
 	})
 
-	describe("getEffectiveApiHistory()", () => {
-		it("should filter out truncated messages when truncation marker exists", () => {
-			const truncationResult = truncateConversation(messages, 0.5, "test-task-id")
-			const effective = getEffectiveApiHistory(truncationResult.messages)
-
-			// Should exclude 4 truncated messages but keep the first message and truncation marker
-			// Original: 11 messages
-			// After truncation: 11 + 1 marker = 12
-			// Effective: 11 - 4 (hidden) + 1 (marker) = 8
-			expect(effective.length).toBe(8)
-
-			// First message should be present
-			expect(effective[0].content).toBe("Initial task")
-
-			// Truncation marker should be present
-			expect(effective[1].isTruncationMarker).toBe(true)
-
-			// Messages with truncationParent should be filtered out
-			for (const msg of effective) {
-				if (msg.truncationParent) {
-					throw new Error("Message with truncationParent should be filtered out")
-				}
-			}
-		})
-
-		it("should include truncated messages when truncation marker is removed", () => {
-			const truncationResult = truncateConversation(messages, 0.5, "test-task-id")
-
-			// Remove the truncation marker (simulate rewind past truncation)
-			const messagesWithoutMarker = truncationResult.messages.filter((msg) => !msg.isTruncationMarker)
-
-			const effective = getEffectiveApiHistory(messagesWithoutMarker)
-
-			// All messages should be visible now
-			expect(effective.length).toBe(messages.length)
-
-			// Verify first and last messages are present
-			expect(effective[0].content).toBe("Initial task")
-			expect(effective[effective.length - 1].content).toBe("Message 6")
-		})
-
-		it("should handle both condenseParent and truncationParent filtering", () => {
-			// Create a scenario with both condensing and truncation
-			const messagesWithCondense: ApiMessage[] = [
-				{ role: "user", content: "Initial", ts: 1000 },
-				{ role: "assistant", content: "Msg 1", ts: 1100, condenseParent: "condense-1" },
-				{ role: "user", content: "Msg 2", ts: 1200, condenseParent: "condense-1" },
-				{
-					role: "assistant",
-					content: "Summary 1",
-					ts: 1250,
-					isSummary: true,
-					condenseId: "condense-1",
-				},
-				{ role: "user", content: "Msg 3", ts: 1300 },
-				{ role: "assistant", content: "Msg 4", ts: 1400 },
-			]
-
-			const truncationResult = truncateConversation(messagesWithCondense, 0.5, "test-task-id")
-			const effective = getEffectiveApiHistory(truncationResult.messages)
-
-			// Should filter both condensed messages and truncated messages
-			// Messages with condenseParent="condense-1" should be filtered (summary exists)
-			// Messages with truncationParent should be filtered (marker exists)
-			const hasCondensedMessage = effective.some((msg) => msg.condenseParent === "condense-1")
-			const hasTruncatedMessage = effective.some((msg) => msg.truncationParent)
-
-			expect(hasCondensedMessage).toBe(false)
-			expect(hasTruncatedMessage).toBe(false)
-		})
+	it("does not touch the conversation below the threshold", async () => {
+		expect((await run({})).messages).toBe(messages)
 	})
 
-	describe("cleanupAfterTruncation()", () => {
-		it("should clear orphaned truncationParent tags when marker is deleted", () => {
-			const truncationResult = truncateConversation(messages, 0.5, "test-task-id")
-
-			// Remove the truncation marker (simulate rewind)
-			const messagesWithoutMarker = truncationResult.messages.filter((msg) => !msg.isTruncationMarker)
-
-			const cleaned = cleanupAfterTruncation(messagesWithoutMarker)
-
-			// All truncationParent tags should be cleared
-			for (const msg of cleaned) {
-				expect(msg.truncationParent).toBeUndefined()
-			}
-		})
-
-		it("should preserve truncationParent tags when marker still exists", () => {
-			const truncationResult = truncateConversation(messages, 0.5, "test-task-id")
-
-			const cleaned = cleanupAfterTruncation(truncationResult.messages)
-
-			// truncationParent tags should be preserved (marker still exists)
-			const taggedMessages = cleaned.filter((msg) => msg.truncationParent)
-			expect(taggedMessages.length).toBeGreaterThan(0)
-
-			// All tagged messages should point to the existing marker
-			for (const msg of taggedMessages) {
-				expect(msg.truncationParent).toBe(truncationResult.truncationId)
-			}
-		})
-
-		it("should handle both condenseParent and truncationParent cleanup", () => {
-			const messagesWithBoth: ApiMessage[] = [
-				{ role: "user", content: "Initial", ts: 1000 },
-				{ role: "assistant", content: "Msg 1", ts: 1100, condenseParent: "orphan-condense" },
-				{ role: "user", content: "Msg 2", ts: 1200, truncationParent: "orphan-truncation" },
-				{ role: "assistant", content: "Msg 3", ts: 1300 },
-			]
-
-			const cleaned = cleanupAfterTruncation(messagesWithBoth)
-
-			// Both orphaned parent references should be cleared
-			expect(cleaned[1].condenseParent).toBeUndefined()
-			expect(cleaned[2].truncationParent).toBeUndefined()
-		})
-
-		it("should preserve valid parent references", () => {
-			const messagesWithValidParents: ApiMessage[] = [
-				{ role: "user", content: "Initial", ts: 1000 },
-				{ role: "assistant", content: "Msg 1", ts: 1100, condenseParent: "valid-condense" },
-				{
-					role: "assistant",
-					content: "Summary",
-					ts: 1150,
-					isSummary: true,
-					condenseId: "valid-condense",
-				},
-				{ role: "user", content: "Msg 2", ts: 1200, truncationParent: "valid-truncation" },
-				{
-					role: "assistant",
-					content: "Truncation marker",
-					ts: 1250,
-					isTruncationMarker: true,
-					truncationId: "valid-truncation",
-				},
-			]
-
-			const cleaned = cleanupAfterTruncation(messagesWithValidParents)
-
-			// Valid parent references should be preserved
-			expect(cleaned[1].condenseParent).toBe("valid-condense")
-			expect(cleaned[3].truncationParent).toBe("valid-truncation")
-		})
+	it("ends below the threshold even if asked to keep almost everything", async () => {
+		const result = await run({ totalTokens: 78_000, truncateKeepPercent: 90 })
+		expect(result.newContextTokensAfterTruncation).toBeLessThan(75_000)
 	})
 
-	describe("Rewind past truncation integration", () => {
-		it("should restore hidden messages when rewinding past truncation point", () => {
-			// Step 1: Perform truncation
-			const truncationResult = truncateConversation(messages, 0.5, "test-task-id")
-
-			// Step 2: Verify messages are hidden initially
-			const effectiveBeforeRewind = getEffectiveApiHistory(truncationResult.messages)
-			expect(effectiveBeforeRewind.length).toBeLessThan(messages.length)
-
-			// Step 3: Simulate rewind by removing truncation marker and subsequent messages
-			// In practice this would be done via removeMessagesThisAndSubsequent
-			const markerIndex = truncationResult.messages.findIndex((msg) => msg.isTruncationMarker)
-			const messagesAfterRewind = truncationResult.messages.slice(0, markerIndex)
-
-			// Step 4: Clean up orphaned parent references
-			const cleanedAfterRewind = cleanupAfterTruncation(messagesAfterRewind)
-
-			// Step 5: Get effective history after cleanup
-			const effectiveAfterRewind = getEffectiveApiHistory(cleanedAfterRewind)
-
-			// All original messages before the marker should be restored
-			expect(effectiveAfterRewind.length).toBe(markerIndex)
-
-			// No messages should have truncationParent
-			for (const msg of effectiveAfterRewind) {
-				expect(msg.truncationParent).toBeUndefined()
-			}
-		})
-
-		it("should handle multiple truncations correctly", () => {
-			// Step 1: First truncation
-			const firstTruncation = truncateConversation(messages, 0.5, "task-1")
-
-			// Step 2: Get effective history and simulate more messages being added
-			const effectiveAfterFirst = getEffectiveApiHistory(firstTruncation.messages)
-			const moreMessages: ApiMessage[] = [
-				...firstTruncation.messages,
-				{ role: "user", content: "New message 1", ts: 3000 },
-				{ role: "assistant", content: "New response 1", ts: 3100 },
-				{ role: "user", content: "New message 2", ts: 3200 },
-				{ role: "assistant", content: "New response 2", ts: 3300 },
-			]
-
-			// Step 3: Second truncation
-			const secondTruncation = truncateConversation(moreMessages, 0.5, "task-1")
-
-			// Step 4: Get effective history after second truncation
-			const effectiveAfterSecond = getEffectiveApiHistory(secondTruncation.messages)
-
-			// Should have messages hidden by both truncations filtered out
-			const firstMarker = secondTruncation.messages.find(
-				(msg) => msg.isTruncationMarker && msg.truncationId === firstTruncation.truncationId,
-			)
-			const secondMarker = secondTruncation.messages.find(
-				(msg) => msg.isTruncationMarker && msg.truncationId === secondTruncation.truncationId,
-			)
-
-			expect(firstMarker).toBeDefined()
-			expect(secondMarker).toBeDefined()
-
-			// Messages tagged with either truncationId should be filtered
-			for (const msg of effectiveAfterSecond) {
-				if (msg.truncationParent === firstTruncation.truncationId) {
-					throw new Error("First truncation messages should be filtered")
-				}
-				if (msg.truncationParent === secondTruncation.truncationId) {
-					throw new Error("Second truncation messages should be filtered")
-				}
-			}
-		})
-
-		it("should handle rewinding when second truncation affects first truncation marker", () => {
-			// Step 1: First truncation
-			const firstTruncation = truncateConversation(messages, 0.5, "task-1")
-
-			// Step 2: Add more messages AFTER getting effective history
-			// This simulates real usage where we only send effective messages to API
-			const effectiveAfterFirst = getEffectiveApiHistory(firstTruncation.messages)
-			const moreMessages: ApiMessage[] = [
-				...firstTruncation.messages, // Keep full history with tagged messages
-				{ role: "user", content: "New message 1", ts: 3000 },
-				{ role: "assistant", content: "New response 1", ts: 3100 },
-				{ role: "user", content: "New message 2", ts: 3200 },
-				{ role: "assistant", content: "New response 2", ts: 3300 },
-			]
-
-			// Step 3: Second truncation - this will tag some messages including possibly the first marker
-			const secondTruncation = truncateConversation(moreMessages, 0.5, "task-1")
-
-			// Step 4: Simulate rewind past second truncation marker
-			const secondMarkerIndex = secondTruncation.messages.findIndex(
-				(msg) => msg.isTruncationMarker && msg.truncationId === secondTruncation.truncationId,
-			)
-			const afterSecondRewind = secondTruncation.messages.slice(0, secondMarkerIndex)
-
-			// Step 5: Clean up orphaned references
-			const cleaned = cleanupAfterTruncation(afterSecondRewind)
-
-			// Step 6: Get effective history
-			const effective = getEffectiveApiHistory(cleaned)
-
-			// The second truncation marker should be removed
-			const hasSecondTruncationMarker = effective.some(
-				(msg) => msg.isTruncationMarker && msg.truncationId === secondTruncation.truncationId,
-			)
-			expect(hasSecondTruncationMarker).toBe(false)
-
-			// Messages that were tagged by the second truncation should have those tags cleared
-			const hasSecondTruncationParent = cleaned.some(
-				(msg) => msg.truncationParent === secondTruncation.truncationId,
-			)
-			expect(hasSecondTruncationParent).toBe(false)
-
-			// First truncation marker and its tagged messages may or may not be present
-			// depending on whether the second truncation affected them
-			// The important thing is that cleanup works correctly
-			expect(cleaned.length).toBeGreaterThan(0)
-		})
+	it("reduces when the server says it does not fit, although it seemed to", async () => {
+		const result = await run({ force: true })
+		expect(result.messagesRemoved).toBeGreaterThan(0)
 	})
 
-	describe("Edge cases", () => {
-		it("should handle truncateConversation with fracToRemove=0", () => {
-			const result = truncateConversation(messages, 0, "test-task-id")
-
-			// No messages should be tagged (messagesToRemove = 0)
-			const taggedMessages = result.messages.filter((msg) => msg.truncationParent)
-			expect(taggedMessages.length).toBe(0)
-			expect(result.messagesRemoved).toBe(0)
-
-			// When nothing is truncated, no marker is inserted
-			expect(result.messages).toEqual(messages)
+	it("is the fallback when condensing fails, only if there is no room left", async () => {
+		createMessage.mockImplementation(() => {
+			throw new Error("too long")
 		})
+		vi.spyOn(console, "error").mockImplementation(() => {})
+		const withRoom = await run({ strategy: "condense", totalTokens: 78_000 })
+		expect(withRoom.messages).toBe(messages)
+		expect(withRoom.error).toBeTruthy()
+		expect((await run({ strategy: "condense", force: true })).messagesRemoved).toBeGreaterThan(0)
+	})
 
-		it("should handle truncateConversation with very few messages", () => {
-			const fewMessages: ApiMessage[] = [
-				{ role: "user", content: "Initial", ts: 1000 },
-				{ role: "assistant", content: "Response", ts: 1100 },
-			]
+	it("leaves a short conversation as it is when the notice weighs more than what it replaces", async () => {
+		const short = [request("hi"), ...step(1, "ok"), ...step(2, "ok")]
+		const options = { apiHandler, systemPrompt: "x".repeat(20_000), prevContextTokens: 5_855, keepPercent: 50 }
+		const result = await truncateContext({ messages: short, ...options })
+		expect(result.messages).toBe(short)
+		expect(result.truncationId).toBeUndefined()
 
-			const result = truncateConversation(fewMessages, 0.5, "test-task-id")
+		const long = await truncateContext({ messages, ...options, prevContextTokens: 30_000 })
+		expect(long.newContextTokensAfterTruncation).toBeLessThan(30_000)
+	})
+})
 
-			// With only 1 message after first, 0.5 fraction = 0.5, floored to 0, rounded to even = 0
-			// So no messages should be removed and no marker inserted
-			expect(result.messages.length).toBe(2)
-			expect(result.messagesRemoved).toBe(0)
-		})
+describe("getContextActions", () => {
+	const long = [request("task"), ...Array.from({ length: 40 }, (_, i) => step(i + 1, "x".repeat(2000))).flat()]
 
-		it("should handle truncating all visible messages except first", () => {
-			// This tests the edge case where visibleIndices[messagesToRemove + 1] would be undefined
-			// 3 messages total: first is preserved, 2 others can be truncated
-			const threeMessages: ApiMessage[] = [
-				{ role: "user", content: "Initial", ts: 1000 },
-				{ role: "assistant", content: "Response 1", ts: 1100 },
-				{ role: "user", content: "Message 2", ts: 1200 },
-			]
+	it("offers nothing in a conversation that just started", async () => {
+		const short = [request("hi"), ...step(1, "ok")]
+		expect(await getContextActions(short, 94)).toEqual({ canTruncate: false, canCondense: false })
+	})
 
-			// With fracToRemove = 1.0:
-			// visibleCount = 3
-			// rawMessagesToRemove = floor((3-1) * 1.0) = 2
-			// messagesToRemove = 2 (already even)
-			// This truncates ALL messages except the first
-			const result = truncateConversation(threeMessages, 1.0, "test-task-id")
+	it("offers both in a long conversation", async () => {
+		expect(await getContextActions(long, 60)).toEqual({ canTruncate: true, canCondense: true })
+	})
 
-			expect(result.messagesRemoved).toBe(2)
-			// Should have 3 original messages + 1 marker = 4
-			expect(result.messages.length).toBe(4)
-
-			// First message should be untouched
-			expect(result.messages[0].truncationParent).toBeUndefined()
-			expect(result.messages[0].content).toBe("Initial")
-
-			// Messages at indices 1 and 2 should be tagged
-			expect(result.messages[1].truncationParent).toBe(result.truncationId)
-			expect(result.messages[2].truncationParent).toBe(result.truncationId)
-
-			// Marker should be at the end (index 3)
-			expect(result.messages[3].isTruncationMarker).toBe(true)
-			expect(result.messages[3].role).toBe("user")
-		})
-
-		it("should handle empty condenseParent and truncationParent gracefully", () => {
-			const messagesWithoutTags: ApiMessage[] = [
-				{ role: "user", content: "Message 1", ts: 1000 },
-				{ role: "assistant", content: "Response 1", ts: 1100 },
-			]
-
-			const cleaned = cleanupAfterTruncation(messagesWithoutTags)
-
-			// Should return same messages unchanged
-			expect(cleaned).toEqual(messagesWithoutTags)
-		})
+	it("does not offer condensing right after doing it", async () => {
+		const summary: ApiMessage = { role: "user", ts: 999, content: "s".repeat(20_000), isSummary: true }
+		expect((await getContextActions([...long, summary], 60)).canCondense).toBe(false)
 	})
 })

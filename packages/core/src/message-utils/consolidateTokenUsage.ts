@@ -93,6 +93,9 @@ export function consolidateTokenUsage(messages: ClineMessage[]): TokenUsage {
 			}
 		} else if (message.type === "say" && message.say === "condense_context") {
 			result.contextTokens = message.contextCondense?.newContextTokens ?? 0
+		} else if (message.type === "say" && message.say === "sliding_window_truncation") {
+			// C38.01: without this, a retry of the same request saw the old size and truncated again.
+			result.contextTokens = message.contextTruncation?.newContextTokens ?? 0
 		}
 		if (result.contextTokens) {
 			break

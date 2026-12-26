@@ -1,5 +1,6 @@
 import * as vscode from "vscode"
 
+import { RooCodeEventName, type HistoryItem } from "@ren-code/types"
 
 import { Task } from "../task/Task"
 import { formatResponse } from "../prompts/responses"
